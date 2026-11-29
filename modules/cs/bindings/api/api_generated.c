@@ -6497,6 +6497,22 @@ static int32_t icall_WsnetclientPollMessage(uint64_t p0, uint64_t p1)
         return (int32_t)r.as.b;
 }
 
+static uint64_t icall_NetclientCreate(int32_t p0, const char* p1, int32_t p2)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[3];
+        args[0] = joy_v_i32((int32_t)p0);
+        args[1] = joy_v_str((const char*)p1);
+        args[2] = joy_v_i32((int32_t)p2);
+        r = joy_api_call("joy_net_netclient_create", args, 3, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netclient_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
 static void icall_NetclientDestroy(uint64_t p0)
 {
         joy_status_t st = JOY_OK;
@@ -6552,6 +6568,22 @@ static int32_t icall_NetclientPollMessage(uint64_t p0, uint64_t p1)
                 return 0;
         }
         return (int32_t)r.as.b;
+}
+
+static uint64_t icall_NetserverCreate(int32_t p0, const char* p1, int32_t p2)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[3];
+        args[0] = joy_v_i32((int32_t)p0);
+        args[1] = joy_v_str((const char*)p1);
+        args[2] = joy_v_i32((int32_t)p2);
+        r = joy_api_call("joy_net_netserver_create", args, 3, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netserver_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
 }
 
 static void icall_NetserverDestroy(uint64_t p0)
@@ -11528,6 +11560,161 @@ static int64_t icall_JoyMathFpPow(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
+static uint64_t icall_NetmessageCreate(void)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        r = joy_api_call("joy_net_netmessage_create", NULL, 0, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netmessage_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
+static void icall_NetmessageDestroy(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        (void)joy_api_call("joy_net_netmessage_destroy", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netmessage_destroy", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
+static int32_t icall_NetmessageGetType(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_net_netmessage_get_type", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netmessage_get_type", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_NetmessageGetConv(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_net_netmessage_get_conv", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netmessage_get_conv", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_NetmessageGetLen(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_net_netmessage_get_len", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netmessage_get_len", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dGetSizeW(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_get_size_w", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_get_size_w", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dGetSizeH(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_get_size_h", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_get_size_h", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dGetLogicalW(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_get_logical_w", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_get_logical_w", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dGetLogicalH(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_get_logical_h", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_get_logical_h", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static float icall_JoyR2dWindowToLogicalX(uint64_t p0, float p1, float p2)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[3];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        r = joy_api_call("joy_r2d_window_to_logical_x", args, 3, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_window_to_logical_x", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (float)r.as.f64;
+}
+
+static float icall_JoyR2dWindowToLogicalY(uint64_t p0, float p1, float p2)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[3];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        r = joy_api_call("joy_r2d_window_to_logical_y", args, 3, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_window_to_logical_y", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (float)r.as.f64;
+}
+
 /* 句柄对象被 GC 时由 C# finalizer 调这里；计数仅供自检。 */
 static void icall_release(uint64_t h) { joy_obj_release((uint64_t)h); }
 static uint32_t icall_live_count(void) { return joy_obj_live_count(); }
@@ -11969,10 +12156,12 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::WsnetclientSend", (const void*)icall_WsnetclientSend);
         csx_register_internal_call("Joy.Api.Native::WsnetclientUpdate", (const void*)icall_WsnetclientUpdate);
         csx_register_internal_call("Joy.Api.Native::WsnetclientPollMessage", (const void*)icall_WsnetclientPollMessage);
+        csx_register_internal_call("Joy.Api.Native::NetclientCreate", (const void*)icall_NetclientCreate);
         csx_register_internal_call("Joy.Api.Native::NetclientDestroy", (const void*)icall_NetclientDestroy);
         csx_register_internal_call("Joy.Api.Native::NetclientSend", (const void*)icall_NetclientSend);
         csx_register_internal_call("Joy.Api.Native::NetclientUpdate", (const void*)icall_NetclientUpdate);
         csx_register_internal_call("Joy.Api.Native::NetclientPollMessage", (const void*)icall_NetclientPollMessage);
+        csx_register_internal_call("Joy.Api.Native::NetserverCreate", (const void*)icall_NetserverCreate);
         csx_register_internal_call("Joy.Api.Native::NetserverDestroy", (const void*)icall_NetserverDestroy);
         csx_register_internal_call("Joy.Api.Native::NetserverSend", (const void*)icall_NetserverSend);
         csx_register_internal_call("Joy.Api.Native::NetserverBroadcast", (const void*)icall_NetserverBroadcast);
@@ -12289,6 +12478,17 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JoyMathFpExp", (const void*)icall_JoyMathFpExp);
         csx_register_internal_call("Joy.Api.Native::JoyMathFpLn", (const void*)icall_JoyMathFpLn);
         csx_register_internal_call("Joy.Api.Native::JoyMathFpPow", (const void*)icall_JoyMathFpPow);
+        csx_register_internal_call("Joy.Api.Native::NetmessageCreate", (const void*)icall_NetmessageCreate);
+        csx_register_internal_call("Joy.Api.Native::NetmessageDestroy", (const void*)icall_NetmessageDestroy);
+        csx_register_internal_call("Joy.Api.Native::NetmessageGetType", (const void*)icall_NetmessageGetType);
+        csx_register_internal_call("Joy.Api.Native::NetmessageGetConv", (const void*)icall_NetmessageGetConv);
+        csx_register_internal_call("Joy.Api.Native::NetmessageGetLen", (const void*)icall_NetmessageGetLen);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dGetSizeW", (const void*)icall_JoyR2dGetSizeW);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dGetSizeH", (const void*)icall_JoyR2dGetSizeH);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dGetLogicalW", (const void*)icall_JoyR2dGetLogicalW);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dGetLogicalH", (const void*)icall_JoyR2dGetLogicalH);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dWindowToLogicalX", (const void*)icall_JoyR2dWindowToLogicalX);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dWindowToLogicalY", (const void*)icall_JoyR2dWindowToLogicalY);
         csx_register_internal_call("Joy.Api.Native::Release", (const void*)icall_release);
         csx_register_internal_call("Joy.Api.Native::DebugLiveCount", (const void*)icall_live_count);
         csx_register_internal_call("Joy.Api.Native::DebugDestroyCount", (const void*)icall_destroy_count);

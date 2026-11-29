@@ -6212,6 +6212,21 @@ static bool shim_joy_net_wsnetclient_poll_message(void* _jv_ctx, Wsnetclient wc,
         return (bool) _jv_r.as.b;
 }
 
+static Netclient shim_joy_net_netclient_create(void* _jv_ctx, int type, const char* host, int port)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Netclient _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i32(type);
+        _jv_args[1] = joy_v_str(host);
+        _jv_args[2] = joy_v_i32(port);
+        _jv_r = joy_api_call("joy_net_netclient_create", _jv_args, 3, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
 static void shim_joy_net_netclient_destroy(void* _jv_ctx, Netclient nc)
 {
         joy_value_t _jv_args[1];
@@ -6263,6 +6278,21 @@ static bool shim_joy_net_netclient_poll_message(void* _jv_ctx, Netclient nc, Net
         _jv_r = joy_api_call("joy_net_netclient_poll_message", _jv_args, 2, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_BOOL) return (bool)0;
         return (bool) _jv_r.as.b;
+}
+
+static Netserver shim_joy_net_netserver_create(void* _jv_ctx, int type, const char* ip, int port)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Netserver _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i32(type);
+        _jv_args[1] = joy_v_str(ip);
+        _jv_args[2] = joy_v_i32(port);
+        _jv_r = joy_api_call("joy_net_netserver_create", _jv_args, 3, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
 }
 
 static void shim_joy_net_netserver_destroy(void* _jv_ctx, Netserver ns)
@@ -10744,6 +10774,143 @@ static int64_t shim_joy_math_fp_pow(void* _jv_ctx, int64_t b, int64_t exp)
         return (int64_t) _jv_r.as.i64;
 }
 
+static NetMessage shim_joy_net_netmessage_create(void* _jv_ctx)
+{
+        joy_value_t* _jv_args = NULL;
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        NetMessage _jv_out;
+        (void)_jv_ctx;
+        _jv_r = joy_api_call("joy_net_netmessage_create", _jv_args, 0, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static void shim_joy_net_netmessage_destroy(void* _jv_ctx, NetMessage msg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(msg.h);
+        _jv_r = joy_api_call("joy_net_netmessage_destroy", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static int shim_joy_net_netmessage_get_type(void* _jv_ctx, NetMessage msg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(msg.h);
+        _jv_r = joy_api_call("joy_net_netmessage_get_type", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_net_netmessage_get_conv(void* _jv_ctx, NetMessage msg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(msg.h);
+        _jv_r = joy_api_call("joy_net_netmessage_get_conv", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_net_netmessage_get_len(void* _jv_ctx, NetMessage msg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(msg.h);
+        _jv_r = joy_api_call("joy_net_netmessage_get_len", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_get_size_w(void* _jv_ctx, Jr2d r2d)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_r = joy_api_call("joy_r2d_get_size_w", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_get_size_h(void* _jv_ctx, Jr2d r2d)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_r = joy_api_call("joy_r2d_get_size_h", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_get_logical_w(void* _jv_ctx, Jr2d r2d)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_r = joy_api_call("joy_r2d_get_logical_w", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_get_logical_h(void* _jv_ctx, Jr2d r2d)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_r = joy_api_call("joy_r2d_get_logical_h", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static float shim_joy_r2d_window_to_logical_x(void* _jv_ctx, Jr2d r2d, float x, float y)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_f64(x);
+        _jv_args[2] = joy_v_f64(y);
+        _jv_r = joy_api_call("joy_r2d_window_to_logical_x", _jv_args, 3, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
+        return (float) _jv_r.as.f64;
+}
+
+static float shim_joy_r2d_window_to_logical_y(void* _jv_ctx, Jr2d r2d, float x, float y)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_f64(x);
+        _jv_args[2] = joy_v_f64(y);
+        _jv_r = joy_api_call("joy_r2d_window_to_logical_y", _jv_args, 3, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
+        return (float) _jv_r.as.f64;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -11185,10 +11352,12 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->WsnetclientSend = shim_joy_net_wsnetclient_send;
         api->WsnetclientUpdate = shim_joy_net_wsnetclient_update;
         api->WsnetclientPollMessage = shim_joy_net_wsnetclient_poll_message;
+        api->NetclientCreate = shim_joy_net_netclient_create;
         api->NetclientDestroy = shim_joy_net_netclient_destroy;
         api->NetclientSend = shim_joy_net_netclient_send;
         api->NetclientUpdate = shim_joy_net_netclient_update;
         api->NetclientPollMessage = shim_joy_net_netclient_poll_message;
+        api->NetserverCreate = shim_joy_net_netserver_create;
         api->NetserverDestroy = shim_joy_net_netserver_destroy;
         api->NetserverSend = shim_joy_net_netserver_send;
         api->NetserverBroadcast = shim_joy_net_netserver_broadcast;
@@ -11505,6 +11674,17 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoyMathFpExp = shim_joy_math_fp_exp;
         api->JoyMathFpLn = shim_joy_math_fp_ln;
         api->JoyMathFpPow = shim_joy_math_fp_pow;
+        api->NetmessageCreate = shim_joy_net_netmessage_create;
+        api->NetmessageDestroy = shim_joy_net_netmessage_destroy;
+        api->NetmessageGetType = shim_joy_net_netmessage_get_type;
+        api->NetmessageGetConv = shim_joy_net_netmessage_get_conv;
+        api->NetmessageGetLen = shim_joy_net_netmessage_get_len;
+        api->JoyR2dGetSizeW = shim_joy_r2d_get_size_w;
+        api->JoyR2dGetSizeH = shim_joy_r2d_get_size_h;
+        api->JoyR2dGetLogicalW = shim_joy_r2d_get_logical_w;
+        api->JoyR2dGetLogicalH = shim_joy_r2d_get_logical_h;
+        api->JoyR2dWindowToLogicalX = shim_joy_r2d_window_to_logical_x;
+        api->JoyR2dWindowToLogicalY = shim_joy_r2d_window_to_logical_y;
         return 0;
 }
 

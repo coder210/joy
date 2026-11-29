@@ -68,14 +68,14 @@ extern "C" {
         JOY_API void joy_net_wsnetclient_update(joy_wsnetclient_p wc);
         JOY_API bool joy_net_wsnetclient_poll_message(joy_wsnetclient_p wc, joy_net_message_p msg);
         JOY_API void joy_net_wsnetclient_set_callback(joy_wsnetclient_p wc, joy_net_callback cb, void* userdata);
-        JOY_API joy_netclient_p joy_net_netclient_create(joy_net_client_type type, const char* host, int port);
+        JOY_API joy_netclient_p joy_net_netclient_create(int type, const char* host, int port);
         JOY_API void joy_net_netclient_destroy(joy_netclient_p nc);
         JOY_API int joy_net_netclient_send(joy_netclient_p nc, const char* data, int len);
         JOY_API void joy_net_netclient_update(joy_netclient_p nc);
         JOY_API bool joy_net_netclient_poll_message(joy_netclient_p nc, joy_net_message_p msg);
         JOY_API void joy_net_netclient_set_callback(joy_netclient_p nc, joy_net_callback cb, void* userdata);
         JOY_API joy_net_client_type joy_net_netclient_get_type(joy_netclient_p nc);
-        JOY_API joy_netserver_p joy_net_netserver_create(joy_net_server_type type, const char* ip, int port);
+        JOY_API joy_netserver_p joy_net_netserver_create(int type, const char* ip, int port);
         JOY_API void joy_net_netserver_destroy(joy_netserver_p ns);
         JOY_API void joy_net_netserver_send(joy_netserver_p ns, int conv, const char* data, int len);
         JOY_API void joy_net_netserver_broadcast(joy_netserver_p ns, const char* data, int len);
@@ -85,6 +85,12 @@ extern "C" {
         JOY_API bool joy_net_netserver_poll_message(joy_netserver_p ns, joy_net_message_p msg);
         JOY_API void joy_net_netserver_set_callback(joy_netserver_p ns, joy_net_callback cb, void* userdata);
         JOY_API joy_net_server_type joy_net_netserver_get_type(joy_netserver_p ns);
+        JOY_API joy_net_message_p joy_net_netmessage_create(void);
+        JOY_API void joy_net_netmessage_destroy(joy_net_message_p msg);
+        JOY_API int joy_net_netmessage_get_type(joy_net_message_p msg);
+        JOY_API int joy_net_netmessage_get_conv(joy_net_message_p msg);
+        JOY_API int joy_net_netmessage_get_len(joy_net_message_p msg);
+        JOY_API const char* joy_net_netmessage_get_data(joy_net_message_p msg);
         JOY_API void joy_net_netmessage_free_data(joy_net_message_p msg);
 
 #ifdef __cplusplus

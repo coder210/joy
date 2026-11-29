@@ -37,5 +37,7 @@
     <Compile Include="scripts/CryptoExt.cs" />
     <!-- GJK3D box-box 桥（joy_collision_gjk3df_*，帧同步碰撞） -->
     <Compile Include="scripts/CollisionExt.cs" />
+    <!-- 网络字节流桥（msgpack 载荷 byte[] 收发；字符串绑定不适用） -->
+    <Compile Include="scripts/NetExt.cs" />
   </ItemGroup>
 </Project>

@@ -431,6 +431,7 @@ csx_p csx_create(void)
         csopen_r3d_plus();
         csopen_crypto();
         csopen_collision();
+        csopen_net();
 
 #if defined(__ANDROID__)
         bool ok = csx_init_android(csx);

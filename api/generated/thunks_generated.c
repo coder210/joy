@@ -14,6 +14,9 @@ static void dtor_joy_r2d_font_destroy(void* p) { joy_r2d_font_destroy((joy_font_
 static void dtor_joy_r2d_destroy(void* p) { joy_r2d_destroy((joy_r2d_p)p); }
 static void dtor_joy_r2d_image_destroy(void* p) { joy_r2d_image_destroy((joy_image_p)p); }
 static void dtor_joy_r3d_mesh_destroy_one(void* p) { joy_r3d_mesh_destroy_one((joy_render_mesh_p)p); }
+static void dtor_joy_net_netclient_destroy(void* p) { joy_net_netclient_destroy((joy_netclient_p)p); }
+static void dtor_joy_net_netserver_destroy(void* p) { joy_net_netserver_destroy((joy_netserver_p)p); }
+static void dtor_joy_net_netmessage_destroy(void* p) { joy_net_netmessage_destroy((joy_net_message_p)p); }
 
 static joy_value_t t_joy_core_lcg_random_create(joy_value_t* a, int n, joy_status_t* st)
 {
@@ -7012,6 +7015,27 @@ static joy_value_t t_joy_net_wsnetclient_poll_message(joy_value_t* a, int n, joy
         return joy_v_bool((bool)_r);
 }
 
+static joy_value_t t_joy_net_netclient_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        int p0;
+        const char* p1;
+        int p2;
+        joy_netclient_p _r;
+        uint64_t _h;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netclient_create");
+        if (a[0].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netclient_create.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netclient_create.arg1");
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netclient_create.arg2");
+        p0 = (int)a[0].as.i32;
+        p1 = (const char*)a[1].as.str;
+        p2 = (int)a[2].as.i32;
+        _r = joy_net_netclient_create(p0, p1, p2);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_net_netclient_create");
+        _h = joy_obj_register((void*)_r, "joy_netclient_p", dtor_joy_net_netclient_destroy, "joy_net_netclient_create");
+        if (!_h) { joy_net_netclient_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_net_netclient_create"); }
+        return joy_v_handle(_h);
+}
+
 static joy_value_t t_joy_net_netclient_destroy(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_netclient_p p0;
@@ -7066,6 +7090,27 @@ static joy_value_t t_joy_net_netclient_poll_message(joy_value_t* a, int n, joy_s
         if (!p1) return joy_v_err(st, *st, "joy_net_netclient_poll_message.arg1");
         _r = joy_net_netclient_poll_message(p0, p1);
         return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_net_netserver_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        int p0;
+        const char* p1;
+        int p2;
+        joy_netserver_p _r;
+        uint64_t _h;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netserver_create");
+        if (a[0].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netserver_create.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netserver_create.arg1");
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netserver_create.arg2");
+        p0 = (int)a[0].as.i32;
+        p1 = (const char*)a[1].as.str;
+        p2 = (int)a[2].as.i32;
+        _r = joy_net_netserver_create(p0, p1, p2);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_net_netserver_create");
+        _h = joy_obj_register((void*)_r, "joy_netserver_p", dtor_joy_net_netserver_destroy, "joy_net_netserver_create");
+        if (!_h) { joy_net_netserver_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_net_netserver_create"); }
+        return joy_v_handle(_h);
 }
 
 static joy_value_t t_joy_net_netserver_destroy(joy_value_t* a, int n, joy_status_t* st)
@@ -12458,6 +12503,149 @@ static joy_value_t t_joy_math_fp_pow(joy_value_t* a, int n, joy_status_t* st)
         return joy_v_i64((int64_t)_r);
 }
 
+static joy_value_t t_joy_net_netmessage_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_net_message_p _r;
+        uint64_t _h;
+        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netmessage_create");
+        _r = joy_net_netmessage_create();
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_net_netmessage_create");
+        _h = joy_obj_register((void*)_r, "joy_net_message_p", dtor_joy_net_netmessage_destroy, "joy_net_netmessage_create");
+        if (!_h) { joy_net_netmessage_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_net_netmessage_create"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_net_netmessage_destroy(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_net_message_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netmessage_destroy");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netmessage_destroy.arg0");
+        p0 = (joy_net_message_p)joy_obj_deref(a[0].as.handle, "joy_net_message_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_net_netmessage_destroy.arg0");
+        joy_net_netmessage_destroy(p0);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_net_netmessage_get_type(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_net_message_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netmessage_get_type");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netmessage_get_type.arg0");
+        p0 = (joy_net_message_p)joy_obj_deref(a[0].as.handle, "joy_net_message_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_net_netmessage_get_type.arg0");
+        _r = joy_net_netmessage_get_type(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_net_netmessage_get_conv(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_net_message_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netmessage_get_conv");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netmessage_get_conv.arg0");
+        p0 = (joy_net_message_p)joy_obj_deref(a[0].as.handle, "joy_net_message_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_net_netmessage_get_conv.arg0");
+        _r = joy_net_netmessage_get_conv(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_net_netmessage_get_len(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_net_message_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netmessage_get_len");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netmessage_get_len.arg0");
+        p0 = (joy_net_message_p)joy_obj_deref(a[0].as.handle, "joy_net_message_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_net_netmessage_get_len.arg0");
+        _r = joy_net_netmessage_get_len(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_r2d_get_size_w(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_get_size_w");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_get_size_w.arg0");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_get_size_w.arg0");
+        _r = joy_r2d_get_size_w(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_r2d_get_size_h(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_get_size_h");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_get_size_h.arg0");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_get_size_h.arg0");
+        _r = joy_r2d_get_size_h(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_r2d_get_logical_w(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_get_logical_w");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_get_logical_w.arg0");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_get_logical_w.arg0");
+        _r = joy_r2d_get_logical_w(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_r2d_get_logical_h(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_get_logical_h");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_get_logical_h.arg0");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_get_logical_h.arg0");
+        _r = joy_r2d_get_logical_h(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_r2d_window_to_logical_x(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        float p1;
+        float p2;
+        float _r;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_window_to_logical_x");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_window_to_logical_x.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_window_to_logical_x.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_window_to_logical_x.arg2");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_window_to_logical_x.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        _r = joy_r2d_window_to_logical_x(p0, p1, p2);
+        return joy_v_f64((float)_r);
+}
+
+static joy_value_t t_joy_r2d_window_to_logical_y(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        float p1;
+        float p2;
+        float _r;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_window_to_logical_y");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_window_to_logical_y.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_window_to_logical_y.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_window_to_logical_y.arg2");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_window_to_logical_y.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        _r = joy_r2d_window_to_logical_y(p0, p1, p2);
+        return joy_v_f64((float)_r);
+}
+
 static const joy_value_kind k_joy_core_lcg_random_create[] = { JOY_V_U64 };
 static const joy_value_kind k_joy_core_lcg_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_lcg_random_next[] = { JOY_V_HANDLE };
@@ -12879,10 +13067,12 @@ static const joy_value_kind k_joy_net_wsnetclient_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_net_wsnetclient_send[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_net_wsnetclient_update[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_net_wsnetclient_poll_message[] = { JOY_V_HANDLE, JOY_V_HANDLE };
+static const joy_value_kind k_joy_net_netclient_create[] = { JOY_V_I32, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_net_netclient_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_net_netclient_send[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_net_netclient_update[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_net_netclient_poll_message[] = { JOY_V_HANDLE, JOY_V_HANDLE };
+static const joy_value_kind k_joy_net_netserver_create[] = { JOY_V_I32, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_net_netserver_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_net_netserver_send[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_net_netserver_broadcast[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
@@ -13181,6 +13371,16 @@ static const joy_value_kind k_joy_math_fp_atan2[] = { JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_math_fp_exp[] = { JOY_V_I64 };
 static const joy_value_kind k_joy_math_fp_ln[] = { JOY_V_I64 };
 static const joy_value_kind k_joy_math_fp_pow[] = { JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_net_netmessage_destroy[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_net_netmessage_get_type[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_net_netmessage_get_conv[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_net_netmessage_get_len[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_get_size_w[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_get_size_h[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_get_logical_w[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_get_logical_h[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_window_to_logical_x[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_window_to_logical_y[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 
 static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_lcg_random_create", "LcgRandomCreate", t_joy_core_lcg_random_create, 1, k_joy_core_lcg_random_create, JOY_V_HANDLE },
@@ -13617,10 +13817,12 @@ static const joy_thunk_entry s_thunks[] = {
         { "net", "joy_net_wsnetclient_send", "WsnetclientSend", t_joy_net_wsnetclient_send, 3, k_joy_net_wsnetclient_send, JOY_V_I32 },
         { "net", "joy_net_wsnetclient_update", "WsnetclientUpdate", t_joy_net_wsnetclient_update, 1, k_joy_net_wsnetclient_update, JOY_V_NULL },
         { "net", "joy_net_wsnetclient_poll_message", "WsnetclientPollMessage", t_joy_net_wsnetclient_poll_message, 2, k_joy_net_wsnetclient_poll_message, JOY_V_BOOL },
+        { "net", "joy_net_netclient_create", "NetclientCreate", t_joy_net_netclient_create, 3, k_joy_net_netclient_create, JOY_V_HANDLE },
         { "net", "joy_net_netclient_destroy", "NetclientDestroy", t_joy_net_netclient_destroy, 1, k_joy_net_netclient_destroy, JOY_V_NULL },
         { "net", "joy_net_netclient_send", "NetclientSend", t_joy_net_netclient_send, 3, k_joy_net_netclient_send, JOY_V_I32 },
         { "net", "joy_net_netclient_update", "NetclientUpdate", t_joy_net_netclient_update, 1, k_joy_net_netclient_update, JOY_V_NULL },
         { "net", "joy_net_netclient_poll_message", "NetclientPollMessage", t_joy_net_netclient_poll_message, 2, k_joy_net_netclient_poll_message, JOY_V_BOOL },
+        { "net", "joy_net_netserver_create", "NetserverCreate", t_joy_net_netserver_create, 3, k_joy_net_netserver_create, JOY_V_HANDLE },
         { "net", "joy_net_netserver_destroy", "NetserverDestroy", t_joy_net_netserver_destroy, 1, k_joy_net_netserver_destroy, JOY_V_NULL },
         { "net", "joy_net_netserver_send", "NetserverSend", t_joy_net_netserver_send, 4, k_joy_net_netserver_send, JOY_V_NULL },
         { "net", "joy_net_netserver_broadcast", "NetserverBroadcast", t_joy_net_netserver_broadcast, 3, k_joy_net_netserver_broadcast, JOY_V_NULL },
@@ -13937,6 +14139,17 @@ static const joy_thunk_entry s_thunks[] = {
         { "math", "joy_math_fp_exp", "JoyMathFpExp", t_joy_math_fp_exp, 1, k_joy_math_fp_exp, JOY_V_I64 },
         { "math", "joy_math_fp_ln", "JoyMathFpLn", t_joy_math_fp_ln, 1, k_joy_math_fp_ln, JOY_V_I64 },
         { "math", "joy_math_fp_pow", "JoyMathFpPow", t_joy_math_fp_pow, 2, k_joy_math_fp_pow, JOY_V_I64 },
+        { "net", "joy_net_netmessage_create", "NetmessageCreate", t_joy_net_netmessage_create, 0, NULL, JOY_V_HANDLE },
+        { "net", "joy_net_netmessage_destroy", "NetmessageDestroy", t_joy_net_netmessage_destroy, 1, k_joy_net_netmessage_destroy, JOY_V_NULL },
+        { "net", "joy_net_netmessage_get_type", "NetmessageGetType", t_joy_net_netmessage_get_type, 1, k_joy_net_netmessage_get_type, JOY_V_I32 },
+        { "net", "joy_net_netmessage_get_conv", "NetmessageGetConv", t_joy_net_netmessage_get_conv, 1, k_joy_net_netmessage_get_conv, JOY_V_I32 },
+        { "net", "joy_net_netmessage_get_len", "NetmessageGetLen", t_joy_net_netmessage_get_len, 1, k_joy_net_netmessage_get_len, JOY_V_I32 },
+        { "r2d", "joy_r2d_get_size_w", "JoyR2dGetSizeW", t_joy_r2d_get_size_w, 1, k_joy_r2d_get_size_w, JOY_V_I32 },
+        { "r2d", "joy_r2d_get_size_h", "JoyR2dGetSizeH", t_joy_r2d_get_size_h, 1, k_joy_r2d_get_size_h, JOY_V_I32 },
+        { "r2d", "joy_r2d_get_logical_w", "JoyR2dGetLogicalW", t_joy_r2d_get_logical_w, 1, k_joy_r2d_get_logical_w, JOY_V_I32 },
+        { "r2d", "joy_r2d_get_logical_h", "JoyR2dGetLogicalH", t_joy_r2d_get_logical_h, 1, k_joy_r2d_get_logical_h, JOY_V_I32 },
+        { "r2d", "joy_r2d_window_to_logical_x", "JoyR2dWindowToLogicalX", t_joy_r2d_window_to_logical_x, 3, k_joy_r2d_window_to_logical_x, JOY_V_F64 },
+        { "r2d", "joy_r2d_window_to_logical_y", "JoyR2dWindowToLogicalY", t_joy_r2d_window_to_logical_y, 3, k_joy_r2d_window_to_logical_y, JOY_V_F64 },
 };
 
 const joy_thunk_entry* joy_thunks_table(int* count)
@@ -15260,6 +15473,9 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_net_wsnetclient_poll_message", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_net_wsnetclient_poll_message";
         st = JOY_OK;
+        joy_api_call("joy_net_netclient_create", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_net_netclient_create";
+        st = JOY_OK;
         joy_api_call("joy_net_netclient_destroy", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_net_netclient_destroy";
         st = JOY_OK;
@@ -15271,6 +15487,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_net_netclient_poll_message", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_net_netclient_poll_message";
+        st = JOY_OK;
+        joy_api_call("joy_net_netserver_create", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_net_netserver_create";
         st = JOY_OK;
         joy_api_call("joy_net_netserver_destroy", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_net_netserver_destroy";
@@ -16219,6 +16438,39 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_math_fp_pow", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_math_fp_pow";
+        st = JOY_OK;
+        joy_api_call("joy_net_netmessage_create", NULL, 1, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_net_netmessage_create";
+        st = JOY_OK;
+        joy_api_call("joy_net_netmessage_destroy", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_net_netmessage_destroy";
+        st = JOY_OK;
+        joy_api_call("joy_net_netmessage_get_type", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_net_netmessage_get_type";
+        st = JOY_OK;
+        joy_api_call("joy_net_netmessage_get_conv", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_net_netmessage_get_conv";
+        st = JOY_OK;
+        joy_api_call("joy_net_netmessage_get_len", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_net_netmessage_get_len";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_get_size_w", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_get_size_w";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_get_size_h", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_get_size_h";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_get_logical_w", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_get_logical_w";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_get_logical_h", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_get_logical_h";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_window_to_logical_x", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_window_to_logical_x";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_window_to_logical_y", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_window_to_logical_y";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 joy 业务函数。 */

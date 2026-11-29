@@ -37,6 +37,7 @@ namespace Joy
             Api.R3dExtPlus.Init();
             Api.CryptoExt.Init();
             Api.CollisionExt.Init();
+            Api.NetExt.Init();
 
             s_inited = true;
         }

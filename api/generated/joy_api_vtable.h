@@ -574,10 +574,12 @@ typedef struct JoyApi {
         int (*WsnetclientSend)(void* _jv_ctx, Wsnetclient wc, const char* data, int len);
         void (*WsnetclientUpdate)(void* _jv_ctx, Wsnetclient wc);
         bool (*WsnetclientPollMessage)(void* _jv_ctx, Wsnetclient wc, NetMessage msg);
+        Netclient (*NetclientCreate)(void* _jv_ctx, int type, const char* host, int port);
         void (*NetclientDestroy)(void* _jv_ctx, Netclient nc);
         int (*NetclientSend)(void* _jv_ctx, Netclient nc, const char* data, int len);
         void (*NetclientUpdate)(void* _jv_ctx, Netclient nc);
         bool (*NetclientPollMessage)(void* _jv_ctx, Netclient nc, NetMessage msg);
+        Netserver (*NetserverCreate)(void* _jv_ctx, int type, const char* ip, int port);
         void (*NetserverDestroy)(void* _jv_ctx, Netserver ns);
         void (*NetserverSend)(void* _jv_ctx, Netserver ns, int conv, const char* data, int len);
         void (*NetserverBroadcast)(void* _jv_ctx, Netserver ns, const char* data, int len);
@@ -894,6 +896,17 @@ typedef struct JoyApi {
         int64_t (*JoyMathFpExp)(void* _jv_ctx, int64_t x);
         int64_t (*JoyMathFpLn)(void* _jv_ctx, int64_t x);
         int64_t (*JoyMathFpPow)(void* _jv_ctx, int64_t b, int64_t exp);
+        NetMessage (*NetmessageCreate)(void* _jv_ctx);
+        void (*NetmessageDestroy)(void* _jv_ctx, NetMessage msg);
+        int (*NetmessageGetType)(void* _jv_ctx, NetMessage msg);
+        int (*NetmessageGetConv)(void* _jv_ctx, NetMessage msg);
+        int (*NetmessageGetLen)(void* _jv_ctx, NetMessage msg);
+        int (*JoyR2dGetSizeW)(void* _jv_ctx, Jr2d r2d);
+        int (*JoyR2dGetSizeH)(void* _jv_ctx, Jr2d r2d);
+        int (*JoyR2dGetLogicalW)(void* _jv_ctx, Jr2d r2d);
+        int (*JoyR2dGetLogicalH)(void* _jv_ctx, Jr2d r2d);
+        float (*JoyR2dWindowToLogicalX)(void* _jv_ctx, Jr2d r2d, float x, float y);
+        float (*JoyR2dWindowToLogicalY)(void* _jv_ctx, Jr2d r2d, float x, float y);
 } JoyApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

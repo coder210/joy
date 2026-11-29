@@ -1676,13 +1676,13 @@ struct joy_netclient
         void* userdata;
 };
 
-joy_netclient_p joy_net_netclient_create(joy_net_client_type type, const char* host, int port)
+joy_netclient_p joy_net_netclient_create(int type, const char* host, int port)
 {
         joy_netclient_p nc = (joy_netclient_p)malloc(sizeof(joy_netclient_t));
         if (!nc) return NULL;
 
         memset(nc, 0, sizeof(joy_netclient_t));
-        nc->type = type;
+        nc->type = (joy_net_client_type)type;
         nc->cb = NULL;
         nc->userdata = NULL;
 
@@ -1840,13 +1840,13 @@ struct joy_netserver
         void* userdata;
 };
 
-joy_netserver_p joy_net_netserver_create(joy_net_server_type type, const char* ip, int port)
+joy_netserver_p joy_net_netserver_create(int type, const char* ip, int port)
 {
         joy_netserver_p ns = (joy_netserver_p)malloc(sizeof(joy_netserver_t));
         if (!ns) return NULL;
 
         memset(ns, 0, sizeof(joy_netserver_t));
-        ns->type = type;
+        ns->type = (joy_net_server_type)type;
         ns->cb = NULL;
         ns->userdata = NULL;
 
@@ -2043,6 +2043,41 @@ void joy_net_netmessage_free_data(joy_net_message_p msg)
                 msg->data = NULL;
                 msg->len = 0;
         }
+}
+
+/* 消息对象：脚本层轮询前必须先有一个可写入的消息槽。
+ * poll_message 只覆盖结构体内容（data 由 joy 分配），故 data 仍由
+ * joy_net_netmessage_free_data 释放；结构体本身归 create/destroy。 */
+joy_net_message_p joy_net_netmessage_create(void)
+{
+        return (joy_net_message_p)calloc(1, sizeof(joy_net_message_t));
+}
+
+void joy_net_netmessage_destroy(joy_net_message_p msg)
+{
+        if (!msg) return;
+        joy_net_netmessage_free_data(msg);
+        free(msg);
+}
+
+int joy_net_netmessage_get_type(joy_net_message_p msg)
+{
+        return msg ? (int)msg->type : 0;
+}
+
+int joy_net_netmessage_get_conv(joy_net_message_p msg)
+{
+        return msg ? msg->conv : 0;
+}
+
+int joy_net_netmessage_get_len(joy_net_message_p msg)
+{
+        return msg ? msg->len : 0;
+}
+
+const char* joy_net_netmessage_get_data(joy_net_message_p msg)
+{
+        return msg ? msg->data : NULL;
 }
 
 /* ==================== 结束 src/jnetwork.c ==================== */

@@ -180,6 +180,48 @@ void joy_r2d_get_size(joy_r2d_p r2d, int* w, int* h)
         SDL_GetRenderOutputSize(r2d->sdl, w, h);
 }
 
+int joy_r2d_get_size_w(joy_r2d_p r2d)
+{
+        int w = 0, h = 0;
+        if (r2d) SDL_GetRenderOutputSize(r2d->sdl, &w, &h);
+        return w;
+}
+
+int joy_r2d_get_size_h(joy_r2d_p r2d)
+{
+        int w = 0, h = 0;
+        if (r2d) SDL_GetRenderOutputSize(r2d->sdl, &w, &h);
+        return h;
+}
+
+int joy_r2d_get_logical_w(joy_r2d_p r2d)
+{
+        int w = 0, h = 0;
+        if (r2d) joy_r2d_get_logical_presentation(r2d, &w, &h, NULL);
+        return w;
+}
+
+int joy_r2d_get_logical_h(joy_r2d_p r2d)
+{
+        int w = 0, h = 0;
+        if (r2d) joy_r2d_get_logical_presentation(r2d, &w, &h, NULL);
+        return h;
+}
+
+float joy_r2d_window_to_logical_x(joy_r2d_p r2d, float x, float y)
+{
+        if (!r2d) return x;
+        joy_vec2_t logic = joy_r2d_coordinates_from_window(r2d, x, y);
+        return logic.x;
+}
+
+float joy_r2d_window_to_logical_y(joy_r2d_p r2d, float x, float y)
+{
+        if (!r2d) return y;
+        joy_vec2_t logic = joy_r2d_coordinates_from_window(r2d, x, y);
+        return logic.y;
+}
+
 bool joy_r2d_set_vsync(joy_r2d_p r2d, int vsync)
 {
         return SDL_SetRenderVSync(r2d->sdl, vsync);

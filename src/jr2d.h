@@ -46,6 +46,13 @@ extern "C" {
         JOY_API bool joy_r2d_set_logical_presentation_mode(joy_r2d_p r2d, int w, int h, int mode);
         JOY_API bool joy_r2d_get_logical_presentation(joy_r2d_p r2d, int* w, int* h, int* mode);
         JOY_API void joy_r2d_get_size(joy_r2d_p r2d, int* w, int* h);
+        /* 标量版：供不透明指针→句柄的脚本绑定使用（输出参数/结构体按值无法直接绑定） */
+        JOY_API int joy_r2d_get_size_w(joy_r2d_p r2d);
+        JOY_API int joy_r2d_get_size_h(joy_r2d_p r2d);
+        JOY_API int joy_r2d_get_logical_w(joy_r2d_p r2d);
+        JOY_API int joy_r2d_get_logical_h(joy_r2d_p r2d);
+        JOY_API float joy_r2d_window_to_logical_x(joy_r2d_p r2d, float x, float y);
+        JOY_API float joy_r2d_window_to_logical_y(joy_r2d_p r2d, float x, float y);
         JOY_API bool joy_r2d_set_vsync(joy_r2d_p r2d, int vsync);
         JOY_API bool joy_r2d_set_scale(joy_r2d_p r2d, float sx, float sy);
         JOY_API void joy_r2d_set_colorf(joy_r2d_p r2d, float r, float g, float b, float a);

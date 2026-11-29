@@ -441,10 +441,12 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, byte*, int, int> s_WsnetclientSend;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_WsnetclientUpdate;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte> s_WsnetclientPollMessage;
+        private static delegate* unmanaged[Cdecl]<int, byte*, int, ulong> s_NetclientCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_NetclientDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, int, int> s_NetclientSend;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_NetclientUpdate;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte> s_NetclientPollMessage;
+        private static delegate* unmanaged[Cdecl]<int, byte*, int, ulong> s_NetserverCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_NetserverDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, int, byte*, int, void> s_NetserverSend;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_NetserverBroadcast;
@@ -761,6 +763,17 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<long, long> s_JoyMathFpExp;
         private static delegate* unmanaged[Cdecl]<long, long> s_JoyMathFpLn;
         private static delegate* unmanaged[Cdecl]<long, long, long> s_JoyMathFpPow;
+        private static delegate* unmanaged[Cdecl]<ulong> s_NetmessageCreate;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_NetmessageDestroy;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_NetmessageGetType;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_NetmessageGetConv;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_NetmessageGetLen;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dGetSizeW;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dGetSizeH;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dGetLogicalW;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dGetLogicalH;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float> s_JoyR2dWindowToLogicalX;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float> s_JoyR2dWindowToLogicalY;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -1201,10 +1214,12 @@ namespace Joy.Api
             s_WsnetclientSend = (delegate* unmanaged[Cdecl]<ulong, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::WsnetclientSend");
             s_WsnetclientUpdate = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::WsnetclientUpdate");
             s_WsnetclientPollMessage = (delegate* unmanaged[Cdecl]<ulong, ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::WsnetclientPollMessage");
+            s_NetclientCreate = (delegate* unmanaged[Cdecl]<int, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::NetclientCreate");
             s_NetclientDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::NetclientDestroy");
             s_NetclientSend = (delegate* unmanaged[Cdecl]<ulong, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::NetclientSend");
             s_NetclientUpdate = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::NetclientUpdate");
             s_NetclientPollMessage = (delegate* unmanaged[Cdecl]<ulong, ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::NetclientPollMessage");
+            s_NetserverCreate = (delegate* unmanaged[Cdecl]<int, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::NetserverCreate");
             s_NetserverDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::NetserverDestroy");
             s_NetserverSend = (delegate* unmanaged[Cdecl]<ulong, int, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::NetserverSend");
             s_NetserverBroadcast = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::NetserverBroadcast");
@@ -1521,6 +1536,17 @@ namespace Joy.Api
             s_JoyMathFpExp = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Api.Native::JoyMathFpExp");
             s_JoyMathFpLn = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Api.Native::JoyMathFpLn");
             s_JoyMathFpPow = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Api.Native::JoyMathFpPow");
+            s_NetmessageCreate = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageCreate");
+            s_NetmessageDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageDestroy");
+            s_NetmessageGetType = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageGetType");
+            s_NetmessageGetConv = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageGetConv");
+            s_NetmessageGetLen = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageGetLen");
+            s_JoyR2dGetSizeW = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetSizeW");
+            s_JoyR2dGetSizeH = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetSizeH");
+            s_JoyR2dGetLogicalW = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetLogicalW");
+            s_JoyR2dGetLogicalH = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetLogicalH");
+            s_JoyR2dWindowToLogicalX = (delegate* unmanaged[Cdecl]<ulong, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dWindowToLogicalX");
+            s_JoyR2dWindowToLogicalY = (delegate* unmanaged[Cdecl]<ulong, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dWindowToLogicalY");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
@@ -3859,6 +3885,13 @@ namespace Joy.Api
             return s_WsnetclientPollMessage(wc, msg) != 0;
         }
 
+        internal static ulong NetclientCreate(int type, string host, int port)
+        {
+            byte* __p1 = NativeFuncs.Utf8(host);
+            try { return s_NetclientCreate(type, __p1, port); }
+            finally { NativeFuncs.FreeUtf8(__p1); }
+        }
+
         internal static void NetclientDestroy(ulong nc)
         {
             s_NetclientDestroy(nc);
@@ -3879,6 +3912,13 @@ namespace Joy.Api
         internal static bool NetclientPollMessage(ulong nc, ulong msg)
         {
             return s_NetclientPollMessage(nc, msg) != 0;
+        }
+
+        internal static ulong NetserverCreate(int type, string ip, int port)
+        {
+            byte* __p1 = NativeFuncs.Utf8(ip);
+            try { return s_NetserverCreate(type, __p1, port); }
+            finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
         internal static void NetserverDestroy(ulong ns)
@@ -5481,6 +5521,61 @@ namespace Joy.Api
         internal static long JoyMathFpPow(long b, long exp)
         {
             return s_JoyMathFpPow(b, exp);
+        }
+
+        internal static ulong NetmessageCreate()
+        {
+            return s_NetmessageCreate();
+        }
+
+        internal static void NetmessageDestroy(ulong msg)
+        {
+            s_NetmessageDestroy(msg);
+        }
+
+        internal static int NetmessageGetType(ulong msg)
+        {
+            return s_NetmessageGetType(msg);
+        }
+
+        internal static int NetmessageGetConv(ulong msg)
+        {
+            return s_NetmessageGetConv(msg);
+        }
+
+        internal static int NetmessageGetLen(ulong msg)
+        {
+            return s_NetmessageGetLen(msg);
+        }
+
+        internal static int JoyR2dGetSizeW(ulong r2d)
+        {
+            return s_JoyR2dGetSizeW(r2d);
+        }
+
+        internal static int JoyR2dGetSizeH(ulong r2d)
+        {
+            return s_JoyR2dGetSizeH(r2d);
+        }
+
+        internal static int JoyR2dGetLogicalW(ulong r2d)
+        {
+            return s_JoyR2dGetLogicalW(r2d);
+        }
+
+        internal static int JoyR2dGetLogicalH(ulong r2d)
+        {
+            return s_JoyR2dGetLogicalH(r2d);
+        }
+
+        internal static float JoyR2dWindowToLogicalX(ulong r2d, float x, float y)
+        {
+            return s_JoyR2dWindowToLogicalX(r2d, x, y);
+        }
+
+        internal static float JoyR2dWindowToLogicalY(ulong r2d, float x, float y)
+        {
+            return s_JoyR2dWindowToLogicalY(r2d, x, y);
         }
 
         internal static void Release(ulong handle)
@@ -8423,6 +8518,12 @@ namespace Joy.Api
             if (msg == null) throw new ArgumentNullException(nameof(msg));
             return Native.WsnetclientPollMessage(wc.Handle, msg.Handle);
         }
+        public static Netclient NetclientCreate(int type, string host, int port)
+        {
+            ulong __h = Native.NetclientCreate(type, host, port);
+            if (__h == 0) throw new InvalidOperationException("joy_net_netclient_create failed");
+            return new Netclient(__h);
+        }
         public static void NetclientDestroy(Netclient nc)
         {
             if (nc == null) throw new ArgumentNullException(nameof(nc));
@@ -8443,6 +8544,12 @@ namespace Joy.Api
             if (nc == null) throw new ArgumentNullException(nameof(nc));
             if (msg == null) throw new ArgumentNullException(nameof(msg));
             return Native.NetclientPollMessage(nc.Handle, msg.Handle);
+        }
+        public static Netserver NetserverCreate(int type, string ip, int port)
+        {
+            ulong __h = Native.NetserverCreate(type, ip, port);
+            if (__h == 0) throw new InvalidOperationException("joy_net_netserver_create failed");
+            return new Netserver(__h);
         }
         public static void NetserverDestroy(Netserver ns)
         {
@@ -9793,6 +9900,62 @@ namespace Joy.Api
         public static long JoyMathFpPow(long b, long exp)
         {
             return Native.JoyMathFpPow(b, exp);
+        }
+        public static NetMessage NetmessageCreate()
+        {
+            ulong __h = Native.NetmessageCreate();
+            if (__h == 0) throw new InvalidOperationException("joy_net_netmessage_create failed");
+            return new NetMessage(__h);
+        }
+        public static void NetmessageDestroy(NetMessage msg)
+        {
+            if (msg == null) throw new ArgumentNullException(nameof(msg));
+            Native.NetmessageDestroy(msg.Handle);
+        }
+        public static int NetmessageGetType(NetMessage msg)
+        {
+            if (msg == null) throw new ArgumentNullException(nameof(msg));
+            return Native.NetmessageGetType(msg.Handle);
+        }
+        public static int NetmessageGetConv(NetMessage msg)
+        {
+            if (msg == null) throw new ArgumentNullException(nameof(msg));
+            return Native.NetmessageGetConv(msg.Handle);
+        }
+        public static int NetmessageGetLen(NetMessage msg)
+        {
+            if (msg == null) throw new ArgumentNullException(nameof(msg));
+            return Native.NetmessageGetLen(msg.Handle);
+        }
+        public static int JoyR2dGetSizeW(Jr2d r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dGetSizeW(r2d.Handle);
+        }
+        public static int JoyR2dGetSizeH(Jr2d r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dGetSizeH(r2d.Handle);
+        }
+        public static int JoyR2dGetLogicalW(Jr2d r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dGetLogicalW(r2d.Handle);
+        }
+        public static int JoyR2dGetLogicalH(Jr2d r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dGetLogicalH(r2d.Handle);
+        }
+        public static float JoyR2dWindowToLogicalX(Jr2d r2d, float x, float y)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dWindowToLogicalX(r2d.Handle, x, y);
+        }
+        public static float JoyR2dWindowToLogicalY(Jr2d r2d, float x, float y)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dWindowToLogicalY(r2d.Handle, x, y);
         }
     }
 }

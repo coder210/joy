@@ -192,6 +192,12 @@ const ALIASES = new Map([
   ['joy_net_netserver_set_callback', 'NetserverSetCallback'],
   ['joy_net_netserver_get_type', 'NetserverGetType'],
   ['joy_net_netmessage_free_data', 'NetmessageFreeData'],
+  ['joy_net_netmessage_create', 'NetmessageCreate'],
+  ['joy_net_netmessage_destroy', 'NetmessageDestroy'],
+  ['joy_net_netmessage_get_type', 'NetmessageGetType'],
+  ['joy_net_netmessage_get_conv', 'NetmessageGetConv'],
+  ['joy_net_netmessage_get_len', 'NetmessageGetLen'],
+  ['joy_net_netmessage_get_data', 'NetmessageGetData'],
   /* P1 第五批：ui-A1，即时模式 UI（jui）与栅格布局（jlayout）并入 ui 域。 */
   ['joy_r2d_layout_grid_create', 'JlayoutGridCreate'],
   ['joy_r2d_layout_grid_destroy', 'JlayoutGridDestroy'],
