@@ -384,6 +384,7 @@ typedef struct JoyApi {
         bool (*ButtonGetPressed)(void* _jv_ctx, Button btn);
         void (*ButtonSetTextOffset)(void* _jv_ctx, Button btn, float x, float y);
         void (*ButtonDraw)(void* _jv_ctx, Button btn);
+        Scrollview (*ScrollviewCreate)(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh);
         void (*ScrollviewDestroy)(void* _jv_ctx, Scrollview v);
         void (*ScrollviewSetViewPx)(void* _jv_ctx, Scrollview v, float x, float y, float w, float h);
         void (*ScrollviewSetContent)(void* _jv_ctx, Scrollview v, float content_w, float content_h);
@@ -921,6 +922,9 @@ typedef struct JoyApi {
         void (*JoyR2dCheckboxDrawFont)(void* _jv_ctx, Checkbox cb, Jr2d r2d, Font font);
         int (*JoyR2dTextMeasureW)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len);
         int (*JoyR2dTextMeasureH)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len);
+        float (*JoyR2dGetImageSizeW)(void* _jv_ctx, Image image);
+        float (*JoyR2dGetImageSizeH)(void* _jv_ctx, Image image);
+        void (*JoyR2dImageDrawExScalar)(void* _jv_ctx, Image image, float sx, float sy, float sw, float sh, float px, float py, float rotation, float scale_x, float scale_y, float ox, float oy);
 } JoyApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

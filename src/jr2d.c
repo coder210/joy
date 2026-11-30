@@ -6944,3 +6944,30 @@ int joy_r2d_text_measure_h(joy_r2d_p r2d, joy_font_p font, const char* str, int 
         if (r2d && font && str) joy_r2d_text_measurex(r2d, font, str, len, c, &w, &h);
         return h;
 }
+
+float joy_r2d_get_image_size_w(joy_image_p image)
+{
+        float w = 0.0f, h = 0.0f;
+        if (image) joy_r2d_image_get_size(image, &w, &h);
+        return w;
+}
+
+float joy_r2d_get_image_size_h(joy_image_p image)
+{
+        float w = 0.0f, h = 0.0f;
+        if (image) joy_r2d_image_get_size(image, &w, &h);
+        return h;
+}
+
+void joy_r2d_image_draw_ex_scalar(joy_image_p image,
+        float sx, float sy, float sw, float sh,
+        float px, float py, float rotation,
+        float scale_x, float scale_y, float ox, float oy)
+{
+        if (!image) return;
+        joy_rect_t src = { sx, sy, sw, sh };
+        joy_vec2_t pos = { px, py };
+        joy_vec2_t scl = { scale_x, scale_y };
+        joy_vec2_t org = { ox, oy };
+        joy_r2d_image_draw_ex(image, &src, pos, rotation, scl, org);
+}

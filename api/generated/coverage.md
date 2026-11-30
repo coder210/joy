@@ -10,10 +10,10 @@
 
 | 项 | 数量 |
 |---|---|
-| `joy.h` 中 `JOY_API` 声明 | 1195 |
+| `joy.h` 中 `JOY_API` 声明 | 1198 |
 | `joy.h` 中值类型 `typedef struct` | 47 |
-| IDL 条目 | 1195 |
-| 已开放（`status: on`） | 781 |
+| IDL 条目 | 1198 |
+| 已开放（`status: on`） | 785 |
 | 借用句柄（`borrowed`，不注册析构） | 12（已开放 7） |
 | 待人工确认 `owns` | 15 |
 | 所有权待裁决（类型不匹配 / 缺 `owns`） | 15 |
@@ -22,7 +22,7 @@
 | 级别 | 含义 | 数量 |
 |---|---|---|
 | L0 | 纯标量 + const char*，可直接生成 | 289 |
-| L1 | 不透明指针 → 句柄，需所有权测试 | 581 |
+| L1 | 不透明指针 → 句柄，需所有权测试 | 584 |
 | L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 74 |
 | L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 189 |
 | X | 有意排除，不进绑定层 | 62 |
@@ -40,7 +40,7 @@
 | core | 27 | 40 | 1 | 21 | 20 | 109 |
 | math | 232 | 0 | 0 | 0 | 0 | 232 |
 | net | 0 | 64 | 0 | 6 | 0 | 70 |
-| r2d | 4 | 246 | 34 | 44 | 19 | 347 |
+| r2d | 4 | 249 | 34 | 44 | 19 | 350 |
 | r3d | 0 | 117 | 14 | 19 | 0 | 150 |
 | scene | 1 | 95 | 2 | 36 | 1 | 135 |
 | sys | 19 | 0 | 0 | 4 | 0 | 23 |
@@ -63,7 +63,7 @@
 | `joy_r3d_gen_checkerboard` | `void*` | src/jr3d.h:77 | 新建 SDL GPU 对象；释放需 (device,obj) 双参数且不在 joy.h；返回 void* 被 canEmitCs / okHandle 排除，保持 off（B 不覆盖） |
 | `joy_r3d_create_line_pipeline` | `void*` | src/jr3d.h:417 | 新建 SDL GPU 对象；释放需 (device,obj) 双参数且不在 joy.h；返回 void* 被 canEmitCs / okHandle 排除，保持 off（B 不覆盖） |
 | `joy_r3d_create_lighting_pipeline` | `void*` | src/jr3d.h:424 | 新建 SDL GPU 对象；释放需 (device,obj) 双参数且不在 joy.h；返回 void* 被 canEmitCs / okHandle 排除，保持 off（B 不覆盖） |
-| `joy_r2d_layout_grid_create` | `joy_layout_grid_p` | src/jr2d.h:372 | — |
+| `joy_r2d_layout_grid_create` | `joy_layout_grid_p` | src/jr2d.h:378 | — |
 | `joy_collision_box2d_create_world` | `joy_box2d_world_p` | src/jcollision.h:167 | — |
 | `joy_core_lib_load` | `joy_lib_p` | src/jcore.h:123 | — |
 | `joy_core_lib_symbol` | `void*` | src/jcore.h:124 | — |
@@ -140,14 +140,14 @@
 | `joy_r2d_image_draw1` | 结构体指针参数 | src/jr2d.h:102 |
 | `joy_r2d_image_draw_ex` | 结构体指针参数 | src/jr2d.h:103 |
 | `joy_r2d_image_get_size` | 非不透明指针 / 输出参数：float* | src/jr2d.h:106 |
-| `joy_r2d_image_update` | 结构体指针参数 | src/jr2d.h:107 |
-| `joy_r2d_text_create` | 非不透明指针 / 输出参数：int* | src/jr2d.h:112 |
-| `joy_r2d_text_update` | 非不透明指针 / 输出参数：int* | src/jr2d.h:114 |
-| `joy_r2d_frect` | 结构体按值返回 | src/jr2d.h:129 |
-| `joy_r2d_fpx` | 非不透明指针 / 输出参数：float* | src/jr2d.h:130 |
-| `joy_r2d_image_draw1_f` | 结构体指针参数 | src/jr2d.h:137 |
-| `joy_r2d_text_measurex` | 非不透明指针 / 输出参数：int* | src/jr2d.h:164 |
-| `joy_r2d_animation_draw` | 结构体指针参数 | src/jr2d.h:177 |
+| `joy_r2d_image_update` | 结构体指针参数 | src/jr2d.h:113 |
+| `joy_r2d_text_create` | 非不透明指针 / 输出参数：int* | src/jr2d.h:118 |
+| `joy_r2d_text_update` | 非不透明指针 / 输出参数：int* | src/jr2d.h:120 |
+| `joy_r2d_frect` | 结构体按值返回 | src/jr2d.h:135 |
+| `joy_r2d_fpx` | 非不透明指针 / 输出参数：float* | src/jr2d.h:136 |
+| `joy_r2d_image_draw1_f` | 结构体指针参数 | src/jr2d.h:143 |
+| `joy_r2d_text_measurex` | 非不透明指针 / 输出参数：int* | src/jr2d.h:170 |
+| `joy_r2d_animation_draw` | 结构体指针参数 | src/jr2d.h:183 |
 | `joy_r3d_create_solid_texture` | 未知类型需人工标注：unsigned char | src/jr3d.h:27 |
 | `joy_r3d_mat44_to_float16` | 数组参数 | src/jr3d.h:31 |
 | `joy_r3d_load_texture_png` | 非不透明指针 / 输出参数：int* | src/jr3d.h:76 |
@@ -167,7 +167,7 @@
 | `joy_r3d_fov_ray_dist` | 非不透明指针 / 输出参数：joy_fov_rect* | src/jr3d.h:450 |
 | `joy_r3d_fov_compute_radii` | 非不透明指针 / 输出参数：joy_fov_rect* | src/jr3d.h:454 |
 | `joy_r3d_fov_draw` | 非不透明指针 / 输出参数：float* | src/jr3d.h:460 |
-| `joy_r2d_fov_draw_2d` | 非不透明指针 / 输出参数：float* | src/jr2d.h:183 |
+| `joy_r2d_fov_draw_2d` | 非不透明指针 / 输出参数：float* | src/jr2d.h:189 |
 | `joy_collision_2d_get_ray_circle` | 结构体按值返回 | src/jcollision.h:24 |
 | `joy_collision_2d_get_ray_rectangle` | 结构体按值返回 | src/jcollision.h:25 |
 | `joy_collision_2d_get_ray_rectanglex` | 结构体按值返回 | src/jcollision.h:26 |
@@ -223,28 +223,28 @@
 | `joy_collision_gjk3d_init_mesh` | 非不透明指针 / 输出参数：joy_gjk3d_collider_t* | src/jcollision.h:164 |
 | `joy_scene_animator_set_on_enter` | 未知类型需人工标注：joy_anim_state_cb | src/jscene.h:46 |
 | `joy_scene_animator_set_on_exit` | 未知类型需人工标注：joy_anim_state_cb | src/jscene.h:47 |
-| `joy_r2d_label_create` | 非不透明指针 / 输出参数：int* | src/jr2d.h:284 |
-| `joy_r2d_label_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:286 |
-| `joy_r2d_button_get_position` | 结构体按值返回 | src/jr2d.h:292 |
-| `joy_r2d_button_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:301 |
-| `joy_r2d_combobox_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:351 |
-| `joy_r2d_combobox_add_itemx` | 非不透明指针 / 输出参数：int* | src/jr2d.h:355 |
-| `joy_r2d_layout_grid_create` | 非不透明指针 / 输出参数：float* | src/jr2d.h:372 |
-| `joy_r2d_layout_grid_cell` | 非不透明指针 / 输出参数：float* | src/jr2d.h:378 |
-| `joy_r2d_layout_grid_label` | 非不透明指针 / 输出参数：float* | src/jr2d.h:380 |
-| `joy_r2d_layout_grid_button_row` | 非不透明指针 / 输出参数：char** | src/jr2d.h:385 |
-| `joy_r2d_datagrid_addrow` | 非不透明指针 / 输出参数：char** | src/jr2d.h:407 |
-| `joy_r2d_checkbox_set_state` | 未知类型需人工标注：joy_checkbox_state_t | src/jr2d.h:422 |
-| `joy_r2d_joystick_set_dir_mode` | 未知类型需人工标注：joy_joystick_dir_mode | src/jr2d.h:446 |
-| `joy_r2d_joystick_set_textures_for_mode` | 未知类型需人工标注：joy_joystick_dir_mode | src/jr2d.h:448 |
-| `joy_r2d_joystick_get_direction` | 结构体按值返回 | src/jr2d.h:458 |
-| `joy_r2d_inputbox_set_callback` | 函数指针 / 回调 | src/jr2d.h:465 |
-| `joy_r2d_process_widget_event` | 非不透明指针 / 输出参数：void** | src/jr2d.h:526 |
-| `joy_r2d_set_theme` | 非不透明指针 / 输出参数：joy_ui_theme_t* | src/jr2d.h:556 |
-| `joy_r2d_get_mouse` | 非不透明指针 / 输出参数：float* | src/jr2d.h:570 |
-| `joy_r2d_text_measure` | 非不透明指针 / 输出参数：int* | src/jr2d.h:590 |
-| `joy_r2d_checkbox` | 非不透明指针 / 输出参数：bool* | src/jr2d.h:607 |
-| `joy_r2d_slider` | 非不透明指针 / 输出参数：float* | src/jr2d.h:609 |
+| `joy_r2d_label_create` | 非不透明指针 / 输出参数：int* | src/jr2d.h:290 |
+| `joy_r2d_label_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:292 |
+| `joy_r2d_button_get_position` | 结构体按值返回 | src/jr2d.h:298 |
+| `joy_r2d_button_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:307 |
+| `joy_r2d_combobox_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:357 |
+| `joy_r2d_combobox_add_itemx` | 非不透明指针 / 输出参数：int* | src/jr2d.h:361 |
+| `joy_r2d_layout_grid_create` | 非不透明指针 / 输出参数：float* | src/jr2d.h:378 |
+| `joy_r2d_layout_grid_cell` | 非不透明指针 / 输出参数：float* | src/jr2d.h:384 |
+| `joy_r2d_layout_grid_label` | 非不透明指针 / 输出参数：float* | src/jr2d.h:386 |
+| `joy_r2d_layout_grid_button_row` | 非不透明指针 / 输出参数：char** | src/jr2d.h:391 |
+| `joy_r2d_datagrid_addrow` | 非不透明指针 / 输出参数：char** | src/jr2d.h:413 |
+| `joy_r2d_checkbox_set_state` | 未知类型需人工标注：joy_checkbox_state_t | src/jr2d.h:428 |
+| `joy_r2d_joystick_set_dir_mode` | 未知类型需人工标注：joy_joystick_dir_mode | src/jr2d.h:452 |
+| `joy_r2d_joystick_set_textures_for_mode` | 未知类型需人工标注：joy_joystick_dir_mode | src/jr2d.h:454 |
+| `joy_r2d_joystick_get_direction` | 结构体按值返回 | src/jr2d.h:464 |
+| `joy_r2d_inputbox_set_callback` | 函数指针 / 回调 | src/jr2d.h:471 |
+| `joy_r2d_process_widget_event` | 非不透明指针 / 输出参数：void** | src/jr2d.h:532 |
+| `joy_r2d_set_theme` | 非不透明指针 / 输出参数：joy_ui_theme_t* | src/jr2d.h:562 |
+| `joy_r2d_get_mouse` | 非不透明指针 / 输出参数：float* | src/jr2d.h:576 |
+| `joy_r2d_text_measure` | 非不透明指针 / 输出参数：int* | src/jr2d.h:596 |
+| `joy_r2d_checkbox` | 非不透明指针 / 输出参数：bool* | src/jr2d.h:613 |
+| `joy_r2d_slider` | 非不透明指针 / 输出参数：float* | src/jr2d.h:615 |
 | `joy_scene_tilemap_resolve_gid` | 结构体按值返回 | src/jscene.h:55 |
 | `joy_scene_tilemap_get_tile_def_size` | 非不透明指针 / 输出参数：int* | src/jscene.h:57 |
 | `joy_scene_tilemap_get_tile_uv` | 数组参数 | src/jscene.h:58 |
@@ -272,7 +272,7 @@
 | `joy_scene_set_destroy_callback` | 未知类型需人工标注：joy_scene_destroy_fn | src/jscene.h:136 |
 | `joy_scene_set_event_callback` | 未知类型需人工标注：joy_scene_event_fn | src/jscene.h:137 |
 | `joy_scene_set_fixed_update_callback` | 未知类型需人工标注：joy_scene_fixed_update_fn | src/jscene.h:138 |
-| `joy_r2d_particle_cfg_default` | 结构体按值返回 | src/jr2d.h:257 |
+| `joy_r2d_particle_cfg_default` | 结构体按值返回 | src/jr2d.h:263 |
 | `joy_scene_ecs_kill` | 未知类型需人工标注：joy_ecs_id_t | src/jscene.h:161 |
 | `joy_scene_ecs_set` | 未知类型需人工标注：joy_ecs_id_t | src/jscene.h:163 |
 | `joy_scene_ecs_get` | 未知类型需人工标注：joy_ecs_id_t | src/jscene.h:164 |
@@ -311,25 +311,25 @@
 | `joy_core_utils_md5x` | src/jcore.h:34 |
 | `joy_core_utils_des_crypt` | src/jcore.h:35 |
 | `joy_core_utils_des_decrypt` | src/jcore.h:36 |
-| `joy_r2d_spine_asset_load` | src/jr2d.h:221 |
-| `joy_r2d_spine_asset_free` | src/jr2d.h:223 |
-| `joy_r2d_spine_asset_animation_count` | src/jr2d.h:225 |
-| `joy_r2d_spine_asset_animation_duration` | src/jr2d.h:227 |
-| `joy_r2d_spine_instance_init` | src/jr2d.h:230 |
-| `joy_r2d_spine_instance_free` | src/jr2d.h:231 |
-| `joy_r2d_spine_instance_reset` | src/jr2d.h:232 |
-| `joy_r2d_spine_instance_set_animation` | src/jr2d.h:233 |
-| `joy_r2d_spine_instance_add_animation` | src/jr2d.h:235 |
-| `joy_r2d_spine_instance_update` | src/jr2d.h:239 |
-| `joy_r2d_spine_instance_sync` | src/jr2d.h:240 |
-| `joy_r2d_spine_instance_draw` | src/jr2d.h:241 |
-| `joy_r2d_spine_instance_set_position` | src/jr2d.h:244 |
-| `joy_r2d_spine_instance_set_scale` | src/jr2d.h:245 |
-| `joy_r2d_spine_instance_set_rotation` | src/jr2d.h:246 |
-| `joy_r2d_spine_instance_set_flip_x` | src/jr2d.h:247 |
-| `joy_r2d_spine_instance_set_alpha` | src/jr2d.h:248 |
-| `joy_r2d_spine_instance_set_tint` | src/jr2d.h:249 |
-| `joy_r2d_spine_instance_bounds` | src/jr2d.h:252 |
+| `joy_r2d_spine_asset_load` | src/jr2d.h:227 |
+| `joy_r2d_spine_asset_free` | src/jr2d.h:229 |
+| `joy_r2d_spine_asset_animation_count` | src/jr2d.h:231 |
+| `joy_r2d_spine_asset_animation_duration` | src/jr2d.h:233 |
+| `joy_r2d_spine_instance_init` | src/jr2d.h:236 |
+| `joy_r2d_spine_instance_free` | src/jr2d.h:237 |
+| `joy_r2d_spine_instance_reset` | src/jr2d.h:238 |
+| `joy_r2d_spine_instance_set_animation` | src/jr2d.h:239 |
+| `joy_r2d_spine_instance_add_animation` | src/jr2d.h:241 |
+| `joy_r2d_spine_instance_update` | src/jr2d.h:245 |
+| `joy_r2d_spine_instance_sync` | src/jr2d.h:246 |
+| `joy_r2d_spine_instance_draw` | src/jr2d.h:247 |
+| `joy_r2d_spine_instance_set_position` | src/jr2d.h:250 |
+| `joy_r2d_spine_instance_set_scale` | src/jr2d.h:251 |
+| `joy_r2d_spine_instance_set_rotation` | src/jr2d.h:252 |
+| `joy_r2d_spine_instance_set_flip_x` | src/jr2d.h:253 |
+| `joy_r2d_spine_instance_set_alpha` | src/jr2d.h:254 |
+| `joy_r2d_spine_instance_set_tint` | src/jr2d.h:255 |
+| `joy_r2d_spine_instance_bounds` | src/jr2d.h:258 |
 | `joy_scene_ecs_test` | src/jscene.h:169 |
 | `joy_codec_msgpack_packer_init` | src/jcodec.h:17 |
 | `joy_codec_msgpack_pack_int` | src/jcodec.h:18 |

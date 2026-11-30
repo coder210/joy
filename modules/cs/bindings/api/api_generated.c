@@ -3713,6 +3713,24 @@ static void icall_ButtonDraw(uint64_t p0)
         return;
 }
 
+static uint64_t icall_ScrollviewCreate(uint64_t p0, float p1, float p2, float p3, float p4)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[5];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        args[3] = joy_v_f64((double)p3);
+        args[4] = joy_v_f64((double)p4);
+        r = joy_api_call("joy_r2d_scrollview_create", args, 5, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_scrollview_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
 static void icall_ScrollviewDestroy(uint64_t p0)
 {
         joy_status_t st = JOY_OK;
@@ -11945,6 +11963,58 @@ static int32_t icall_JoyR2dTextMeasureH(uint64_t p0, uint64_t p1, const char* p2
         return (int32_t)r.as.i32;
 }
 
+static float icall_JoyR2dGetImageSizeW(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_get_image_size_w", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_get_image_size_w", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (float)r.as.f64;
+}
+
+static float icall_JoyR2dGetImageSizeH(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_get_image_size_h", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_get_image_size_h", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (float)r.as.f64;
+}
+
+static void icall_JoyR2dImageDrawExScalar(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[12];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        args[3] = joy_v_f64((double)p3);
+        args[4] = joy_v_f64((double)p4);
+        args[5] = joy_v_f64((double)p5);
+        args[6] = joy_v_f64((double)p6);
+        args[7] = joy_v_f64((double)p7);
+        args[8] = joy_v_f64((double)p8);
+        args[9] = joy_v_f64((double)p9);
+        args[10] = joy_v_f64((double)p10);
+        args[11] = joy_v_f64((double)p11);
+        (void)joy_api_call("joy_r2d_image_draw_ex_scalar", args, 12, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_image_draw_ex_scalar", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
 /* 句柄对象被 GC 时由 C# finalizer 调这里；计数仅供自检。 */
 static void icall_release(uint64_t h) { joy_obj_release((uint64_t)h); }
 static uint32_t icall_live_count(void) { return joy_obj_live_count(); }
@@ -12196,6 +12266,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::ButtonGetPressed", (const void*)icall_ButtonGetPressed);
         csx_register_internal_call("Joy.Api.Native::ButtonSetTextOffset", (const void*)icall_ButtonSetTextOffset);
         csx_register_internal_call("Joy.Api.Native::ButtonDraw", (const void*)icall_ButtonDraw);
+        csx_register_internal_call("Joy.Api.Native::ScrollviewCreate", (const void*)icall_ScrollviewCreate);
         csx_register_internal_call("Joy.Api.Native::ScrollviewDestroy", (const void*)icall_ScrollviewDestroy);
         csx_register_internal_call("Joy.Api.Native::ScrollviewSetViewPx", (const void*)icall_ScrollviewSetViewPx);
         csx_register_internal_call("Joy.Api.Native::ScrollviewSetContent", (const void*)icall_ScrollviewSetContent);
@@ -12733,6 +12804,9 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JoyR2dCheckboxDrawFont", (const void*)icall_JoyR2dCheckboxDrawFont);
         csx_register_internal_call("Joy.Api.Native::JoyR2dTextMeasureW", (const void*)icall_JoyR2dTextMeasureW);
         csx_register_internal_call("Joy.Api.Native::JoyR2dTextMeasureH", (const void*)icall_JoyR2dTextMeasureH);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dGetImageSizeW", (const void*)icall_JoyR2dGetImageSizeW);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dGetImageSizeH", (const void*)icall_JoyR2dGetImageSizeH);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dImageDrawExScalar", (const void*)icall_JoyR2dImageDrawExScalar);
         csx_register_internal_call("Joy.Api.Native::Release", (const void*)icall_release);
         csx_register_internal_call("Joy.Api.Native::DebugLiveCount", (const void*)icall_live_count);
         csx_register_internal_call("Joy.Api.Native::DebugDestroyCount", (const void*)icall_destroy_count);

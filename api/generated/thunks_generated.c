@@ -15,6 +15,7 @@ static void dtor_joy_r2d_destroy(void* p) { joy_r2d_destroy((joy_r2d_p)p); }
 static void dtor_joy_r2d_image_destroy(void* p) { joy_r2d_image_destroy((joy_image_p)p); }
 static void dtor_joy_r3d_mesh_destroy_one(void* p) { joy_r3d_mesh_destroy_one((joy_render_mesh_p)p); }
 static void dtor_joy_r2d_button_destroy(void* p) { joy_r2d_button_destroy((joy_button_p)p); }
+static void dtor_joy_r2d_scrollview_destroy(void* p) { joy_r2d_scrollview_destroy((joy_scrollview_p)p); }
 static void dtor_joy_r2d_combobox_input_destroy(void* p) { joy_r2d_combobox_input_destroy((joy_combobox_input_p)p); }
 static void dtor_joy_r2d_checkbox_destroy(void* p) { joy_r2d_checkbox_destroy((joy_checkbox_p)p); }
 static void dtor_joy_r2d_inputbox_destroy(void* p) { joy_r2d_inputbox_destroy((joy_inputbox_p)p); }
@@ -4142,6 +4143,34 @@ static joy_value_t t_joy_r2d_button_draw(joy_value_t* a, int n, joy_status_t* st
         if (!p0) return joy_v_err(st, *st, "joy_r2d_button_draw.arg0");
         joy_r2d_button_draw(p0);
         return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_scrollview_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        float p1;
+        float p2;
+        float p3;
+        float p4;
+        joy_scrollview_p _r;
+        uint64_t _h;
+        if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_scrollview_create");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_scrollview_create.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_scrollview_create.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_scrollview_create.arg2");
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_scrollview_create.arg3");
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_scrollview_create.arg4");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_scrollview_create.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        p3 = (float)a[3].as.f64;
+        p4 = (float)a[4].as.f64;
+        _r = joy_r2d_scrollview_create(p0, p1, p2, p3, p4);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_r2d_scrollview_create");
+        _h = joy_obj_register((void*)_r, "joy_scrollview_p", dtor_joy_r2d_scrollview_destroy, "joy_r2d_scrollview_create");
+        if (!_h) { joy_r2d_scrollview_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_scrollview_create"); }
+        return joy_v_handle(_h);
 }
 
 static joy_value_t t_joy_r2d_scrollview_destroy(joy_value_t* a, int n, joy_status_t* st)
@@ -12950,6 +12979,74 @@ static joy_value_t t_joy_r2d_text_measure_h(joy_value_t* a, int n, joy_status_t*
         return joy_v_i32((int)_r);
 }
 
+static joy_value_t t_joy_r2d_get_image_size_w(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_image_p p0;
+        float _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_get_image_size_w");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_get_image_size_w.arg0");
+        p0 = (joy_image_p)joy_obj_deref(a[0].as.handle, "joy_image_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_get_image_size_w.arg0");
+        _r = joy_r2d_get_image_size_w(p0);
+        return joy_v_f64((float)_r);
+}
+
+static joy_value_t t_joy_r2d_get_image_size_h(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_image_p p0;
+        float _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_get_image_size_h");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_get_image_size_h.arg0");
+        p0 = (joy_image_p)joy_obj_deref(a[0].as.handle, "joy_image_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_get_image_size_h.arg0");
+        _r = joy_r2d_get_image_size_h(p0);
+        return joy_v_f64((float)_r);
+}
+
+static joy_value_t t_joy_r2d_image_draw_ex_scalar(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_image_p p0;
+        float p1;
+        float p2;
+        float p3;
+        float p4;
+        float p5;
+        float p6;
+        float p7;
+        float p8;
+        float p9;
+        float p10;
+        float p11;
+        if (n != 12) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_image_draw_ex_scalar");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg2");
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg3");
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg4");
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg5");
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg6");
+        if (a[7].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg7");
+        if (a[8].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg8");
+        if (a[9].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg9");
+        if (a[10].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg10");
+        if (a[11].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex_scalar.arg11");
+        p0 = (joy_image_p)joy_obj_deref(a[0].as.handle, "joy_image_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_image_draw_ex_scalar.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        p3 = (float)a[3].as.f64;
+        p4 = (float)a[4].as.f64;
+        p5 = (float)a[5].as.f64;
+        p6 = (float)a[6].as.f64;
+        p7 = (float)a[7].as.f64;
+        p8 = (float)a[8].as.f64;
+        p9 = (float)a[9].as.f64;
+        p10 = (float)a[10].as.f64;
+        p11 = (float)a[11].as.f64;
+        joy_r2d_image_draw_ex_scalar(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+        return joy_v_null();
+}
+
 static const joy_value_kind k_joy_core_lcg_random_create[] = { JOY_V_U64 };
 static const joy_value_kind k_joy_core_lcg_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_lcg_random_next[] = { JOY_V_HANDLE };
@@ -13181,6 +13278,7 @@ static const joy_value_kind k_joy_r2d_button_set_pressed[] = { JOY_V_HANDLE, JOY
 static const joy_value_kind k_joy_r2d_button_get_pressed[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_button_set_text_offset[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_button_draw[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_scrollview_create[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_scrollview_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_scrollview_set_view_px[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_scrollview_set_content[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
@@ -13699,6 +13797,9 @@ static const joy_value_kind k_joy_r2d_checkbox_set_state_int[] = { JOY_V_HANDLE,
 static const joy_value_kind k_joy_r2d_checkbox_draw_font[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_text_measure_w[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_text_measure_h[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
+static const joy_value_kind k_joy_r2d_get_image_size_w[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_get_image_size_h[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_image_draw_ex_scalar[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 
 static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_lcg_random_create", "LcgRandomCreate", t_joy_core_lcg_random_create, 1, k_joy_core_lcg_random_create, JOY_V_HANDLE },
@@ -13945,6 +14046,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_button_get_pressed", "ButtonGetPressed", t_joy_r2d_button_get_pressed, 1, k_joy_r2d_button_get_pressed, JOY_V_BOOL },
         { "r2d", "joy_r2d_button_set_text_offset", "ButtonSetTextOffset", t_joy_r2d_button_set_text_offset, 3, k_joy_r2d_button_set_text_offset, JOY_V_NULL },
         { "r2d", "joy_r2d_button_draw", "ButtonDraw", t_joy_r2d_button_draw, 1, k_joy_r2d_button_draw, JOY_V_NULL },
+        { "r2d", "joy_r2d_scrollview_create", "ScrollviewCreate", t_joy_r2d_scrollview_create, 5, k_joy_r2d_scrollview_create, JOY_V_HANDLE },
         { "r2d", "joy_r2d_scrollview_destroy", "ScrollviewDestroy", t_joy_r2d_scrollview_destroy, 1, k_joy_r2d_scrollview_destroy, JOY_V_NULL },
         { "r2d", "joy_r2d_scrollview_set_view_px", "ScrollviewSetViewPx", t_joy_r2d_scrollview_set_view_px, 5, k_joy_r2d_scrollview_set_view_px, JOY_V_NULL },
         { "r2d", "joy_r2d_scrollview_set_content", "ScrollviewSetContent", t_joy_r2d_scrollview_set_content, 3, k_joy_r2d_scrollview_set_content, JOY_V_NULL },
@@ -14482,6 +14584,9 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_checkbox_draw_font", "JoyR2dCheckboxDrawFont", t_joy_r2d_checkbox_draw_font, 3, k_joy_r2d_checkbox_draw_font, JOY_V_NULL },
         { "r2d", "joy_r2d_text_measure_w", "JoyR2dTextMeasureW", t_joy_r2d_text_measure_w, 4, k_joy_r2d_text_measure_w, JOY_V_I32 },
         { "r2d", "joy_r2d_text_measure_h", "JoyR2dTextMeasureH", t_joy_r2d_text_measure_h, 4, k_joy_r2d_text_measure_h, JOY_V_I32 },
+        { "r2d", "joy_r2d_get_image_size_w", "JoyR2dGetImageSizeW", t_joy_r2d_get_image_size_w, 1, k_joy_r2d_get_image_size_w, JOY_V_F64 },
+        { "r2d", "joy_r2d_get_image_size_h", "JoyR2dGetImageSizeH", t_joy_r2d_get_image_size_h, 1, k_joy_r2d_get_image_size_h, JOY_V_F64 },
+        { "r2d", "joy_r2d_image_draw_ex_scalar", "JoyR2dImageDrawExScalar", t_joy_r2d_image_draw_ex_scalar, 12, k_joy_r2d_image_draw_ex_scalar, JOY_V_NULL },
 };
 
 const joy_thunk_entry* joy_thunks_table(int* count)
@@ -15234,6 +15339,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r2d_button_draw", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_button_draw";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_scrollview_create", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_scrollview_create";
         st = JOY_OK;
         joy_api_call("joy_r2d_scrollview_destroy", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_scrollview_destroy";
@@ -16845,6 +16953,15 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r2d_text_measure_h", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_text_measure_h";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_get_image_size_w", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_get_image_size_w";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_get_image_size_h", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_get_image_size_h";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_image_draw_ex_scalar", NULL, 13, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_draw_ex_scalar";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 joy 业务函数。 */

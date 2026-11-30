@@ -3543,6 +3543,23 @@ static void shim_joy_r2d_button_draw(void* _jv_ctx, Button btn)
         return;
 }
 
+static Scrollview shim_joy_r2d_scrollview_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh)
+{
+        joy_value_t _jv_args[5];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Scrollview _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_f64(fx);
+        _jv_args[2] = joy_v_f64(fy);
+        _jv_args[3] = joy_v_f64(fw);
+        _jv_args[4] = joy_v_f64(fh);
+        _jv_r = joy_api_call("joy_r2d_scrollview_create", _jv_args, 5, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
 static void shim_joy_r2d_scrollview_destroy(void* _jv_ctx, Scrollview v)
 {
         joy_value_t _jv_args[1];
@@ -11122,6 +11139,54 @@ static int shim_joy_r2d_text_measure_h(void* _jv_ctx, Jr2d r2d, Font font, const
         return (int) _jv_r.as.i32;
 }
 
+static float shim_joy_r2d_get_image_size_w(void* _jv_ctx, Image image)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(image.h);
+        _jv_r = joy_api_call("joy_r2d_get_image_size_w", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
+        return (float) _jv_r.as.f64;
+}
+
+static float shim_joy_r2d_get_image_size_h(void* _jv_ctx, Image image)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(image.h);
+        _jv_r = joy_api_call("joy_r2d_get_image_size_h", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
+        return (float) _jv_r.as.f64;
+}
+
+static void shim_joy_r2d_image_draw_ex_scalar(void* _jv_ctx, Image image, float sx, float sy, float sw, float sh, float px, float py, float rotation, float scale_x, float scale_y, float ox, float oy)
+{
+        joy_value_t _jv_args[12];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(image.h);
+        _jv_args[1] = joy_v_f64(sx);
+        _jv_args[2] = joy_v_f64(sy);
+        _jv_args[3] = joy_v_f64(sw);
+        _jv_args[4] = joy_v_f64(sh);
+        _jv_args[5] = joy_v_f64(px);
+        _jv_args[6] = joy_v_f64(py);
+        _jv_args[7] = joy_v_f64(rotation);
+        _jv_args[8] = joy_v_f64(scale_x);
+        _jv_args[9] = joy_v_f64(scale_y);
+        _jv_args[10] = joy_v_f64(ox);
+        _jv_args[11] = joy_v_f64(oy);
+        _jv_r = joy_api_call("joy_r2d_image_draw_ex_scalar", _jv_args, 12, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -11373,6 +11438,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->ButtonGetPressed = shim_joy_r2d_button_get_pressed;
         api->ButtonSetTextOffset = shim_joy_r2d_button_set_text_offset;
         api->ButtonDraw = shim_joy_r2d_button_draw;
+        api->ScrollviewCreate = shim_joy_r2d_scrollview_create;
         api->ScrollviewDestroy = shim_joy_r2d_scrollview_destroy;
         api->ScrollviewSetViewPx = shim_joy_r2d_scrollview_set_view_px;
         api->ScrollviewSetContent = shim_joy_r2d_scrollview_set_content;
@@ -11910,6 +11976,9 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoyR2dCheckboxDrawFont = shim_joy_r2d_checkbox_draw_font;
         api->JoyR2dTextMeasureW = shim_joy_r2d_text_measure_w;
         api->JoyR2dTextMeasureH = shim_joy_r2d_text_measure_h;
+        api->JoyR2dGetImageSizeW = shim_joy_r2d_get_image_size_w;
+        api->JoyR2dGetImageSizeH = shim_joy_r2d_get_image_size_h;
+        api->JoyR2dImageDrawExScalar = shim_joy_r2d_image_draw_ex_scalar;
         return 0;
 }
 

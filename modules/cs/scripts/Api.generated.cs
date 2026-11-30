@@ -251,6 +251,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, byte> s_ButtonGetPressed;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_ButtonSetTextOffset;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ButtonDraw;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong> s_ScrollviewCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ScrollviewDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void> s_ScrollviewSetViewPx;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_ScrollviewSetContent;
@@ -788,6 +789,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, void> s_JoyR2dCheckboxDrawFont;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int> s_JoyR2dTextMeasureW;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int> s_JoyR2dTextMeasureH;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_JoyR2dGetImageSizeW;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_JoyR2dGetImageSizeH;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, void> s_JoyR2dImageDrawExScalar;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -1038,6 +1042,7 @@ namespace Joy.Api
             s_ButtonGetPressed = (delegate* unmanaged[Cdecl]<ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::ButtonGetPressed");
             s_ButtonSetTextOffset = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetTextOffset");
             s_ButtonDraw = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonDraw");
+            s_ScrollviewCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ScrollviewCreate");
             s_ScrollviewDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ScrollviewDestroy");
             s_ScrollviewSetViewPx = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ScrollviewSetViewPx");
             s_ScrollviewSetContent = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ScrollviewSetContent");
@@ -1575,6 +1580,9 @@ namespace Joy.Api
             s_JoyR2dCheckboxDrawFont = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dCheckboxDrawFont");
             s_JoyR2dTextMeasureW = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dTextMeasureW");
             s_JoyR2dTextMeasureH = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dTextMeasureH");
+            s_JoyR2dGetImageSizeW = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetImageSizeW");
+            s_JoyR2dGetImageSizeH = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetImageSizeH");
+            s_JoyR2dImageDrawExScalar = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dImageDrawExScalar");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
@@ -2904,6 +2912,11 @@ namespace Joy.Api
         internal static void ButtonDraw(ulong btn)
         {
             s_ButtonDraw(btn);
+        }
+
+        internal static ulong ScrollviewCreate(ulong r2d, float fx, float fy, float fw, float fh)
+        {
+            return s_ScrollviewCreate(r2d, fx, fy, fw, fh);
         }
 
         internal static void ScrollviewDestroy(ulong v)
@@ -5682,6 +5695,21 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
+        internal static float JoyR2dGetImageSizeW(ulong image)
+        {
+            return s_JoyR2dGetImageSizeW(image);
+        }
+
+        internal static float JoyR2dGetImageSizeH(ulong image)
+        {
+            return s_JoyR2dGetImageSizeH(image);
+        }
+
+        internal static void JoyR2dImageDrawExScalar(ulong image, float sx, float sy, float sw, float sh, float px, float py, float rotation, float scale_x, float scale_y, float ox, float oy)
+        {
+            s_JoyR2dImageDrawExScalar(image, sx, sy, sw, sh, px, py, rotation, scale_x, scale_y, ox, oy);
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -7653,6 +7681,13 @@ namespace Joy.Api
         {
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             Native.ButtonDraw(btn.Handle);
+        }
+        public static Scrollview ScrollviewCreate(Jr2d r2d, float fx, float fy, float fw, float fh)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __h = Native.ScrollviewCreate(r2d.Handle, fx, fy, fw, fh);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_scrollview_create failed");
+            return new Scrollview(__h);
         }
         public static void ScrollviewDestroy(Scrollview v)
         {
@@ -10145,6 +10180,21 @@ namespace Joy.Api
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
             return Native.JoyR2dTextMeasureH(r2d.Handle, font.Handle, str, len);
+        }
+        public static float JoyR2dGetImageSizeW(Image image)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            return Native.JoyR2dGetImageSizeW(image.Handle);
+        }
+        public static float JoyR2dGetImageSizeH(Image image)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            return Native.JoyR2dGetImageSizeH(image.Handle);
+        }
+        public static void JoyR2dImageDrawExScalar(Image image, float sx, float sy, float sw, float sh, float px, float py, float rotation, float scale_x, float scale_y, float ox, float oy)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.JoyR2dImageDrawExScalar(image.Handle, sx, sy, sw, sh, px, py, rotation, scale_x, scale_y, ox, oy);
         }
     }
 }

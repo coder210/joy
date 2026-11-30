@@ -104,6 +104,12 @@ extern "C" {
         JOY_API void  joy_r2d_image_set_alpha(joy_image_p image, uint8_t alpha);
         JOY_API void  joy_r2d_image_set_blend_mode(joy_image_p image, int mode);
         JOY_API bool  joy_r2d_image_get_size(joy_image_p image, float* w, float* h);
+        JOY_API float joy_r2d_get_image_size_w(joy_image_p image);
+        JOY_API float joy_r2d_get_image_size_h(joy_image_p image);
+        JOY_API void joy_r2d_image_draw_ex_scalar(joy_image_p image,
+                float sx, float sy, float sw, float sh,
+                float px, float py, float rotation,
+                float scale_x, float scale_y, float ox, float oy);
         JOY_API void  joy_r2d_image_update(joy_image_p image, const joy_rect_t* rect, const void* pixels, int pitch);
         JOY_API void  joy_r2d_image_set_scale_mode(joy_image_p image, int nearest);
 
