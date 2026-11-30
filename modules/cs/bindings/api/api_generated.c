@@ -3451,6 +3451,24 @@ static void icall_LabelDraw(uint64_t p0)
         return;
 }
 
+static uint64_t icall_ButtonCreate(uint64_t p0, float p1, float p2, float p3, float p4)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[5];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        args[3] = joy_v_f64((double)p3);
+        args[4] = joy_v_f64((double)p4);
+        r = joy_api_call("joy_r2d_button_create", args, 5, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_button_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
 static void icall_ButtonDestroy(uint64_t p0)
 {
         joy_status_t st = JOY_OK;
@@ -4000,6 +4018,26 @@ static void icall_ComboboxDraw(uint64_t p0)
         return;
 }
 
+static uint64_t icall_ComboboxInputCreate(uint64_t p0, float p1, float p2, float p3, float p4, uint64_t p5, int32_t p6)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[7];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        args[3] = joy_v_f64((double)p3);
+        args[4] = joy_v_f64((double)p4);
+        args[5] = joy_v_handle((uint64_t)p5);
+        args[6] = joy_v_i32((int32_t)p6);
+        r = joy_api_call("joy_r2d_combobox_input_create", args, 7, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_combobox_input_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
 static void icall_ComboboxInputDestroy(uint64_t p0)
 {
         joy_status_t st = JOY_OK;
@@ -4298,6 +4336,23 @@ static void icall_RadioSetHovered(uint64_t p0, int32_t p1)
         return;
 }
 
+static uint64_t icall_CheckboxCreate(float p0, float p1, float p2, const char* p3)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[4];
+        args[0] = joy_v_f64((double)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        args[3] = joy_v_str((const char*)p3);
+        r = joy_api_call("joy_r2d_checkbox_create", args, 4, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_checkbox_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
 static void icall_CheckboxDestroy(uint64_t p0)
 {
         joy_status_t st = JOY_OK;
@@ -4592,6 +4647,25 @@ static float icall_JoystickGetMagnitude(uint64_t p0)
                 return 0;
         }
         return (float)r.as.f64;
+}
+
+static uint64_t icall_InputboxCreate(uint64_t p0, float p1, float p2, float p3, float p4, uint64_t p5)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[6];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        args[3] = joy_v_f64((double)p3);
+        args[4] = joy_v_f64((double)p4);
+        args[5] = joy_v_handle((uint64_t)p5);
+        r = joy_api_call("joy_r2d_inputbox_create", args, 6, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_inputbox_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
 }
 
 static void icall_InputboxDestroy(uint64_t p0)
@@ -4914,6 +4988,27 @@ static int32_t icall_InputboxIsFocused(uint64_t p0)
                 return 0;
         }
         return (int32_t)r.as.b;
+}
+
+static uint64_t icall_SliderCreate(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[8];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        args[3] = joy_v_f64((double)p3);
+        args[4] = joy_v_f64((double)p4);
+        args[5] = joy_v_f64((double)p5);
+        args[6] = joy_v_f64((double)p6);
+        args[7] = joy_v_f64((double)p7);
+        r = joy_api_call("joy_r2d_slider_create", args, 8, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_slider_create", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
 }
 
 static void icall_SliderDestroy(uint64_t p0)
@@ -11715,6 +11810,141 @@ static float icall_JoyR2dWindowToLogicalY(uint64_t p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
+static int32_t icall_JoyR2dInputboxGetTextLen(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_inputbox_get_text_len", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_inputbox_get_text_len", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dInputboxGetTextAt(uint64_t p0, int32_t p1)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[2];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        r = joy_api_call("joy_r2d_inputbox_get_text_at", args, 2, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_inputbox_get_text_at", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dComboboxInputGetTextLen(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_combobox_input_get_text_len", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_combobox_input_get_text_len", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dComboboxInputGetTextAt(uint64_t p0, int32_t p1)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[2];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        r = joy_api_call("joy_r2d_combobox_input_get_text_at", args, 2, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_combobox_input_get_text_at", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dCheckboxGetStateInt(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_checkbox_get_state_int", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_checkbox_get_state_int", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static void icall_JoyR2dCheckboxSetStateInt(uint64_t p0, int32_t p1)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[2];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        (void)joy_api_call("joy_r2d_checkbox_set_state_int", args, 2, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_checkbox_set_state_int", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_JoyR2dCheckboxDrawFont(uint64_t p0, uint64_t p1, uint64_t p2)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[3];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_handle((uint64_t)p1);
+        args[2] = joy_v_handle((uint64_t)p2);
+        (void)joy_api_call("joy_r2d_checkbox_draw_font", args, 3, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_checkbox_draw_font", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
+static int32_t icall_JoyR2dTextMeasureW(uint64_t p0, uint64_t p1, const char* p2, int32_t p3)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[4];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_handle((uint64_t)p1);
+        args[2] = joy_v_str((const char*)p2);
+        args[3] = joy_v_i32((int32_t)p3);
+        r = joy_api_call("joy_r2d_text_measure_w", args, 4, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_text_measure_w", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyR2dTextMeasureH(uint64_t p0, uint64_t p1, const char* p2, int32_t p3)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[4];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_handle((uint64_t)p1);
+        args[2] = joy_v_str((const char*)p2);
+        args[3] = joy_v_i32((int32_t)p3);
+        r = joy_api_call("joy_r2d_text_measure_h", args, 4, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_text_measure_h", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
 /* 句柄对象被 GC 时由 C# finalizer 调这里；计数仅供自检。 */
 static void icall_release(uint64_t h) { joy_obj_release((uint64_t)h); }
 static uint32_t icall_live_count(void) { return joy_obj_live_count(); }
@@ -11949,6 +12179,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JanimatorSetFlipH", (const void*)icall_JanimatorSetFlipH);
         csx_register_internal_call("Joy.Api.Native::LabelDestroy", (const void*)icall_LabelDestroy);
         csx_register_internal_call("Joy.Api.Native::LabelDraw", (const void*)icall_LabelDraw);
+        csx_register_internal_call("Joy.Api.Native::ButtonCreate", (const void*)icall_ButtonCreate);
         csx_register_internal_call("Joy.Api.Native::ButtonDestroy", (const void*)icall_ButtonDestroy);
         csx_register_internal_call("Joy.Api.Native::ButtonSetPosition", (const void*)icall_ButtonSetPosition);
         csx_register_internal_call("Joy.Api.Native::ButtonSetSize", (const void*)icall_ButtonSetSize);
@@ -11986,6 +12217,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::ComboboxSetSelected", (const void*)icall_ComboboxSetSelected);
         csx_register_internal_call("Joy.Api.Native::ComboboxGetSelected", (const void*)icall_ComboboxGetSelected);
         csx_register_internal_call("Joy.Api.Native::ComboboxDraw", (const void*)icall_ComboboxDraw);
+        csx_register_internal_call("Joy.Api.Native::ComboboxInputCreate", (const void*)icall_ComboboxInputCreate);
         csx_register_internal_call("Joy.Api.Native::ComboboxInputDestroy", (const void*)icall_ComboboxInputDestroy);
         csx_register_internal_call("Joy.Api.Native::ComboboxInputAddItem", (const void*)icall_ComboboxInputAddItem);
         csx_register_internal_call("Joy.Api.Native::ComboboxInputClearItems", (const void*)icall_ComboboxInputClearItems);
@@ -12007,6 +12239,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::RadioDestroy", (const void*)icall_RadioDestroy);
         csx_register_internal_call("Joy.Api.Native::RadioIsPressed", (const void*)icall_RadioIsPressed);
         csx_register_internal_call("Joy.Api.Native::RadioSetHovered", (const void*)icall_RadioSetHovered);
+        csx_register_internal_call("Joy.Api.Native::CheckboxCreate", (const void*)icall_CheckboxCreate);
         csx_register_internal_call("Joy.Api.Native::CheckboxDestroy", (const void*)icall_CheckboxDestroy);
         csx_register_internal_call("Joy.Api.Native::CheckboxSetColors", (const void*)icall_CheckboxSetColors);
         csx_register_internal_call("Joy.Api.Native::CheckboxSetR2d", (const void*)icall_CheckboxSetR2d);
@@ -12027,6 +12260,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JoystickTouchMove", (const void*)icall_JoystickTouchMove);
         csx_register_internal_call("Joy.Api.Native::JoystickTouchUp", (const void*)icall_JoystickTouchUp);
         csx_register_internal_call("Joy.Api.Native::JoystickGetMagnitude", (const void*)icall_JoystickGetMagnitude);
+        csx_register_internal_call("Joy.Api.Native::InputboxCreate", (const void*)icall_InputboxCreate);
         csx_register_internal_call("Joy.Api.Native::InputboxDestroy", (const void*)icall_InputboxDestroy);
         csx_register_internal_call("Joy.Api.Native::InputboxSetText", (const void*)icall_InputboxSetText);
         csx_register_internal_call("Joy.Api.Native::InputboxDraw", (const void*)icall_InputboxDraw);
@@ -12051,6 +12285,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::InputboxCopy", (const void*)icall_InputboxCopy);
         csx_register_internal_call("Joy.Api.Native::InputboxCut", (const void*)icall_InputboxCut);
         csx_register_internal_call("Joy.Api.Native::InputboxIsFocused", (const void*)icall_InputboxIsFocused);
+        csx_register_internal_call("Joy.Api.Native::SliderCreate", (const void*)icall_SliderCreate);
         csx_register_internal_call("Joy.Api.Native::SliderDestroy", (const void*)icall_SliderDestroy);
         csx_register_internal_call("Joy.Api.Native::SliderSetValue", (const void*)icall_SliderSetValue);
         csx_register_internal_call("Joy.Api.Native::SliderGetValue", (const void*)icall_SliderGetValue);
@@ -12489,6 +12724,15 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JoyR2dGetLogicalH", (const void*)icall_JoyR2dGetLogicalH);
         csx_register_internal_call("Joy.Api.Native::JoyR2dWindowToLogicalX", (const void*)icall_JoyR2dWindowToLogicalX);
         csx_register_internal_call("Joy.Api.Native::JoyR2dWindowToLogicalY", (const void*)icall_JoyR2dWindowToLogicalY);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dInputboxGetTextLen", (const void*)icall_JoyR2dInputboxGetTextLen);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dInputboxGetTextAt", (const void*)icall_JoyR2dInputboxGetTextAt);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dComboboxInputGetTextLen", (const void*)icall_JoyR2dComboboxInputGetTextLen);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dComboboxInputGetTextAt", (const void*)icall_JoyR2dComboboxInputGetTextAt);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dCheckboxGetStateInt", (const void*)icall_JoyR2dCheckboxGetStateInt);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dCheckboxSetStateInt", (const void*)icall_JoyR2dCheckboxSetStateInt);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dCheckboxDrawFont", (const void*)icall_JoyR2dCheckboxDrawFont);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dTextMeasureW", (const void*)icall_JoyR2dTextMeasureW);
+        csx_register_internal_call("Joy.Api.Native::JoyR2dTextMeasureH", (const void*)icall_JoyR2dTextMeasureH);
         csx_register_internal_call("Joy.Api.Native::Release", (const void*)icall_release);
         csx_register_internal_call("Joy.Api.Native::DebugLiveCount", (const void*)icall_live_count);
         csx_register_internal_call("Joy.Api.Native::DebugDestroyCount", (const void*)icall_destroy_count);

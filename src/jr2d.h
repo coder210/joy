@@ -46,6 +46,16 @@ extern "C" {
         JOY_API bool joy_r2d_set_logical_presentation_mode(joy_r2d_p r2d, int w, int h, int mode);
         JOY_API bool joy_r2d_get_logical_presentation(joy_r2d_p r2d, int* w, int* h, int* mode);
         JOY_API void joy_r2d_get_size(joy_r2d_p r2d, int* w, int* h);
+        /* 标量包装：供 C# 绑定（char* 返回 / void* / 枚举 / 结构体按值无法直接绑定） */
+        JOY_API int joy_r2d_inputbox_get_text_len(joy_inputbox_p ti);
+        JOY_API int joy_r2d_inputbox_get_text_at(joy_inputbox_p ti, int index);
+        JOY_API int joy_r2d_combobox_input_get_text_len(joy_combobox_input_p ci);
+        JOY_API int joy_r2d_combobox_input_get_text_at(joy_combobox_input_p ci, int index);
+        JOY_API int joy_r2d_checkbox_get_state_int(joy_checkbox_p checkbox);
+        JOY_API void joy_r2d_checkbox_set_state_int(joy_checkbox_p checkbox, int state);
+        JOY_API void joy_r2d_checkbox_draw_font(joy_checkbox_p cb, joy_r2d_p r2d, joy_font_p font);
+        JOY_API int joy_r2d_text_measure_w(joy_r2d_p r2d, joy_font_p font, const char* str, int len);
+        JOY_API int joy_r2d_text_measure_h(joy_r2d_p r2d, joy_font_p font, const char* str, int len);
         /* 标量版：供不透明指针→句柄的脚本绑定使用（输出参数/结构体按值无法直接绑定） */
         JOY_API int joy_r2d_get_size_w(joy_r2d_p r2d);
         JOY_API int joy_r2d_get_size_h(joy_r2d_p r2d);

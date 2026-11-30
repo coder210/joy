@@ -367,6 +367,7 @@ typedef struct JoyApi {
         void (*JanimatorSetFlipH)(void* _jv_ctx, Janimator anim, bool flip);
         void (*LabelDestroy)(void* _jv_ctx, Label label);
         void (*LabelDraw)(void* _jv_ctx, Label label);
+        Button (*ButtonCreate)(void* _jv_ctx, Jr2d r2d, float cx, float cy, float wf, float hf);
         void (*ButtonDestroy)(void* _jv_ctx, Button btn);
         void (*ButtonSetPosition)(void* _jv_ctx, Button btn, float x, float y);
         void (*ButtonSetSize)(void* _jv_ctx, Button btn, float width, float height);
@@ -404,6 +405,7 @@ typedef struct JoyApi {
         void (*ComboboxSetSelected)(void* _jv_ctx, Combobox combobox, int index);
         int (*ComboboxGetSelected)(void* _jv_ctx, Combobox combobox);
         void (*ComboboxDraw)(void* _jv_ctx, Combobox combobox);
+        ComboboxInput (*ComboboxInputCreate)(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, Font font, int buf_len);
         void (*ComboboxInputDestroy)(void* _jv_ctx, ComboboxInput ci);
         void (*ComboboxInputAddItem)(void* _jv_ctx, ComboboxInput ci, const char* str, int len);
         void (*ComboboxInputClearItems)(void* _jv_ctx, ComboboxInput ci);
@@ -425,6 +427,7 @@ typedef struct JoyApi {
         void (*RadioDestroy)(void* _jv_ctx, Radio radio);
         bool (*RadioIsPressed)(void* _jv_ctx, Radio radio, float x, float y);
         void (*RadioSetHovered)(void* _jv_ctx, Radio radio, bool v);
+        Checkbox (*CheckboxCreate)(void* _jv_ctx, float fx, float fy, float size_frac, const char* label);
         void (*CheckboxDestroy)(void* _jv_ctx, Checkbox checkbox);
         void (*CheckboxSetColors)(void* _jv_ctx, Checkbox checkbox, uint8_t box_r, uint8_t box_g, uint8_t box_b, uint8_t box_a, uint8_t check_r, uint8_t check_g, uint8_t check_b, uint8_t check_a, uint8_t hover_r, uint8_t hover_g, uint8_t hover_b, uint8_t hover_a);
         void (*CheckboxSetR2d)(void* _jv_ctx, Checkbox checkbox, Jr2d r2d);
@@ -445,6 +448,7 @@ typedef struct JoyApi {
         void (*JoystickTouchMove)(void* _jv_ctx, Joystick joystick, float x, float y);
         void (*JoystickTouchUp)(void* _jv_ctx, Joystick joystick);
         float (*JoystickGetMagnitude)(void* _jv_ctx, Joystick joystick);
+        Inputbox (*InputboxCreate)(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, Font font);
         void (*InputboxDestroy)(void* _jv_ctx, Inputbox ti);
         void (*InputboxSetText)(void* _jv_ctx, Inputbox ti, const char* text);
         void (*InputboxDraw)(void* _jv_ctx, Inputbox ti);
@@ -469,6 +473,7 @@ typedef struct JoyApi {
         void (*InputboxCopy)(void* _jv_ctx, Inputbox ti);
         void (*InputboxCut)(void* _jv_ctx, Inputbox ti);
         bool (*InputboxIsFocused)(void* _jv_ctx, Inputbox ti);
+        Slider (*SliderCreate)(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, float min, float max, float initial);
         void (*SliderDestroy)(void* _jv_ctx, Slider s);
         void (*SliderSetValue)(void* _jv_ctx, Slider s, float v);
         float (*SliderGetValue)(void* _jv_ctx, Slider s);
@@ -907,6 +912,15 @@ typedef struct JoyApi {
         int (*JoyR2dGetLogicalH)(void* _jv_ctx, Jr2d r2d);
         float (*JoyR2dWindowToLogicalX)(void* _jv_ctx, Jr2d r2d, float x, float y);
         float (*JoyR2dWindowToLogicalY)(void* _jv_ctx, Jr2d r2d, float x, float y);
+        int (*JoyR2dInputboxGetTextLen)(void* _jv_ctx, Inputbox ti);
+        int (*JoyR2dInputboxGetTextAt)(void* _jv_ctx, Inputbox ti, int index);
+        int (*JoyR2dComboboxInputGetTextLen)(void* _jv_ctx, ComboboxInput ci);
+        int (*JoyR2dComboboxInputGetTextAt)(void* _jv_ctx, ComboboxInput ci, int index);
+        int (*JoyR2dCheckboxGetStateInt)(void* _jv_ctx, Checkbox checkbox);
+        void (*JoyR2dCheckboxSetStateInt)(void* _jv_ctx, Checkbox checkbox, int state);
+        void (*JoyR2dCheckboxDrawFont)(void* _jv_ctx, Checkbox cb, Jr2d r2d, Font font);
+        int (*JoyR2dTextMeasureW)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len);
+        int (*JoyR2dTextMeasureH)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len);
 } JoyApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

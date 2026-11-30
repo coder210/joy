@@ -222,6 +222,8 @@ float joy_r2d_window_to_logical_y(joy_r2d_p r2d, float x, float y)
         return logic.y;
 }
 
+
+
 bool joy_r2d_set_vsync(joy_r2d_p r2d, int vsync)
 {
         return SDL_SetRenderVSync(r2d->sdl, vsync);
@@ -2805,6 +2807,7 @@ struct joy_slider {
         joy_color_t thumb_hover_color; // 滑块悬停颜色
         bool hovered;                // 滑块是否悬停
 };
+
 
 
 
@@ -6888,3 +6891,56 @@ bool joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track, float* value, fl
 #undef SCROLLVIEW_BAR_MIN
 #undef SCROLLVIEW_DRAG_EPS
 #undef SCROLLVIEW_WHEEL_STEP
+
+int joy_r2d_inputbox_get_text_len(joy_inputbox_p ti)
+{
+        return ti ? ti->text_len : 0;
+}
+
+int joy_r2d_inputbox_get_text_at(joy_inputbox_p ti, int index)
+{
+        if (!ti || index < 0 || index >= ti->text_len) return 0;
+        return (int)(unsigned char)ti->buffer[index];
+}
+
+int joy_r2d_combobox_input_get_text_len(joy_combobox_input_p ci)
+{
+        return ci ? ci->text_len : 0;
+}
+
+int joy_r2d_combobox_input_get_text_at(joy_combobox_input_p ci, int index)
+{
+        if (!ci || index < 0 || index >= ci->text_len) return 0;
+        return (int)(unsigned char)ci->buffer[index];
+}
+
+int joy_r2d_checkbox_get_state_int(joy_checkbox_p checkbox)
+{
+        return checkbox ? (int)checkbox->state : 0;
+}
+
+void joy_r2d_checkbox_set_state_int(joy_checkbox_p checkbox, int state)
+{
+        if (checkbox) checkbox->state = (joy_checkbox_state_t)state;
+}
+
+void joy_r2d_checkbox_draw_font(joy_checkbox_p cb, joy_r2d_p r2d, joy_font_p font)
+{
+        joy_r2d_checkbox_draw(cb, r2d, (void*)font);
+}
+
+int joy_r2d_text_measure_w(joy_r2d_p r2d, joy_font_p font, const char* str, int len)
+{
+        int w = 0, h = 0;
+        joy_color_t c = { 255, 255, 255, 255 };
+        if (r2d && font && str) joy_r2d_text_measurex(r2d, font, str, len, c, &w, &h);
+        return w;
+}
+
+int joy_r2d_text_measure_h(joy_r2d_p r2d, joy_font_p font, const char* str, int len)
+{
+        int w = 0, h = 0;
+        joy_color_t c = { 255, 255, 255, 255 };
+        if (r2d && font && str) joy_r2d_text_measurex(r2d, font, str, len, c, &w, &h);
+        return h;
+}

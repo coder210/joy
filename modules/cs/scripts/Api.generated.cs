@@ -234,6 +234,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_JanimatorSetFlipH;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_LabelDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_LabelDraw;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong> s_ButtonCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ButtonDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_ButtonSetPosition;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_ButtonSetSize;
@@ -271,6 +272,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_ComboboxSetSelected;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_ComboboxGetSelected;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxDraw;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, ulong> s_ComboboxInputCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_ComboboxInputAddItem;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputClearItems;
@@ -292,6 +294,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, void> s_RadioDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_RadioIsPressed;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_RadioSetHovered;
+        private static delegate* unmanaged[Cdecl]<float, float, float, byte*, ulong> s_CheckboxCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_CheckboxDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, void> s_CheckboxSetColors;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_CheckboxSetR2d;
@@ -312,6 +315,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_JoystickTouchMove;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoystickTouchUp;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_JoystickGetMagnitude;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, ulong> s_InputboxCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_InputboxSetText;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxDraw;
@@ -336,6 +340,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxCopy;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxCut;
         private static delegate* unmanaged[Cdecl]<ulong, byte> s_InputboxIsFocused;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, ulong> s_SliderCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_SliderDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, float, void> s_SliderSetValue;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_SliderGetValue;
@@ -774,6 +779,15 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dGetLogicalH;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float> s_JoyR2dWindowToLogicalX;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float> s_JoyR2dWindowToLogicalY;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dInputboxGetTextLen;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_JoyR2dInputboxGetTextAt;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dComboboxInputGetTextLen;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_JoyR2dComboboxInputGetTextAt;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dCheckboxGetStateInt;
+        private static delegate* unmanaged[Cdecl]<ulong, int, void> s_JoyR2dCheckboxSetStateInt;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, void> s_JoyR2dCheckboxDrawFont;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int> s_JoyR2dTextMeasureW;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int> s_JoyR2dTextMeasureH;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -1007,6 +1021,7 @@ namespace Joy.Api
             s_JanimatorSetFlipH = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::JanimatorSetFlipH");
             s_LabelDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LabelDestroy");
             s_LabelDraw = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LabelDraw");
+            s_ButtonCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ButtonCreate");
             s_ButtonDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonDestroy");
             s_ButtonSetPosition = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetPosition");
             s_ButtonSetSize = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetSize");
@@ -1044,6 +1059,7 @@ namespace Joy.Api
             s_ComboboxSetSelected = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxSetSelected");
             s_ComboboxGetSelected = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxGetSelected");
             s_ComboboxDraw = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxDraw");
+            s_ComboboxInputCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputCreate");
             s_ComboboxInputDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputDestroy");
             s_ComboboxInputAddItem = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputAddItem");
             s_ComboboxInputClearItems = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputClearItems");
@@ -1065,6 +1081,7 @@ namespace Joy.Api
             s_RadioDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::RadioDestroy");
             s_RadioIsPressed = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::RadioIsPressed");
             s_RadioSetHovered = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::RadioSetHovered");
+            s_CheckboxCreate = (delegate* unmanaged[Cdecl]<float, float, float, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::CheckboxCreate");
             s_CheckboxDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::CheckboxDestroy");
             s_CheckboxSetColors = (delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::CheckboxSetColors");
             s_CheckboxSetR2d = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::CheckboxSetR2d");
@@ -1085,6 +1102,7 @@ namespace Joy.Api
             s_JoystickTouchMove = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickTouchMove");
             s_JoystickTouchUp = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickTouchUp");
             s_JoystickGetMagnitude = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::JoystickGetMagnitude");
+            s_InputboxCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::InputboxCreate");
             s_InputboxDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxDestroy");
             s_InputboxSetText = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxSetText");
             s_InputboxDraw = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxDraw");
@@ -1109,6 +1127,7 @@ namespace Joy.Api
             s_InputboxCopy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxCopy");
             s_InputboxCut = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxCut");
             s_InputboxIsFocused = (delegate* unmanaged[Cdecl]<ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::InputboxIsFocused");
+            s_SliderCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SliderCreate");
             s_SliderDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::SliderDestroy");
             s_SliderSetValue = (delegate* unmanaged[Cdecl]<ulong, float, void>)NativeFuncs.Lookup("Joy.Api.Native::SliderSetValue");
             s_SliderGetValue = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::SliderGetValue");
@@ -1547,6 +1566,15 @@ namespace Joy.Api
             s_JoyR2dGetLogicalH = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetLogicalH");
             s_JoyR2dWindowToLogicalX = (delegate* unmanaged[Cdecl]<ulong, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dWindowToLogicalX");
             s_JoyR2dWindowToLogicalY = (delegate* unmanaged[Cdecl]<ulong, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dWindowToLogicalY");
+            s_JoyR2dInputboxGetTextLen = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dInputboxGetTextLen");
+            s_JoyR2dInputboxGetTextAt = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dInputboxGetTextAt");
+            s_JoyR2dComboboxInputGetTextLen = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dComboboxInputGetTextLen");
+            s_JoyR2dComboboxInputGetTextAt = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dComboboxInputGetTextAt");
+            s_JoyR2dCheckboxGetStateInt = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dCheckboxGetStateInt");
+            s_JoyR2dCheckboxSetStateInt = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dCheckboxSetStateInt");
+            s_JoyR2dCheckboxDrawFont = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dCheckboxDrawFont");
+            s_JoyR2dTextMeasureW = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dTextMeasureW");
+            s_JoyR2dTextMeasureH = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dTextMeasureH");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
@@ -2791,6 +2819,11 @@ namespace Joy.Api
             s_LabelDraw(label);
         }
 
+        internal static ulong ButtonCreate(ulong r2d, float cx, float cy, float wf, float hf)
+        {
+            return s_ButtonCreate(r2d, cx, cy, wf, hf);
+        }
+
         internal static void ButtonDestroy(ulong btn)
         {
             s_ButtonDestroy(btn);
@@ -2980,6 +3013,11 @@ namespace Joy.Api
             s_ComboboxDraw(combobox);
         }
 
+        internal static ulong ComboboxInputCreate(ulong r2d, float fx, float fy, float fw, float fh, ulong font, int buf_len)
+        {
+            return s_ComboboxInputCreate(r2d, fx, fy, fw, fh, font, buf_len);
+        }
+
         internal static void ComboboxInputDestroy(ulong ci)
         {
             s_ComboboxInputDestroy(ci);
@@ -3095,6 +3133,13 @@ namespace Joy.Api
             s_RadioSetHovered(radio, (byte)(v ? 1 : 0));
         }
 
+        internal static ulong CheckboxCreate(float fx, float fy, float size_frac, string label)
+        {
+            byte* __p3 = NativeFuncs.Utf8(label);
+            try { return s_CheckboxCreate(fx, fy, size_frac, __p3); }
+            finally { NativeFuncs.FreeUtf8(__p3); }
+        }
+
         internal static void CheckboxDestroy(ulong checkbox)
         {
             s_CheckboxDestroy(checkbox);
@@ -3196,6 +3241,11 @@ namespace Joy.Api
         internal static float JoystickGetMagnitude(ulong joystick)
         {
             return s_JoystickGetMagnitude(joystick);
+        }
+
+        internal static ulong InputboxCreate(ulong r2d, float fx, float fy, float fw, float fh, ulong font)
+        {
+            return s_InputboxCreate(r2d, fx, fy, fw, fh, font);
         }
 
         internal static void InputboxDestroy(ulong ti)
@@ -3320,6 +3370,11 @@ namespace Joy.Api
         internal static bool InputboxIsFocused(ulong ti)
         {
             return s_InputboxIsFocused(ti) != 0;
+        }
+
+        internal static ulong SliderCreate(ulong r2d, float fx, float fy, float fw, float fh, float min, float max, float initial)
+        {
+            return s_SliderCreate(r2d, fx, fy, fw, fh, min, max, initial);
         }
 
         internal static void SliderDestroy(ulong s)
@@ -5578,6 +5633,55 @@ namespace Joy.Api
             return s_JoyR2dWindowToLogicalY(r2d, x, y);
         }
 
+        internal static int JoyR2dInputboxGetTextLen(ulong ti)
+        {
+            return s_JoyR2dInputboxGetTextLen(ti);
+        }
+
+        internal static int JoyR2dInputboxGetTextAt(ulong ti, int index)
+        {
+            return s_JoyR2dInputboxGetTextAt(ti, index);
+        }
+
+        internal static int JoyR2dComboboxInputGetTextLen(ulong ci)
+        {
+            return s_JoyR2dComboboxInputGetTextLen(ci);
+        }
+
+        internal static int JoyR2dComboboxInputGetTextAt(ulong ci, int index)
+        {
+            return s_JoyR2dComboboxInputGetTextAt(ci, index);
+        }
+
+        internal static int JoyR2dCheckboxGetStateInt(ulong checkbox)
+        {
+            return s_JoyR2dCheckboxGetStateInt(checkbox);
+        }
+
+        internal static void JoyR2dCheckboxSetStateInt(ulong checkbox, int state)
+        {
+            s_JoyR2dCheckboxSetStateInt(checkbox, state);
+        }
+
+        internal static void JoyR2dCheckboxDrawFont(ulong cb, ulong r2d, ulong font)
+        {
+            s_JoyR2dCheckboxDrawFont(cb, r2d, font);
+        }
+
+        internal static int JoyR2dTextMeasureW(ulong r2d, ulong font, string str, int len)
+        {
+            byte* __p2 = NativeFuncs.Utf8(str);
+            try { return s_JoyR2dTextMeasureW(r2d, font, __p2, len); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
+        internal static int JoyR2dTextMeasureH(ulong r2d, ulong font, string str, int len)
+        {
+            byte* __p2 = NativeFuncs.Utf8(str);
+            try { return s_JoyR2dTextMeasureH(r2d, font, __p2, len); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -7460,6 +7564,13 @@ namespace Joy.Api
             if (label == null) throw new ArgumentNullException(nameof(label));
             Native.LabelDraw(label.Handle);
         }
+        public static Button ButtonCreate(Jr2d r2d, float cx, float cy, float wf, float hf)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __h = Native.ButtonCreate(r2d.Handle, cx, cy, wf, hf);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_button_create failed");
+            return new Button(__h);
+        }
         public static void ButtonDestroy(Button btn)
         {
             if (btn == null) throw new ArgumentNullException(nameof(btn));
@@ -7649,6 +7760,14 @@ namespace Joy.Api
             if (combobox == null) throw new ArgumentNullException(nameof(combobox));
             Native.ComboboxDraw(combobox.Handle);
         }
+        public static ComboboxInput ComboboxInputCreate(Jr2d r2d, float fx, float fy, float fw, float fh, Font font, int buf_len)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            ulong __h = Native.ComboboxInputCreate(r2d.Handle, fx, fy, fw, fh, font.Handle, buf_len);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_combobox_input_create failed");
+            return new ComboboxInput(__h);
+        }
         public static void ComboboxInputDestroy(ComboboxInput ci)
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
@@ -7756,6 +7875,12 @@ namespace Joy.Api
             if (radio == null) throw new ArgumentNullException(nameof(radio));
             Native.RadioSetHovered(radio.Handle, v);
         }
+        public static Checkbox CheckboxCreate(float fx, float fy, float size_frac, string label)
+        {
+            ulong __h = Native.CheckboxCreate(fx, fy, size_frac, label);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_checkbox_create failed");
+            return new Checkbox(__h);
+        }
         public static void CheckboxDestroy(Checkbox checkbox)
         {
             if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
@@ -7856,6 +7981,14 @@ namespace Joy.Api
         {
             if (joystick == null) throw new ArgumentNullException(nameof(joystick));
             return Native.JoystickGetMagnitude(joystick.Handle);
+        }
+        public static Inputbox InputboxCreate(Jr2d r2d, float fx, float fy, float fw, float fh, Font font)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            ulong __h = Native.InputboxCreate(r2d.Handle, fx, fy, fw, fh, font.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_inputbox_create failed");
+            return new Inputbox(__h);
         }
         public static void InputboxDestroy(Inputbox ti)
         {
@@ -7976,6 +8109,13 @@ namespace Joy.Api
         {
             if (ti == null) throw new ArgumentNullException(nameof(ti));
             return Native.InputboxIsFocused(ti.Handle);
+        }
+        public static Slider SliderCreate(Jr2d r2d, float fx, float fy, float fw, float fh, float min, float max, float initial)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __h = Native.SliderCreate(r2d.Handle, fx, fy, fw, fh, min, max, initial);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_slider_create failed");
+            return new Slider(__h);
         }
         public static void SliderDestroy(Slider s)
         {
@@ -9956,6 +10096,55 @@ namespace Joy.Api
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.JoyR2dWindowToLogicalY(r2d.Handle, x, y);
+        }
+        public static int JoyR2dInputboxGetTextLen(Inputbox ti)
+        {
+            if (ti == null) throw new ArgumentNullException(nameof(ti));
+            return Native.JoyR2dInputboxGetTextLen(ti.Handle);
+        }
+        public static int JoyR2dInputboxGetTextAt(Inputbox ti, int index)
+        {
+            if (ti == null) throw new ArgumentNullException(nameof(ti));
+            return Native.JoyR2dInputboxGetTextAt(ti.Handle, index);
+        }
+        public static int JoyR2dComboboxInputGetTextLen(ComboboxInput ci)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            return Native.JoyR2dComboboxInputGetTextLen(ci.Handle);
+        }
+        public static int JoyR2dComboboxInputGetTextAt(ComboboxInput ci, int index)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            return Native.JoyR2dComboboxInputGetTextAt(ci.Handle, index);
+        }
+        public static int JoyR2dCheckboxGetStateInt(Checkbox checkbox)
+        {
+            if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
+            return Native.JoyR2dCheckboxGetStateInt(checkbox.Handle);
+        }
+        public static void JoyR2dCheckboxSetStateInt(Checkbox checkbox, int state)
+        {
+            if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
+            Native.JoyR2dCheckboxSetStateInt(checkbox.Handle, state);
+        }
+        public static void JoyR2dCheckboxDrawFont(Checkbox cb, Jr2d r2d, Font font)
+        {
+            if (cb == null) throw new ArgumentNullException(nameof(cb));
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            Native.JoyR2dCheckboxDrawFont(cb.Handle, r2d.Handle, font.Handle);
+        }
+        public static int JoyR2dTextMeasureW(Jr2d r2d, Font font, string str, int len)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            return Native.JoyR2dTextMeasureW(r2d.Handle, font.Handle, str, len);
+        }
+        public static int JoyR2dTextMeasureH(Jr2d r2d, Font font, string str, int len)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            return Native.JoyR2dTextMeasureH(r2d.Handle, font.Handle, str, len);
         }
     }
 }

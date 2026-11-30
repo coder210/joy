@@ -3288,6 +3288,23 @@ static void shim_joy_r2d_label_draw(void* _jv_ctx, Label label)
         return;
 }
 
+static Button shim_joy_r2d_button_create(void* _jv_ctx, Jr2d r2d, float cx, float cy, float wf, float hf)
+{
+        joy_value_t _jv_args[5];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Button _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_f64(cx);
+        _jv_args[2] = joy_v_f64(cy);
+        _jv_args[3] = joy_v_f64(wf);
+        _jv_args[4] = joy_v_f64(hf);
+        _jv_r = joy_api_call("joy_r2d_button_create", _jv_args, 5, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
 static void shim_joy_r2d_button_destroy(void* _jv_ctx, Button btn)
 {
         joy_value_t _jv_args[1];
@@ -3815,6 +3832,25 @@ static void shim_joy_r2d_combobox_draw(void* _jv_ctx, Combobox combobox)
         return;
 }
 
+static ComboboxInput shim_joy_r2d_combobox_input_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, Font font, int buf_len)
+{
+        joy_value_t _jv_args[7];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        ComboboxInput _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_f64(fx);
+        _jv_args[2] = joy_v_f64(fy);
+        _jv_args[3] = joy_v_f64(fw);
+        _jv_args[4] = joy_v_f64(fh);
+        _jv_args[5] = joy_v_handle(font.h);
+        _jv_args[6] = joy_v_i32(buf_len);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_create", _jv_args, 7, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
 static void shim_joy_r2d_combobox_input_destroy(void* _jv_ctx, ComboboxInput ci)
 {
         joy_value_t _jv_args[1];
@@ -4105,6 +4141,22 @@ static void shim_joy_r2d_radio_set_hovered(void* _jv_ctx, Radio radio, bool v)
         return;
 }
 
+static Checkbox shim_joy_r2d_checkbox_create(void* _jv_ctx, float fx, float fy, float size_frac, const char* label)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Checkbox _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_f64(fx);
+        _jv_args[1] = joy_v_f64(fy);
+        _jv_args[2] = joy_v_f64(size_frac);
+        _jv_args[3] = joy_v_str(label);
+        _jv_r = joy_api_call("joy_r2d_checkbox_create", _jv_args, 4, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
 static void shim_joy_r2d_checkbox_destroy(void* _jv_ctx, Checkbox checkbox)
 {
         joy_value_t _jv_args[1];
@@ -4393,6 +4445,24 @@ static float shim_joy_r2d_joystick_get_magnitude(void* _jv_ctx, Joystick joystic
         _jv_r = joy_api_call("joy_r2d_joystick_get_magnitude", _jv_args, 1, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
         return (float) _jv_r.as.f64;
+}
+
+static Inputbox shim_joy_r2d_inputbox_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, Font font)
+{
+        joy_value_t _jv_args[6];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Inputbox _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_f64(fx);
+        _jv_args[2] = joy_v_f64(fy);
+        _jv_args[3] = joy_v_f64(fw);
+        _jv_args[4] = joy_v_f64(fh);
+        _jv_args[5] = joy_v_handle(font.h);
+        _jv_r = joy_api_call("joy_r2d_inputbox_create", _jv_args, 6, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
 }
 
 static void shim_joy_r2d_inputbox_destroy(void* _jv_ctx, Inputbox ti)
@@ -4709,6 +4779,26 @@ static bool shim_joy_r2d_inputbox_is_focused(void* _jv_ctx, Inputbox ti)
         _jv_r = joy_api_call("joy_r2d_inputbox_is_focused", _jv_args, 1, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_BOOL) return (bool)0;
         return (bool) _jv_r.as.b;
+}
+
+static Slider shim_joy_r2d_slider_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, float min, float max, float initial)
+{
+        joy_value_t _jv_args[8];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Slider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_f64(fx);
+        _jv_args[2] = joy_v_f64(fy);
+        _jv_args[3] = joy_v_f64(fw);
+        _jv_args[4] = joy_v_f64(fh);
+        _jv_args[5] = joy_v_f64(min);
+        _jv_args[6] = joy_v_f64(max);
+        _jv_args[7] = joy_v_f64(initial);
+        _jv_r = joy_api_call("joy_r2d_slider_create", _jv_args, 8, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
 }
 
 static void shim_joy_r2d_slider_destroy(void* _jv_ctx, Slider s)
@@ -10911,6 +11001,127 @@ static float shim_joy_r2d_window_to_logical_y(void* _jv_ctx, Jr2d r2d, float x, 
         return (float) _jv_r.as.f64;
 }
 
+static int shim_joy_r2d_inputbox_get_text_len(void* _jv_ctx, Inputbox ti)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ti.h);
+        _jv_r = joy_api_call("joy_r2d_inputbox_get_text_len", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_inputbox_get_text_at(void* _jv_ctx, Inputbox ti, int index)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ti.h);
+        _jv_args[1] = joy_v_i32(index);
+        _jv_r = joy_api_call("joy_r2d_inputbox_get_text_at", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_combobox_input_get_text_len(void* _jv_ctx, ComboboxInput ci)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ci.h);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_get_text_len", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_combobox_input_get_text_at(void* _jv_ctx, ComboboxInput ci, int index)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ci.h);
+        _jv_args[1] = joy_v_i32(index);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_get_text_at", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_checkbox_get_state_int(void* _jv_ctx, Checkbox checkbox)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(checkbox.h);
+        _jv_r = joy_api_call("joy_r2d_checkbox_get_state_int", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static void shim_joy_r2d_checkbox_set_state_int(void* _jv_ctx, Checkbox checkbox, int state)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(checkbox.h);
+        _jv_args[1] = joy_v_i32(state);
+        _jv_r = joy_api_call("joy_r2d_checkbox_set_state_int", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r2d_checkbox_draw_font(void* _jv_ctx, Checkbox cb, Jr2d r2d, Font font)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(cb.h);
+        _jv_args[1] = joy_v_handle(r2d.h);
+        _jv_args[2] = joy_v_handle(font.h);
+        _jv_r = joy_api_call("joy_r2d_checkbox_draw_font", _jv_args, 3, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static int shim_joy_r2d_text_measure_w(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_handle(font.h);
+        _jv_args[2] = joy_v_str(str);
+        _jv_args[3] = joy_v_i32(len);
+        _jv_r = joy_api_call("joy_r2d_text_measure_w", _jv_args, 4, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_r2d_text_measure_h(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_handle(font.h);
+        _jv_args[2] = joy_v_str(str);
+        _jv_args[3] = joy_v_i32(len);
+        _jv_r = joy_api_call("joy_r2d_text_measure_h", _jv_args, 4, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -11145,6 +11356,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JanimatorSetFlipH = shim_joy_scene_animator_set_flip_h;
         api->LabelDestroy = shim_joy_r2d_label_destroy;
         api->LabelDraw = shim_joy_r2d_label_draw;
+        api->ButtonCreate = shim_joy_r2d_button_create;
         api->ButtonDestroy = shim_joy_r2d_button_destroy;
         api->ButtonSetPosition = shim_joy_r2d_button_set_position;
         api->ButtonSetSize = shim_joy_r2d_button_set_size;
@@ -11182,6 +11394,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->ComboboxSetSelected = shim_joy_r2d_combobox_set_selected;
         api->ComboboxGetSelected = shim_joy_r2d_combobox_get_selected;
         api->ComboboxDraw = shim_joy_r2d_combobox_draw;
+        api->ComboboxInputCreate = shim_joy_r2d_combobox_input_create;
         api->ComboboxInputDestroy = shim_joy_r2d_combobox_input_destroy;
         api->ComboboxInputAddItem = shim_joy_r2d_combobox_input_add_item;
         api->ComboboxInputClearItems = shim_joy_r2d_combobox_input_clear_items;
@@ -11203,6 +11416,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->RadioDestroy = shim_joy_r2d_radio_destroy;
         api->RadioIsPressed = shim_joy_r2d_radio_is_pressed;
         api->RadioSetHovered = shim_joy_r2d_radio_set_hovered;
+        api->CheckboxCreate = shim_joy_r2d_checkbox_create;
         api->CheckboxDestroy = shim_joy_r2d_checkbox_destroy;
         api->CheckboxSetColors = shim_joy_r2d_checkbox_set_colors;
         api->CheckboxSetR2d = shim_joy_r2d_checkbox_set_r2d;
@@ -11223,6 +11437,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoystickTouchMove = shim_joy_r2d_joystick_touch_move;
         api->JoystickTouchUp = shim_joy_r2d_joystick_touch_up;
         api->JoystickGetMagnitude = shim_joy_r2d_joystick_get_magnitude;
+        api->InputboxCreate = shim_joy_r2d_inputbox_create;
         api->InputboxDestroy = shim_joy_r2d_inputbox_destroy;
         api->InputboxSetText = shim_joy_r2d_inputbox_set_text;
         api->InputboxDraw = shim_joy_r2d_inputbox_draw;
@@ -11247,6 +11462,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->InputboxCopy = shim_joy_r2d_inputbox_copy;
         api->InputboxCut = shim_joy_r2d_inputbox_cut;
         api->InputboxIsFocused = shim_joy_r2d_inputbox_is_focused;
+        api->SliderCreate = shim_joy_r2d_slider_create;
         api->SliderDestroy = shim_joy_r2d_slider_destroy;
         api->SliderSetValue = shim_joy_r2d_slider_set_value;
         api->SliderGetValue = shim_joy_r2d_slider_get_value;
@@ -11685,6 +11901,15 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoyR2dGetLogicalH = shim_joy_r2d_get_logical_h;
         api->JoyR2dWindowToLogicalX = shim_joy_r2d_window_to_logical_x;
         api->JoyR2dWindowToLogicalY = shim_joy_r2d_window_to_logical_y;
+        api->JoyR2dInputboxGetTextLen = shim_joy_r2d_inputbox_get_text_len;
+        api->JoyR2dInputboxGetTextAt = shim_joy_r2d_inputbox_get_text_at;
+        api->JoyR2dComboboxInputGetTextLen = shim_joy_r2d_combobox_input_get_text_len;
+        api->JoyR2dComboboxInputGetTextAt = shim_joy_r2d_combobox_input_get_text_at;
+        api->JoyR2dCheckboxGetStateInt = shim_joy_r2d_checkbox_get_state_int;
+        api->JoyR2dCheckboxSetStateInt = shim_joy_r2d_checkbox_set_state_int;
+        api->JoyR2dCheckboxDrawFont = shim_joy_r2d_checkbox_draw_font;
+        api->JoyR2dTextMeasureW = shim_joy_r2d_text_measure_w;
+        api->JoyR2dTextMeasureH = shim_joy_r2d_text_measure_h;
         return 0;
 }
 
