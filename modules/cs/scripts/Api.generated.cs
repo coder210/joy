@@ -11,14 +11,21 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<uint, ulong> s_JoyCoreUtilsRandomCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCoreUtilsRandomDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_JoyCoreUtilsRandomNext;
+        private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_JoyCoreUtilsRandomGetState;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_JoyCoreUtilsRandomSetState;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_LcgRandomCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_LcgRandomDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_LcgRandomNext;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_LcgRandomGetState;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_LcgRandomSetState;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_JpmConfigDefault;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, int, void> s_JpmConfigAddSpawn;
         private static delegate* unmanaged[Cdecl]<uint, int, uint> s_JpmWaveSeed;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, ulong, void> s_JpmGenerateSeed;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, void> s_JpmGenerate;
+        private static delegate* unmanaged[Cdecl]<ulong, int, byte*, int, ulong> s_JpmRasterize;
+        private static delegate* unmanaged[Cdecl]<byte*, int, int, int, int, int> s_JpmBfs;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, int, int, ulong> s_JpmSampleOpenTiles;
         private static delegate* unmanaged[Cdecl]<byte*, ulong> s_JoyCoreUtilsStrdup;
         private static delegate* unmanaged[Cdecl]<ulong> s_JoyCoreUtilsGetCurrentTime;
         private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_JoyCoreUtilsCurrentDatetime;
@@ -30,6 +37,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<int, ulong> s_JoyCoreUtilsShort2bit;
         private static delegate* unmanaged[Cdecl]<ulong> s_JoyCoreUtilsBit2int;
         private static delegate* unmanaged[Cdecl]<int, ulong> s_JoyCoreUtilsInt2bit;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, ulong> s_JoyCoreUtilsWaitDelay;
         private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_JoyCoreUtilsMd5x;
         private static delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong> s_JoyCoreUtilsDesCrypt;
         private static delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong> s_JoyCoreUtilsDesDecrypt;
@@ -210,6 +218,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, ulong> s_R3dCreateSolidTexture;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, ulong> s_R3dCreateDepthTexture;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_R3dCreateSampler;
+        private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_R3dMat44ToFloat16;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong> s_R3dCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_R3dDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_R3dGetDevice;
@@ -334,6 +343,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, int, ulong> s_R3dMeshPlaneLit;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong> s_R3dMeshRampLit;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, int, ulong> s_R3dMeshCustomLit;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_R3dSetLightBlock;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, ulong, void> s_R3dDrawMeshLit;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_R3dDrawMeshLitColor;
         private static delegate* unmanaged[Cdecl]<byte*, int, float, float, float, float, float> s_JoyR3dFovRayDist;
@@ -518,6 +528,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_JlayoutGridSetRow;
         private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_JlayoutGridCell;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, byte*, int, uint, uint, uint, uint, int, ulong> s_JlayoutGridLabel;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, byte*, int, ulong> s_JlayoutGridButtonRow;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, ulong> s_ComboboxInputCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_ComboboxInputAddItem;
@@ -534,6 +545,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, int, byte, ulong, ulong> s_DatagridCreate;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_DatagridSetheaders;
         private static delegate* unmanaged[Cdecl]<ulong, int, byte*, void> s_DatagridSetheader;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_DatagridAddrow;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, byte*, void> s_DatagridSetcell;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_DatagridDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_DatagridDraw;
@@ -637,8 +649,10 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_TooltipSetVisible;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_TooltipDraw;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_TooltipProcessEvent;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_JuiProcessEvent;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong> s_JuiCtxCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JuiCtxDestroy;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, void> s_JuiSetTheme;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JuiBegin;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JuiEnd;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_JuiInputMotion;
@@ -679,12 +693,15 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JtilemapGetHeight;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JtilemapGetTilewidth;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JtilemapGetTileheight;
+        private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_JtilemapResolveGid;
         private static delegate* unmanaged[Cdecl]<ulong, int, byte*> s_JtilemapGetTileImage;
         private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_JtilemapGetTileDefSize;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint, int, ulong> s_JtilemapGetTileUv;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint, int> s_JtilemapGetAnimTileid;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong> s_JtilemapFindTileLayer;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong> s_JtilemapFindObjectLayer;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, int> s_JtilemapGetTile;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, byte*, byte*, ulong> s_JtilemapRenderCreate;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, uint, void> s_JtilemapRenderAll;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, uint, void> s_JtilemapRenderTiles;
         private static delegate* unmanaged[Cdecl]<ulong, float, void> s_JtilemapRenderSetTilePx;
@@ -848,6 +865,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, long, long, long, ulong> s_Box2dCreateBody;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_Box2dDestroyBody;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, long, long, ulong> s_Box2dCreateJoint;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_Box2dDestroyJoint;
         private static delegate* unmanaged[Cdecl]<ulong, int, int> s_JoyCodecMsgpackPackInt;
         private static delegate* unmanaged[Cdecl]<ulong, long, int> s_JoyCodecMsgpackPackInt64;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, int> s_JoyCodecMsgpackPackUint64;
@@ -1139,6 +1157,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_JoyR2dGetImageSizeW;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_JoyR2dGetImageSizeH;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, void> s_JoyR2dImageDrawExScalar;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_JoyR2dSpineAssetData;
         private static delegate* unmanaged[Cdecl]<ulong, int, byte*> s_JoyR2dSpineAssetAnimationName;
         private static delegate* unmanaged[Cdecl]<ulong, byte*> s_JoyR2dSpineInstanceAnimation;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_JoyR3dReleaseShader;
@@ -1168,10 +1187,22 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCollisionGjk2dColliderDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCollisionGjk3dfColliderDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCollisionGjk3dColliderDestroy;
+        private static delegate* unmanaged[Cdecl]<int> s_JoySysGetLocalIpCount;
+        private static delegate* unmanaged[Cdecl]<int, int, ulong> s_JoySysGetLocalIp;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsRandomGetState_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsRandomGetState_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsRandomGetState_n1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsRandomGetState_o3;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_LcgRandomGetState_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JpmRasterize_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_Out_JpmRasterize_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JpmRasterize_n1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JpmSampleOpenTiles_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_Out_JpmSampleOpenTiles_o5;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JpmSampleOpenTiles_n5;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsStrdup_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsStrdup_ret_len;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JoyCoreUtilsStrdup_o1;
@@ -1191,6 +1222,8 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsBit2int_ret;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_Out_JoyCoreUtilsBit2int_o0;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_Out_JoyCoreUtilsInt2bit_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsWaitDelay_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JoyCoreUtilsWaitDelay_o0;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsMd5x_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsMd5x_o2;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsMd5x_n2;
@@ -1293,6 +1326,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtextMeasurex_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtextMeasurex_o5;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtextMeasurex_o6;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_R3dMat44ToFloat16_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, float> s_Out_R3dMat44ToFloat16_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_R3dMat44ToFloat16_n1;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_R3dLoadTexturePng_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_R3dLoadTexturePng_o2;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_R3dLoadTexturePng_o3;
@@ -1514,6 +1550,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JlayoutGridLabel_o8;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JlayoutGridLabel_o9;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JlayoutGridLabel_o10;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JlayoutGridButtonRow_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_Out_JlayoutGridButtonRow_o4;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JlayoutGridButtonRow_n4;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JoystickGetDirection_ret_x;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JoystickGetDirection_ret_y;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JuiGetMouse_o1;
@@ -1525,9 +1564,16 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JuiCheckbox_o3;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JuiSlider_ret;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JuiSlider_o3;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JtilemapResolveGid_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtilemapResolveGid_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtilemapResolveGid_o3;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtilemapResolveGid_o4;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtilemapGetTileDefSize_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtilemapGetTileDefSize_o2;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtilemapGetTileDefSize_o3;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtilemapGetTileUv_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, float> s_Out_JtilemapGetTileUv_o3;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JtilemapGetTileUv_n3;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_SceneNodeGetPosition_o1;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_SceneNodeGetPosition_o2;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_SceneNodeGetWorldPosition_o1;
@@ -1560,20 +1606,30 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JparticleCfgDefault_ret_rate;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JparticleCfgDefault_ret_gravity;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JparticleCfgDefault_ret_gravity_y;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoySysGetLocalIp_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoySysGetLocalIp_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoySysGetLocalIp_n1;
 
         internal static void Init()
         {
             s_JoyCoreUtilsRandomCreate = (delegate* unmanaged[Cdecl]<uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomCreate");
             s_JoyCoreUtilsRandomDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomDestroy");
             s_JoyCoreUtilsRandomNext = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomNext");
+            s_JoyCoreUtilsRandomGetState = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomGetState");
             s_JoyCoreUtilsRandomSetState = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomSetState");
             s_LcgRandomCreate = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomCreate");
             s_LcgRandomDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomDestroy");
             s_LcgRandomNext = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomNext");
             s_LcgRandomGetState = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomGetState");
             s_LcgRandomSetState = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomSetState");
+            s_JpmConfigDefault = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JpmConfigDefault");
             s_JpmConfigAddSpawn = (delegate* unmanaged[Cdecl]<ulong, int, int, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JpmConfigAddSpawn");
             s_JpmWaveSeed = (delegate* unmanaged[Cdecl]<uint, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::JpmWaveSeed");
+            s_JpmGenerateSeed = (delegate* unmanaged[Cdecl]<ulong, uint, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JpmGenerateSeed");
+            s_JpmGenerate = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JpmGenerate");
+            s_JpmRasterize = (delegate* unmanaged[Cdecl]<ulong, int, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JpmRasterize");
+            s_JpmBfs = (delegate* unmanaged[Cdecl]<byte*, int, int, int, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JpmBfs");
+            s_JpmSampleOpenTiles = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JpmSampleOpenTiles");
             s_JoyCoreUtilsStrdup = (delegate* unmanaged[Cdecl]<byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsStrdup");
             s_JoyCoreUtilsGetCurrentTime = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsGetCurrentTime");
             s_JoyCoreUtilsCurrentDatetime = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsCurrentDatetime");
@@ -1585,6 +1641,7 @@ namespace Joy.Api
             s_JoyCoreUtilsShort2bit = (delegate* unmanaged[Cdecl]<int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsShort2bit");
             s_JoyCoreUtilsBit2int = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsBit2int");
             s_JoyCoreUtilsInt2bit = (delegate* unmanaged[Cdecl]<int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsInt2bit");
+            s_JoyCoreUtilsWaitDelay = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsWaitDelay");
             s_JoyCoreUtilsMd5x = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsMd5x");
             s_JoyCoreUtilsDesCrypt = (delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsDesCrypt");
             s_JoyCoreUtilsDesDecrypt = (delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsDesDecrypt");
@@ -1765,6 +1822,7 @@ namespace Joy.Api
             s_R3dCreateSolidTexture = (delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dCreateSolidTexture");
             s_R3dCreateDepthTexture = (delegate* unmanaged[Cdecl]<ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dCreateDepthTexture");
             s_R3dCreateSampler = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dCreateSampler");
+            s_R3dMat44ToFloat16 = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dMat44ToFloat16");
             s_R3dCreate = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dCreate");
             s_R3dDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDestroy");
             s_R3dGetDevice = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dGetDevice");
@@ -1889,6 +1947,7 @@ namespace Joy.Api
             s_R3dMeshPlaneLit = (delegate* unmanaged[Cdecl]<ulong, float, float, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dMeshPlaneLit");
             s_R3dMeshRampLit = (delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dMeshRampLit");
             s_R3dMeshCustomLit = (delegate* unmanaged[Cdecl]<ulong, ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dMeshCustomLit");
+            s_R3dSetLightBlock = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dSetLightBlock");
             s_R3dDrawMeshLit = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawMeshLit");
             s_R3dDrawMeshLitColor = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawMeshLitColor");
             s_JoyR3dFovRayDist = (delegate* unmanaged[Cdecl]<byte*, int, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dFovRayDist");
@@ -2073,6 +2132,7 @@ namespace Joy.Api
             s_JlayoutGridSetRow = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridSetRow");
             s_JlayoutGridCell = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridCell");
             s_JlayoutGridLabel = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, byte*, int, uint, uint, uint, uint, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridLabel");
+            s_JlayoutGridButtonRow = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridButtonRow");
             s_ComboboxInputCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputCreate");
             s_ComboboxInputDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputDestroy");
             s_ComboboxInputAddItem = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputAddItem");
@@ -2089,6 +2149,7 @@ namespace Joy.Api
             s_DatagridCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, int, byte, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::DatagridCreate");
             s_DatagridSetheaders = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::DatagridSetheaders");
             s_DatagridSetheader = (delegate* unmanaged[Cdecl]<ulong, int, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::DatagridSetheader");
+            s_DatagridAddrow = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::DatagridAddrow");
             s_DatagridSetcell = (delegate* unmanaged[Cdecl]<ulong, int, int, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::DatagridSetcell");
             s_DatagridDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::DatagridDestroy");
             s_DatagridDraw = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::DatagridDraw");
@@ -2192,8 +2253,10 @@ namespace Joy.Api
             s_TooltipSetVisible = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipSetVisible");
             s_TooltipDraw = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipDraw");
             s_TooltipProcessEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipProcessEvent");
+            s_JuiProcessEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiProcessEvent");
             s_JuiCtxCreate = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JuiCtxCreate");
             s_JuiCtxDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiCtxDestroy");
+            s_JuiSetTheme = (delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiSetTheme");
             s_JuiBegin = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiBegin");
             s_JuiEnd = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiEnd");
             s_JuiInputMotion = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiInputMotion");
@@ -2234,12 +2297,15 @@ namespace Joy.Api
             s_JtilemapGetHeight = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapGetHeight");
             s_JtilemapGetTilewidth = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapGetTilewidth");
             s_JtilemapGetTileheight = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapGetTileheight");
+            s_JtilemapResolveGid = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapResolveGid");
             s_JtilemapGetTileImage = (delegate* unmanaged[Cdecl]<ulong, int, byte*>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapGetTileImage");
             s_JtilemapGetTileDefSize = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapGetTileDefSize");
+            s_JtilemapGetTileUv = (delegate* unmanaged[Cdecl]<ulong, int, uint, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapGetTileUv");
             s_JtilemapGetAnimTileid = (delegate* unmanaged[Cdecl]<ulong, int, uint, int>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapGetAnimTileid");
             s_JtilemapFindTileLayer = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapFindTileLayer");
             s_JtilemapFindObjectLayer = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapFindObjectLayer");
             s_JtilemapGetTile = (delegate* unmanaged[Cdecl]<ulong, int, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapGetTile");
+            s_JtilemapRenderCreate = (delegate* unmanaged[Cdecl]<ulong, byte*, byte*, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapRenderCreate");
             s_JtilemapRenderAll = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapRenderAll");
             s_JtilemapRenderTiles = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapRenderTiles");
             s_JtilemapRenderSetTilePx = (delegate* unmanaged[Cdecl]<ulong, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtilemapRenderSetTilePx");
@@ -2403,6 +2469,7 @@ namespace Joy.Api
             s_Box2dCreateBody = (delegate* unmanaged[Cdecl]<ulong, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Box2dCreateBody");
             s_Box2dDestroyBody = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::Box2dDestroyBody");
             s_Box2dCreateJoint = (delegate* unmanaged[Cdecl]<ulong, int, int, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Box2dCreateJoint");
+            s_Box2dDestroyJoint = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Box2dDestroyJoint");
             s_JoyCodecMsgpackPackInt = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackInt");
             s_JoyCodecMsgpackPackInt64 = (delegate* unmanaged[Cdecl]<ulong, long, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackInt64");
             s_JoyCodecMsgpackPackUint64 = (delegate* unmanaged[Cdecl]<ulong, ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackUint64");
@@ -2694,6 +2761,7 @@ namespace Joy.Api
             s_JoyR2dGetImageSizeW = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetImageSizeW");
             s_JoyR2dGetImageSizeH = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetImageSizeH");
             s_JoyR2dImageDrawExScalar = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dImageDrawExScalar");
+            s_JoyR2dSpineAssetData = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dSpineAssetData");
             s_JoyR2dSpineAssetAnimationName = (delegate* unmanaged[Cdecl]<ulong, int, byte*>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dSpineAssetAnimationName");
             s_JoyR2dSpineInstanceAnimation = (delegate* unmanaged[Cdecl]<ulong, byte*>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dSpineInstanceAnimation");
             s_JoyR3dReleaseShader = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dReleaseShader");
@@ -2723,10 +2791,22 @@ namespace Joy.Api
             s_JoyCollisionGjk2dColliderDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCollisionGjk2dColliderDestroy");
             s_JoyCollisionGjk3dfColliderDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCollisionGjk3dfColliderDestroy");
             s_JoyCollisionGjk3dColliderDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCollisionGjk3dColliderDestroy");
+            s_JoySysGetLocalIpCount = (delegate* unmanaged[Cdecl]<int>)NativeFuncs.Lookup("Joy.Api.Native::JoySysGetLocalIpCount");
+            s_JoySysGetLocalIp = (delegate* unmanaged[Cdecl]<int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoySysGetLocalIp");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
+            s_Out_JoyCoreUtilsRandomGetState_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_ret");
+            s_Out_JoyCoreUtilsRandomGetState_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_o1");
+            s_Out_JoyCoreUtilsRandomGetState_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_n1");
+            s_Out_JoyCoreUtilsRandomGetState_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_o3");
             s_Out_LcgRandomGetState_o1 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_LcgRandomGetState_o1");
+            s_Out_JpmRasterize_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmRasterize_ret");
+            s_Out_JpmRasterize_o1 = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmRasterize_o1");
+            s_Out_JpmRasterize_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmRasterize_n1");
+            s_Out_JpmSampleOpenTiles_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmSampleOpenTiles_ret");
+            s_Out_JpmSampleOpenTiles_o5 = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmSampleOpenTiles_o5");
+            s_Out_JpmSampleOpenTiles_n5 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmSampleOpenTiles_n5");
             s_Out_JoyCoreUtilsStrdup_ret = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsStrdup_ret");
             s_Out_JoyCoreUtilsStrdup_ret_len = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsStrdup_ret_len");
             s_Out_JoyCoreUtilsStrdup_o1 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsStrdup_o1");
@@ -2746,6 +2826,8 @@ namespace Joy.Api
             s_Out_JoyCoreUtilsBit2int_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsBit2int_ret");
             s_Out_JoyCoreUtilsBit2int_o0 = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsBit2int_o0");
             s_Out_JoyCoreUtilsInt2bit_o0 = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsInt2bit_o0");
+            s_Out_JoyCoreUtilsWaitDelay_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsWaitDelay_ret");
+            s_Out_JoyCoreUtilsWaitDelay_o0 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsWaitDelay_o0");
             s_Out_JoyCoreUtilsMd5x_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsMd5x_ret");
             s_Out_JoyCoreUtilsMd5x_o2 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsMd5x_o2");
             s_Out_JoyCoreUtilsMd5x_n2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsMd5x_n2");
@@ -2848,6 +2930,9 @@ namespace Joy.Api
             s_Out_JtextMeasurex_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtextMeasurex_ret");
             s_Out_JtextMeasurex_o5 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtextMeasurex_o5");
             s_Out_JtextMeasurex_o6 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtextMeasurex_o6");
+            s_Out_R3dMat44ToFloat16_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dMat44ToFloat16_ret");
+            s_Out_R3dMat44ToFloat16_o1 = (delegate* unmanaged[Cdecl]<ulong, int, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dMat44ToFloat16_o1");
+            s_Out_R3dMat44ToFloat16_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dMat44ToFloat16_n1");
             s_Out_R3dLoadTexturePng_ret = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dLoadTexturePng_ret");
             s_Out_R3dLoadTexturePng_o2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dLoadTexturePng_o2");
             s_Out_R3dLoadTexturePng_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dLoadTexturePng_o3");
@@ -3069,6 +3154,9 @@ namespace Joy.Api
             s_Out_JlayoutGridLabel_o8 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JlayoutGridLabel_o8");
             s_Out_JlayoutGridLabel_o9 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JlayoutGridLabel_o9");
             s_Out_JlayoutGridLabel_o10 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JlayoutGridLabel_o10");
+            s_Out_JlayoutGridButtonRow_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JlayoutGridButtonRow_ret");
+            s_Out_JlayoutGridButtonRow_o4 = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JlayoutGridButtonRow_o4");
+            s_Out_JlayoutGridButtonRow_n4 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JlayoutGridButtonRow_n4");
             s_Out_JoystickGetDirection_ret_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoystickGetDirection_ret_x");
             s_Out_JoystickGetDirection_ret_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoystickGetDirection_ret_y");
             s_Out_JuiGetMouse_o1 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JuiGetMouse_o1");
@@ -3080,9 +3168,16 @@ namespace Joy.Api
             s_Out_JuiCheckbox_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JuiCheckbox_o3");
             s_Out_JuiSlider_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JuiSlider_ret");
             s_Out_JuiSlider_o3 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JuiSlider_o3");
+            s_Out_JtilemapResolveGid_ret = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapResolveGid_ret");
+            s_Out_JtilemapResolveGid_o2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapResolveGid_o2");
+            s_Out_JtilemapResolveGid_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapResolveGid_o3");
+            s_Out_JtilemapResolveGid_o4 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapResolveGid_o4");
             s_Out_JtilemapGetTileDefSize_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapGetTileDefSize_ret");
             s_Out_JtilemapGetTileDefSize_o2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapGetTileDefSize_o2");
             s_Out_JtilemapGetTileDefSize_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapGetTileDefSize_o3");
+            s_Out_JtilemapGetTileUv_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapGetTileUv_ret");
+            s_Out_JtilemapGetTileUv_o3 = (delegate* unmanaged[Cdecl]<ulong, int, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapGetTileUv_o3");
+            s_Out_JtilemapGetTileUv_n3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JtilemapGetTileUv_n3");
             s_Out_SceneNodeGetPosition_o1 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneNodeGetPosition_o1");
             s_Out_SceneNodeGetPosition_o2 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneNodeGetPosition_o2");
             s_Out_SceneNodeGetWorldPosition_o1 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneNodeGetWorldPosition_o1");
@@ -3115,6 +3210,9 @@ namespace Joy.Api
             s_Out_JparticleCfgDefault_ret_rate = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_rate");
             s_Out_JparticleCfgDefault_ret_gravity = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_gravity");
             s_Out_JparticleCfgDefault_ret_gravity_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_gravity_y");
+            s_Out_JoySysGetLocalIp_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySysGetLocalIp_ret");
+            s_Out_JoySysGetLocalIp_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySysGetLocalIp_o1");
+            s_Out_JoySysGetLocalIp_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySysGetLocalIp_n1");
         }
 
         internal static ulong JoyCoreUtilsRandomCreate(uint seed)
@@ -3130,6 +3228,11 @@ namespace Joy.Api
         internal static uint JoyCoreUtilsRandomNext(ulong rnum)
         {
             return s_JoyCoreUtilsRandomNext(rnum);
+        }
+
+        internal static ulong JoyCoreUtilsRandomGetState(ulong rnum, int mt_capacity)
+        {
+            return s_JoyCoreUtilsRandomGetState(rnum, mt_capacity);
         }
 
         internal static void JoyCoreUtilsRandomSetState(ulong rnum, uint[] mt_in, int index_in)
@@ -3166,6 +3269,11 @@ namespace Joy.Api
             s_LcgRandomSetState(lcg, state);
         }
 
+        internal static void JpmConfigDefault(ulong cfg)
+        {
+            s_JpmConfigDefault(cfg);
+        }
+
         internal static void JpmConfigAddSpawn(ulong cfg, int cx10, int cz10, int radius10)
         {
             s_JpmConfigAddSpawn(cfg, cx10, cz10, radius10);
@@ -3174,6 +3282,37 @@ namespace Joy.Api
         internal static uint JpmWaveSeed(uint base_seed, int wave)
         {
             return s_JpmWaveSeed(base_seed, wave);
+        }
+
+        internal static void JpmGenerateSeed(ulong cfg, uint seed, ulong @out)
+        {
+            s_JpmGenerateSeed(cfg, seed, @out);
+        }
+
+        internal static void JpmGenerate(ulong cfg, ulong rng, ulong @out)
+        {
+            s_JpmGenerate(cfg, rng, @out);
+        }
+
+        internal static ulong JpmRasterize(ulong cfg, int walkable_capacity, int[] obs)
+        {
+            fixed (int* __a2 = obs)
+            {
+                return s_JpmRasterize(cfg, walkable_capacity, (byte*)__a2, (int)(obs.Length / 9));
+            }
+        }
+
+        internal static int JpmBfs(int[] walkable, int grid_n, int sx, int sz)
+        {
+            fixed (int* __a0 = walkable)
+            {
+                return s_JpmBfs((byte*)__a0, (int)(walkable.Length / 1), grid_n, sx, sz);
+            }
+        }
+
+        internal static ulong JpmSampleOpenTiles(ulong rng, ulong cfg, ulong L, int count, int min_dist10)
+        {
+            return s_JpmSampleOpenTiles(rng, cfg, L, count, min_dist10);
         }
 
         internal static ulong JoyCoreUtilsStrdup(string str)
@@ -3242,6 +3381,11 @@ namespace Joy.Api
         internal static ulong JoyCoreUtilsInt2bit(int value)
         {
             return s_JoyCoreUtilsInt2bit(value);
+        }
+
+        internal static ulong JoyCoreUtilsWaitDelay(ulong timeout, ulong current_time, ulong time_in)
+        {
+            return s_JoyCoreUtilsWaitDelay(timeout, current_time, time_in);
         }
 
         internal static ulong JoyCoreUtilsMd5x(string input, ulong len)
@@ -4246,6 +4390,15 @@ namespace Joy.Api
             return s_R3dCreateSampler(device);
         }
 
+        internal static ulong R3dMat44ToFloat16(float[] m, int capacity)
+        {
+            if (m.Length < 256) throw new ArgumentException("m 至少需要 256 个元素");
+            fixed (float* __a0 = m)
+            {
+                return s_R3dMat44ToFloat16((byte*)__a0, capacity);
+            }
+        }
+
         internal static ulong R3dCreate(ulong win, string shader_dir)
         {
             byte* __p1 = NativeFuncs.Utf8(shader_dir);
@@ -4912,6 +5065,14 @@ namespace Joy.Api
         internal static ulong R3dMeshCustomLit(ulong r, ulong verts, int vertex_count)
         {
             return s_R3dMeshCustomLit(r, verts, vertex_count);
+        }
+
+        internal static void R3dSetLightBlock(ulong r, float[] values)
+        {
+            fixed (float* __a1 = values)
+            {
+                s_R3dSetLightBlock(r, (byte*)__a1, (int)(values.Length / 1));
+            }
         }
 
         internal static void R3dDrawMeshLit(ulong r, ulong m, float[] model, ulong tex)
@@ -5977,6 +6138,13 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p3); }
         }
 
+        internal static ulong JlayoutGridButtonRow(ulong g, ulong r2d, ulong font, string labels, int capacity)
+        {
+            byte* __p3 = NativeFuncs.Utf8(labels);
+            try { return s_JlayoutGridButtonRow(g, r2d, font, __p3, capacity); }
+            finally { NativeFuncs.FreeUtf8(__p3); }
+        }
+
         internal static ulong ComboboxInputCreate(ulong r2d, float fx, float fy, float fw, float fh, ulong font, int buf_len)
         {
             return s_ComboboxInputCreate(r2d, fx, fy, fw, fh, font, buf_len);
@@ -6063,6 +6231,13 @@ namespace Joy.Api
             byte* __p2 = NativeFuncs.Utf8(header);
             try { s_DatagridSetheader(grid, index, __p2); }
             finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
+        internal static void DatagridAddrow(ulong grid, string row_data)
+        {
+            byte* __p1 = NativeFuncs.Utf8(row_data);
+            try { s_DatagridAddrow(grid, __p1); }
+            finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
         internal static void DatagridSetcell(ulong grid, int row_index, int col_index, string data)
@@ -6604,6 +6779,11 @@ namespace Joy.Api
             s_TooltipProcessEvent(t, @event);
         }
 
+        internal static void JuiProcessEvent(ulong widget, ulong @event)
+        {
+            s_JuiProcessEvent(widget, @event);
+        }
+
         internal static ulong JuiCtxCreate(ulong r2d, ulong font)
         {
             return s_JuiCtxCreate(r2d, font);
@@ -6612,6 +6792,11 @@ namespace Joy.Api
         internal static void JuiCtxDestroy(ulong ctx)
         {
             s_JuiCtxDestroy(ctx);
+        }
+
+        internal static void JuiSetTheme(ulong ctx, uint theme_text_r, uint theme_text_g, uint theme_text_b, uint theme_text_a, uint theme_btn_normal_r, uint theme_btn_normal_g, uint theme_btn_normal_b, uint theme_btn_normal_a, uint theme_btn_hover_r, uint theme_btn_hover_g, uint theme_btn_hover_b, uint theme_btn_hover_a, uint theme_btn_pressed_r, uint theme_btn_pressed_g, uint theme_btn_pressed_b, uint theme_btn_pressed_a, uint theme_btn_text_r, uint theme_btn_text_g, uint theme_btn_text_b, uint theme_btn_text_a, uint theme_cb_box_r, uint theme_cb_box_g, uint theme_cb_box_b, uint theme_cb_box_a, uint theme_cb_check_r, uint theme_cb_check_g, uint theme_cb_check_b, uint theme_cb_check_a, uint theme_cb_hover_r, uint theme_cb_hover_g, uint theme_cb_hover_b, uint theme_cb_hover_a, uint theme_cb_text_r, uint theme_cb_text_g, uint theme_cb_text_b, uint theme_cb_text_a, uint theme_sl_track_r, uint theme_sl_track_g, uint theme_sl_track_b, uint theme_sl_track_a, uint theme_sl_fill_r, uint theme_sl_fill_g, uint theme_sl_fill_b, uint theme_sl_fill_a, uint theme_sl_thumb_r, uint theme_sl_thumb_g, uint theme_sl_thumb_b, uint theme_sl_thumb_a, uint theme_sl_thumb_hover_r, uint theme_sl_thumb_hover_g, uint theme_sl_thumb_hover_b, uint theme_sl_thumb_hover_a, uint theme_panel_r, uint theme_panel_g, uint theme_panel_b, uint theme_panel_a, uint theme_panel_title_r, uint theme_panel_title_g, uint theme_panel_title_b, uint theme_panel_title_a, uint theme_border_r, uint theme_border_g, uint theme_border_b, uint theme_border_a)
+        {
+            s_JuiSetTheme(ctx, theme_text_r, theme_text_g, theme_text_b, theme_text_a, theme_btn_normal_r, theme_btn_normal_g, theme_btn_normal_b, theme_btn_normal_a, theme_btn_hover_r, theme_btn_hover_g, theme_btn_hover_b, theme_btn_hover_a, theme_btn_pressed_r, theme_btn_pressed_g, theme_btn_pressed_b, theme_btn_pressed_a, theme_btn_text_r, theme_btn_text_g, theme_btn_text_b, theme_btn_text_a, theme_cb_box_r, theme_cb_box_g, theme_cb_box_b, theme_cb_box_a, theme_cb_check_r, theme_cb_check_g, theme_cb_check_b, theme_cb_check_a, theme_cb_hover_r, theme_cb_hover_g, theme_cb_hover_b, theme_cb_hover_a, theme_cb_text_r, theme_cb_text_g, theme_cb_text_b, theme_cb_text_a, theme_sl_track_r, theme_sl_track_g, theme_sl_track_b, theme_sl_track_a, theme_sl_fill_r, theme_sl_fill_g, theme_sl_fill_b, theme_sl_fill_a, theme_sl_thumb_r, theme_sl_thumb_g, theme_sl_thumb_b, theme_sl_thumb_a, theme_sl_thumb_hover_r, theme_sl_thumb_hover_g, theme_sl_thumb_hover_b, theme_sl_thumb_hover_a, theme_panel_r, theme_panel_g, theme_panel_b, theme_panel_a, theme_panel_title_r, theme_panel_title_g, theme_panel_title_b, theme_panel_title_a, theme_border_r, theme_border_g, theme_border_b, theme_border_a);
         }
 
         internal static void JuiBegin(ulong ctx)
@@ -6828,6 +7013,11 @@ namespace Joy.Api
             return s_JtilemapGetTileheight(tm);
         }
 
+        internal static ulong JtilemapResolveGid(ulong tm, int gid)
+        {
+            return s_JtilemapResolveGid(tm, gid);
+        }
+
         internal static string JtilemapGetTileImage(ulong ts, int local_id)
         {
             { byte* __s = s_JtilemapGetTileImage(ts, local_id); return __s == null ? null : Marshal.PtrToStringUTF8((IntPtr)__s); }
@@ -6836,6 +7026,11 @@ namespace Joy.Api
         internal static ulong JtilemapGetTileDefSize(ulong ts, int local_id)
         {
             return s_JtilemapGetTileDefSize(ts, local_id);
+        }
+
+        internal static ulong JtilemapGetTileUv(ulong tm, int gid, uint time_ms, int capacity)
+        {
+            return s_JtilemapGetTileUv(tm, gid, time_ms, capacity);
         }
 
         internal static int JtilemapGetAnimTileid(ulong tm, int gid, uint time_ms)
@@ -6860,6 +7055,15 @@ namespace Joy.Api
         internal static int JtilemapGetTile(ulong layer, int tx, int ty)
         {
             return s_JtilemapGetTile(layer, tx, ty);
+        }
+
+        internal static ulong JtilemapRenderCreate(ulong renderer, string asset_base_path, string remap_from, string remap_to)
+        {
+            byte* __p1 = NativeFuncs.Utf8(asset_base_path);
+            byte* __p2 = NativeFuncs.Utf8(remap_from);
+            byte* __p3 = NativeFuncs.Utf8(remap_to);
+            try { return s_JtilemapRenderCreate(renderer, __p1, __p2, __p3); }
+            finally { NativeFuncs.FreeUtf8(__p1); NativeFuncs.FreeUtf8(__p2); NativeFuncs.FreeUtf8(__p3); }
         }
 
         internal static void JtilemapRenderAll(ulong r, ulong tm, float camera_x, float camera_y, uint time_ms)
@@ -7755,6 +7959,11 @@ namespace Joy.Api
         internal static ulong Box2dCreateJoint(ulong world, int id1, int id2, long anchor_x, long anchor_y)
         {
             return s_Box2dCreateJoint(world, id1, id2, anchor_x, anchor_y);
+        }
+
+        internal static void Box2dDestroyJoint(ulong world, ulong joint)
+        {
+            s_Box2dDestroyJoint(world, joint);
         }
 
         internal static int JoyCodecMsgpackPackInt(ulong pk, int d)
@@ -9223,6 +9432,11 @@ namespace Joy.Api
             s_JoyR2dImageDrawExScalar(image, sx, sy, sw, sh, px, py, rotation, scale_x, scale_y, ox, oy);
         }
 
+        internal static ulong JoyR2dSpineAssetData(ulong asset)
+        {
+            return s_JoyR2dSpineAssetData(asset);
+        }
+
         internal static string JoyR2dSpineAssetAnimationName(ulong asset, int index)
         {
             { byte* __s = s_JoyR2dSpineAssetAnimationName(asset, index); return __s == null ? null : Marshal.PtrToStringUTF8((IntPtr)__s); }
@@ -9380,6 +9594,16 @@ namespace Joy.Api
             s_JoyCollisionGjk3dColliderDestroy(c);
         }
 
+        internal static int JoySysGetLocalIpCount()
+        {
+            return s_JoySysGetLocalIpCount();
+        }
+
+        internal static ulong JoySysGetLocalIp(int index, int buf_capacity)
+        {
+            return s_JoySysGetLocalIp(index, buf_capacity);
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -9395,9 +9619,59 @@ namespace Joy.Api
             return s_DebugDestroyCount();
         }
 
+        internal static int Out_JoyCoreUtilsRandomGetState_ret(ulong h)
+        {
+            return s_Out_JoyCoreUtilsRandomGetState_ret(h);
+        }
+
+        internal static uint Out_JoyCoreUtilsRandomGetState_o1(ulong h, int idx)
+        {
+            return s_Out_JoyCoreUtilsRandomGetState_o1(h, idx);
+        }
+
+        internal static int Out_JoyCoreUtilsRandomGetState_n1(ulong h)
+        {
+            return s_Out_JoyCoreUtilsRandomGetState_n1(h);
+        }
+
+        internal static int Out_JoyCoreUtilsRandomGetState_o3(ulong h)
+        {
+            return s_Out_JoyCoreUtilsRandomGetState_o3(h);
+        }
+
         internal static ulong Out_LcgRandomGetState_o1(ulong h)
         {
             return s_Out_LcgRandomGetState_o1(h);
+        }
+
+        internal static int Out_JpmRasterize_ret(ulong h)
+        {
+            return s_Out_JpmRasterize_ret(h);
+        }
+
+        internal static int Out_JpmRasterize_o1(ulong h, int idx)
+        {
+            return s_Out_JpmRasterize_o1(h, idx);
+        }
+
+        internal static int Out_JpmRasterize_n1(ulong h)
+        {
+            return s_Out_JpmRasterize_n1(h);
+        }
+
+        internal static int Out_JpmSampleOpenTiles_ret(ulong h)
+        {
+            return s_Out_JpmSampleOpenTiles_ret(h);
+        }
+
+        internal static int Out_JpmSampleOpenTiles_o5(ulong h, int idx)
+        {
+            return s_Out_JpmSampleOpenTiles_o5(h, idx);
+        }
+
+        internal static int Out_JpmSampleOpenTiles_n5(ulong h)
+        {
+            return s_Out_JpmSampleOpenTiles_n5(h);
         }
 
         internal static uint Out_JoyCoreUtilsStrdup_ret(ulong h, int idx)
@@ -9493,6 +9767,16 @@ namespace Joy.Api
         internal static uint Out_JoyCoreUtilsInt2bit_o0(ulong h)
         {
             return s_Out_JoyCoreUtilsInt2bit_o0(h);
+        }
+
+        internal static int Out_JoyCoreUtilsWaitDelay_ret(ulong h)
+        {
+            return s_Out_JoyCoreUtilsWaitDelay_ret(h);
+        }
+
+        internal static ulong Out_JoyCoreUtilsWaitDelay_o0(ulong h)
+        {
+            return s_Out_JoyCoreUtilsWaitDelay_o0(h);
         }
 
         internal static int Out_JoyCoreUtilsMd5x_ret(ulong h)
@@ -10003,6 +10287,21 @@ namespace Joy.Api
         internal static int Out_JtextMeasurex_o6(ulong h)
         {
             return s_Out_JtextMeasurex_o6(h);
+        }
+
+        internal static int Out_R3dMat44ToFloat16_ret(ulong h)
+        {
+            return s_Out_R3dMat44ToFloat16_ret(h);
+        }
+
+        internal static float Out_R3dMat44ToFloat16_o1(ulong h, int idx)
+        {
+            return s_Out_R3dMat44ToFloat16_o1(h, idx);
+        }
+
+        internal static int Out_R3dMat44ToFloat16_n1(ulong h)
+        {
+            return s_Out_R3dMat44ToFloat16_n1(h);
         }
 
         internal static ulong Out_R3dLoadTexturePng_ret(ulong h)
@@ -11110,6 +11409,21 @@ namespace Joy.Api
             return s_Out_JlayoutGridLabel_o10(h);
         }
 
+        internal static int Out_JlayoutGridButtonRow_ret(ulong h)
+        {
+            return s_Out_JlayoutGridButtonRow_ret(h);
+        }
+
+        internal static ulong Out_JlayoutGridButtonRow_o4(ulong h, int idx)
+        {
+            return s_Out_JlayoutGridButtonRow_o4(h, idx);
+        }
+
+        internal static int Out_JlayoutGridButtonRow_n4(ulong h)
+        {
+            return s_Out_JlayoutGridButtonRow_n4(h);
+        }
+
         internal static float Out_JoystickGetDirection_ret_x(ulong h)
         {
             return s_Out_JoystickGetDirection_ret_x(h);
@@ -11165,6 +11479,26 @@ namespace Joy.Api
             return s_Out_JuiSlider_o3(h);
         }
 
+        internal static ulong Out_JtilemapResolveGid_ret(ulong h)
+        {
+            return s_Out_JtilemapResolveGid_ret(h);
+        }
+
+        internal static int Out_JtilemapResolveGid_o2(ulong h)
+        {
+            return s_Out_JtilemapResolveGid_o2(h);
+        }
+
+        internal static int Out_JtilemapResolveGid_o3(ulong h)
+        {
+            return s_Out_JtilemapResolveGid_o3(h);
+        }
+
+        internal static int Out_JtilemapResolveGid_o4(ulong h)
+        {
+            return s_Out_JtilemapResolveGid_o4(h);
+        }
+
         internal static int Out_JtilemapGetTileDefSize_ret(ulong h)
         {
             return s_Out_JtilemapGetTileDefSize_ret(h);
@@ -11178,6 +11512,21 @@ namespace Joy.Api
         internal static int Out_JtilemapGetTileDefSize_o3(ulong h)
         {
             return s_Out_JtilemapGetTileDefSize_o3(h);
+        }
+
+        internal static int Out_JtilemapGetTileUv_ret(ulong h)
+        {
+            return s_Out_JtilemapGetTileUv_ret(h);
+        }
+
+        internal static float Out_JtilemapGetTileUv_o3(ulong h, int idx)
+        {
+            return s_Out_JtilemapGetTileUv_o3(h, idx);
+        }
+
+        internal static int Out_JtilemapGetTileUv_n3(ulong h)
+        {
+            return s_Out_JtilemapGetTileUv_n3(h);
         }
 
         internal static float Out_SceneNodeGetPosition_o1(ulong h)
@@ -11338,6 +11687,21 @@ namespace Joy.Api
         internal static float Out_JparticleCfgDefault_ret_gravity_y(ulong h)
         {
             return s_Out_JparticleCfgDefault_ret_gravity_y(h);
+        }
+
+        internal static int Out_JoySysGetLocalIp_ret(ulong h)
+        {
+            return s_Out_JoySysGetLocalIp_ret(h);
+        }
+
+        internal static uint Out_JoySysGetLocalIp_o1(ulong h, int idx)
+        {
+            return s_Out_JoySysGetLocalIp_o1(h, idx);
+        }
+
+        internal static int Out_JoySysGetLocalIp_n1(ulong h)
+        {
+            return s_Out_JoySysGetLocalIp_n1(h);
         }
 
     }
@@ -11840,6 +12204,18 @@ namespace Joy.Api
         }
     }
 
+    public sealed class JpmLayout
+    {
+        internal ulong Handle { get; private set; }
+        internal JpmLayout(ulong handle) { Handle = handle; }
+        ~JpmLayout()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
     public sealed class Popup
     {
         internal ulong Handle { get; private set; }
@@ -11857,6 +12233,18 @@ namespace Joy.Api
         internal ulong Handle { get; private set; }
         internal Jr2d(ulong handle) { Handle = handle; }
         ~Jr2d()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class JoyR2dSpineSkeletonData
+    {
+        internal ulong Handle { get; private set; }
+        internal JoyR2dSpineSkeletonData(ulong handle) { Handle = handle; }
+        ~JoyR2dSpineSkeletonData()
         {
             ulong h = Handle;
             Handle = 0;
@@ -12278,6 +12666,17 @@ namespace Joy.Api
             if (rnum == null) throw new ArgumentNullException(nameof(rnum));
             return Native.JoyCoreUtilsRandomNext(rnum.Handle);
         }
+        public static uint[] JoyCoreUtilsRandomGetState(RandomNum rnum, int mt_capacity)
+        {
+            if (rnum == null) throw new ArgumentNullException(nameof(rnum));
+            ulong __b = Native.JoyCoreUtilsRandomGetState(rnum.Handle, mt_capacity);
+            int __n = Native.Out_JoyCoreUtilsRandomGetState_n1(__b);
+            var __r = new uint[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_JoyCoreUtilsRandomGetState_o1(__b, __i);
+            Native.Release(__b);
+            return __r;
+        }
         public static void JoyCoreUtilsRandomSetState(RandomNum rnum, uint[] mt_in, int index_in)
         {
             if (rnum == null) throw new ArgumentNullException(nameof(rnum));
@@ -12311,6 +12710,11 @@ namespace Joy.Api
             if (lcg == null) throw new ArgumentNullException(nameof(lcg));
             Native.LcgRandomSetState(lcg.Handle, state);
         }
+        public static void JpmConfigDefault(JpmConfig cfg)
+        {
+            if (cfg == null) throw new ArgumentNullException(nameof(cfg));
+            Native.JpmConfigDefault(cfg.Handle);
+        }
         public static void JpmConfigAddSpawn(JpmConfig cfg, int cx10, int cz10, int radius10)
         {
             if (cfg == null) throw new ArgumentNullException(nameof(cfg));
@@ -12319,6 +12723,47 @@ namespace Joy.Api
         public static uint JpmWaveSeed(uint base_seed, int wave)
         {
             return Native.JpmWaveSeed(base_seed, wave);
+        }
+        public static void JpmGenerateSeed(JpmConfig cfg, uint seed, JpmLayout @out)
+        {
+            if (cfg == null) throw new ArgumentNullException(nameof(cfg));
+            if (@out == null) throw new ArgumentNullException(nameof(@out));
+            Native.JpmGenerateSeed(cfg.Handle, seed, @out.Handle);
+        }
+        public static void JpmGenerate(JpmConfig cfg, RandomNum rng, JpmLayout @out)
+        {
+            if (cfg == null) throw new ArgumentNullException(nameof(cfg));
+            if (rng == null) throw new ArgumentNullException(nameof(rng));
+            if (@out == null) throw new ArgumentNullException(nameof(@out));
+            Native.JpmGenerate(cfg.Handle, rng.Handle, @out.Handle);
+        }
+        public static int[] JpmRasterize(JpmConfig cfg, int walkable_capacity, int[] obs)
+        {
+            if (cfg == null) throw new ArgumentNullException(nameof(cfg));
+            ulong __b = Native.JpmRasterize(cfg.Handle, walkable_capacity, obs);
+            int __n = Native.Out_JpmRasterize_n1(__b);
+            var __r = new int[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_JpmRasterize_o1(__b, __i);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int JpmBfs(int[] walkable, int grid_n, int sx, int sz)
+        {
+            return Native.JpmBfs(walkable, grid_n, sx, sz);
+        }
+        public static int[] JpmSampleOpenTiles(RandomNum rng, JpmConfig cfg, JpmLayout L, int count, int min_dist10)
+        {
+            if (rng == null) throw new ArgumentNullException(nameof(rng));
+            if (cfg == null) throw new ArgumentNullException(nameof(cfg));
+            if (L == null) throw new ArgumentNullException(nameof(L));
+            ulong __b = Native.JpmSampleOpenTiles(rng.Handle, cfg.Handle, L.Handle, count, min_dist10);
+            int __n = Native.Out_JpmSampleOpenTiles_n5(__b);
+            var __r = new int[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_JpmSampleOpenTiles_o5(__b, __i);
+            Native.Release(__b);
+            return __r;
         }
         public static byte[] JoyCoreUtilsStrdup(string str)
         {
@@ -12412,6 +12857,14 @@ namespace Joy.Api
             ulong __b = Native.JoyCoreUtilsInt2bit(value);
             buf = Native.Out_JoyCoreUtilsInt2bit_o0(__b);
             Native.Release(__b);
+        }
+        public static bool JoyCoreUtilsWaitDelay(ulong timeout, ulong current_time, ulong time_in, out ulong time)
+        {
+            ulong __b = Native.JoyCoreUtilsWaitDelay(timeout, current_time, time_in);
+            time = Native.Out_JoyCoreUtilsWaitDelay_o0(__b);
+            bool __r = Native.Out_JoyCoreUtilsWaitDelay_ret(__b) != 0;
+            Native.Release(__b);
+            return __r;
         }
         public static int JoyCoreUtilsMd5x(string input, ulong len, out string output)
         {
@@ -13543,6 +13996,16 @@ namespace Joy.Api
             if (__h == 0) throw new InvalidOperationException("joy_r3d_create_sampler failed");
             return new JoyRaw(__h);
         }
+        public static float[] R3dMat44ToFloat16(float[] m, int capacity)
+        {
+            ulong __b = Native.R3dMat44ToFloat16(m, capacity);
+            int __n = Native.Out_R3dMat44ToFloat16_n1(__b);
+            var __r = new float[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_R3dMat44ToFloat16_o1(__b, __i);
+            Native.Release(__b);
+            return __r;
+        }
         public static Jr3d R3dCreate(Jwindow win, string shader_dir)
         {
             if (win == null) throw new ArgumentNullException(nameof(win));
@@ -14293,6 +14756,11 @@ namespace Joy.Api
             ulong __h = Native.R3dMeshCustomLit(r.Handle, verts.Handle, vertex_count);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_custom_lit failed");
             return new RenderMesh(__h);
+        }
+        public static void R3dSetLightBlock(Jr3d r, float[] values)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            Native.R3dSetLightBlock(r.Handle, values);
         }
         public static void R3dDrawMeshLit(Jr3d r, RenderMesh m, float[] model, JoyRaw tex)
         {
@@ -15471,6 +15939,21 @@ namespace Joy.Api
             ch = Native.Out_JlayoutGridLabel_o10(__b);
             Native.Release(__b);
         }
+        public static Button[] JlayoutGridButtonRow(JoyLayoutGrid g, Jr2d r2d, Font font, string labels, int capacity)
+        {
+            if (g == null) throw new ArgumentNullException(nameof(g));
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            ulong __b = Native.JlayoutGridButtonRow(g.Handle, r2d.Handle, font.Handle, labels, capacity);
+            int __n = Native.Out_JlayoutGridButtonRow_n4(__b);
+            var __list = new System.Collections.Generic.List<Button>(__n < 0 ? 0 : __n);
+            for (int __i = 0; __i < __n; ++__i) {
+                ulong __h = Native.Out_JlayoutGridButtonRow_o4(__b, __i);
+                if (__h != 0) __list.Add(new Button(__h));
+            }
+            Native.Release(__b);
+            return __list.ToArray();
+        }
         public static ComboboxInput ComboboxInputCreate(Jr2d r2d, float fx, float fy, float fw, float fh, Font font, int buf_len)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
@@ -15558,6 +16041,11 @@ namespace Joy.Api
         {
             if (grid == null) throw new ArgumentNullException(nameof(grid));
             Native.DatagridSetheader(grid.Handle, index, header);
+        }
+        public static void DatagridAddrow(Datagrid grid, string row_data)
+        {
+            if (grid == null) throw new ArgumentNullException(nameof(grid));
+            Native.DatagridAddrow(grid.Handle, row_data);
         }
         public static void DatagridSetcell(Datagrid grid, int row_index, int col_index, string data)
         {
@@ -16105,6 +16593,12 @@ namespace Joy.Api
             if (@event == null) throw new ArgumentNullException(nameof(@event));
             Native.TooltipProcessEvent(t.Handle, @event.Handle);
         }
+        public static void JuiProcessEvent(JoyRaw widget, JoyConstRaw @event)
+        {
+            if (widget == null) throw new ArgumentNullException(nameof(widget));
+            if (@event == null) throw new ArgumentNullException(nameof(@event));
+            Native.JuiProcessEvent(widget.Handle, @event.Handle);
+        }
         public static JuiCtx JuiCtxCreate(Jr2d r2d, Font font)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
@@ -16117,6 +16611,11 @@ namespace Joy.Api
         {
             if (ctx == null) throw new ArgumentNullException(nameof(ctx));
             Native.JuiCtxDestroy(ctx.Handle);
+        }
+        public static void JuiSetTheme(JuiCtx ctx, uint theme_text_r, uint theme_text_g, uint theme_text_b, uint theme_text_a, uint theme_btn_normal_r, uint theme_btn_normal_g, uint theme_btn_normal_b, uint theme_btn_normal_a, uint theme_btn_hover_r, uint theme_btn_hover_g, uint theme_btn_hover_b, uint theme_btn_hover_a, uint theme_btn_pressed_r, uint theme_btn_pressed_g, uint theme_btn_pressed_b, uint theme_btn_pressed_a, uint theme_btn_text_r, uint theme_btn_text_g, uint theme_btn_text_b, uint theme_btn_text_a, uint theme_cb_box_r, uint theme_cb_box_g, uint theme_cb_box_b, uint theme_cb_box_a, uint theme_cb_check_r, uint theme_cb_check_g, uint theme_cb_check_b, uint theme_cb_check_a, uint theme_cb_hover_r, uint theme_cb_hover_g, uint theme_cb_hover_b, uint theme_cb_hover_a, uint theme_cb_text_r, uint theme_cb_text_g, uint theme_cb_text_b, uint theme_cb_text_a, uint theme_sl_track_r, uint theme_sl_track_g, uint theme_sl_track_b, uint theme_sl_track_a, uint theme_sl_fill_r, uint theme_sl_fill_g, uint theme_sl_fill_b, uint theme_sl_fill_a, uint theme_sl_thumb_r, uint theme_sl_thumb_g, uint theme_sl_thumb_b, uint theme_sl_thumb_a, uint theme_sl_thumb_hover_r, uint theme_sl_thumb_hover_g, uint theme_sl_thumb_hover_b, uint theme_sl_thumb_hover_a, uint theme_panel_r, uint theme_panel_g, uint theme_panel_b, uint theme_panel_a, uint theme_panel_title_r, uint theme_panel_title_g, uint theme_panel_title_b, uint theme_panel_title_a, uint theme_border_r, uint theme_border_g, uint theme_border_b, uint theme_border_a)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiSetTheme(ctx.Handle, theme_text_r, theme_text_g, theme_text_b, theme_text_a, theme_btn_normal_r, theme_btn_normal_g, theme_btn_normal_b, theme_btn_normal_a, theme_btn_hover_r, theme_btn_hover_g, theme_btn_hover_b, theme_btn_hover_a, theme_btn_pressed_r, theme_btn_pressed_g, theme_btn_pressed_b, theme_btn_pressed_a, theme_btn_text_r, theme_btn_text_g, theme_btn_text_b, theme_btn_text_a, theme_cb_box_r, theme_cb_box_g, theme_cb_box_b, theme_cb_box_a, theme_cb_check_r, theme_cb_check_g, theme_cb_check_b, theme_cb_check_a, theme_cb_hover_r, theme_cb_hover_g, theme_cb_hover_b, theme_cb_hover_a, theme_cb_text_r, theme_cb_text_g, theme_cb_text_b, theme_cb_text_a, theme_sl_track_r, theme_sl_track_g, theme_sl_track_b, theme_sl_track_a, theme_sl_fill_r, theme_sl_fill_g, theme_sl_fill_b, theme_sl_fill_a, theme_sl_thumb_r, theme_sl_thumb_g, theme_sl_thumb_b, theme_sl_thumb_a, theme_sl_thumb_hover_r, theme_sl_thumb_hover_g, theme_sl_thumb_hover_b, theme_sl_thumb_hover_a, theme_panel_r, theme_panel_g, theme_panel_b, theme_panel_a, theme_panel_title_r, theme_panel_title_g, theme_panel_title_b, theme_panel_title_a, theme_border_r, theme_border_g, theme_border_b, theme_border_a);
         }
         public static void JuiBegin(JuiCtx ctx)
         {
@@ -16335,6 +16834,18 @@ namespace Joy.Api
             if (tm == null) throw new ArgumentNullException(nameof(tm));
             return Native.JtilemapGetTileheight(tm.Handle);
         }
+        public static JtilemapTileset JtilemapResolveGid(Jtilemap tm, int gid, out int local_id_out, out bool has_anim_out, out int anim_idx_out)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            ulong __b = Native.JtilemapResolveGid(tm.Handle, gid);
+            local_id_out = Native.Out_JtilemapResolveGid_o2(__b);
+            has_anim_out = Native.Out_JtilemapResolveGid_o3(__b) != 0;
+            anim_idx_out = Native.Out_JtilemapResolveGid_o4(__b);
+            ulong __h = Native.Out_JtilemapResolveGid_ret(__b);
+            Native.Release(__b);
+            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_resolve_gid failed");
+            return new JtilemapTileset(__h);
+        }
         public static string JtilemapGetTileImage(JtilemapTileset ts, int local_id)
         {
             if (ts == null) throw new ArgumentNullException(nameof(ts));
@@ -16347,6 +16858,17 @@ namespace Joy.Api
             out_w = Native.Out_JtilemapGetTileDefSize_o2(__b);
             out_h = Native.Out_JtilemapGetTileDefSize_o3(__b);
             bool __r = Native.Out_JtilemapGetTileDefSize_ret(__b) != 0;
+            Native.Release(__b);
+            return __r;
+        }
+        public static float[] JtilemapGetTileUv(Jtilemap tm, int gid, uint time_ms, int capacity)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            ulong __b = Native.JtilemapGetTileUv(tm.Handle, gid, time_ms, capacity);
+            int __n = Native.Out_JtilemapGetTileUv_n3(__b);
+            var __r = new float[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_JtilemapGetTileUv_o3(__b, __i);
             Native.Release(__b);
             return __r;
         }
@@ -16373,6 +16895,13 @@ namespace Joy.Api
         {
             if (layer == null) throw new ArgumentNullException(nameof(layer));
             return Native.JtilemapGetTile(layer.Handle, tx, ty);
+        }
+        public static JtilemapRender JtilemapRenderCreate(Jr2d renderer, string asset_base_path, string remap_from, string remap_to)
+        {
+            if (renderer == null) throw new ArgumentNullException(nameof(renderer));
+            ulong __h = Native.JtilemapRenderCreate(renderer.Handle, asset_base_path, remap_from, remap_to);
+            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_render_create failed");
+            return new JtilemapRender(__h);
         }
         public static void JtilemapRenderAll(JtilemapRender r, Jtilemap tm, float camera_x, float camera_y, uint time_ms)
         {
@@ -17301,6 +17830,12 @@ namespace Joy.Api
             ulong __h = Native.Box2dCreateJoint(world.Handle, id1, id2, anchor_x, anchor_y);
             if (__h == 0) throw new InvalidOperationException("joy_collision_box2d_create_joint failed");
             return new JoyBox2dJoint(__h);
+        }
+        public static void Box2dDestroyJoint(JoyBox2dWorld world, JoyBox2dJoint joint)
+        {
+            if (world == null) throw new ArgumentNullException(nameof(world));
+            if (joint == null) throw new ArgumentNullException(nameof(joint));
+            Native.Box2dDestroyJoint(world.Handle, joint.Handle);
         }
         public static int JoyCodecMsgpackPackInt(JoyMsgpackPacker pk, int d)
         {
@@ -18525,6 +19060,13 @@ namespace Joy.Api
             if (image == null) throw new ArgumentNullException(nameof(image));
             Native.JoyR2dImageDrawExScalar(image.Handle, sx, sy, sw, sh, px, py, rotation, scale_x, scale_y, ox, oy);
         }
+        public static JoyR2dSpineSkeletonData JoyR2dSpineAssetData(JspineAsset asset)
+        {
+            if (asset == null) throw new ArgumentNullException(nameof(asset));
+            ulong __h = Native.JoyR2dSpineAssetData(asset.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_spine_asset_data failed");
+            return new JoyR2dSpineSkeletonData(__h);
+        }
         public static string JoyR2dSpineAssetAnimationName(JspineAsset asset, int index)
         {
             if (asset == null) throw new ArgumentNullException(nameof(asset));
@@ -18677,6 +19219,28 @@ namespace Joy.Api
         {
             if (c == null) throw new ArgumentNullException(nameof(c));
             Native.JoyCollisionGjk3dColliderDestroy(c.Handle);
+        }
+        public static int JoySysGetLocalIpCount()
+        {
+            return Native.JoySysGetLocalIpCount();
+        }
+        public static int JoySysGetLocalIp(int index, int buf_capacity, out string buf)
+        {
+            ulong __b = Native.JoySysGetLocalIp(index, buf_capacity);
+            int __n_o1 = Native.Out_JoySysGetLocalIp_n1(__b);
+            if (__n_o1 < 0) __n_o1 = 0;
+            {
+                var __sb_o1 = new System.Text.StringBuilder();
+                for (int __i = 0; __i < __n_o1; ++__i) {
+                    int __c = (int)Native.Out_JoySysGetLocalIp_o1(__b, __i);
+                    if (__c == 0) break;
+                    __sb_o1.Append((char)__c);
+                }
+                buf = __sb_o1.ToString();
+            }
+            int __r = Native.Out_JoySysGetLocalIp_ret(__b);
+            Native.Release(__b);
+            return __r;
         }
     }
 }

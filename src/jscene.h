@@ -49,11 +49,14 @@ extern "C" {
         JOY_API int joy_scene_tilemap_get_height(const joy_tilemap_p tm);
         JOY_API int joy_scene_tilemap_get_tilewidth(const joy_tilemap_p tm);
         JOY_API int joy_scene_tilemap_get_tileheight(const joy_tilemap_p tm);
-        JOY_API joy_tilemap_gid_resolve_t joy_scene_tilemap_resolve_gid(const joy_tilemap_p tm, int gid);
+        /* 返回命中的 tileset（借用句柄），其余字段通过出参返回。 */
+        JOY_API joy_tilemap_tileset_p joy_scene_tilemap_resolve_gid(const joy_tilemap_p tm, int gid,
+                int* local_id_out, bool* has_anim_out, int* anim_idx_out);
         JOY_API const char* joy_scene_tilemap_get_tile_image(const joy_tilemap_tileset_p ts, int local_id);
         JOY_API bool joy_scene_tilemap_get_tile_def_size(const joy_tilemap_tileset_p ts, int local_id, int* out_w, int* out_h);
-        JOY_API bool joy_scene_tilemap_get_tile_uv(const joy_tilemap_p tm, int gid,
-                uint32_t time_ms, float out_rect[4]);
+        /* out_rect 按容量写入 (x,y,w,h)，返回实际写入的 float 数（4 或 0）。 */
+        JOY_API int joy_scene_tilemap_get_tile_uv(const joy_tilemap_p tm, int gid,
+                uint32_t time_ms, float* out_rect, int capacity);
         JOY_API int joy_scene_tilemap_get_anim_tileid(const joy_tilemap_p tm, int gid,
                 uint32_t time_ms);
         JOY_API joy_tilemap_tile_layer_p joy_scene_tilemap_find_tile_layer(const joy_tilemap_p tm,
@@ -61,9 +64,11 @@ extern "C" {
         JOY_API joy_tilemap_object_layer_p joy_scene_tilemap_find_object_layer(const joy_tilemap_p tm, const char* name);
         JOY_API int joy_scene_tilemap_get_tile(const joy_tilemap_tile_layer_p layer,
                 int tx, int ty);
+        /* remap_from/remap_to 非空时做前缀替换；否则沿用默认的清理 './' 前缀行为。 */
         JOY_API joy_tilemap_render_p joy_scene_tilemap_render_create(joy_r2d_p renderer,
                 const char* asset_base_path,
-                joy_tilemap_path_remap_t remap);
+                const char* remap_from,
+                const char* remap_to);
         JOY_API void joy_scene_tilemap_render_all(joy_tilemap_render_p r,
                 joy_tilemap_p tm,
                 float camera_x, float camera_y,

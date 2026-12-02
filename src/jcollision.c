@@ -4580,18 +4580,19 @@ joy_collision_box2d_create_joint(joy_box2d_world_t* world, int id1, int id2, joy
 }
 
 void
-joy_collision_box2d_destroy_joint(joy_box2d_world_t* world, joy_box2d_joint_t* joint) {
+joy_collision_box2d_destroy_joint(joy_box2d_world_t* world, joy_box2d_joint_p joint) {
+	joy_box2d_joint_t* jptr = (joy_box2d_joint_t*)joint;
 	klist_t(joints_list)* new_list = kl_init(joints_list);
 	kliter_t(joints_list)* iter = kl_begin(world->joints);
 	while (iter != kl_end(world->joints)) {
 		joy_box2d_joint_t* j = kl_val(iter);
-		if (j != joint)
+		if (j != jptr)
 			*kl_pushp(joints_list, new_list) = j;
 		iter = kl_next(iter);
 	}
 	kl_destroy(joints_list, world->joints);
 	world->joints = new_list;
-	free(joint);
+	free(jptr);
 }
 
 void

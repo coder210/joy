@@ -199,6 +199,8 @@ extern "C" {
 #include <spine/spine.h>
 
         typedef struct joy_spine_asset joy_spine_asset_t, * joy_spine_asset_p;
+        /* 借用句柄：spine-c 的 SkeletonData 归 asset 所有，调用方不得释放 */
+        typedef spSkeletonData* joy_r2d_spine_skeleton_data_p;
 
 #define JSPINE_NAME_MAX 64
 
@@ -227,7 +229,7 @@ extern "C" {
         JOY_API joy_spine_asset_p joy_r2d_spine_asset_load(joy_r2d_p r2d, const char *atlas_path,
                                                  const char *skeleton_path, float scale);
         JOY_API void joy_r2d_spine_asset_free(joy_spine_asset_p asset);
-        JOY_API spSkeletonData *joy_r2d_spine_asset_data(joy_spine_asset_p asset);
+        JOY_API joy_r2d_spine_skeleton_data_p joy_r2d_spine_asset_data(joy_spine_asset_p asset);
         JOY_API int joy_r2d_spine_asset_animation_count(joy_spine_asset_p asset);
         JOY_API const char *joy_r2d_spine_asset_animation_name(joy_spine_asset_p asset, int index);
         JOY_API float joy_r2d_spine_asset_animation_duration(joy_spine_asset_p asset, int index);
@@ -386,10 +388,11 @@ extern "C" {
         JOY_API void joy_r2d_layout_grid_label(joy_layout_grid_p g, joy_r2d_p r2d, joy_font_p font,
                 const char* text, int n, joy_color_t c, int col,
                 float* cx, float* cy, float* cw, float* ch);
-        /* 在当前行创建 n 个等宽按钮（横向按钮条/菜单），各占一列；
-         * 按钮指针写入 out[]（调用方分配 n 个），创建后自动换到下一行。 */
-        JOY_API void joy_r2d_layout_grid_button_row(joy_layout_grid_p g, joy_r2d_p r2d, joy_font_p font,
-                const char** labels, int n, joy_button_p* out);
+        /* 在当前行创建等宽按钮（横向按钮条/菜单），各占一列；
+         * labels 用 '\n' 分隔，out[] 由调用方提供 capacity 个槽位，返回实际创建数。
+         * 创建后自动换到下一行。 */
+        JOY_API int joy_r2d_layout_grid_button_row(joy_layout_grid_p g, joy_r2d_p r2d, joy_font_p font,
+                const char* labels, joy_button_p* out, int capacity);
 
         // 可输入下拉列表框
         JOY_API joy_combobox_input_p joy_r2d_combobox_input_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, joy_font_p font, int buf_len);
@@ -410,7 +413,8 @@ extern "C" {
         JOY_API joy_datagrid_p joy_r2d_datagrid_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, joy_font_p font);
         JOY_API void joy_r2d_datagrid_setheaders(joy_datagrid_p grid, const char* headers);
         JOY_API void joy_r2d_datagrid_setheader(joy_datagrid_p grid, int index, const char* header);
-        JOY_API void joy_r2d_datagrid_addrow(joy_datagrid_p grid, const char** row_data);
+        /* row_data 用 '\n' 分隔各单元格；多于列数的项忽略，缺项按空单元格处理。 */
+        JOY_API void joy_r2d_datagrid_addrow(joy_datagrid_p grid, const char* row_data);
         JOY_API void joy_r2d_datagrid_setcell(joy_datagrid_p grid, int row_index, int col_index, const char* data);
         JOY_API void joy_r2d_datagrid_destroy(joy_datagrid_p grid);
         JOY_API void joy_r2d_datagrid_draw(joy_datagrid_p grid, joy_r2d_p r2d);
@@ -528,7 +532,8 @@ extern "C" {
         JOY_API void joy_r2d_tooltip_set_visible(joy_tooltip_p t, bool v);
         JOY_API void joy_r2d_tooltip_draw(joy_tooltip_p t, joy_font_p font);
         JOY_API void joy_r2d_tooltip_process_event(joy_tooltip_p t, joy_const_raw_p event);
-        JOY_API void joy_r2d_process_widget_event(void** widgets, int count, joy_const_raw_p event);
+        /* 单控件事件路由入口（旧数组形态实际不分发任何事件，保持原语义）。 */
+        JOY_API void joy_r2d_process_widget_event(joy_raw_p widget, joy_const_raw_p event);
 
         /* ======================================================================
          * 即时模式 UI 层（jui_im）

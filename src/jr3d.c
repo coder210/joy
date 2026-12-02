@@ -644,12 +644,14 @@ void joy_r3d_release_buffer(joy_raw_p device, joy_raw_p buffer)
 	SDL_ReleaseGPUBuffer((SDL_GPUDevice*)device, (SDL_GPUBuffer*)buffer);
 }
 
-void joy_r3d_mat44_to_float16(const joy_mat44_t* m, float out[16])
+int joy_r3d_mat44_to_float16(const joy_mat44_t* m, float* out, int capacity)
 {
+	if (!m || !out || capacity < 16) return 0;
 	out[0] = m->m0;  out[1] = m->m1;  out[2] = m->m2;  out[3] = m->m3;
 	out[4] = m->m4;  out[5] = m->m5;  out[6] = m->m6;  out[7] = m->m7;
 	out[8] = m->m8;  out[9] = m->m9;  out[10] = m->m10; out[11] = m->m11;
 	out[12] = m->m12; out[13] = m->m13; out[14] = m->m14; out[15] = m->m15;
+	return 16;
 }
 
 /* ================================================================
@@ -3663,8 +3665,8 @@ static void draw_mesh_internal_proj(joy_r3d_p r, joy_render_mesh_p m, joy_mat44_
 	if (!r->rp || !m || !m->buffer) return;
 
 	memset(&mvp, 0, sizeof(mvp));
-	joy_r3d_mat44_to_float16(proj, mvp.viewProj);
-	joy_r3d_mat44_to_float16(model, mvp.model);
+	joy_r3d_mat44_to_float16(proj, mvp.viewProj, 16);
+	joy_r3d_mat44_to_float16(model, mvp.model, 16);
 	SDL_PushGPUVertexUniformData(r->cmd, 0, &mvp, sizeof(mvp));
 
 	if (tex) {
@@ -3930,10 +3932,13 @@ void joy_r3d_fov_draw(joy_r3d_p r, float px, float py, float pz,
 
 /* ---- 光照绘制（需在 joy_r3d_begin/joy_r3d_end 之间调用） ---- */
 
-void joy_r3d_set_light_block(joy_r3d_p r, const joy_r3d_light_block_t* block)
+void joy_r3d_set_light_block(joy_r3d_p r, const float* values, int count)
 {
-	if (!r || !block) return;
-	r->light_block = *block;
+	if (!r || !values || count <= 0) return;
+	memset(&r->light_block, 0, sizeof(r->light_block));
+	size_t n = (size_t)count * sizeof(float);
+	if (n > sizeof(r->light_block)) n = sizeof(r->light_block);
+	memcpy(&r->light_block, values, n);
 	r->light_block_valid = true;
 }
 
@@ -3950,8 +3955,8 @@ void joy_r3d_draw_mesh_lit(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* 
 	}
 
 	memset(&mvp, 0, sizeof(mvp));
-	joy_r3d_mat44_to_float16(&r->viewProj, mvp.viewProj);
-	joy_r3d_mat44_to_float16(model, mvp.model);
+	joy_r3d_mat44_to_float16(&r->viewProj, mvp.viewProj, 16);
+	joy_r3d_mat44_to_float16(model, mvp.model, 16);
 	SDL_PushGPUVertexUniformData(r->cmd, 0, &mvp, sizeof(mvp));
 	SDL_PushGPUFragmentUniformData(r->cmd, 0, &r->light_block, sizeof(r->light_block));
 

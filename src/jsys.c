@@ -629,7 +629,7 @@ void joy_sys_install_crash_handlers()
  *   1) 只有 Windows 分支，其它平台直接 return 0（安卓上列表是空的）；
  *   2) AF_UNSPEC 会把 IPv6 一起收进来。
  */
-int joy_sys_get_local_ips(char ips[][JOY_MAX_IP], int max_count)
+static int sys_collect_local_ips(char ips[][JOY_MAX_IP], int max_count)
 {
         if (!ips || max_count <= 0) return 0;
 
@@ -745,6 +745,27 @@ int joy_sys_get_local_ips(char ips[][JOY_MAX_IP], int max_count)
         }
         freeaddrinfo(res);
         return count;
+}
+
+#define JOY_SYS_MAX_LOCAL_IPS 16
+
+int joy_sys_get_local_ip_count(void)
+{
+        char ips[JOY_SYS_MAX_LOCAL_IPS][JOY_MAX_IP];
+        return sys_collect_local_ips(ips, JOY_SYS_MAX_LOCAL_IPS);
+}
+
+int joy_sys_get_local_ip(int index, char* buf, int buf_capacity)
+{
+        char ips[JOY_SYS_MAX_LOCAL_IPS][JOY_MAX_IP];
+        int count;
+
+        if (index < 0 || !buf || buf_capacity <= 0) return 0;
+        count = sys_collect_local_ips(ips, JOY_SYS_MAX_LOCAL_IPS);
+        if (index >= count) return 0;
+        strncpy(buf, ips[index], (size_t)buf_capacity - 1);
+        buf[buf_capacity - 1] = '\0';
+        return (int)strlen(buf);
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */

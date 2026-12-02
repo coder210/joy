@@ -167,7 +167,7 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
         JOY_API uint32_t     joy_core_utils_random_next(joy_random_num_p rnum);
         // 导出/恢复随机数内部状态（帧同步：客户端 join 时需用服务端当前状态恢复，
         // 仅同步 seed 会让已推进的 random 与初始状态不同步，导致 AI 随机序列分叉）
-        JOY_API void         joy_core_utils_random_get_state(joy_random_num_p rnum, uint32_t* mt_out, int* index_out);
+        JOY_API int          joy_core_utils_random_get_state(joy_random_num_p rnum, uint32_t* mt_out, int mt_capacity, int* index_out);
         JOY_API void         joy_core_utils_random_set_state(joy_random_num_p rnum, const uint32_t* mt_in, int index_in);
 
         typedef struct joy_lcg_num joy_lcg_num_t, * joy_lcg_num_p;
@@ -236,24 +236,25 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
         } joy_pm_layout_t, * joy_pm_layout_p;
 
         // 默认配置：填充一组与游戏一致的默认参数（20×20、玩家(0,0)+敌人(10m,10m) 安全区等）
-        JOY_API void joy_scene_procmap_config_default(joy_pm_config_t* cfg);
+        JOY_API void joy_scene_procmap_config_default(joy_pm_config_p cfg);
         // 追加一个出生安全区（世界坐标圆心 + 半径，十分之一米）
         JOY_API void joy_scene_procmap_config_add_spawn(joy_pm_config_p cfg, int cx10, int cz10, int radius10);
         // 波次换图 seed：由初始 seed 与波次号确定性派生（纯函数，不依赖随机流）
         JOY_API uint32_t joy_scene_procmap_wave_seed(uint32_t base_seed, int wave);
         // 由给定 seed 确定性生成布局
-        JOY_API void joy_scene_procmap_generate_seed(const joy_pm_config_t* cfg, uint32_t seed, joy_pm_layout_t* out);
+        JOY_API void joy_scene_procmap_generate_seed(joy_pm_config_p cfg, uint32_t seed, joy_pm_layout_p out);
         // 从上层随机流抽取 1 个 seed 生成布局（初始生成用）
-        JOY_API void joy_scene_procmap_generate(const joy_pm_config_t* cfg, joy_random_num_p rng, joy_pm_layout_t* out);
-        // 整数栅格化：按配置从障碍实体重建可通行栅格（含 pad 外扩）
-        JOY_API void joy_scene_procmap_rasterize(const joy_pm_config_t* cfg, bool walkable[JPM_MAX_CELLS],
+        JOY_API void joy_scene_procmap_generate(joy_pm_config_p cfg, joy_random_num_p rng, joy_pm_layout_p out);
+        // 整数栅格化：按配置从障碍实体重建可通行栅格（含 pad 外扩）；
+        // walkable 按 walkable_capacity 写入，返回值是实际写入的格子数（grid_n²）
+        JOY_API int joy_scene_procmap_rasterize(joy_pm_config_p cfg, int* walkable, int walkable_capacity,
                                    const joy_pm_obstacle_t* obs, int n);
         // 4 方向 BFS：返回从起点可达的格子总数（用于连通性校验）
-        JOY_API int joy_scene_procmap_bfs(const bool walkable[JPM_MAX_CELLS], int grid_n, int sx, int sz);
+        JOY_API int joy_scene_procmap_bfs(const int* walkable, int walkable_count, int grid_n, int sx, int sz);
         // 从布局开放格中随机采样 count 个格子（洗牌取前 count），返回实际采样数；
         // min_dist10 限制距玩家区（spawns[0] 圆心）的最小距离（十分之一米）。
-        JOY_API int joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, const joy_pm_config_t* cfg,
-                                          const joy_pm_layout_t* L, int count, int min_dist10,
+        JOY_API int joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, joy_pm_config_p cfg,
+                                          joy_pm_layout_p L, int count, int min_dist10,
                                           int* out_tiles);
 
         typedef void (*joy_timer_callback)(int actual_interval, int interval, void* userdata);

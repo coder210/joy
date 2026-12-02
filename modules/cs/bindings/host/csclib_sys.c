@@ -79,21 +79,14 @@ static int64_t w_accept(int64_t sockfd, uint8_t* ip, int32_t ipcap, int32_t* por
 
 static int32_t w_local_ip_count(void)
 {
-        char ips[SYSEXT_MAX_IPS][JOY_MAX_IP];
-        return (int32_t)joy_sys_get_local_ips(ips, SYSEXT_MAX_IPS);
+        return (int32_t)joy_sys_get_local_ip_count();
 }
 
 /* index is 0-based and must come from local_ip_count(); returns copied length. */
 static int32_t w_copy_local_ip(int32_t index, uint8_t* out, int32_t cap)
 {
-        char ips[SYSEXT_MAX_IPS][JOY_MAX_IP];
-        int count;
-
         if (index < 0 || !out || cap <= 0) return 0;
-        count = joy_sys_get_local_ips(ips, SYSEXT_MAX_IPS);
-        if (index >= count) return 0;
-        copy_text(out, cap, ips[index]);
-        return (int32_t)strlen((const char*)out);
+        return (int32_t)joy_sys_get_local_ip(index, (char*)out, cap);
 }
 
 void csopen_sys(void)

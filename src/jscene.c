@@ -1292,7 +1292,9 @@ KHASH_MAP_INIT_STR(tex_cache, joy_image_p)
 struct joy_tilemap_render_t {
         joy_r2d_p                 r2d;
         char* asset_base;
-        joy_tilemap_path_remap_t  remap;
+        char* remap_from;
+        char* remap_to;
+        char remap_buf[1024];
         float                  view_w;
         float                  view_h;
         float                  tile_px;   /* 每格目标像素；<=0 时用 map.tilewidth（兼容默认） */
@@ -1813,12 +1815,15 @@ void joy_scene_tilemap_destroy(joy_tilemap_p tm)
 
 /* ==================== GID 解析 ==================== */
 
-joy_tilemap_gid_resolve_t joy_scene_tilemap_resolve_gid(const joy_tilemap_p tm, int gid)
+joy_tilemap_tileset_p joy_scene_tilemap_resolve_gid(const joy_tilemap_p tm, int gid,
+                                                   int* local_id_out, bool* has_anim_out,
+                                                   int* anim_idx_out)
 {
-    joy_tilemap_gid_resolve_t result;
-    memset(&result, 0, sizeof(result));
+    if (local_id_out) *local_id_out = 0;
+    if (has_anim_out) *has_anim_out = false;
+    if (anim_idx_out) *anim_idx_out = -1;
 
-    if (!tm || gid <= 0) return result;
+    if (!tm || gid <= 0) return NULL;
 
     /* 找到 firstgid ≤ gid 且最大的 tileset */
     joy_tilemap_tileset_p best_ts = NULL;
@@ -1832,33 +1837,35 @@ joy_tilemap_gid_resolve_t joy_scene_tilemap_resolve_gid(const joy_tilemap_p tm, 
         }
     }
 
-    if (!best_ts) return result;
+    if (!best_ts) return NULL;
 
-    result.tileset = best_ts;
-    result.local_id = gid - best_ts->firstgid;
+    int local_id = gid - best_ts->firstgid;
+    if (local_id_out) *local_id_out = local_id;
 
     /* 查询动画 */
     if (best_ts->tile_anim_map &&
-        result.local_id >= 0 && result.local_id < best_ts->tile_anim_map_alloced) {
-        int anim_idx = best_ts->tile_anim_map[result.local_id];
+        local_id >= 0 && local_id < best_ts->tile_anim_map_alloced) {
+        int anim_idx = best_ts->tile_anim_map[local_id];
         if (anim_idx >= 0) {
-            result.has_anim = true;
-            result.anim_idx = anim_idx;
+            if (has_anim_out) *has_anim_out = true;
+            if (anim_idx_out) *anim_idx_out = anim_idx;
         }
     }
 
-    return result;
+    return best_ts;
 }
 
 /* ==================== 动画帧计算 ==================== */
 
 int joy_scene_tilemap_get_anim_tileid(const joy_tilemap_p tm, int gid, uint32_t time_ms)
 {
-    joy_tilemap_gid_resolve_t res = joy_scene_tilemap_resolve_gid(tm, gid);
-    if (!res.has_anim) return res.local_id;
+    int local_id = 0, anim_idx = -1;
+    bool has_anim = false;
+    joy_tilemap_tileset_p ts = joy_scene_tilemap_resolve_gid(tm, gid, &local_id, &has_anim, &anim_idx);
+    if (!ts || !has_anim) return local_id;
 
-    joy_tilemap_anim_t* anim = &kv_A(res.tileset->anims, (size_t)res.anim_idx);
-    if (kv_size(anim->frames) == 0) return res.local_id;
+    joy_tilemap_anim_t* anim = &kv_A(ts->anims, (size_t)anim_idx);
+    if (kv_size(anim->frames) == 0) return local_id;
 
     /* 计算当前帧 */
     int total = anim->total_duration;
@@ -1880,29 +1887,28 @@ int joy_scene_tilemap_get_anim_tileid(const joy_tilemap_p tm, int gid, uint32_t 
 
 /* ==================== 纹理坐标计算 ==================== */
 
-bool joy_scene_tilemap_get_tile_uv(const joy_tilemap_p tm, int gid,
-                                   uint32_t time_ms, float out_rect[4])
+int joy_scene_tilemap_get_tile_uv(const joy_tilemap_p tm, int gid,
+                                  uint32_t time_ms, float* out_rect, int capacity)
 {
-    if (!tm || !out_rect) return false;
+    if (!tm || !out_rect || capacity < 4) return 0;
 
     memset(out_rect, 0, 4 * sizeof(float));
-    if (gid <= 0) return false;
+    if (gid <= 0) return 0;
 
-    joy_tilemap_gid_resolve_t res = joy_scene_tilemap_resolve_gid(tm, gid);
-    if (!res.tileset) return false;
-
-    joy_tilemap_tileset_p ts = res.tileset;
+    int local_id = 0, anim_idx = -1;
+    bool has_anim = false;
+    joy_tilemap_tileset_p ts = joy_scene_tilemap_resolve_gid(tm, gid, &local_id, &has_anim, &anim_idx);
+    if (!ts) return 0;
 
     /* 确定当前显示的局部瓦片 ID（考虑动画） */
-    int local_id = res.local_id;
-    if (res.has_anim) {
+    if (has_anim) {
         local_id = joy_scene_tilemap_get_anim_tileid(tm, gid, time_ms);
     }
 
     /* 处理无列信息的 tileset（仅 deco 类型，每个瓦片独立图片） */
     if (ts->columns <= 0) {
         /* 这种 tileset 没有固定网格，无法用 columns 计算 UV，返回零矩形 */
-        return false;
+        return 0;
     }
 
     /* 计算行/列 */
@@ -1914,7 +1920,7 @@ bool joy_scene_tilemap_get_tile_uv(const joy_tilemap_p tm, int gid,
     out_rect[2] = (float)ts->tilewidth;
     out_rect[3] = (float)ts->tileheight;
 
-    return true;
+    return 4;
 }
 
 /* ==================== 图层查询 ==================== */
@@ -1987,9 +1993,17 @@ int joy_scene_tilemap_get_tile(const joy_tilemap_tile_layer_p layer, int tx, int
 /* 返回输入串去掉前导 ./ 与分隔符后的偏移, 不复制。
  * 原来的 static char buf[1024] 被所有 render 实例共享, 且曾直接作为哈希表的
  * key 保存, destroy 时 free 静态数组会破坏堆。 */
-static const char* default_remap(const char* path)
+static const char* remap_path(joy_tilemap_render_p r, const char* path)
 {
         if (!path || !*path) return path;
+        if (r && r->remap_from && *r->remap_from) {
+                size_t n = strlen(r->remap_from);
+                if (strncmp(path, r->remap_from, n) == 0) {
+                        snprintf(r->remap_buf, sizeof(r->remap_buf), "%s%s",
+                                 r->remap_to ? r->remap_to : "", path + n);
+                        return r->remap_buf;
+                }
+        }
         while (*path == '.' || *path == '/' || *path == '\\') path++;
         return path;
 }
@@ -2052,7 +2066,7 @@ static joy_image_p load_texture_internal(joy_tilemap_render_p r, const char* pat
 static joy_image_p load_tileset_tex(joy_tilemap_render_p r, const joy_tilemap_tileset_t* ts)
 {
         if (!ts || !ts->image) return NULL;
-        const char* mapped = r->remap ? r->remap(ts->image) : ts->image;
+        const char* mapped = remap_path(r, ts->image);
         return load_texture_internal(r, mapped);
 }
 
@@ -2081,16 +2095,18 @@ static void render_tile_layer_internal(joy_tilemap_render_p r, joy_tilemap_p tm,
                         if (raw_gid == 0) continue;
                         int gid = jtilemap_clean_gid(raw_gid);
                         int flags = jtilemap_gid_flags(raw_gid);
-                        joy_tilemap_gid_resolve_t res = joy_scene_tilemap_resolve_gid(tm, gid);
-                        if (!res.tileset) continue;
+                        int local_id = 0, anim_idx = -1;
+                        bool has_anim = false;
+                        joy_tilemap_tileset_p ts = joy_scene_tilemap_resolve_gid(tm, gid, &local_id, &has_anim, &anim_idx);
+                        if (!ts) continue;
 
                         /* 瓦片网格步长取 map 的 tilewidth/tileheight（这是 Tiled 里
                          * 相邻格子的画布间距），而不是 tileset 的。Tiled 允许二者不同
                          * （map.tilewidth 决定网格，tileset.tilewidth 是瓦片原始像素），
                          * 此时瓦片按 map 网格排布、并缩放到 map.tile 尺寸显示。
                          */
-                        float ts_tw = (float)res.tileset->tilewidth;   /* 瓦片原始像素 */
-                        float ts_th = (float)res.tileset->tileheight;
+                        float ts_tw = (float)ts->tilewidth;   /* 瓦片原始像素 */
+                        float ts_th = (float)ts->tileheight;
                         float scale_x = tilew / ts_tw;                 /* map.grid / tile 像素，Tiled 会拉伸瓦片 */
                         float scale_y = tileh / ts_th;
                         float dst_x = tx * tilew - cam_x;
@@ -2104,22 +2120,22 @@ static void render_tile_layer_internal(joy_tilemap_render_p r, joy_tilemap_p tm,
                         int dst_iw = (int)floorf(dst_w + 0.5f) + 1;
                         int dst_ih = (int)floorf(dst_h + 0.5f) + 1;
 
-                        const char* deco_img = joy_scene_tilemap_get_tile_image(res.tileset, res.local_id);
+                        const char* deco_img = joy_scene_tilemap_get_tile_image(ts, local_id);
                         if (deco_img) {
-                                const char* mapped = r->remap ? r->remap(deco_img) : deco_img;
+                                const char* mapped = remap_path(r, deco_img);
                                 joy_image_p timg = load_texture_internal(r, mapped);
                                 if (!timg) continue;
                                 joy_r2d_image_set_alpha(timg, alpha);
                                 int dw = dst_iw, dh = dst_ih;
-                                joy_scene_tilemap_get_tile_def_size(res.tileset, res.local_id, &dw, &dh);
+                                joy_scene_tilemap_get_tile_def_size(ts, local_id, &dw, &dh);
                                 joy_r2d_image_draw1(timg, NULL, &(joy_rect_t){ (float)dst_ix, (float)dst_iy, (float)dw, (float)dh });
                                 continue;
                         }
 
                         float uv[4];
-                        if (!joy_scene_tilemap_get_tile_uv(tm, gid, time_ms, uv)) continue;
+                        if (!joy_scene_tilemap_get_tile_uv(tm, gid, time_ms, uv, 4)) continue;
 
-                        joy_image_p timg = load_tileset_tex(r, res.tileset);
+                        joy_image_p timg = load_tileset_tex(r, ts);
                         if (!timg) {
                                 joy_r2d_set_color(r->r2d, 255, 0, 255, 255);
                                 joy_r2d_shape_draw_rectangle(r->r2d, "fill", (joy_rect_t) { (float)dst_ix, (float)dst_iy, (float)dst_iw, (float)dst_ih });
@@ -2188,7 +2204,7 @@ static void render_image_layer_internal(joy_tilemap_render_p r,
         cam_x = cam_x * layer->base.parallaxx - layer->base.offsetx;
         cam_y = cam_y * layer->base.parallaxy - layer->base.offsety;
 
-        const char* mapped = r->remap ? r->remap(layer->image) : layer->image;
+        const char* mapped = remap_path(r, layer->image);
         joy_image_p timg = load_texture_internal(r, mapped);
         if (!timg) return;
 
@@ -2210,12 +2226,14 @@ static void render_image_layer_internal(joy_tilemap_render_p r,
 
 joy_tilemap_render_p joy_scene_tilemap_render_create(joy_r2d_p renderer,
         const char* asset_base_path,
-        joy_tilemap_path_remap_t remap)
+        const char* remap_from,
+        const char* remap_to)
 {
         joy_tilemap_render_p r = (joy_tilemap_render_p)calloc(1, sizeof(joy_tilemap_render_t));
         if (!r) return NULL;
         r->r2d = renderer;
-        r->remap = remap ? remap : default_remap;
+        r->remap_from = (remap_from && *remap_from) ? joy_core_utils_strdup(remap_from, NULL) : NULL;
+        r->remap_to = (r->remap_from && remap_to) ? joy_core_utils_strdup(remap_to, NULL) : NULL;
         r->asset_base = asset_base_path ? joy_core_utils_strdup(asset_base_path, NULL) : NULL;
         r->view_w = 1024.0f;
         r->view_h = 760.0f;
@@ -2322,6 +2340,8 @@ void joy_scene_tilemap_render_destroy(joy_tilemap_render_p r)
                 kh_destroy(tex_cache, r->tex_cache);
         }
         if (r->asset_base) free(r->asset_base);
+        if (r->remap_from) free(r->remap_from);
+        if (r->remap_to) free(r->remap_to);
         free(r);
 }
 
@@ -2585,7 +2605,7 @@ static void bsp_split_rec(joy_random_num_p rng, int min_size, int depth, int max
 
 /* ============ 公开接口 ============ */
 
-void joy_scene_procmap_config_default(joy_pm_config_t* cfg)
+void joy_scene_procmap_config_default(joy_pm_config_p cfg)
 {
         cfg->grid_n       = 20;
         cfg->offset10     = 100;   /* 10m */
@@ -2616,18 +2636,29 @@ uint32_t joy_scene_procmap_wave_seed(uint32_t base_seed, int wave)
         return base_seed + (uint32_t)wave * 1000003u;
 }
 
-void joy_scene_procmap_rasterize(const joy_pm_config_t* cfg, bool walkable[JPM_MAX_CELLS],
+int joy_scene_procmap_rasterize(joy_pm_config_p cfg, int* walkable, int walkable_capacity,
                    const joy_pm_obstacle_t* obs, int n)
 {
-        jpm_rasterize_impl(cfg, walkable, obs, n);
+        if (!cfg || !walkable) return 0;
+        int cells = cfg->grid_n * cfg->grid_n;
+        if (cells > JPM_MAX_CELLS || walkable_capacity < cells) return 0;
+        bool tmp[JPM_MAX_CELLS];
+        jpm_rasterize_impl(cfg, tmp, obs, n);
+        for (int i = 0; i < cells; ++i) walkable[i] = tmp[i] ? 1 : 0;
+        return cells;
 }
 
-int joy_scene_procmap_bfs(const bool walkable[JPM_MAX_CELLS], int grid_n, int sx, int sz)
+int joy_scene_procmap_bfs(const int* walkable, int walkable_count, int grid_n, int sx, int sz)
 {
-        return jpm_bfs_impl(walkable, grid_n, sx, sz);
+        if (!walkable || grid_n <= 0 || grid_n > JPM_MAX_GRID_N) return 0;
+        int cells = grid_n * grid_n;
+        if (walkable_count < cells) return 0;
+        bool tmp[JPM_MAX_CELLS];
+        for (int i = 0; i < cells; ++i) tmp[i] = walkable[i] != 0;
+        return jpm_bfs_impl(tmp, grid_n, sx, sz);
 }
 
-void joy_scene_procmap_generate_seed(const joy_pm_config_t* cfg, uint32_t seed, joy_pm_layout_t* out)
+void joy_scene_procmap_generate_seed(joy_pm_config_p cfg, uint32_t seed, joy_pm_layout_p out)
 {
         int grid_n = cfg->grid_n;
         const int min_size = 5;   /* 房间最小边长（格） */
@@ -2706,14 +2737,14 @@ void joy_scene_procmap_generate_seed(const joy_pm_config_t* cfg, uint32_t seed, 
         joy_core_utils_random_destroy(rng);
 }
 
-void joy_scene_procmap_generate(const joy_pm_config_t* cfg, joy_random_num_p rng, joy_pm_layout_t* out)
+void joy_scene_procmap_generate(joy_pm_config_p cfg, joy_random_num_p rng, joy_pm_layout_p out)
 {
         uint32_t seed = joy_core_utils_random_next(rng);
         joy_scene_procmap_generate_seed(cfg, seed, out);
 }
 
-int joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, const joy_pm_config_t* cfg,
-                          const joy_pm_layout_t* L, int count, int min_dist10,
+int joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, joy_pm_config_p cfg,
+                          joy_pm_layout_p L, int count, int min_dist10,
                           int* out_tiles)
 {
         int grid_n = cfg->grid_n;

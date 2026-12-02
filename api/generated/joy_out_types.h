@@ -6,9 +6,28 @@
 #define JOY_OUT_TYPES_H
 #include <joy/joy.h>
 
+typedef struct joy_out_joy_core_utils_random_get_state_t {
+        int ret;
+        uint32_t* o1;
+        int32_t n1;
+        int o3;
+} joy_out_joy_core_utils_random_get_state_t;
+
 typedef struct joy_out_joy_core_lcg_random_get_state_t {
         uint64_t o1;
 } joy_out_joy_core_lcg_random_get_state_t;
+
+typedef struct joy_out_joy_scene_procmap_rasterize_t {
+        int ret;
+        int* o1;
+        int32_t n1;
+} joy_out_joy_scene_procmap_rasterize_t;
+
+typedef struct joy_out_joy_scene_procmap_sample_open_tiles_t {
+        int ret;
+        int* o5;
+        int32_t n5;
+} joy_out_joy_scene_procmap_sample_open_tiles_t;
 
 typedef struct joy_out_joy_core_utils_strdup_t {
         char* ret;
@@ -55,6 +74,11 @@ typedef struct joy_out_joy_core_utils_bit2int_t {
 typedef struct joy_out_joy_core_utils_int2bit_t {
         uint8_t o0;
 } joy_out_joy_core_utils_int2bit_t;
+
+typedef struct joy_out_joy_core_utils_wait_delay_t {
+        bool ret;
+        uint64_t o0;
+} joy_out_joy_core_utils_wait_delay_t;
 
 typedef struct joy_out_joy_core_utils_md5x_t {
         short ret;
@@ -249,6 +273,12 @@ typedef struct joy_out_joy_r2d_text_measurex_t {
         int o5;
         int o6;
 } joy_out_joy_r2d_text_measurex_t;
+
+typedef struct joy_out_joy_r3d_mat44_to_float16_t {
+        int ret;
+        float* o1;
+        int32_t n1;
+} joy_out_joy_r3d_mat44_to_float16_t;
 
 typedef struct joy_out_joy_r3d_load_texture_png_t {
         uint64_t ret_handle;
@@ -447,6 +477,12 @@ typedef struct joy_out_joy_r2d_layout_grid_label_t {
         float o10;
 } joy_out_joy_r2d_layout_grid_label_t;
 
+typedef struct joy_out_joy_r2d_layout_grid_button_row_t {
+        int ret;
+        uint64_t* o4;
+        int32_t n4;
+} joy_out_joy_r2d_layout_grid_button_row_t;
+
 typedef struct joy_out_joy_r2d_joystick_get_direction_t {
         joy_vec2_t ret;
 } joy_out_joy_r2d_joystick_get_direction_t;
@@ -472,11 +508,24 @@ typedef struct joy_out_joy_r2d_slider_t {
         float o3;
 } joy_out_joy_r2d_slider_t;
 
+typedef struct joy_out_joy_scene_tilemap_resolve_gid_t {
+        uint64_t ret_handle;
+        int o2;
+        bool o3;
+        int o4;
+} joy_out_joy_scene_tilemap_resolve_gid_t;
+
 typedef struct joy_out_joy_scene_tilemap_get_tile_def_size_t {
         bool ret;
         int o2;
         int o3;
 } joy_out_joy_scene_tilemap_get_tile_def_size_t;
+
+typedef struct joy_out_joy_scene_tilemap_get_tile_uv_t {
+        int ret;
+        float* o3;
+        int32_t n3;
+} joy_out_joy_scene_tilemap_get_tile_uv_t;
 
 typedef struct joy_out_joy_scene_node_get_position_t {
         float o1;
@@ -508,5 +557,11 @@ typedef struct joy_out_joy_scene_find_nodes_by_tag_deep_t {
 typedef struct joy_out_joy_r2d_particle_cfg_default_t {
         joy_particle_cfg_t ret;
 } joy_out_joy_r2d_particle_cfg_default_t;
+
+typedef struct joy_out_joy_sys_get_local_ip_t {
+        int ret;
+        char* o1;
+        int32_t n1;
+} joy_out_joy_sys_get_local_ip_t;
 
 #endif /* JOY_OUT_TYPES_H */

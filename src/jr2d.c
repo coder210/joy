@@ -25,6 +25,25 @@
 #include "external/klib/kvec.h"
 #include "joy.h"
 
+/* 脚本友好的换行分隔字符串 → 逐项拷贝；返回 NULL 表示后续没有字段。
+ * 调用方负责 free 返回值。 */
+static char* joy_split_line(const char** cursor)
+{
+        const char* s = *cursor;
+        const char* e;
+        size_t n;
+        char* out;
+        if (!s) return NULL;
+        e = strchr(s, '\n');
+        n = e ? (size_t)(e - s) : strlen(s);
+        *cursor = e ? e + 1 : s + n;
+        out = (char*)malloc(n + 1);
+        if (!out) return NULL;
+        memcpy(out, s, n);
+        out[n] = '\0';
+        return out;
+}
+
 /* 裁剪栈最大深度：嵌套面板（窗口 > 面板 > 滚动区 > 列表项）足够用 */
 #define R2D_CLIP_STACK_MAX 32
 
@@ -2321,7 +2340,7 @@ void joy_r2d_spine_asset_free(joy_spine_asset_p asset) {
         free(asset);
 }
 
-spSkeletonData *joy_r2d_spine_asset_data(joy_spine_asset_p asset) {
+joy_r2d_spine_skeleton_data_p joy_r2d_spine_asset_data(joy_spine_asset_p asset) {
         return asset ? asset->data : NULL;
 }
 
@@ -3945,13 +3964,16 @@ void joy_r2d_datagrid_setheader(joy_datagrid_p grid, int index, const char* head
         }
 }
 
-void joy_r2d_datagrid_addrow(joy_datagrid_p grid, const char** row_data)
+void joy_r2d_datagrid_addrow(joy_datagrid_p grid, const char* row_data)
 {
         if (!grid) return;
         joy_dg_row_t row;
         kv_init(row);
+        const char* cursor = row_data ? row_data : "";
         for (int i = 0; i < grid->col_count; i++) {
-                kv_push(char*, row, row_data && row_data[i] ? joy_core_utils_strdup(row_data[i], NULL) : NULL);
+                char* cell = joy_split_line(&cursor);
+                kv_push(char*, row, cell && *cell ? cell : NULL);
+                if (cell && !*cell) free(cell);
         }
         kv_push(joy_dg_row_t, grid->data, row);
         grid->row_count = (int)kv_size(grid->data);
@@ -6216,17 +6238,11 @@ void joy_r2d_joystick_process_event(joy_joystick_p js, const void* ev)
 }
 
 /* ===== 通用函数：将 SDL 事件路由到控件数组 ===== */
-void joy_r2d_process_widget_event(void** widgets, int count, const void* event)
+void joy_r2d_process_widget_event(joy_raw_p widget, joy_const_raw_p event)
 {
-        if (!widgets || !event) return;
-        const SDL_Event* e = (const SDL_Event*)event;
-        for (int i = 0; i < count; i++) {
-                if (!widgets[i]) continue;
-                /* 通过指针的指针判断控件类型（取前 4 字节作为类型标记） */
-                /* 或者由调用方传入类型数组，更安全的方式是由脚本层直接调用各自 process_event */
-                /* 此函数保持通用，实际分发给脚本层 */
-                (void)e;
-        }
+        /* 旧实现只做了空循环，没有控件类型信息可分发；保留入口与空语义。 */
+        (void)widget;
+        (void)event;
 }
 
 /* =================================================================
@@ -6307,29 +6323,37 @@ void joy_r2d_layout_grid_label(joy_layout_grid_t* g, joy_r2d_p r2d, joy_font_p f
         if (cx) *cx = lx; if (cy) *cy = ly; if (cw) *cw = lw; if (ch) *ch = lh;
 }
 
-/* 在当前行创建 n 个等宽按钮（横向按钮条/菜单），各占一列。
- * 按钮尺寸取单元格的 0.86×0.7 居中，避免贴边；指针写入 out[]（调用方分配 n 个）。
- * 列数受栅格 ncols 限制（多出的 label 被忽略）。创建后自动换到下一行。 */
-void joy_r2d_layout_grid_button_row(joy_layout_grid_t* g, joy_r2d_p r2d, joy_font_p font,
-                             const char** labels, int n, joy_button_p* out)
+/* 在当前行创建等宽按钮（横向按钮条/菜单），各占一列。
+ * labels 用 '\n' 分隔；按钮尺寸取单元格的 0.86×0.7 居中，避免贴边；
+ * 指针写入 out[]（调用方分配 capacity 个）。列数受栅格 ncols 限制。
+ * 创建后自动换到下一行，返回实际创建数。 */
+int joy_r2d_layout_grid_button_row(joy_layout_grid_t* g, joy_r2d_p r2d, joy_font_p font,
+                             const char* labels, joy_button_p* out, int capacity)
 {
-        if (!g || !r2d || n <= 0 || !out) return;
+        if (!g || !r2d || capacity <= 0 || !out) return 0;
         int lw = 0, lh = 0;
         joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
         const float LW = (lw > 0) ? (float)lw : 960.0f;
         const float LH = (lh > 0) ? (float)lh : 640.0f;
-        const int cnt = (n < g->ncols) ? n : g->ncols;
+        const int cnt = (capacity < g->ncols) ? capacity : g->ncols;
+        const char* cursor = labels ? labels : "";
+        int created = 0;
         for (int i = 0; i < cnt; i++) {
+                char* label = joy_split_line(&cursor);
+                if (!label) break;
                 float cx, cy, cw, ch;
                 joy_r2d_layout_grid_cell(g, i, &cx, &cy, &cw, &ch);
                 float bw = cw * 0.86f, bh = ch * 0.7f;
                 float bx = cx + (cw - bw) * 0.5f, by = cy + (ch - bh) * 0.5f;
                 joy_button_p b = joy_r2d_button_create(r2d, bx / LW, by / LH, bw / LW, bh / LH);
-                if (labels && labels[i])
-                        joy_r2d_button_set_textx(b, font, labels[i], (int)strlen(labels[i]), (joy_color_t){ 0, 0, 0, 255 });
+                if (b && *label)
+                        joy_r2d_button_set_textx(b, font, label, (int)strlen(label), (joy_color_t){ 0, 0, 0, 255 });
                 out[i] = b;
+                created++;
+                free(label);
         }
         joy_r2d_layout_grid_next_row(g);
+        return created;
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */

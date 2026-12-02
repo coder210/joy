@@ -353,7 +353,7 @@ void joy_net_kcpserver_update(joy_kcpserver_p ks)
                         continue;
                 }
 
-                if (joy_core_utils_wait_delay(&conn->updating_delay, current_time))
+                if (joy_core_utils_wait_delay(&conn->updating_delay.time, conn->updating_delay.timeout, current_time))
                 {
                         conn->timeout -= 1;
                 }
@@ -550,7 +550,7 @@ void joy_net_kcpclient_update(joy_kcpclient_p kc)
                 {
                         return;
                 }
-                if (joy_core_utils_wait_delay(&kc->updating_delay, current_time))
+                if (joy_core_utils_wait_delay(&kc->updating_delay.time, kc->updating_delay.timeout, current_time))
                 {
                         kc->timeout--;
                 }
@@ -591,7 +591,7 @@ void joy_net_kcpclient_update(joy_kcpclient_p kc)
                         }
                 }
         }
-        else if (joy_core_utils_wait_delay(&kc->connection_delay, current_time))
+        else if (joy_core_utils_wait_delay(&kc->connection_delay.time, kc->connection_delay.timeout, current_time))
         {
                 data[0] = data[1] = data[2] = data[3] = 0;
                 joy_sys_sendto(kc->sockfd, data, 4, kc->server_ip, kc->server_port);
@@ -812,7 +812,7 @@ void joy_net_tcpserver_update(joy_tcpserver_p tcpserver)
                                 *kl_pushp(kmq, tcpserver->mq) = msg;
                                 kh_del(ktcp_conn, tcpserver->conns, p);
                         }
-                        else if (joy_core_utils_wait_delay(&conn->updating_delay, current_time))
+                        else if (joy_core_utils_wait_delay(&conn->updating_delay.time, conn->updating_delay.timeout, current_time))
                         {
                                 conn->timeout--;
                         }
@@ -932,7 +932,7 @@ void joy_net_tcpclient_update(joy_tcpclient_p tcpclient)
         {
                 return;
         }
-        if (joy_core_utils_wait_delay(&tcpclient->updating_delay, current_time))
+        if (joy_core_utils_wait_delay(&tcpclient->updating_delay.time, tcpclient->updating_delay.timeout, current_time))
         {
                 tcpclient->timeout--;
         }

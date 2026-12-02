@@ -865,10 +865,11 @@ joy_core_utils_int2bit(uint8_t* buf, int value)
 }
 
 bool
-joy_core_utils_wait_delay(joy_delay_t* delay, uint64_t current_time)
+joy_core_utils_wait_delay(uint64_t* time, uint64_t timeout, uint64_t current_time)
 {
-	if (current_time - delay->time >= delay->timeout) {
-		delay->time = current_time;
+	if (!time) return false;
+	if (current_time - *time >= timeout) {
+		*time = current_time;
 		return true;
 	}
 	return false;
@@ -1122,13 +1123,15 @@ joy_core_utils_random_next(joy_random_num_p rnum)
 	return y;
 }
 
-void
-joy_core_utils_random_get_state(joy_random_num_p rnum, uint32_t* mt_out, int* index_out)
+int
+joy_core_utils_random_get_state(joy_random_num_p rnum, uint32_t* mt_out, int mt_capacity, int* index_out)
 {
-	if (rnum) {
-		if (mt_out) SDL_memcpy(mt_out, rnum->mt, sizeof(uint32_t) * MT_N);
-		if (index_out) *index_out = rnum->index;
-	}
+	if (!rnum) return 0;
+	if (index_out) *index_out = rnum->index;
+	if (!mt_out || mt_capacity <= 0) return 0;
+	int n = mt_capacity < MT_N ? mt_capacity : MT_N;
+	SDL_memcpy(mt_out, rnum->mt, sizeof(uint32_t) * n);
+	return n;
 }
 
 void

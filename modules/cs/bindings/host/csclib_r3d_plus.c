@@ -128,9 +128,7 @@ static void w_set_light_block(uint64_t r_h, const float* p)
 {
         joy_r3d_p r = deref_r3d(r_h);
         if (!r || !p) return;
-        joy_r3d_light_block_t block;
-        memcpy(&block, p, sizeof(block));
-        joy_r3d_set_light_block(r, &block);
+        joy_r3d_set_light_block(r, p, 72);
 }
 
 /* ---- UI create ---- */

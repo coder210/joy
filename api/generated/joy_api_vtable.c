@@ -101,6 +101,19 @@ static void shim_joy_core_lcg_random_set_state(void* _jv_ctx, LcgNum lcg, uint64
         return;
 }
 
+static void shim_joy_scene_procmap_config_default(void* _jv_ctx, JpmConfig cfg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(cfg.h);
+        _jv_r = joy_api_call("joy_scene_procmap_config_default", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 static void shim_joy_scene_procmap_config_add_spawn(void* _jv_ctx, JpmConfig cfg, int cx10, int cz10, int radius10)
 {
         joy_value_t _jv_args[4];
@@ -128,6 +141,36 @@ static uint32_t shim_joy_scene_procmap_wave_seed(void* _jv_ctx, uint32_t base_se
         _jv_r = joy_api_call("joy_scene_procmap_wave_seed", _jv_args, 2, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint32_t)0;
         return (uint32_t) _jv_r.as.u32;
+}
+
+static void shim_joy_scene_procmap_generate_seed(void* _jv_ctx, JpmConfig cfg, uint32_t seed, JpmLayout out)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(cfg.h);
+        _jv_args[1] = joy_v_u32(seed);
+        _jv_args[2] = joy_v_handle(out.h);
+        _jv_r = joy_api_call("joy_scene_procmap_generate_seed", _jv_args, 3, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_scene_procmap_generate(void* _jv_ctx, JpmConfig cfg, RandomNum rng, JpmLayout out)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(cfg.h);
+        _jv_args[1] = joy_v_handle(rng.h);
+        _jv_args[2] = joy_v_handle(out.h);
+        _jv_r = joy_api_call("joy_scene_procmap_generate", _jv_args, 3, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
 }
 
 static bool shim_joy_core_utils_check_file(void* _jv_ctx, const char* filename)
@@ -6114,6 +6157,20 @@ static void shim_joy_r2d_datagrid_setheader(void* _jv_ctx, Datagrid grid, int in
         return;
 }
 
+static void shim_joy_r2d_datagrid_addrow(void* _jv_ctx, Datagrid grid, const char* row_data)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(grid.h);
+        _jv_args[1] = joy_v_str(row_data);
+        _jv_r = joy_api_call("joy_r2d_datagrid_addrow", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 static void shim_joy_r2d_datagrid_setcell(void* _jv_ctx, Datagrid grid, int row_index, int col_index, const char* data)
 {
         joy_value_t _jv_args[4];
@@ -7559,6 +7616,20 @@ static void shim_joy_r2d_tooltip_process_event(void* _jv_ctx, Tooltip t, JoyCons
         return;
 }
 
+static void shim_joy_r2d_process_widget_event(void* _jv_ctx, JoyRaw widget, JoyConstRaw event)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(widget.h);
+        _jv_args[1] = joy_v_handle(event.h);
+        _jv_r = joy_api_call("joy_r2d_process_widget_event", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 static JuiCtx shim_joy_r2d_ctx_create(void* _jv_ctx, Jr2d r2d, Font font)
 {
         joy_value_t _jv_args[2];
@@ -8179,6 +8250,22 @@ static int shim_joy_scene_tilemap_get_tile(void* _jv_ctx, JtilemapTileLayer laye
         _jv_r = joy_api_call("joy_scene_tilemap_get_tile", _jv_args, 3, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
         return (int) _jv_r.as.i32;
+}
+
+static JtilemapRender shim_joy_scene_tilemap_render_create(void* _jv_ctx, Jr2d renderer, const char* asset_base_path, const char* remap_from, const char* remap_to)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        JtilemapRender _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(renderer.h);
+        _jv_args[1] = joy_v_str(asset_base_path);
+        _jv_args[2] = joy_v_str(remap_from);
+        _jv_args[3] = joy_v_str(remap_to);
+        _jv_r = joy_api_call("joy_scene_tilemap_render_create", _jv_args, 4, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
 }
 
 static void shim_joy_scene_tilemap_render_all(void* _jv_ctx, JtilemapRender r, Jtilemap tm, float camera_x, float camera_y, uint32_t time_ms)
@@ -10311,6 +10398,20 @@ static JoyBox2dJoint shim_joy_collision_box2d_create_joint(void* _jv_ctx, JoyBox
         _jv_r = joy_api_call("joy_collision_box2d_create_joint", _jv_args, 5, &_jv_st);
         _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
         return _jv_out;
+}
+
+static void shim_joy_collision_box2d_destroy_joint(void* _jv_ctx, JoyBox2dWorld world, JoyBox2dJoint joint)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(world.h);
+        _jv_args[1] = joy_v_handle(joint.h);
+        _jv_r = joy_api_call("joy_collision_box2d_destroy_joint", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
 }
 
 static int shim_joy_codec_msgpack_pack_int(void* _jv_ctx, JoyMsgpackPacker pk, int d)
@@ -14418,6 +14519,19 @@ static void shim_joy_r2d_image_draw_ex_scalar(void* _jv_ctx, Image image, float 
         return;
 }
 
+static JoyR2dSpineSkeletonData shim_joy_r2d_spine_asset_data(void* _jv_ctx, JspineAsset asset)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        JoyR2dSpineSkeletonData _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(asset.h);
+        _jv_r = joy_api_call("joy_r2d_spine_asset_data", _jv_args, 1, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
 static void shim_joy_r3d_release_shader(void* _jv_ctx, JoyRaw device, JoyRaw shader)
 {
         joy_value_t _jv_args[2];
@@ -14770,6 +14884,17 @@ static void shim_joy_collision_gjk3d_collider_destroy(void* _jv_ctx, Gjk3dCollid
         return;
 }
 
+static int shim_joy_sys_get_local_ip_count(void* _jv_ctx)
+{
+        joy_value_t* _jv_args = NULL;
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_r = joy_api_call("joy_sys_get_local_ip_count", _jv_args, 0, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -14784,8 +14909,11 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->LcgRandomDestroy = shim_joy_core_lcg_random_destroy;
         api->LcgRandomNext = shim_joy_core_lcg_random_next;
         api->LcgRandomSetState = shim_joy_core_lcg_random_set_state;
+        api->JpmConfigDefault = shim_joy_scene_procmap_config_default;
         api->JpmConfigAddSpawn = shim_joy_scene_procmap_config_add_spawn;
         api->JpmWaveSeed = shim_joy_scene_procmap_wave_seed;
+        api->JpmGenerateSeed = shim_joy_scene_procmap_generate_seed;
+        api->JpmGenerate = shim_joy_scene_procmap_generate;
         api->JoyCoreUtilsCheckFile = shim_joy_core_utils_check_file;
         api->JoyCoreUtilsAppendFile = shim_joy_core_utils_append_file;
         api->SdbmHash = shim_joy_core_sdbm_hash;
@@ -15184,6 +15312,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->DatagridCreate = shim_joy_r2d_datagrid_create;
         api->DatagridSetheaders = shim_joy_r2d_datagrid_setheaders;
         api->DatagridSetheader = shim_joy_r2d_datagrid_setheader;
+        api->DatagridAddrow = shim_joy_r2d_datagrid_addrow;
         api->DatagridSetcell = shim_joy_r2d_datagrid_setcell;
         api->DatagridDestroy = shim_joy_r2d_datagrid_destroy;
         api->DatagridDraw = shim_joy_r2d_datagrid_draw;
@@ -15285,6 +15414,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->TooltipSetVisible = shim_joy_r2d_tooltip_set_visible;
         api->TooltipDraw = shim_joy_r2d_tooltip_draw;
         api->TooltipProcessEvent = shim_joy_r2d_tooltip_process_event;
+        api->JuiProcessEvent = shim_joy_r2d_process_widget_event;
         api->JuiCtxCreate = shim_joy_r2d_ctx_create;
         api->JuiCtxDestroy = shim_joy_r2d_ctx_destroy;
         api->JuiBegin = shim_joy_r2d_im_begin;
@@ -15327,6 +15457,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JtilemapFindTileLayer = shim_joy_scene_tilemap_find_tile_layer;
         api->JtilemapFindObjectLayer = shim_joy_scene_tilemap_find_object_layer;
         api->JtilemapGetTile = shim_joy_scene_tilemap_get_tile;
+        api->JtilemapRenderCreate = shim_joy_scene_tilemap_render_create;
         api->JtilemapRenderAll = shim_joy_scene_tilemap_render_all;
         api->JtilemapRenderTiles = shim_joy_scene_tilemap_render_tiles;
         api->JtilemapRenderSetTilePx = shim_joy_scene_tilemap_render_set_tile_px;
@@ -15481,6 +15612,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->Box2dCreateBody = shim_joy_collision_box2d_create_body;
         api->Box2dDestroyBody = shim_joy_collision_box2d_destroy_body;
         api->Box2dCreateJoint = shim_joy_collision_box2d_create_joint;
+        api->Box2dDestroyJoint = shim_joy_collision_box2d_destroy_joint;
         api->JoyCodecMsgpackPackInt = shim_joy_codec_msgpack_pack_int;
         api->JoyCodecMsgpackPackInt64 = shim_joy_codec_msgpack_pack_int64;
         api->JoyCodecMsgpackPackUint64 = shim_joy_codec_msgpack_pack_uint64;
@@ -15771,6 +15903,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoyR2dGetImageSizeW = shim_joy_r2d_get_image_size_w;
         api->JoyR2dGetImageSizeH = shim_joy_r2d_get_image_size_h;
         api->JoyR2dImageDrawExScalar = shim_joy_r2d_image_draw_ex_scalar;
+        api->JoyR2dSpineAssetData = shim_joy_r2d_spine_asset_data;
         api->JoyR3dReleaseShader = shim_joy_r3d_release_shader;
         api->JoyR3dReleasePipeline = shim_joy_r3d_release_pipeline;
         api->JoyR3dReleaseTexture = shim_joy_r3d_release_texture;
@@ -15798,6 +15931,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoyCollisionGjk2dColliderDestroy = shim_joy_collision_gjk2d_collider_destroy;
         api->JoyCollisionGjk3dfColliderDestroy = shim_joy_collision_gjk3df_collider_destroy;
         api->JoyCollisionGjk3dColliderDestroy = shim_joy_collision_gjk3d_collider_destroy;
+        api->JoySysGetLocalIpCount = shim_joy_sys_get_local_ip_count;
         return 0;
 }
 

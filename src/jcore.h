@@ -30,7 +30,7 @@ extern "C" {
         JOY_API int joy_core_utils_bit2int(uint8_t* buf);
         /* c# = BitConverter.ToUInt32 */
         JOY_API void joy_core_utils_int2bit(uint8_t* buf, int value);
-        JOY_API bool joy_core_utils_wait_delay(joy_delay_t* delay, uint64_t current_time);
+        JOY_API bool joy_core_utils_wait_delay(uint64_t* time, uint64_t timeout, uint64_t current_time);
         JOY_API short joy_core_utils_md5x(const char* input, size_t len, char* output);
         JOY_API char* joy_core_utils_des_crypt(const char* key, const char* text, size_t textsz, size_t* out_len);
         JOY_API char* joy_core_utils_des_decrypt(const char* key, const char* text, size_t textsz, size_t* out_len);

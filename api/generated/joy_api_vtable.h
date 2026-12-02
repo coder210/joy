@@ -49,10 +49,12 @@ typedef struct JoyLib { uint64_t h; } JoyLib;
 typedef struct JoyMsgpackConstObject { uint64_t h; } JoyMsgpackConstObject;
 typedef struct JoyMsgpackPacker { uint64_t h; } JoyMsgpackPacker;
 typedef struct JoyMsgpackUnpacked { uint64_t h; } JoyMsgpackUnpacked;
+typedef struct JoyR2dSpineSkeletonData { uint64_t h; } JoyR2dSpineSkeletonData;
 typedef struct JoyRaw { uint64_t h; } JoyRaw;
 typedef struct Joystick { uint64_t h; } Joystick;
 typedef struct Jparticle { uint64_t h; } Jparticle;
 typedef struct JpmConfig { uint64_t h; } JpmConfig;
+typedef struct JpmLayout { uint64_t h; } JpmLayout;
 typedef struct Jr2d { uint64_t h; } Jr2d;
 typedef struct Jr3d { uint64_t h; } Jr3d;
 typedef struct Jr3dButton { uint64_t h; } Jr3dButton;
@@ -126,10 +128,12 @@ typedef char joy_vtable_size_JoyLib[sizeof(JoyLib) == sizeof(uint64_t) ? 1 : -1]
 typedef char joy_vtable_size_JoyMsgpackConstObject[sizeof(JoyMsgpackConstObject) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_JoyMsgpackPacker[sizeof(JoyMsgpackPacker) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_JoyMsgpackUnpacked[sizeof(JoyMsgpackUnpacked) == sizeof(uint64_t) ? 1 : -1];
+typedef char joy_vtable_size_JoyR2dSpineSkeletonData[sizeof(JoyR2dSpineSkeletonData) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_JoyRaw[sizeof(JoyRaw) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_Joystick[sizeof(Joystick) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_Jparticle[sizeof(Jparticle) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_JpmConfig[sizeof(JpmConfig) == sizeof(uint64_t) ? 1 : -1];
+typedef char joy_vtable_size_JpmLayout[sizeof(JpmLayout) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_Jr2d[sizeof(Jr2d) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_Jr3d[sizeof(Jr3d) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_Jr3dButton[sizeof(Jr3dButton) == sizeof(uint64_t) ? 1 : -1];
@@ -183,8 +187,11 @@ typedef struct JoyApi {
         void (*LcgRandomDestroy)(void* _jv_ctx, LcgNum lcg);
         uint32_t (*LcgRandomNext)(void* _jv_ctx, LcgNum lcg);
         void (*LcgRandomSetState)(void* _jv_ctx, LcgNum lcg, uint64_t state);
+        void (*JpmConfigDefault)(void* _jv_ctx, JpmConfig cfg);
         void (*JpmConfigAddSpawn)(void* _jv_ctx, JpmConfig cfg, int cx10, int cz10, int radius10);
         uint32_t (*JpmWaveSeed)(void* _jv_ctx, uint32_t base_seed, int wave);
+        void (*JpmGenerateSeed)(void* _jv_ctx, JpmConfig cfg, uint32_t seed, JpmLayout out);
+        void (*JpmGenerate)(void* _jv_ctx, JpmConfig cfg, RandomNum rng, JpmLayout out);
         bool (*JoyCoreUtilsCheckFile)(void* _jv_ctx, const char* filename);
         void (*JoyCoreUtilsAppendFile)(void* _jv_ctx, const char* filename, const char* data);
         unsigned long (*SdbmHash)(void* _jv_ctx, const char* str, int size);
@@ -583,6 +590,7 @@ typedef struct JoyApi {
         Datagrid (*DatagridCreate)(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, Font font);
         void (*DatagridSetheaders)(void* _jv_ctx, Datagrid grid, const char* headers);
         void (*DatagridSetheader)(void* _jv_ctx, Datagrid grid, int index, const char* header);
+        void (*DatagridAddrow)(void* _jv_ctx, Datagrid grid, const char* row_data);
         void (*DatagridSetcell)(void* _jv_ctx, Datagrid grid, int row_index, int col_index, const char* data);
         void (*DatagridDestroy)(void* _jv_ctx, Datagrid grid);
         void (*DatagridDraw)(void* _jv_ctx, Datagrid grid, Jr2d r2d);
@@ -684,6 +692,7 @@ typedef struct JoyApi {
         void (*TooltipSetVisible)(void* _jv_ctx, Tooltip t, bool v);
         void (*TooltipDraw)(void* _jv_ctx, Tooltip t, Font font);
         void (*TooltipProcessEvent)(void* _jv_ctx, Tooltip t, JoyConstRaw event);
+        void (*JuiProcessEvent)(void* _jv_ctx, JoyRaw widget, JoyConstRaw event);
         JuiCtx (*JuiCtxCreate)(void* _jv_ctx, Jr2d r2d, Font font);
         void (*JuiCtxDestroy)(void* _jv_ctx, JuiCtx ctx);
         void (*JuiBegin)(void* _jv_ctx, JuiCtx ctx);
@@ -726,6 +735,7 @@ typedef struct JoyApi {
         JtilemapTileLayer (*JtilemapFindTileLayer)(void* _jv_ctx, Jtilemap tm, const char* name);
         JtilemapObjectLayer (*JtilemapFindObjectLayer)(void* _jv_ctx, Jtilemap tm, const char* name);
         int (*JtilemapGetTile)(void* _jv_ctx, JtilemapTileLayer layer, int tx, int ty);
+        JtilemapRender (*JtilemapRenderCreate)(void* _jv_ctx, Jr2d renderer, const char* asset_base_path, const char* remap_from, const char* remap_to);
         void (*JtilemapRenderAll)(void* _jv_ctx, JtilemapRender r, Jtilemap tm, float camera_x, float camera_y, uint32_t time_ms);
         void (*JtilemapRenderTiles)(void* _jv_ctx, JtilemapRender r, Jtilemap tm, float camera_x, float camera_y, uint32_t time_ms);
         void (*JtilemapRenderSetTilePx)(void* _jv_ctx, JtilemapRender r, float px);
@@ -880,6 +890,7 @@ typedef struct JoyApi {
         JoyBox2dBody (*Box2dCreateBody)(void* _jv_ctx, JoyBox2dWorld world, int64_t mass, int64_t bx, int64_t by);
         void (*Box2dDestroyBody)(void* _jv_ctx, JoyBox2dWorld world, int id);
         JoyBox2dJoint (*Box2dCreateJoint)(void* _jv_ctx, JoyBox2dWorld world, int id1, int id2, int64_t anchor_x, int64_t anchor_y);
+        void (*Box2dDestroyJoint)(void* _jv_ctx, JoyBox2dWorld world, JoyBox2dJoint joint);
         int (*JoyCodecMsgpackPackInt)(void* _jv_ctx, JoyMsgpackPacker pk, int d);
         int (*JoyCodecMsgpackPackInt64)(void* _jv_ctx, JoyMsgpackPacker pk, int64_t d);
         int (*JoyCodecMsgpackPackUint64)(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t d);
@@ -1170,6 +1181,7 @@ typedef struct JoyApi {
         float (*JoyR2dGetImageSizeW)(void* _jv_ctx, Image image);
         float (*JoyR2dGetImageSizeH)(void* _jv_ctx, Image image);
         void (*JoyR2dImageDrawExScalar)(void* _jv_ctx, Image image, float sx, float sy, float sw, float sh, float px, float py, float rotation, float scale_x, float scale_y, float ox, float oy);
+        JoyR2dSpineSkeletonData (*JoyR2dSpineAssetData)(void* _jv_ctx, JspineAsset asset);
         void (*JoyR3dReleaseShader)(void* _jv_ctx, JoyRaw device, JoyRaw shader);
         void (*JoyR3dReleasePipeline)(void* _jv_ctx, JoyRaw device, JoyRaw pipeline);
         void (*JoyR3dReleaseTexture)(void* _jv_ctx, JoyRaw device, JoyRaw texture);
@@ -1197,6 +1209,7 @@ typedef struct JoyApi {
         void (*JoyCollisionGjk2dColliderDestroy)(void* _jv_ctx, Gjk2dCollider c);
         void (*JoyCollisionGjk3dfColliderDestroy)(void* _jv_ctx, Gjk3dfCollider c);
         void (*JoyCollisionGjk3dColliderDestroy)(void* _jv_ctx, Gjk3dCollider c);
+        int (*JoySysGetLocalIpCount)(void* _jv_ctx);
 } JoyApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

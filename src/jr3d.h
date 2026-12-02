@@ -28,7 +28,7 @@ extern "C" {
                 unsigned char r, unsigned char g, unsigned char b, unsigned char a);
         JOY_API joy_raw_p joy_r3d_create_depth_texture(joy_raw_p device, int width, int height);
         JOY_API joy_raw_p joy_r3d_create_sampler(joy_raw_p device);
-        JOY_API void  joy_r3d_mat44_to_float16(const joy_mat44_t* m, float out[16]);
+        JOY_API int   joy_r3d_mat44_to_float16(const joy_mat44_t* m, float* out, int capacity);
 
         /* ================================================================
          * 高级 API (v3.0) — 可重入，无 SDL3 类型暴露
@@ -434,8 +434,9 @@ extern "C" {
         JOY_API joy_render_mesh_p joy_r3d_mesh_plane_lit(joy_r3d_p r, float w, float d, int segs);
         JOY_API joy_render_mesh_p joy_r3d_mesh_ramp_lit(joy_r3d_p r, float w, float l, float h);
         JOY_API joy_render_mesh_p joy_r3d_mesh_custom_lit(joy_r3d_p r, joy_const_raw_p verts, int vertex_count);
-        /* 设置光照数据; 相机更新时 viewPos 会自动覆盖为当前相机位置 */
-        JOY_API void joy_r3d_set_light_block(joy_r3d_p r, const joy_r3d_light_block_t* block);
+        /* 设置光照数据; values 是 joy_r3d_light_block_t 的 float[72] 扁平视图,
+           相机更新时 viewPos 会自动覆盖为当前相机位置。count 超过 72 时截断。 */
+        JOY_API void joy_r3d_set_light_block(joy_r3d_p r, const float* values, int count);
         /* 用光照管线绘制网格（需在 joy_r3d_begin/joy_r3d_end 之间调用） */
         JOY_API void joy_r3d_draw_mesh_lit(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* model, joy_raw_p tex);
         JOY_API void joy_r3d_draw_mesh_lit_color(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* model, joy_color_t color);
