@@ -14,31 +14,57 @@
 extern "C" {
 #endif
 
-        JOY_API void joy_codec_msgpack_packer_init(joy_msgpack_packer_t* pk, joy_raw_p data, joy_msgpack_write_fn cb);
-        JOY_API int  joy_codec_msgpack_pack_int(joy_msgpack_packer_t* pk, int d);
-        JOY_API int  joy_codec_msgpack_pack_int64(joy_msgpack_packer_t* pk, int64_t d);
-        JOY_API int  joy_codec_msgpack_pack_uint(joy_msgpack_packer_t* pk, unsigned int d);
-        JOY_API int  joy_codec_msgpack_pack_uint64(joy_msgpack_packer_t* pk, uint64_t d);
-        JOY_API int  joy_codec_msgpack_pack_nil(joy_msgpack_packer_t* pk);
-        JOY_API int  joy_codec_msgpack_pack_array(joy_msgpack_packer_t* pk, size_t n);
-        JOY_API int  joy_codec_msgpack_pack_str(joy_msgpack_packer_t* pk, size_t l);
-        JOY_API int  joy_codec_msgpack_pack_str_body(joy_msgpack_packer_t* pk, joy_const_raw_p b, size_t l);
-        JOY_API void joy_codec_msgpack_unpacked_init(joy_msgpack_unpacked_t* result);
-        JOY_API void joy_codec_msgpack_unpacked_destroy(joy_msgpack_unpacked_t* result);
-        /* 返回值: >0 成功, 0 需要更多数据, <0 错误 */
-        JOY_API int  joy_codec_msgpack_unpack_next(joy_msgpack_unpacked_t* result, const char* data, size_t len, size_t* off);
+        /* ---- 库自建 packer：内部持有输出缓冲，脚本侧只见强句柄 ---- */
+        JOY_API joy_msgpack_packer_p joy_codec_msgpack_packer_create(void);
+        JOY_API void joy_codec_msgpack_packer_destroy(joy_msgpack_packer_p pk);
+        JOY_API size_t joy_codec_msgpack_packer_size(joy_msgpack_packer_p pk);
+        JOY_API uint8_t joy_codec_msgpack_packer_byte_at(joy_msgpack_packer_p pk, size_t index);
 
-        /* ---- joy_msgpack_object_t 不透明访问器（替代直接读结构体字段） ---- */
-        JOY_API const joy_msgpack_object_t* joy_codec_msgpack_unpacked_data(const joy_msgpack_unpacked_t* u);
-        JOY_API joy_msgpack_object_type_t joy_codec_msgpack_object_type(const joy_msgpack_object_t* o);
-        JOY_API uint32_t             joy_codec_msgpack_object_array_size(const joy_msgpack_object_t* o);
-        JOY_API const joy_msgpack_object_t* joy_codec_msgpack_object_array_at(const joy_msgpack_object_t* o, uint32_t i);
-        JOY_API uint32_t             joy_codec_msgpack_object_str_size(const joy_msgpack_object_t* o);
-        JOY_API const char*          joy_codec_msgpack_object_str_ptr(const joy_msgpack_object_t* o);
-        JOY_API uint64_t             joy_codec_msgpack_object_u64(const joy_msgpack_object_t* o);
-        JOY_API int64_t              joy_codec_msgpack_object_i64(const joy_msgpack_object_t* o);
-        JOY_API bool                 joy_codec_msgpack_object_boolean(const joy_msgpack_object_t* o);
-        JOY_API double               joy_codec_msgpack_object_f64(const joy_msgpack_object_t* o);
+        JOY_API int joy_codec_msgpack_pack_nil(joy_msgpack_packer_p pk);
+        JOY_API int joy_codec_msgpack_pack_bool(joy_msgpack_packer_p pk, int value);
+        JOY_API int joy_codec_msgpack_pack_int(joy_msgpack_packer_p pk, int d);
+        JOY_API int joy_codec_msgpack_pack_int64(joy_msgpack_packer_p pk, int64_t d);
+        JOY_API int joy_codec_msgpack_pack_uint64(joy_msgpack_packer_p pk, uint64_t d);
+        JOY_API int joy_codec_msgpack_pack_array(joy_msgpack_packer_p pk, size_t n);
+        JOY_API int joy_codec_msgpack_pack_str(joy_msgpack_packer_p pk, size_t l);
+        JOY_API int joy_codec_msgpack_pack_str_body(joy_msgpack_packer_p pk, const char* b, size_t l);
+        JOY_API int joy_codec_msgpack_pack_bin(joy_msgpack_packer_p pk, size_t l);
+        JOY_API int joy_codec_msgpack_pack_bin_body(joy_msgpack_packer_p pk, const char* b, size_t l);
+        JOY_API int joy_codec_msgpack_pack_f64(joy_msgpack_packer_p pk, double d);
+
+        /* ---- 库自建 unpacked：destroy 同时释放内部 zone ---- */
+        JOY_API joy_msgpack_unpacked_p joy_codec_msgpack_unpacked_create(void);
+        JOY_API void joy_codec_msgpack_unpacked_destroy(joy_msgpack_unpacked_p result);
+        /* 返回值: >0 成功, 0 需要更多数据, <0 错误。 */
+        JOY_API int joy_codec_msgpack_unpacked_parse(joy_msgpack_unpacked_p result,
+                                                     const char* data, size_t len);
+
+        /* ---- joy_msgpack_object_t 不透明访问器，句柄由 unpacked 持有（borrowed） ---- */
+        JOY_API joy_msgpack_const_object_p joy_codec_msgpack_unpacked_data(joy_msgpack_unpacked_p u);
+        JOY_API joy_msgpack_object_type_t joy_codec_msgpack_object_type(joy_msgpack_const_object_p o);
+        JOY_API uint32_t joy_codec_msgpack_object_array_size(joy_msgpack_const_object_p o);
+        JOY_API joy_msgpack_const_object_p joy_codec_msgpack_object_array_at(joy_msgpack_const_object_p o,
+                                                                            uint32_t i);
+        JOY_API uint32_t joy_codec_msgpack_object_map_size(joy_msgpack_const_object_p o);
+        JOY_API joy_msgpack_const_object_p joy_codec_msgpack_object_map_key_at(joy_msgpack_const_object_p o,
+                                                                              uint32_t i);
+        JOY_API joy_msgpack_const_object_p joy_codec_msgpack_object_map_value_at(joy_msgpack_const_object_p o,
+                                                                                uint32_t i);
+        JOY_API uint32_t joy_codec_msgpack_object_str_size(joy_msgpack_const_object_p o);
+        JOY_API uint8_t joy_codec_msgpack_object_str_byte_at(joy_msgpack_const_object_p o, uint32_t i);
+        JOY_API uint32_t joy_codec_msgpack_object_bin_size(joy_msgpack_const_object_p o);
+        JOY_API uint8_t joy_codec_msgpack_object_bin_byte_at(joy_msgpack_const_object_p o, uint32_t i);
+        JOY_API uint64_t joy_codec_msgpack_object_u64(joy_msgpack_const_object_p o);
+        JOY_API int64_t joy_codec_msgpack_object_i64(joy_msgpack_const_object_p o);
+        JOY_API bool joy_codec_msgpack_object_boolean(joy_msgpack_const_object_p o);
+        JOY_API double joy_codec_msgpack_object_f64(joy_msgpack_const_object_p o);
+
+        /* C-only 兼容入口：回调式 packer / 流式 unpack_next 不适合脚本绑定，
+         * 不进 IDL；保留给需要自带写回调或流式解析的 C/C++ 调用方。 */
+        void joy_codec_msgpack_packer_init(joy_msgpack_packer_p pk, void* data, joy_msgpack_write_fn cb);
+        void joy_codec_msgpack_unpacked_init(joy_msgpack_unpacked_p result);
+        int joy_codec_msgpack_unpack_next(joy_msgpack_unpacked_p result,
+                                          const char* data, size_t len, size_t* off);
 
 #ifdef __cplusplus
 }

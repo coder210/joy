@@ -180,7 +180,7 @@ extern "C" {
         JOY_API void joy_r2d_animation_set_scale(joy_animation_p animation, float x, float y);
         JOY_API void joy_r2d_animation_set_rotation(joy_animation_p animation, float rotation);
         JOY_API void joy_r2d_animation_update(joy_animation_p animation, float dt);
-        JOY_API void joy_r2d_animation_draw(joy_animation_p animation, joy_rect_t* camera);
+        JOY_API void joy_r2d_animation_draw(joy_animation_p animation);
         /* 2D 视野绘制: 在像素平面构造 A/B/C 三环羽化多边形, 复刻 3D 的渐变纹理软边。
            px/py 为观察点在输出像素坐标, radii[seg] 每方向可见半径(像素),
            feather/outer_radius 亦为像素。需在 joy_r2d_begin/joy_r2d_end 与地图同一坐标系(相机相对像素)下调用。
@@ -468,7 +468,6 @@ extern "C" {
         JOY_API void joy_r2d_inputbox_destroy(joy_inputbox_p ti);
         JOY_API void joy_r2d_inputbox_set_text(joy_inputbox_p ti, const char* text);
         JOY_API const char* joy_r2d_inputbox_get_text(joy_inputbox_p ti);
-        JOY_API void joy_r2d_inputbox_set_callback(joy_inputbox_p ti, void (*submit)(joy_inputbox_p, void*), void (*change)(joy_inputbox_p, void*), void* userdata);
         JOY_API void joy_r2d_inputbox_draw(joy_inputbox_p ti);
         JOY_API bool joy_r2d_inputbox_is_pressed(joy_inputbox_p ti, float x, float y);
         JOY_API bool joy_r2d_inputbox_is_hovered(joy_inputbox_p ti, float x, float y);

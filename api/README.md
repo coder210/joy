@@ -5,7 +5,7 @@
 
 > **边界**：本目录只产出契约、报告，以及可被三后端共用的 C 运行层 / 薄适配生成物。
 > 旧的 `modules/*/bindings/` 手写胶水一行未删，新旧链路并行；哪些 API 真正开放由
-> `joy.idl` 的 `status: on` 决定（当前 955 / 1193，含 L2 试点、jmath 包装 232 条）。**开放 ≠ 业务已调用**。
+> `joy.idl` 的 `status: on` 决定（当前 1090 / 1204，含 L2 试点、jmath 包装 232 条）。**开放 ≠ 业务已调用**。
 > 所有生成物都提交进仓，`git diff` 随时能看清改了什么。
 
 ## 文件
@@ -350,13 +350,14 @@ node third_party/joy/api/tools/gen_bindings.js --check    # 只校验不写文�
 
 | 字段 | 归属 | 说明 |
 |---|---|---|
-| `name` / `domain` / `level` / `reason` / `ret` / `params` / `source` | **自动** | 每次 `--scan` 从 12 个 `DECL_SOURCES` 契约头重新解析并覆盖，不要手改 |
+| `name` / `domain` / `level` / `reason` / `ret` / `params` / `source` | **自动** | 每次 `--scan` 从 11 个 `DECL_SOURCES` 契约头重新解析并覆盖，不要手改 |
 | `status` | **人工** | `off` / `on`。可手改，也可用 `--enable` / `--disable` 批量改 |
 | `owns` | **人工** | 配对析构函数名。`--scan` 首次会推断填充，之后永不覆盖；推断错的会进「所有权待裁决」清单 |
 | `borrowed` | **人工** | `true` = 返回值是借用：句柄时 thunk 用 `dtor=NULL` 注册，`joy_obj_release` 只减引用、不释放底层对象；`char*` 时表示字符串归库方所有，C# 侧立即拷贝。与 `owns` 互斥，`--scan` 不覆盖 |
+| `textCodepoints` / `byteArrayIn` | **人工** | 入参形态标注：前者把 `const int*+count` 收成 UTF-8 `string`，后者把 `const char*+len` 收成 `byte[]`；ABI 不变，`--scan` 不覆盖 |
 | `note` | **人工** | 备注，永不覆盖 |
 
-`--scan` 按 `name` 合并：自动字段刷新，`status` / `owns` / `borrowed` / `note` 原样保留。
+`--scan` 按 `name` 合并：自动字段刷新，`status` / `owns` / `borrowed` / `textCodepoints` / `byteArrayIn` / `note` 原样保留。
 
 ### 借用句柄（`borrowed`）
 
@@ -492,15 +493,16 @@ Lua / JS 的适配层遍历 `joy_thunks_table()` 直接注册，**不需要为�
 GC 后 live 归零且 destroyed +1。
 
 **当前边界**：`--check` 放行「字段全是已知标量」的可展开 L2，以及「出参能打包 /
-结构体按值返回」的 L3；数组（含定长数组）、`char*` 输出缓冲、结构体指针、回调、
-varargs 仍拒绝。生成 thunk 覆盖标量、`const char*`、不透明句柄、按字段展开的
-POD 结构体、单值出参包（bundle 句柄 + 字段 accessor）、入/出双语义参数（`inout`）、
-结构体按值返回（`decltype` 的 `_t` 拆成多个 `out` 参数）。
+数组出参 / 只读结构体入参 / 结构体按值返回 / 文本码点转字符串 / 二进制入参」的 L3；未标注数组入参、
+`char*` 输出缓冲、非 const 结构体指针、回调、varargs 仍拒绝。生成 thunk 覆盖标量、
+`const char*`、不透明句柄、按字段展开的 POD 结构体（含 `const T*` 只读入参）、
+单值出参包（bundle 句柄 + 字段 accessor）、数组出参（`arrayOut` + 容量参数）、
+入/出双语义参数（`inout`）、结构体按值返回。
 `jmath.h` 的 134 个数学函数里 114 个经 `jmath_wrap.js` 生成 220 条全标量包装
 （结构体入参展开、结构体返回拆分量），声明与实现都在 `generated/`，主头
 `joy.h` 只留一行 include；20 个 mat44 函数因 16 分量超限未接。
-三端都能调用这 1042 条（`joy.idl` 共 1193 条，剩 151 条受上述形态限制），
-但业务代码尚未迁移到 `Joy.Api.Bindings.*`。
+三端都能调用这 1090 条（`joy.idl` 共 1204 条，剩 114 条受上述形态限制），
+主仓业务代码已通过 `Joy.Api.Bindings.*` 接入其中一部分（含 codec 域）。
 
 ## 分级
 
@@ -509,7 +511,7 @@ POD 结构体、单值出参包（bundle 句柄 + 字段 accessor）、入/出�
 | L0 | 纯标量 + `const char*` | 可直接生成 |
 | L1 | 不透明指针 `*_p` / `void*` | 转句柄，需所有权测试 |
 | L2 | 结构体按值 | 全标量 POD 按字段展开成标量序列（入参）或 `out` 参数（返回值） |
-| L3 | 出参 / 结构体指针 / 数组 / 输出缓冲 / 回调 / varargs | 出参可打包、结构体按值返回可拆字段；其余**不自动生成**，必须手写 thunk |
+| L3 | 出参 / 结构体指针 / 数组 / 输出缓冲 / 回调 / varargs | 出参可打包（含数组）、结构体按值返回可拆字段、`const T*` 只读入参与文本码点可展开；其余**不自动生成**，必须手写 thunk |
 | X | 历史级别 | 2026-12 起取消全部排除规则，不再产生 X 级；spine / codec / utils / 测试符号按真实签名归入 L0-L3 |
 
 ## 三种常见操作
@@ -550,7 +552,7 @@ node third_party/joy/api/tools/gen_bindings.js --check
 
 `--check` 不写文件，会校验：IDL 字段完整、无重复 `name`、`owns` 指向存在、
 **开放条目的 `owns` 类型严格匹配**、只有 L0/L1、可展开的 L2 及可打包出参 / 结构体
-按值返回的 L3 被开放、`inout` / `outArray` / `outStruct` 标注指向真实可写指针参数、11 个契约头
+按值返回的 L3 被开放、`inout` / `outArray` / `outStruct` / `textCodepoints` / `byteArrayIn` 标注指向真实参数、11 个契约头
 （`include/joy/jdefs.h` + 9 个 `src/j<域>.h` + `generated/jmath_wrappers.h`）与 IDL 同步，且 `coverage.md`、
 `thunks_generated.c`、`modules/cs/bindings/api/api_generated.c`、
 `modules/cs/scripts/Api.generated.cs` 四个生成物，以及
@@ -583,8 +585,23 @@ node third_party/joy/api/tools/gen_bindings.js --check
   （当前只有 `joy_core_utf8_next` 的 `pos`）。
   定长数组出参（如 `random_get_state` 的 `mt[624]`）无法用长度参数识别，靠 IDL 的
   `outArray` 人工标注拦住，避免只分配 1 个元素导致越界。
-- 仍受限制的形态：`const T*` 数组入参（文本码点数组、`col_fracs`、`radii` 等）、
-  `char*` 输出缓冲（`current_datetime` / `md5x` / `pack_*` / socket recv）、
-  结构体指针入参（msgpack packer、GJK collider、`joy_pm_config_t`）、回调与
-  varargs。这些需要「字节缓冲 / 记录对象」一类新的 `joy_value` 形态或库侧
-  create/free 入口，是下一阶段的主要工作。
+- 只读结构体入参（`const T*`）与按值结构体走同一条展开路径：脚本侧传字段标量，
+  thunk 在栈上拼 `T tmp = { ... }` 再传 `&tmp`，语义与直接传指针一致。
+  「指针 + 后面的 count/len」判定为数组（如 `joy_r2d_draw_points` 的
+  `points, count`），不展开——拼一个元素会被 API 读 count 个，属于越界。
+- 数组出参用 `"arrayOut":[指针, 容量]` 标注：thunk 一次 malloc 出 bundle + 连续元素，
+  调用后按实际数量截断；句柄元素注册为借用句柄（节点归场景所有，GC 只减引用）。
+  C# 侧收 `T[]` / 强句柄数组，Lua/JS 侧通过带索引的 accessor 逐元素读。
+  没有容量参数的定长数组仍用 `outArray` 拦住。
+- 文本码点入参用 `"textCodepoints":[codepoints, count]` 标注：脚本侧只传 UTF-8
+  字符串，thunk 用库自己的 `joy_core_utf8_decode_all` 两遍转换（先查长度再填充），
+  不改库函数行为；无效 UTF-8 直接报 `JOY_ERR_TYPE`。
+- 二进制入参用 `"byteArrayIn":[data, len]` 标注：ABI 仍是 `const char* + size_t`，
+  C# 侧收 `byte[]` 并由生成器注入长度，Lua/JS 侧仍传可含 NUL 的字符串；codec 域的
+  `pack_str_body` / `pack_bin_body` / `unpacked_parse` 走这条路径。二进制出参仍用
+  标量 byte accessor 逐字节取回，不引入可写的 `char*` 缓冲。
+- 仍受限制的形态：`const T*` 数组入参（`col_fracs`、`radii`、多边形顶点等，文本
+  码点和二进制入参那批已用上面的标注解决）、`char*` 输出缓冲（`current_datetime` / `md5x` /
+  `pack_*` / socket recv）、非 const 结构体指针入参（GJK collider、`joy_pm_config_t`）、
+  `char**` / `void**`、回调与 varargs。这些需要「字节缓冲 / 记录对象」一类新的
+  `joy_value` 形态、callbacks 桥接或库侧 create/free 入口，是下一阶段的主要工作。

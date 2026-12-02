@@ -10,21 +10,21 @@
 
 | 项 | 数量 |
 |---|---|
-| `joy.h` 中 `JOY_API` 声明 | 1193 |
-| `joy.h` 中值类型 `typedef struct` | 61 |
-| IDL 条目 | 1193 |
-| 已开放（`status: on`） | 1042 |
-| 借用句柄（`borrowed`，不注册析构） | 43（已开放 43） |
-| 待人工确认 `owns` | 1 |
-| 所有权待裁决（类型不匹配 / 缺 `owns`） | 1 |
+| `joy.h` 中 `JOY_API` 声明 | 1179 |
+| `joy.h` 中值类型 `typedef struct` | 64 |
+| IDL 条目 | 1179 |
+| 已开放（`status: on`） | 1159 |
+| 借用句柄（`borrowed`，不注册析构） | 47（已开放 47） |
+| 待人工确认 `owns` | 0 |
+| 所有权待裁决（类型不匹配 / 缺 `owns`） | 0 |
 | orphan（`joy.h` 中已消失） | 0 |
 
 | 级别 | 含义 | 数量 |
 |---|---|---|
-| L0 | 纯标量 + const char*，可直接生成 | 291 |
-| L1 | 不透明指针 → 句柄，需所有权测试 | 610 |
-| L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 83 |
-| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 209 |
+| L0 | 纯标量 + const char*，可直接生成 | 293 |
+| L1 | 不透明指针 → 句柄，需所有权测试 | 649 |
+| L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 93 |
+| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 144 |
 | X | 历史级别：早期有意排除，现已取消（不再产生） | 0 |
 
 开放由 `joy.idl` 的 `status` 控制。`--enable` 只放行通过类型、所有权与
@@ -35,14 +35,14 @@
 | domain | L0 | L1 | L2 | L3 | X | 合计 |
 |---|---|---|---|---|---|---|
 | audio | 6 | 14 | 0 | 0 | 0 | 20 |
-| codec | 0 | 0 | 0 | 22 | 0 | 22 |
-| collision | 0 | 5 | 31 | 51 | 0 | 87 |
-| core | 29 | 43 | 1 | 36 | 0 | 109 |
+| codec | 0 | 33 | 0 | 0 | 0 | 33 |
+| collision | 0 | 8 | 42 | 37 | 0 | 87 |
+| core | 31 | 43 | 0 | 33 | 0 | 107 |
 | math | 232 | 0 | 0 | 0 | 0 | 232 |
-| net | 0 | 64 | 0 | 6 | 0 | 70 |
-| r2d | 4 | 270 | 35 | 44 | 0 | 353 |
-| r3d | 0 | 124 | 14 | 17 | 0 | 155 |
-| scene | 1 | 90 | 2 | 29 | 0 | 122 |
+| net | 0 | 64 | 0 | 0 | 0 | 64 |
+| r2d | 4 | 273 | 35 | 40 | 0 | 352 |
+| r3d | 0 | 124 | 14 | 15 | 0 | 153 |
+| scene | 1 | 90 | 2 | 15 | 0 | 108 |
 | sys | 19 | 0 | 0 | 4 | 0 | 23 |
 
 ## 待办：返回句柄但缺 `owns`
@@ -50,9 +50,7 @@
 这些函数返回 `*_p` / `void*`，却没推断出配对的析构函数。
 `owns` 是**唯一无法自动发现**的语义，必须人工核对后填进 IDL。
 
-| 函数 | 返回 | 位置 | 人工裁决（`note`） |
-|---|---|---|---|
-| `joy_r2d_layout_grid_create` | `joy_layout_grid_p` | src/jr2d.h:378 | — |
+（无）
 
 ## 待办：所有权待裁决（`owns` 不可信）
 
@@ -61,9 +59,7 @@
 批量开放会跳过它们；`--check` 也禁止把这类条目设成 `on`，
 否则 dtor 会把错误类型的指针交给析构函数，运行时才崩。
 
-| 函数 | 返回 | `owns` | 问题 | 人工裁决（`note`） |
-|---|---|---|---|---|
-| `joy_r2d_layout_grid_create` | `joy_layout_grid_p` | （无） | 返回句柄但缺 owns | — |
+（无）
 
 ## L3 清单（必须手写 thunk）
 
@@ -106,11 +102,8 @@
 | `joy_core_unpack_int64` | 非不透明指针 / 输出参数：int64_t* | src/jcore.h:84 |
 | `joy_core_pack_string` | 非 const char* 输出缓冲 | src/jcore.h:85 |
 | `joy_core_unpack_string` | 非 const char* 输出缓冲 | src/jcore.h:86 |
-| `joy_core_timer_create` | 未知类型需人工标注：joy_timer_callback | src/jcore.h:88 |
-| `joy_core_get_mouse_pos` | 非不透明指针 / 输出参数：float* | src/jcore.h:106 |
-| `joy_core_log_info` | 可变参数 | src/jcore.h:136 |
-| `joy_core_log_debug` | 可变参数 | src/jcore.h:137 |
-| `joy_core_log_error` | 可变参数 | src/jcore.h:138 |
+| `joy_core_get_mouse_pos` | 非不透明指针 / 输出参数：float* | src/jcore.h:105 |
+| `joy_core_get_clipboard_text` | 非不透明指针 / 输出参数：size_t* | src/jcore.h:158 |
 | `joy_sys_get_local_ips` | 数组参数 | src/jsys.h:20 |
 | `joy_sys_accept` | 非 const char* 输出缓冲 | src/jsys.h:34 |
 | `joy_sys_recv` | 非 const char* 输出缓冲 | src/jsys.h:36 |
@@ -134,7 +127,6 @@
 | `joy_r2d_fpx` | 非不透明指针 / 输出参数：float* | src/jr2d.h:136 |
 | `joy_r2d_image_draw1_f` | 结构体指针参数 | src/jr2d.h:143 |
 | `joy_r2d_text_measurex` | 非不透明指针 / 输出参数：int* | src/jr2d.h:170 |
-| `joy_r2d_animation_draw` | 结构体指针参数 | src/jr2d.h:183 |
 | `joy_r3d_mat44_to_float16` | 数组参数 | src/jr3d.h:31 |
 | `joy_r3d_load_texture_png` | 非不透明指针 / 输出参数：int* | src/jr3d.h:76 |
 | `joy_r3d_get_window_size` | 非不透明指针 / 输出参数：int* | src/jr3d.h:115 |
@@ -142,66 +134,51 @@
 | `joy_r3d_get_logical_presentation` | 非不透明指针 / 输出参数：int* | src/jr3d.h:145 |
 | `joy_r3d_window_to_logical` | 非不透明指针 / 输出参数：float* | src/jr3d.h:147 |
 | `joy_r3d_logical_to_window` | 非不透明指针 / 输出参数：float* | src/jr3d.h:149 |
-| `joy_r3d_button_set_onclick` | 函数指针 / 回调 | src/jr3d.h:180 |
-| `joy_r3d_input_set_onsubmit` | 函数指针 / 回调 | src/jr3d.h:273 |
-| `joy_r3d_draw_mesh_solid_basis` | 结构体指针参数 | src/jr3d.h:409 |
-| `joy_r3d_draw_wire_basis` | 结构体指针参数 | src/jr3d.h:415 |
-| `joy_r3d_set_light_block` | 结构体指针参数 | src/jr3d.h:434 |
-| `joy_r3d_draw_mesh_lit` | 结构体指针参数 | src/jr3d.h:436 |
-| `joy_r3d_draw_mesh_lit_color` | 结构体指针参数 | src/jr3d.h:437 |
-| `joy_r3d_fov_ray_dist` | 非不透明指针 / 输出参数：joy_fov_rect* | src/jr3d.h:450 |
-| `joy_r3d_fov_compute_radii` | 非不透明指针 / 输出参数：joy_fov_rect* | src/jr3d.h:454 |
-| `joy_r3d_fov_draw` | 非不透明指针 / 输出参数：float* | src/jr3d.h:460 |
+| `joy_r3d_draw_mesh_solid_basis` | 结构体指针参数 | src/jr3d.h:407 |
+| `joy_r3d_draw_wire_basis` | 结构体指针参数 | src/jr3d.h:413 |
+| `joy_r3d_set_light_block` | 结构体指针参数 | src/jr3d.h:432 |
+| `joy_r3d_draw_mesh_lit` | 结构体指针参数 | src/jr3d.h:434 |
+| `joy_r3d_draw_mesh_lit_color` | 结构体指针参数 | src/jr3d.h:435 |
+| `joy_r3d_fov_ray_dist` | 结构体指针参数 | src/jr3d.h:448 |
+| `joy_r3d_fov_compute_radii` | 结构体指针参数 | src/jr3d.h:452 |
+| `joy_r3d_fov_draw` | 非不透明指针 / 输出参数：float* | src/jr3d.h:458 |
 | `joy_r2d_fov_draw_2d` | 非不透明指针 / 输出参数：float* | src/jr2d.h:189 |
 | `joy_collision_2d_get_ray_circle` | 结构体按值返回 | src/jcollision.h:24 |
 | `joy_collision_2d_get_ray_rectangle` | 结构体按值返回 | src/jcollision.h:25 |
 | `joy_collision_2d_get_ray_rectanglex` | 结构体按值返回 | src/jcollision.h:26 |
 | `joy_collision_2d_get_ray_polygon` | 结构体按值返回 | src/jcollision.h:27 |
-| `joy_collision_2d_check_lines` | 结构体指针参数 | src/jcollision.h:32 |
-| `joy_collision_2d_get_circles` | 结构体指针参数 | src/jcollision.h:39 |
-| `joy_collision_2d_get_rectangles` | 结构体指针参数 | src/jcollision.h:40 |
-| `joy_collision_2d_get_polygons` | 结构体指针参数 | src/jcollision.h:41 |
-| `joy_collision_3d_get_ray_triangle` | 结构体按值返回 | src/jcollision.h:42 |
-| `joy_collision_3d_get_ray_quad` | 结构体按值返回 | src/jcollision.h:43 |
-| `joy_collision_3d_get_ray_sphere` | 结构体按值返回 | src/jcollision.h:44 |
-| `joy_collision_3d_get_ray_box` | 结构体按值返回 | src/jcollision.h:45 |
-| `joy_collision_2df_get_ray_circle` | 结构体按值返回 | src/jcollision.h:50 |
-| `joy_collision_2df_get_ray_rectangle` | 结构体按值返回 | src/jcollision.h:52 |
-| `joy_collision_2df_get_ray_rectanglex` | 结构体按值返回 | src/jcollision.h:54 |
-| `joy_collision_2df_get_ray_polygon` | 结构体按值返回 | src/jcollision.h:56 |
-| `joy_collision_2df_check_lines` | 结构体指针参数 | src/jcollision.h:64 |
-| `joy_collision_2df_get_circles` | 结构体指针参数 | src/jcollision.h:73 |
-| `joy_collision_2df_get_rectangles` | 结构体指针参数 | src/jcollision.h:75 |
-| `joy_collision_find_min_separation` | 结构体指针参数 | src/jcollision.h:78 |
-| `joy_collision_2df_get_polygons` | 结构体指针参数 | src/jcollision.h:80 |
-| `joy_collision_2df_swept_obb` | 结构体指针参数 | src/jcollision.h:102 |
-| `joy_collision_tilemap_sweep_x` | 非不透明指针 / 输出参数：joy_fp_t* | src/jcollision.h:112 |
-| `joy_collision_tilemap_sweep_y` | 非不透明指针 / 输出参数：joy_fp_t* | src/jcollision.h:114 |
-| `joy_collision_3df_get_ray_triangle` | 结构体按值返回 | src/jcollision.h:117 |
-| `joy_collision_3df_get_ray_quad` | 结构体按值返回 | src/jcollision.h:119 |
-| `joy_collision_3df_get_ray_sphere` | 结构体按值返回 | src/jcollision.h:121 |
-| `joy_collision_3df_get_ray_box` | 结构体按值返回 | src/jcollision.h:123 |
-| `joy_collision_3df_get_ray_obb` | 结构体按值返回 | src/jcollision.h:126 |
-| `joy_collision_gjk2d_init_circle` | 结构体指针参数 | src/jcollision.h:138 |
-| `joy_collision_gjk2d_init_box` | 结构体指针参数 | src/jcollision.h:139 |
-| `joy_collision_gjk2d_init_capsule` | 结构体指针参数 | src/jcollision.h:140 |
-| `joy_collision_gjk2d_init_polygon` | 结构体指针参数 | src/jcollision.h:141 |
-| `joy_collision_gjk2d_init_pie` | 结构体指针参数 | src/jcollision.h:142 |
-| `joy_collision_gjk3df_init_sphere` | 结构体指针参数 | src/jcollision.h:146 |
-| `joy_collision_gjk3df_init_box` | 结构体指针参数 | src/jcollision.h:147 |
-| `joy_collision_gjk3df_init_obb` | 结构体指针参数 | src/jcollision.h:148 |
-| `joy_collision_gjk3df_init_capsule` | 结构体指针参数 | src/jcollision.h:149 |
-| `joy_collision_gjk3df_init_cylinder` | 结构体指针参数 | src/jcollision.h:150 |
-| `joy_collision_gjk3df_init_cone` | 结构体指针参数 | src/jcollision.h:151 |
-| `joy_collision_gjk3df_init_mesh` | 结构体指针参数 | src/jcollision.h:152 |
-| `joy_collision_gjk3d_init_sphere` | 结构体指针参数 | src/jcollision.h:159 |
-| `joy_collision_gjk3d_init_box` | 结构体指针参数 | src/jcollision.h:160 |
-| `joy_collision_gjk3d_init_capsule` | 结构体指针参数 | src/jcollision.h:161 |
-| `joy_collision_gjk3d_init_cylinder` | 结构体指针参数 | src/jcollision.h:162 |
-| `joy_collision_gjk3d_init_cone` | 结构体指针参数 | src/jcollision.h:163 |
-| `joy_collision_gjk3d_init_mesh` | 结构体指针参数 | src/jcollision.h:164 |
-| `joy_scene_animator_set_on_enter` | 未知类型需人工标注：joy_anim_state_cb | src/jscene.h:46 |
-| `joy_scene_animator_set_on_exit` | 未知类型需人工标注：joy_anim_state_cb | src/jscene.h:47 |
+| `joy_collision_2d_check_lines` | 结构体指针参数 | src/jcollision.h:33 |
+| `joy_collision_2d_check_polygons` | 结构体指针参数 | src/jcollision.h:37 |
+| `joy_collision_2d_check_circle_polygon` | 结构体指针参数 | src/jcollision.h:40 |
+| `joy_collision_2d_get_circles` | 结构体指针参数 | src/jcollision.h:42 |
+| `joy_collision_2d_get_rectangles` | 结构体指针参数 | src/jcollision.h:43 |
+| `joy_collision_2d_get_polygons` | 结构体指针参数 | src/jcollision.h:44 |
+| `joy_collision_3d_get_ray_triangle` | 结构体按值返回 | src/jcollision.h:46 |
+| `joy_collision_3d_get_ray_quad` | 结构体按值返回 | src/jcollision.h:47 |
+| `joy_collision_3d_get_ray_sphere` | 结构体按值返回 | src/jcollision.h:48 |
+| `joy_collision_3d_get_ray_box` | 结构体按值返回 | src/jcollision.h:49 |
+| `joy_collision_2df_get_ray_circle` | 结构体按值返回 | src/jcollision.h:54 |
+| `joy_collision_2df_get_ray_rectangle` | 结构体按值返回 | src/jcollision.h:56 |
+| `joy_collision_2df_get_ray_rectanglex` | 结构体按值返回 | src/jcollision.h:58 |
+| `joy_collision_2df_get_ray_polygon` | 结构体按值返回 | src/jcollision.h:60 |
+| `joy_collision_2df_check_lines` | 结构体指针参数 | src/jcollision.h:68 |
+| `joy_collision_2df_check_polygons` | 结构体指针参数 | src/jcollision.h:74 |
+| `joy_collision_2df_check_circle_polygon` | 结构体指针参数 | src/jcollision.h:77 |
+| `joy_collision_2df_get_circles` | 结构体指针参数 | src/jcollision.h:79 |
+| `joy_collision_2df_get_rectangles` | 结构体指针参数 | src/jcollision.h:81 |
+| `joy_collision_find_min_separation` | 结构体指针参数 | src/jcollision.h:84 |
+| `joy_collision_2df_get_polygons` | 结构体指针参数 | src/jcollision.h:87 |
+| `joy_collision_2df_swept_obb` | 非不透明指针 / 输出参数：joy_fp_t* | src/jcollision.h:111 |
+| `joy_collision_tilemap_sweep_x` | 非不透明指针 / 输出参数：joy_fp_t* | src/jcollision.h:121 |
+| `joy_collision_tilemap_sweep_y` | 非不透明指针 / 输出参数：joy_fp_t* | src/jcollision.h:123 |
+| `joy_collision_3df_get_ray_triangle` | 结构体按值返回 | src/jcollision.h:126 |
+| `joy_collision_3df_get_ray_quad` | 结构体按值返回 | src/jcollision.h:128 |
+| `joy_collision_3df_get_ray_sphere` | 结构体按值返回 | src/jcollision.h:130 |
+| `joy_collision_3df_get_ray_box` | 结构体按值返回 | src/jcollision.h:132 |
+| `joy_collision_3df_get_ray_obb` | 结构体按值返回 | src/jcollision.h:135 |
+| `joy_collision_gjk2d_init_polygon` | 结构体指针参数 | src/jcollision.h:150 |
+| `joy_collision_gjk3df_init_mesh` | 结构体指针参数 | src/jcollision.h:162 |
+| `joy_collision_gjk3d_init_mesh` | 结构体指针参数 | src/jcollision.h:175 |
 | `joy_r2d_spine_instance_bounds` | 非不透明指针 / 输出参数：float* | src/jr2d.h:258 |
 | `joy_r2d_label_create` | 非不透明指针 / 输出参数：int* | src/jr2d.h:290 |
 | `joy_r2d_label_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:292 |
@@ -214,70 +191,24 @@
 | `joy_r2d_layout_grid_label` | 非不透明指针 / 输出参数：float* | src/jr2d.h:386 |
 | `joy_r2d_layout_grid_button_row` | 非不透明指针 / 输出参数：char** | src/jr2d.h:391 |
 | `joy_r2d_datagrid_addrow` | 非不透明指针 / 输出参数：char** | src/jr2d.h:413 |
-| `joy_r2d_joystick_set_dir_mode` | 未知类型需人工标注：joy_joystick_dir_mode | src/jr2d.h:452 |
-| `joy_r2d_joystick_set_textures_for_mode` | 未知类型需人工标注：joy_joystick_dir_mode | src/jr2d.h:454 |
 | `joy_r2d_joystick_get_direction` | 结构体按值返回 | src/jr2d.h:464 |
-| `joy_r2d_inputbox_set_callback` | 函数指针 / 回调 | src/jr2d.h:471 |
-| `joy_r2d_process_widget_event` | 非不透明指针 / 输出参数：void** | src/jr2d.h:532 |
-| `joy_r2d_set_theme` | 非不透明指针 / 输出参数：joy_ui_theme_t* | src/jr2d.h:562 |
-| `joy_r2d_get_mouse` | 非不透明指针 / 输出参数：float* | src/jr2d.h:576 |
-| `joy_r2d_text_measure` | 非不透明指针 / 输出参数：int* | src/jr2d.h:596 |
-| `joy_r2d_checkbox` | 非不透明指针 / 输出参数：bool* | src/jr2d.h:613 |
-| `joy_r2d_slider` | 非不透明指针 / 输出参数：float* | src/jr2d.h:615 |
-| `joy_scene_tilemap_resolve_gid` | 结构体按值返回 | src/jscene.h:55 |
-| `joy_scene_tilemap_get_tile_def_size` | 非不透明指针 / 输出参数：int* | src/jscene.h:57 |
-| `joy_scene_tilemap_get_tile_uv` | 数组参数 | src/jscene.h:58 |
-| `joy_scene_tilemap_object_layer_foreach` | 函数指针 / 回调 | src/jscene.h:65 |
-| `joy_scene_tilemap_object_layer_foreach_all` | 函数指针 / 回调 | src/jscene.h:66 |
-| `joy_scene_tilemap_render_create` | 未知类型需人工标注：joy_tilemap_path_remap_t | src/jscene.h:69 |
-| `joy_net_kcpserver_set_callback` | 未知类型需人工标注：joy_net_callback | src/jnet.h:36 |
-| `joy_net_kcpclient_set_callback` | 未知类型需人工标注：joy_net_callback | src/jnet.h:42 |
-| `joy_net_wsnetserver_set_callback` | 未知类型需人工标注：joy_net_callback | src/jnet.h:64 |
-| `joy_net_wsnetclient_set_callback` | 未知类型需人工标注：joy_net_callback | src/jnet.h:70 |
-| `joy_net_netclient_set_callback` | 未知类型需人工标注：joy_net_callback | src/jnet.h:76 |
-| `joy_net_netserver_set_callback` | 未知类型需人工标注：joy_net_callback | src/jnet.h:86 |
-| `joy_scene_node_get_position` | 非不透明指针 / 输出参数：float* | src/jscene.h:98 |
-| `joy_scene_node_get_world_position` | 非不透明指针 / 输出参数：float* | src/jscene.h:100 |
-| `joy_scene_node_get_scale` | 非不透明指针 / 输出参数：float* | src/jscene.h:104 |
-| `joy_scene_find_nodes_by_tag` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:115 |
-| `joy_scene_find_nodes_by_tag_deep` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:116 |
-| `joy_scene_node_set_update_callback` | 未知类型需人工标注：joy_scene_node_update_fn | src/jscene.h:117 |
-| `joy_scene_node_set_render_callback` | 未知类型需人工标注：joy_scene_node_render_fn | src/jscene.h:118 |
-| `joy_scene_node_set_destroy_callback` | 未知类型需人工标注：joy_scene_node_destroy_fn | src/jscene.h:119 |
-| `joy_scene_node_set_event_callback` | 未知类型需人工标注：joy_scene_node_event_fn | src/jscene.h:120 |
-| `joy_scene_set_load_callback` | 未知类型需人工标注：joy_scene_load_fn | src/jscene.h:133 |
-| `joy_scene_set_update_callback` | 未知类型需人工标注：joy_scene_update_fn | src/jscene.h:134 |
-| `joy_scene_set_render_callback` | 未知类型需人工标注：joy_scene_render_fn | src/jscene.h:135 |
-| `joy_scene_set_destroy_callback` | 未知类型需人工标注：joy_scene_destroy_fn | src/jscene.h:136 |
-| `joy_scene_set_event_callback` | 未知类型需人工标注：joy_scene_event_fn | src/jscene.h:137 |
-| `joy_scene_set_fixed_update_callback` | 未知类型需人工标注：joy_scene_fixed_update_fn | src/jscene.h:138 |
+| `joy_r2d_process_widget_event` | 非不透明指针 / 输出参数：void** | src/jr2d.h:531 |
+| `joy_r2d_set_theme` | 结构体指针参数 | src/jr2d.h:561 |
+| `joy_r2d_get_mouse` | 非不透明指针 / 输出参数：float* | src/jr2d.h:575 |
+| `joy_r2d_text_measure` | 非不透明指针 / 输出参数：int* | src/jr2d.h:595 |
+| `joy_r2d_checkbox` | 非不透明指针 / 输出参数：bool* | src/jr2d.h:612 |
+| `joy_r2d_slider` | 非不透明指针 / 输出参数：float* | src/jr2d.h:614 |
+| `joy_scene_tilemap_resolve_gid` | 结构体按值返回 | src/jscene.h:52 |
+| `joy_scene_tilemap_get_tile_def_size` | 非不透明指针 / 输出参数：int* | src/jscene.h:54 |
+| `joy_scene_tilemap_get_tile_uv` | 数组参数 | src/jscene.h:55 |
+| `joy_scene_tilemap_render_create` | 未知类型需人工标注：joy_tilemap_path_remap_t | src/jscene.h:64 |
+| `joy_scene_node_get_position` | 非不透明指针 / 输出参数：float* | src/jscene.h:93 |
+| `joy_scene_node_get_world_position` | 非不透明指针 / 输出参数：float* | src/jscene.h:95 |
+| `joy_scene_node_get_scale` | 非不透明指针 / 输出参数：float* | src/jscene.h:99 |
+| `joy_scene_find_nodes_by_tag` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:110 |
+| `joy_scene_find_nodes_by_tag_deep` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:111 |
 | `joy_r2d_particle_cfg_default` | 结构体按值返回 | src/jr2d.h:263 |
-| `joy_collision_box2d_destroy_joint` | 结构体指针参数 | src/jcollision.h:174 |
-| `joy_collision_box2d_foreach_bodies` | 函数指针 / 回调 | src/jcollision.h:175 |
-| `joy_collision_box2d_foreach_joints` | 函数指针 / 回调 | src/jcollision.h:176 |
-| `joy_collision_box2d_foreach_arbiters` | 函数指针 / 回调 | src/jcollision.h:177 |
-| `joy_codec_msgpack_packer_init` | 结构体指针参数 | src/jcodec.h:17 |
-| `joy_codec_msgpack_pack_int` | 结构体指针参数 | src/jcodec.h:18 |
-| `joy_codec_msgpack_pack_int64` | 结构体指针参数 | src/jcodec.h:19 |
-| `joy_codec_msgpack_pack_uint` | 结构体指针参数 | src/jcodec.h:20 |
-| `joy_codec_msgpack_pack_uint64` | 结构体指针参数 | src/jcodec.h:21 |
-| `joy_codec_msgpack_pack_nil` | 结构体指针参数 | src/jcodec.h:22 |
-| `joy_codec_msgpack_pack_array` | 结构体指针参数 | src/jcodec.h:23 |
-| `joy_codec_msgpack_pack_str` | 结构体指针参数 | src/jcodec.h:24 |
-| `joy_codec_msgpack_pack_str_body` | 结构体指针参数 | src/jcodec.h:25 |
-| `joy_codec_msgpack_unpacked_init` | 结构体指针参数 | src/jcodec.h:26 |
-| `joy_codec_msgpack_unpacked_destroy` | 结构体指针参数 | src/jcodec.h:27 |
-| `joy_codec_msgpack_unpack_next` | 结构体指针参数 | src/jcodec.h:29 |
-| `joy_codec_msgpack_unpacked_data` | 结构体指针参数 | src/jcodec.h:32 |
-| `joy_codec_msgpack_object_type` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:33 |
-| `joy_codec_msgpack_object_array_size` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:34 |
-| `joy_codec_msgpack_object_array_at` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:35 |
-| `joy_codec_msgpack_object_str_size` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:36 |
-| `joy_codec_msgpack_object_str_ptr` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:37 |
-| `joy_codec_msgpack_object_u64` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:38 |
-| `joy_codec_msgpack_object_i64` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:39 |
-| `joy_codec_msgpack_object_boolean` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:40 |
-| `joy_codec_msgpack_object_f64` | 非不透明指针 / 输出参数：joy_msgpack_object_t* | src/jcodec.h:41 |
+| `joy_collision_box2d_destroy_joint` | 结构体指针参数 | src/jcollision.h:186 |
 
 ## `jmath.h`
 

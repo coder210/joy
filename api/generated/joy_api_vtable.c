@@ -1919,6 +1919,19 @@ static void shim_joy_r2d_animation_update(void* _jv_ctx, Animation animation, fl
         return;
 }
 
+static void shim_joy_r2d_animation_draw(void* _jv_ctx, Animation animation)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(animation.h);
+        _jv_r = joy_api_call("joy_r2d_animation_draw", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 static JoyRaw shim_joy_r3d_load_shader(void* _jv_ctx, JoyRaw device, const char* filename, int stage, int sampler_num, int uniform_buffer_num)
 {
         joy_value_t _jv_args[5];
@@ -4253,6 +4266,71 @@ static bool shim_joy_collision_gjk2d_collide(void* _jv_ctx, Gjk2dCollider c1, Gj
         return (bool) _jv_r.as.b;
 }
 
+static Gjk2dCollider shim_joy_collision_gjk2d_init_circle(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t radius)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk2dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(radius);
+        _jv_r = joy_api_call("joy_collision_gjk2d_init_circle", _jv_args, 3, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk2dCollider shim_joy_collision_gjk2d_init_box(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t half_size_x, int64_t half_size_y)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk2dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(half_size_x);
+        _jv_args[3] = joy_v_i64(half_size_y);
+        _jv_r = joy_api_call("joy_collision_gjk2d_init_box", _jv_args, 4, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk2dCollider shim_joy_collision_gjk2d_init_capsule(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t axis_x, int64_t axis_y, int64_t height, int64_t radius)
+{
+        joy_value_t _jv_args[6];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk2dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(axis_x);
+        _jv_args[3] = joy_v_i64(axis_y);
+        _jv_args[4] = joy_v_i64(height);
+        _jv_args[5] = joy_v_i64(radius);
+        _jv_r = joy_api_call("joy_collision_gjk2d_init_capsule", _jv_args, 6, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk2dCollider shim_joy_collision_gjk2d_init_pie(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t radius, int64_t sweep)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk2dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(radius);
+        _jv_args[3] = joy_v_i64(sweep);
+        _jv_r = joy_api_call("joy_collision_gjk2d_init_pie", _jv_args, 4, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
 static bool shim_joy_collision_gjk3df_collide(void* _jv_ctx, Gjk3dfCollider c1, Gjk3dfCollider c2, int64_t init_dir_x, int64_t init_dir_y, int64_t init_dir_z, Gjk3dfContact contact)
 {
         joy_value_t _jv_args[6];
@@ -4270,6 +4348,115 @@ static bool shim_joy_collision_gjk3df_collide(void* _jv_ctx, Gjk3dfCollider c1, 
         return (bool) _jv_r.as.b;
 }
 
+static Gjk3dfCollider shim_joy_collision_gjk3df_init_sphere(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t radius)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dfCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(pos_z);
+        _jv_args[3] = joy_v_i64(radius);
+        _jv_r = joy_api_call("joy_collision_gjk3df_init_sphere", _jv_args, 4, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dfCollider shim_joy_collision_gjk3df_init_box(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t half_size_x, int64_t half_size_y, int64_t half_size_z)
+{
+        joy_value_t _jv_args[6];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dfCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(pos_z);
+        _jv_args[3] = joy_v_i64(half_size_x);
+        _jv_args[4] = joy_v_i64(half_size_y);
+        _jv_args[5] = joy_v_i64(half_size_z);
+        _jv_r = joy_api_call("joy_collision_gjk3df_init_box", _jv_args, 6, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dfCollider shim_joy_collision_gjk3df_init_obb(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t half_size_x, int64_t half_size_y, int64_t half_size_z, int64_t rotation_x, int64_t rotation_y, int64_t rotation_z)
+{
+        joy_value_t _jv_args[9];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dfCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(pos_z);
+        _jv_args[3] = joy_v_i64(half_size_x);
+        _jv_args[4] = joy_v_i64(half_size_y);
+        _jv_args[5] = joy_v_i64(half_size_z);
+        _jv_args[6] = joy_v_i64(rotation_x);
+        _jv_args[7] = joy_v_i64(rotation_y);
+        _jv_args[8] = joy_v_i64(rotation_z);
+        _jv_r = joy_api_call("joy_collision_gjk3df_init_obb", _jv_args, 9, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dfCollider shim_joy_collision_gjk3df_init_capsule(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t radius, int64_t height, int64_t axis_x, int64_t axis_y, int64_t axis_z)
+{
+        joy_value_t _jv_args[8];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dfCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(pos_z);
+        _jv_args[3] = joy_v_i64(radius);
+        _jv_args[4] = joy_v_i64(height);
+        _jv_args[5] = joy_v_i64(axis_x);
+        _jv_args[6] = joy_v_i64(axis_y);
+        _jv_args[7] = joy_v_i64(axis_z);
+        _jv_r = joy_api_call("joy_collision_gjk3df_init_capsule", _jv_args, 8, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dfCollider shim_joy_collision_gjk3df_init_cylinder(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t radius, int64_t height)
+{
+        joy_value_t _jv_args[5];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dfCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(pos_z);
+        _jv_args[3] = joy_v_i64(radius);
+        _jv_args[4] = joy_v_i64(height);
+        _jv_r = joy_api_call("joy_collision_gjk3df_init_cylinder", _jv_args, 5, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dfCollider shim_joy_collision_gjk3df_init_cone(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t radius, int64_t height)
+{
+        joy_value_t _jv_args[5];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dfCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(pos_x);
+        _jv_args[1] = joy_v_i64(pos_y);
+        _jv_args[2] = joy_v_i64(pos_z);
+        _jv_args[3] = joy_v_i64(radius);
+        _jv_args[4] = joy_v_i64(height);
+        _jv_r = joy_api_call("joy_collision_gjk3df_init_cone", _jv_args, 5, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
 static bool shim_joy_collision_gjk3d_collide(void* _jv_ctx, Gjk3dCollider c1, Gjk3dCollider c2, float init_dir_x, float init_dir_y, float init_dir_z, Gjk3dContact contact)
 {
         joy_value_t _jv_args[6];
@@ -4285,6 +4472,94 @@ static bool shim_joy_collision_gjk3d_collide(void* _jv_ctx, Gjk3dCollider c1, Gj
         _jv_r = joy_api_call("joy_collision_gjk3d_collide", _jv_args, 6, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_BOOL) return (bool)0;
         return (bool) _jv_r.as.b;
+}
+
+static Gjk3dCollider shim_joy_collision_gjk3d_init_sphere(void* _jv_ctx, float pos_x, float pos_y, float pos_z, float radius)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_f64(pos_x);
+        _jv_args[1] = joy_v_f64(pos_y);
+        _jv_args[2] = joy_v_f64(pos_z);
+        _jv_args[3] = joy_v_f64(radius);
+        _jv_r = joy_api_call("joy_collision_gjk3d_init_sphere", _jv_args, 4, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dCollider shim_joy_collision_gjk3d_init_box(void* _jv_ctx, float pos_x, float pos_y, float pos_z, float half_size_x, float half_size_y, float half_size_z)
+{
+        joy_value_t _jv_args[6];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_f64(pos_x);
+        _jv_args[1] = joy_v_f64(pos_y);
+        _jv_args[2] = joy_v_f64(pos_z);
+        _jv_args[3] = joy_v_f64(half_size_x);
+        _jv_args[4] = joy_v_f64(half_size_y);
+        _jv_args[5] = joy_v_f64(half_size_z);
+        _jv_r = joy_api_call("joy_collision_gjk3d_init_box", _jv_args, 6, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dCollider shim_joy_collision_gjk3d_init_capsule(void* _jv_ctx, float pos_x, float pos_y, float pos_z, float radius, float height, float axis_x, float axis_y, float axis_z)
+{
+        joy_value_t _jv_args[8];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_f64(pos_x);
+        _jv_args[1] = joy_v_f64(pos_y);
+        _jv_args[2] = joy_v_f64(pos_z);
+        _jv_args[3] = joy_v_f64(radius);
+        _jv_args[4] = joy_v_f64(height);
+        _jv_args[5] = joy_v_f64(axis_x);
+        _jv_args[6] = joy_v_f64(axis_y);
+        _jv_args[7] = joy_v_f64(axis_z);
+        _jv_r = joy_api_call("joy_collision_gjk3d_init_capsule", _jv_args, 8, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dCollider shim_joy_collision_gjk3d_init_cylinder(void* _jv_ctx, float pos_x, float pos_y, float pos_z, float radius, float height)
+{
+        joy_value_t _jv_args[5];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_f64(pos_x);
+        _jv_args[1] = joy_v_f64(pos_y);
+        _jv_args[2] = joy_v_f64(pos_z);
+        _jv_args[3] = joy_v_f64(radius);
+        _jv_args[4] = joy_v_f64(height);
+        _jv_r = joy_api_call("joy_collision_gjk3d_init_cylinder", _jv_args, 5, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static Gjk3dCollider shim_joy_collision_gjk3d_init_cone(void* _jv_ctx, float pos_x, float pos_y, float pos_z, float radius, float height)
+{
+        joy_value_t _jv_args[5];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Gjk3dCollider _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_f64(pos_x);
+        _jv_args[1] = joy_v_f64(pos_y);
+        _jv_args[2] = joy_v_f64(pos_z);
+        _jv_args[3] = joy_v_f64(radius);
+        _jv_args[4] = joy_v_f64(height);
+        _jv_r = joy_api_call("joy_collision_gjk3d_init_cone", _jv_args, 5, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
 }
 
 static Janimator shim_joy_scene_animator_create(void* _jv_ctx, Jr2d r2d)
@@ -6229,6 +6504,20 @@ static void shim_joy_r2d_joystick_set_textures(void* _jv_ctx, Joystick joystick,
         return;
 }
 
+static void shim_joy_r2d_joystick_set_dir_mode(void* _jv_ctx, Joystick joystick, int32_t mode)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(joystick.h);
+        _jv_args[1] = joy_v_i32(mode);
+        _jv_r = joy_api_call("joy_r2d_joystick_set_dir_mode", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 static void shim_joy_r2d_joystick_set_vector(void* _jv_ctx, Joystick joystick, float dx, float dy)
 {
         joy_value_t _jv_args[3];
@@ -6239,6 +6528,22 @@ static void shim_joy_r2d_joystick_set_vector(void* _jv_ctx, Joystick joystick, f
         _jv_args[1] = joy_v_f64(dx);
         _jv_args[2] = joy_v_f64(dy);
         _jv_r = joy_api_call("joy_r2d_joystick_set_vector", _jv_args, 3, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r2d_joystick_set_textures_for_mode(void* _jv_ctx, Joystick joystick, int32_t mode, const char* base_path, const char* thumb_path)
+{
+        joy_value_t _jv_args[4];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(joystick.h);
+        _jv_args[1] = joy_v_i32(mode);
+        _jv_args[2] = joy_v_str(base_path);
+        _jv_args[3] = joy_v_str(thumb_path);
+        _jv_r = joy_api_call("joy_r2d_joystick_set_textures_for_mode", _jv_args, 4, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -9985,6 +10290,221 @@ static JoyBox2dJoint shim_joy_collision_box2d_create_joint(void* _jv_ctx, JoyBox
         _jv_r = joy_api_call("joy_collision_box2d_create_joint", _jv_args, 5, &_jv_st);
         _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
         return _jv_out;
+}
+
+static int shim_joy_codec_msgpack_pack_int(void* _jv_ctx, JoyMsgpackPacker pk, int d)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_i32(d);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_int", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_int64(void* _jv_ctx, JoyMsgpackPacker pk, int64_t d)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_i64(d);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_int64", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_uint64(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t d)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_u64(d);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_uint64", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_nil(void* _jv_ctx, JoyMsgpackPacker pk)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_nil", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_array(void* _jv_ctx, JoyMsgpackPacker pk, size_t n)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_u64(n);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_array", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_str(void* _jv_ctx, JoyMsgpackPacker pk, size_t l)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_u64(l);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_str", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_str_body(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, size_t l)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_str(b);
+        _jv_args[2] = joy_v_u64(l);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_str_body", _jv_args, 3, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static void shim_joy_codec_msgpack_unpacked_destroy(void* _jv_ctx, JoyMsgpackUnpacked result)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(result.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_unpacked_destroy", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static JoyMsgpackConstObject shim_joy_codec_msgpack_unpacked_data(void* _jv_ctx, JoyMsgpackUnpacked u)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        JoyMsgpackConstObject _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(u.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_unpacked_data", _jv_args, 1, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static int32_t shim_joy_codec_msgpack_object_type(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_type", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int32_t)0;
+        return (joy_msgpack_object_type_t) _jv_r.as.i32;
+}
+
+static uint32_t shim_joy_codec_msgpack_object_array_size(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_array_size", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint32_t)0;
+        return (uint32_t) _jv_r.as.u32;
+}
+
+static JoyMsgpackConstObject shim_joy_codec_msgpack_object_array_at(void* _jv_ctx, JoyMsgpackConstObject o, uint32_t i)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        JoyMsgpackConstObject _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_args[1] = joy_v_u32(i);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_array_at", _jv_args, 2, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static uint32_t shim_joy_codec_msgpack_object_str_size(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_str_size", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint32_t)0;
+        return (uint32_t) _jv_r.as.u32;
+}
+
+static uint64_t shim_joy_codec_msgpack_object_u64(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_u64", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U64) return (uint64_t)0;
+        return (uint64_t) _jv_r.as.u64;
+}
+
+static int64_t shim_joy_codec_msgpack_object_i64(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_i64", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
+        return (int64_t) _jv_r.as.i64;
+}
+
+static bool shim_joy_codec_msgpack_object_boolean(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_boolean", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_BOOL) return (bool)0;
+        return (bool) _jv_r.as.b;
+}
+
+static double shim_joy_codec_msgpack_object_f64(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_f64", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (double)0;
+        return (double) _jv_r.as.f64;
 }
 
 static void shim_joy_r2d_image_draw_rect(void* _jv_ctx, Jr2d r2d, Image image, float x, float y, float w, float h)
@@ -13947,6 +14467,288 @@ static void shim_joy_r3d_release_buffer(void* _jv_ctx, JoyRaw device, JoyRaw buf
         return;
 }
 
+static JoyMsgpackPacker shim_joy_codec_msgpack_packer_create(void* _jv_ctx)
+{
+        joy_value_t* _jv_args = NULL;
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        JoyMsgpackPacker _jv_out;
+        (void)_jv_ctx;
+        _jv_r = joy_api_call("joy_codec_msgpack_packer_create", _jv_args, 0, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static void shim_joy_codec_msgpack_packer_destroy(void* _jv_ctx, JoyMsgpackPacker pk)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_packer_destroy", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static size_t shim_joy_codec_msgpack_packer_size(void* _jv_ctx, JoyMsgpackPacker pk)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_packer_size", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U64) return (size_t)0;
+        return (size_t) _jv_r.as.u64;
+}
+
+static uint8_t shim_joy_codec_msgpack_packer_byte_at(void* _jv_ctx, JoyMsgpackPacker pk, size_t index)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_u64(index);
+        _jv_r = joy_api_call("joy_codec_msgpack_packer_byte_at", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint8_t)0;
+        return (uint8_t) _jv_r.as.u32;
+}
+
+static int shim_joy_codec_msgpack_pack_bool(void* _jv_ctx, JoyMsgpackPacker pk, int value)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_i32(value);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_bool", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_bin(void* _jv_ctx, JoyMsgpackPacker pk, size_t l)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_u64(l);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_bin", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_bin_body(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, size_t l)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_str(b);
+        _jv_args[2] = joy_v_u64(l);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_bin_body", _jv_args, 3, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_codec_msgpack_pack_f64(void* _jv_ctx, JoyMsgpackPacker pk, double d)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(pk.h);
+        _jv_args[1] = joy_v_f64(d);
+        _jv_r = joy_api_call("joy_codec_msgpack_pack_f64", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static JoyMsgpackUnpacked shim_joy_codec_msgpack_unpacked_create(void* _jv_ctx)
+{
+        joy_value_t* _jv_args = NULL;
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        JoyMsgpackUnpacked _jv_out;
+        (void)_jv_ctx;
+        _jv_r = joy_api_call("joy_codec_msgpack_unpacked_create", _jv_args, 0, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static int shim_joy_codec_msgpack_unpacked_parse(void* _jv_ctx, JoyMsgpackUnpacked result, const char* data, size_t len)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(result.h);
+        _jv_args[1] = joy_v_str(data);
+        _jv_args[2] = joy_v_u64(len);
+        _jv_r = joy_api_call("joy_codec_msgpack_unpacked_parse", _jv_args, 3, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static uint32_t shim_joy_codec_msgpack_object_map_size(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_map_size", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint32_t)0;
+        return (uint32_t) _jv_r.as.u32;
+}
+
+static JoyMsgpackConstObject shim_joy_codec_msgpack_object_map_key_at(void* _jv_ctx, JoyMsgpackConstObject o, uint32_t i)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        JoyMsgpackConstObject _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_args[1] = joy_v_u32(i);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_map_key_at", _jv_args, 2, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static JoyMsgpackConstObject shim_joy_codec_msgpack_object_map_value_at(void* _jv_ctx, JoyMsgpackConstObject o, uint32_t i)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        JoyMsgpackConstObject _jv_out;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_args[1] = joy_v_u32(i);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_map_value_at", _jv_args, 2, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static uint8_t shim_joy_codec_msgpack_object_str_byte_at(void* _jv_ctx, JoyMsgpackConstObject o, uint32_t i)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_args[1] = joy_v_u32(i);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_str_byte_at", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint8_t)0;
+        return (uint8_t) _jv_r.as.u32;
+}
+
+static uint32_t shim_joy_codec_msgpack_object_bin_size(void* _jv_ctx, JoyMsgpackConstObject o)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_bin_size", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint32_t)0;
+        return (uint32_t) _jv_r.as.u32;
+}
+
+static uint8_t shim_joy_codec_msgpack_object_bin_byte_at(void* _jv_ctx, JoyMsgpackConstObject o, uint32_t i)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(o.h);
+        _jv_args[1] = joy_v_u32(i);
+        _jv_r = joy_api_call("joy_codec_msgpack_object_bin_byte_at", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint8_t)0;
+        return (uint8_t) _jv_r.as.u32;
+}
+
+static int shim_joy_core_log_info_text(void* _jv_ctx, const char* msg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_str(msg);
+        _jv_r = joy_api_call("joy_core_log_info_text", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_core_log_debug_text(void* _jv_ctx, const char* msg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_str(msg);
+        _jv_r = joy_api_call("joy_core_log_debug_text", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static int shim_joy_core_log_error_text(void* _jv_ctx, const char* msg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_str(msg);
+        _jv_r = joy_api_call("joy_core_log_error_text", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static void shim_joy_collision_gjk2d_collider_destroy(void* _jv_ctx, Gjk2dCollider c)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(c.h);
+        _jv_r = joy_api_call("joy_collision_gjk2d_collider_destroy", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_collision_gjk3df_collider_destroy(void* _jv_ctx, Gjk3dfCollider c)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(c.h);
+        _jv_r = joy_api_call("joy_collision_gjk3df_collider_destroy", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_collision_gjk3d_collider_destroy(void* _jv_ctx, Gjk3dCollider c)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(c.h);
+        _jv_r = joy_api_call("joy_collision_gjk3d_collider_destroy", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -14094,6 +14896,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->AnimationSetScale = shim_joy_r2d_animation_set_scale;
         api->AnimationSetRotation = shim_joy_r2d_animation_set_rotation;
         api->AnimationUpdate = shim_joy_r2d_animation_update;
+        api->AnimationDraw = shim_joy_r2d_animation_draw;
         api->R3dLoadShader = shim_joy_r3d_load_shader;
         api->R3dCreatePipeline = shim_joy_r3d_create_pipeline;
         api->R3dUploadBuffer = shim_joy_r3d_upload_buffer;
@@ -14236,8 +15039,23 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->Collision3dfCheckBoxes = shim_joy_collision_3df_check_boxes;
         api->Collision3dfCheckBoxSphere = shim_joy_collision_3df_check_box_sphere;
         api->Gjk2dCollide = shim_joy_collision_gjk2d_collide;
+        api->Gjk2dInitCircle = shim_joy_collision_gjk2d_init_circle;
+        api->Gjk2dInitBox = shim_joy_collision_gjk2d_init_box;
+        api->Gjk2dInitCapsule = shim_joy_collision_gjk2d_init_capsule;
+        api->Gjk2dInitPie = shim_joy_collision_gjk2d_init_pie;
         api->Gjk3dfCollide = shim_joy_collision_gjk3df_collide;
+        api->Gjk3dfInitSphere = shim_joy_collision_gjk3df_init_sphere;
+        api->Gjk3dfInitBox = shim_joy_collision_gjk3df_init_box;
+        api->Gjk3dfInitObb = shim_joy_collision_gjk3df_init_obb;
+        api->Gjk3dfInitCapsule = shim_joy_collision_gjk3df_init_capsule;
+        api->Gjk3dfInitCylinder = shim_joy_collision_gjk3df_init_cylinder;
+        api->Gjk3dfInitCone = shim_joy_collision_gjk3df_init_cone;
         api->Gjk3dCollide = shim_joy_collision_gjk3d_collide;
+        api->Gjk3dInitSphere = shim_joy_collision_gjk3d_init_sphere;
+        api->Gjk3dInitBox = shim_joy_collision_gjk3d_init_box;
+        api->Gjk3dInitCapsule = shim_joy_collision_gjk3d_init_capsule;
+        api->Gjk3dInitCylinder = shim_joy_collision_gjk3d_init_cylinder;
+        api->Gjk3dInitCone = shim_joy_collision_gjk3d_init_cone;
         api->JanimatorCreate = shim_joy_scene_animator_create;
         api->JanimatorDestroy = shim_joy_scene_animator_destroy;
         api->JanimatorSetFloat = shim_joy_scene_animator_set_float;
@@ -14372,7 +15190,9 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoystickCreate = shim_joy_r2d_joystick_create;
         api->JoystickDestroy = shim_joy_r2d_joystick_destroy;
         api->JoystickSetTextures = shim_joy_r2d_joystick_set_textures;
+        api->JoystickSetDirMode = shim_joy_r2d_joystick_set_dir_mode;
         api->JoystickSetVector = shim_joy_r2d_joystick_set_vector;
+        api->JoystickSetTexturesForMode = shim_joy_r2d_joystick_set_textures_for_mode;
         api->JoystickDraw = shim_joy_r2d_joystick_draw;
         api->JoystickReset = shim_joy_r2d_joystick_reset;
         api->JoystickSetPosition = shim_joy_r2d_joystick_set_position;
@@ -14639,6 +15459,23 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->Box2dCreateBody = shim_joy_collision_box2d_create_body;
         api->Box2dDestroyBody = shim_joy_collision_box2d_destroy_body;
         api->Box2dCreateJoint = shim_joy_collision_box2d_create_joint;
+        api->JoyCodecMsgpackPackInt = shim_joy_codec_msgpack_pack_int;
+        api->JoyCodecMsgpackPackInt64 = shim_joy_codec_msgpack_pack_int64;
+        api->JoyCodecMsgpackPackUint64 = shim_joy_codec_msgpack_pack_uint64;
+        api->JoyCodecMsgpackPackNil = shim_joy_codec_msgpack_pack_nil;
+        api->JoyCodecMsgpackPackArray = shim_joy_codec_msgpack_pack_array;
+        api->JoyCodecMsgpackPackStr = shim_joy_codec_msgpack_pack_str;
+        api->JoyCodecMsgpackPackStrBody = shim_joy_codec_msgpack_pack_str_body;
+        api->JoyCodecMsgpackUnpackedDestroy = shim_joy_codec_msgpack_unpacked_destroy;
+        api->JoyCodecMsgpackUnpackedData = shim_joy_codec_msgpack_unpacked_data;
+        api->JoyCodecMsgpackObjectType = shim_joy_codec_msgpack_object_type;
+        api->JoyCodecMsgpackObjectArraySize = shim_joy_codec_msgpack_object_array_size;
+        api->JoyCodecMsgpackObjectArrayAt = shim_joy_codec_msgpack_object_array_at;
+        api->JoyCodecMsgpackObjectStrSize = shim_joy_codec_msgpack_object_str_size;
+        api->JoyCodecMsgpackObjectU64 = shim_joy_codec_msgpack_object_u64;
+        api->JoyCodecMsgpackObjectI64 = shim_joy_codec_msgpack_object_i64;
+        api->JoyCodecMsgpackObjectBoolean = shim_joy_codec_msgpack_object_boolean;
+        api->JoyCodecMsgpackObjectF64 = shim_joy_codec_msgpack_object_f64;
         api->ImageDrawRect = shim_joy_r2d_image_draw_rect;
         api->JoyR3dMeshDestroyOne = shim_joy_r3d_mesh_destroy_one;
         api->JoyInputFeedKey = shim_joy_core_input_feed_key;
@@ -14917,6 +15754,28 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoyR3dReleaseTexture = shim_joy_r3d_release_texture;
         api->JoyR3dReleaseSampler = shim_joy_r3d_release_sampler;
         api->JoyR3dReleaseBuffer = shim_joy_r3d_release_buffer;
+        api->JoyCodecMsgpackPackerCreate = shim_joy_codec_msgpack_packer_create;
+        api->JoyCodecMsgpackPackerDestroy = shim_joy_codec_msgpack_packer_destroy;
+        api->JoyCodecMsgpackPackerSize = shim_joy_codec_msgpack_packer_size;
+        api->JoyCodecMsgpackPackerByteAt = shim_joy_codec_msgpack_packer_byte_at;
+        api->JoyCodecMsgpackPackBool = shim_joy_codec_msgpack_pack_bool;
+        api->JoyCodecMsgpackPackBin = shim_joy_codec_msgpack_pack_bin;
+        api->JoyCodecMsgpackPackBinBody = shim_joy_codec_msgpack_pack_bin_body;
+        api->JoyCodecMsgpackPackF64 = shim_joy_codec_msgpack_pack_f64;
+        api->JoyCodecMsgpackUnpackedCreate = shim_joy_codec_msgpack_unpacked_create;
+        api->JoyCodecMsgpackUnpackedParse = shim_joy_codec_msgpack_unpacked_parse;
+        api->JoyCodecMsgpackObjectMapSize = shim_joy_codec_msgpack_object_map_size;
+        api->JoyCodecMsgpackObjectMapKeyAt = shim_joy_codec_msgpack_object_map_key_at;
+        api->JoyCodecMsgpackObjectMapValueAt = shim_joy_codec_msgpack_object_map_value_at;
+        api->JoyCodecMsgpackObjectStrByteAt = shim_joy_codec_msgpack_object_str_byte_at;
+        api->JoyCodecMsgpackObjectBinSize = shim_joy_codec_msgpack_object_bin_size;
+        api->JoyCodecMsgpackObjectBinByteAt = shim_joy_codec_msgpack_object_bin_byte_at;
+        api->JoyCoreLogInfoText = shim_joy_core_log_info_text;
+        api->JoyCoreLogDebugText = shim_joy_core_log_debug_text;
+        api->JoyCoreLogErrorText = shim_joy_core_log_error_text;
+        api->JoyCollisionGjk2dColliderDestroy = shim_joy_collision_gjk2d_collider_destroy;
+        api->JoyCollisionGjk3dfColliderDestroy = shim_joy_collision_gjk3df_collider_destroy;
+        api->JoyCollisionGjk3dColliderDestroy = shim_joy_collision_gjk3d_collider_destroy;
         return 0;
 }
 

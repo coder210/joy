@@ -71,6 +71,7 @@ const SCALARS = new Set([
    * 生成时又报未知类型」的自相矛盾。 */
   'joy_checkbox_state_t', 'joy_r3d_checkbox_state_t',
   'joy_net_client_type', 'joy_net_server_type',
+  'joy_joystick_dir_mode', 'joy_msgpack_object_type_t',
 ]);
 
 /* ------------------------------------------------------------------ parse */
@@ -84,7 +85,7 @@ function stripComments(src) {
 
 /* 值类型布局由 structs.js 统一解析：gen / thunks / cs 三个生成器共用，
    L2 试点还靠它把结构体参数展开成标量序列。 */
-const { collectStructs, canExpand, expandParams } = require('./structs');
+const { collectStructs, canExpand, expandParams, arrayElemInfo } = require('./structs');
 
 /* joy.h 里有 81 个跨行的 JOY_API 声明，必须收集到分号为止。 */
 function collectDecls(src) {
@@ -327,6 +328,19 @@ function mergeIdl(fresh) {
        * 结构体指针出参必须人工确认是「写回结果」而不是只读视图 / 内部句柄。 */
       outArray: o.outArray !== undefined ? o.outArray : f.outArray,
       outStruct: o.outStruct !== undefined ? o.outStruct : f.outStruct,
+      /* textCodepoints 是人工签名标注：脚本侧传 UTF-8 字符串，thunk 转成码点。 */
+      textCodepoints: o.textCodepoints !== undefined ? o.textCodepoints : f.textCodepoints,
+      /* byteArrayIn 是人工签名标注：C# 侧收 byte[]，ABI 仍是 const char* + 长度。 */
+      byteArrayIn: o.byteArrayIn !== undefined ? o.byteArrayIn : f.byteArrayIn,
+      /* arrayIn / fixedArrayIn 是裸数组入参标注：脚本侧收一维数组，ABI 仍是 (T*, count)。 */
+      arrayIn: o.arrayIn !== undefined ? o.arrayIn : f.arrayIn,
+      fixedArrayIn: o.fixedArrayIn !== undefined ? o.fixedArrayIn : f.fixedArrayIn,
+      /* byteArrayOut 是字符输出缓冲标注：[buf, 容量或定长, 'bin'?]。 */
+      byteArrayOut: o.byteArrayOut !== undefined ? o.byteArrayOut : f.byteArrayOut,
+      /* retBytes 是「返回 malloc 缓冲 + 长度出参」标注，值是要调用的释放函数。 */
+      retBytes: o.retBytes !== undefined ? o.retBytes : f.retBytes,
+      /* arrayOut 是数组出参标注：[指针参数, 容量参数]。 */
+      arrayOut: o.arrayOut !== undefined ? o.arrayOut : f.arrayOut,
       status: o.status || 'off',
       note: o.note || '',
     };
@@ -538,6 +552,118 @@ function check(entries) {
       }
       if (meta.structs.has(p.ctype.slice(0, -1))) {
         errors.push('inout 暂只支持标量，结构体请用 outStruct: ' + e.name + ' -> ' + nm);
+      }
+    }
+    /* textCodepoints: [码点指针, 长度] 必须指向相邻的 const int* + 整型长度。 */
+    if (e.textCodepoints) {
+      const [an, cn] = e.textCodepoints;
+      const pa = (e.params || []).find(x => x.name === an);
+      const pc = (e.params || []).find(x => x.name === cn);
+      if (!pa || !pc) {
+        errors.push('textCodepoints 指向不存在的参数: ' + e.name);
+      } else if (!pa.isConst || !pa.ctype.endsWith('*')) {
+        errors.push('textCodepoints 首参必须是 const 指针: ' + e.name + ' -> ' + an);
+      } else if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+        errors.push('textCodepoints 长度参数必须是整型: ' + e.name + ' -> ' + cn);
+      }
+    }
+    /* byteArrayIn: [数据指针, 长度] —— const char* + 整型长度，C# 侧合成 byte[]。 */
+    if (e.byteArrayIn) {
+      const [an, cn] = e.byteArrayIn;
+      const pa = (e.params || []).find(x => x.name === an);
+      const pc = (e.params || []).find(x => x.name === cn);
+      if (!pa || !pc) {
+        errors.push('byteArrayIn 指向不存在的参数: ' + e.name);
+      } else if (pa.ctype !== 'char*' || !pa.isConst) {
+        errors.push('byteArrayIn 首参必须是 const char*: ' + e.name + ' -> ' + an + '(' + pa.ctype + ')');
+      } else if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+        errors.push('byteArrayIn 长度参数必须是整型: ' + e.name + ' -> ' + cn);
+      }
+    }
+    /* arrayIn: [指针, 长度] 或 [[指针, 长度], ...] —— 裸数组入参，脚本侧收一维数组，
+     * 长度由数组长度推导。fixedArrayIn: [指针, N] —— 定长数组，没有长度参数。 */
+    for (const [key, fixed] of [['arrayIn', false], ['fixedArrayIn', true]]) {
+      if (!e[key]) continue;
+      const specs = Array.isArray(e[key][0]) ? e[key] : [e[key]];
+      for (const spec of specs) {
+        if (!Array.isArray(spec) || spec.length < 2) {
+          errors.push(key + ' 必须是 [指针参数, ' + (fixed ? '定长' : '长度参数') + ']: ' + e.name);
+          continue;
+        }
+        const pa = (e.params || []).find(x => x.name === spec[0]);
+        if (!pa) { errors.push(key + ' 指向不存在的参数: ' + e.name + ' -> ' + spec[0]); continue; }
+        if (!pa.ctype.endsWith('*') || pa.ctype === 'char*') {
+          errors.push(key + ' 首参必须是非字符指针: ' + e.name + ' -> ' + spec[0] + '(' + pa.ctype + ')');
+          continue;
+        }
+        if (!arrayElemInfo(pa, meta.structs)) {
+          errors.push(key + ' 元素类型不支持（需标量或叶子同型 POD）: ' + e.name + ' -> ' + pa.ctype);
+        }
+        if (fixed) {
+          if (typeof spec[1] !== 'number' || spec[1] <= 0) {
+            errors.push(key + ' 定长必须是正整数: ' + e.name);
+          }
+        } else {
+          const pc = (e.params || []).find(x => x.name === spec[1]);
+          if (!pc) { errors.push(key + ' 指向不存在的长度参数: ' + e.name); continue; }
+          if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+            errors.push(key + ' 长度参数必须是整型: ' + e.name + ' -> ' + spec[1]);
+          }
+        }
+      }
+    }
+    /* byteArrayOut: [缓冲, 容量/定长, 模式] 或若干条的数组。 */
+    if (e.byteArrayOut) {
+      const specs = Array.isArray(e.byteArrayOut[0]) ? e.byteArrayOut : [e.byteArrayOut];
+      for (const sp of specs) {
+        if (!Array.isArray(sp) || sp.length < 2) {
+          errors.push('byteArrayOut 每条必须是 [缓冲参数, 容量或定长, 模式?]: ' + e.name);
+          continue;
+        }
+        const pa = (e.params || []).find(x => x.name === sp[0]);
+        if (!pa) { errors.push('byteArrayOut 指向不存在的参数: ' + e.name + ' -> ' + sp[0]); continue; }
+        if (pa.ctype !== 'char*' || pa.isConst) {
+          errors.push('byteArrayOut 首参必须是非 const char*: ' + e.name + ' -> ' + sp[0]);
+        }
+        if (typeof sp[1] === 'number') {
+          if (sp[1] <= 0) errors.push('byteArrayOut 定长必须是正整数: ' + e.name);
+        } else {
+          const pc = (e.params || []).find(x => x.name === sp[1]);
+          if (!pc) { errors.push('byteArrayOut 指向不存在的容量参数: ' + e.name + ' -> ' + sp[1]); continue; }
+          if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+            errors.push('byteArrayOut 容量参数必须是整型: ' + e.name + ' -> ' + sp[1]);
+          }
+        }
+        if (sp[2] !== undefined && sp[2] !== 'bin' && sp[2] !== 'text') {
+          errors.push('byteArrayOut 模式只能是 bin / text: ' + e.name);
+        }
+        if (sp[3] !== undefined && sp[3] !== 'retlen') {
+          errors.push('byteArrayOut 第四项只能是 retlen: ' + e.name);
+        }
+      }
+    }
+    /* retBytes: 返回 char* + size_t* 长度，脚本侧拿 byte[]。 */
+    if (e.retBytes) {
+      if (e.ret !== 'char*') {
+        errors.push('retBytes 只用于返回 char* 的 API: ' + e.name + '(' + e.ret + ')');
+      }
+      if (e.retBytes !== 'free' && e.retBytes !== 'SDL_free') {
+        errors.push('retBytes 释放函数只能是 free / SDL_free: ' + e.name);
+      }
+      const sz = (e.params || []).find(p => p.ctype === 'size_t*' && !p.isConst);
+      if (!sz) errors.push('retBytes 需要 size_t* 出参给出长度: ' + e.name);
+    }
+    /* arrayOut: [写回指针, 容量参数] —— 元素个数由容量参数给出，不能是定长数组。 */
+    if (e.arrayOut) {
+      const [an, cn] = e.arrayOut;
+      const pa = (e.params || []).find(x => x.name === an);
+      const pc = (e.params || []).find(x => x.name === cn);
+      if (!pa || !pc) {
+        errors.push('arrayOut 指向不存在的参数: ' + e.name);
+      } else if (!pa.ctype.endsWith('*') || pa.isConst) {
+        errors.push('arrayOut 首参必须是可写指针: ' + e.name + ' -> ' + an);
+      } else if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+        errors.push('arrayOut 容量参数必须是整型: ' + e.name + ' -> ' + cn);
       }
     }
     /* outStruct 必须指向可展开的结构体写回参数。 */

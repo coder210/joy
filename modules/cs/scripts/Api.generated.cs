@@ -11,6 +11,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<uint, ulong> s_JoyCoreUtilsRandomCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCoreUtilsRandomDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_JoyCoreUtilsRandomNext;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_JoyCoreUtilsRandomSetState;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_LcgRandomCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_LcgRandomDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_LcgRandomNext;
@@ -18,13 +19,20 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_LcgRandomSetState;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, int, void> s_JpmConfigAddSpawn;
         private static delegate* unmanaged[Cdecl]<uint, int, uint> s_JpmWaveSeed;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong> s_JoyCoreUtilsStrdup;
         private static delegate* unmanaged[Cdecl]<ulong> s_JoyCoreUtilsGetCurrentTime;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_JoyCoreUtilsCurrentDatetime;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong> s_JoyCoreUtilsReadFile;
         private static delegate* unmanaged[Cdecl]<byte*, byte> s_JoyCoreUtilsCheckFile;
         private static delegate* unmanaged[Cdecl]<byte*, byte*, void> s_JoyCoreUtilsAppendFile;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong> s_JoyCoreUtilsReadScript;
         private static delegate* unmanaged[Cdecl]<ulong> s_JoyCoreUtilsBit2short;
         private static delegate* unmanaged[Cdecl]<int, ulong> s_JoyCoreUtilsShort2bit;
         private static delegate* unmanaged[Cdecl]<ulong> s_JoyCoreUtilsBit2int;
         private static delegate* unmanaged[Cdecl]<int, ulong> s_JoyCoreUtilsInt2bit;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_JoyCoreUtilsMd5x;
+        private static delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong> s_JoyCoreUtilsDesCrypt;
+        private static delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong> s_JoyCoreUtilsDesDecrypt;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_SdbmHash;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_Fnv1aHash;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_JenkinsHash;
@@ -32,11 +40,19 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_KrHash;
         private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_Utf8Decode;
         private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong> s_Utf8Next;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong> s_Utf8DecodeAll;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int, ulong> s_PackInt8;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int, ulong> s_PackInt16;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int, ulong> s_PackInt32;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, int, ulong> s_PackUint32;
+        private static delegate* unmanaged[Cdecl]<ulong, long, int, ulong> s_PackInt64;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_UnpackInt8;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_UnpackInt16;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_UnpackInt32;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_UnpackUint32;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_UnpackInt64;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, int, ulong> s_PackString;
+        private static delegate* unmanaged[Cdecl]<byte*, int, int, ulong> s_UnpackString;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JtimerDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JtimerTrigger;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_JtimerSetInterval;
@@ -78,6 +94,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_GameTimerGetTimeScale;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_GameTimerSetTargetFps;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_GameTimerGetTargetFps;
+        private static delegate* unmanaged[Cdecl]<ulong> s_GetClipboardText;
         private static delegate* unmanaged[Cdecl]<byte*, void> s_SetClipboardText;
         private static delegate* unmanaged[Cdecl]<byte> s_SysInitNetenv;
         private static delegate* unmanaged[Cdecl]<byte> s_SysReleaseNetenv;
@@ -93,7 +110,10 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<long, byte*, int, byte> s_SysBind;
         private static delegate* unmanaged[Cdecl]<long, byte*, int, byte> s_SysConnect;
         private static delegate* unmanaged[Cdecl]<long, byte> s_SysListen;
+        private static delegate* unmanaged[Cdecl]<long, ulong> s_SysAccept;
         private static delegate* unmanaged[Cdecl]<long, byte*, int, int> s_SysSend;
+        private static delegate* unmanaged[Cdecl]<long, ulong> s_SysRecv;
+        private static delegate* unmanaged[Cdecl]<long, ulong> s_SysRecvfrom;
         private static delegate* unmanaged[Cdecl]<long, byte*, int, byte*, int, int> s_SysSendto;
         private static delegate* unmanaged[Cdecl]<long> s_SysCurrentTime;
         private static delegate* unmanaged[Cdecl]<int, void> s_SysSleep;
@@ -125,6 +145,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_R2dGetColorf;
         private static delegate* unmanaged[Cdecl]<ulong, int, byte> s_R2dSetBlendMode;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_R2dDrawPoint;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, byte> s_R2dDrawPoints;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, byte> s_R2dSetClipRect;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_R2dGetClipRect;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_R2dClearClip;
@@ -133,7 +154,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, void> s_R2dResetClipStack;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_R2dPointInClip;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, byte> s_ShapeDrawLine;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, byte> s_R2dDrawLines;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, float, float, float, float, byte> s_ShapeDrawRectangle;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, byte*, int, uint, uint, uint, uint, byte> s_ShapeDrawPolygon;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, float, float, float, int, byte> s_ShapeDrawCircle;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, byte> s_ShapeDrawGrid;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, int, int, float, byte> s_ShapeDrawGridx;
@@ -142,12 +165,17 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int, int, ulong> s_ImageCreateEmpty;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ImageDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_ImageDraw;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, void> s_ImageDraw1;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, void> s_ImageDrawEx;
         private static delegate* unmanaged[Cdecl]<ulong, uint, void> s_ImageSetAlpha;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_ImageSetBlendMode;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_ImageGetSize;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, void> s_ImageUpdate;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_ImageSetScaleMode;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, ulong> s_TextCreatex;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, ulong> s_TextCreate;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void> s_TextUpdatex;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_TextUpdate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_TextDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, void> s_JtextPrint;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, void> s_JtextPrintx;
@@ -156,6 +184,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_R2dDrawPointF;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, float, float, float, float, byte> s_ShapeDrawRectangleF;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, byte> s_ShapeDrawLineF;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, float, float, void> s_ImageDraw1F;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, void> s_JtextPrintf;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, float, void> s_JtextPrintfScaled;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_TextGetWidth;
@@ -174,6 +203,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_AnimationSetScale;
         private static delegate* unmanaged[Cdecl]<ulong, float, void> s_AnimationSetRotation;
         private static delegate* unmanaged[Cdecl]<ulong, float, void> s_AnimationUpdate;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_AnimationDraw;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, int, int, int, ulong> s_R3dLoadShader;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, int, int, ulong> s_R3dCreatePipeline;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, ulong> s_R3dUploadBuffer;
@@ -293,7 +323,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, float, float, float, float, ulong, void> s_R3dDrawMeshTexBasis;
         private static delegate* unmanaged[Cdecl]<ulong, int, float, float, void> s_R3dDrawGrid;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, uint, uint, uint, uint, void> s_R3dDrawMeshSolid;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_R3dDrawMeshSolidBasis;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, uint, uint, uint, uint, void> s_R3dDrawWire;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_R3dDrawWireBasis;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, int, int, ulong> s_R3dCreateLinePipeline;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, int, int, ulong> s_R3dCreateLightingPipeline;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong> s_R3dMeshCubeLit;
@@ -301,9 +333,16 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, int, ulong> s_R3dMeshPlaneLit;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong> s_R3dMeshRampLit;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, int, ulong> s_R3dMeshCustomLit;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, ulong, void> s_R3dDrawMeshLit;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_R3dDrawMeshLitColor;
+        private static delegate* unmanaged[Cdecl]<byte*, int, float, float, float, float, float> s_JoyR3dFovRayDist;
+        private static delegate* unmanaged[Cdecl]<byte*, int, float, float, float, float, float, int, ulong> s_JoyR3dFovComputeRadii;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, byte*, int, float, float, void> s_JoyR3dFovDraw;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, byte*, int, float, float, void> s_JoyR2dFovDraw2d;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, ulong> s_Collision2dGetRayCircle;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, ulong> s_Collision2dGetRayRectangle;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, ulong> s_Collision2dGetRayRectanglex;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, byte*, int, ulong> s_Collision2dGetRayPolygon;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, byte> s_Collision2dCheckPointRectangle;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, byte> s_Collision2dCheckPointCircle;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float> s_Collision2dGetSquaredDistancePointCircle;
@@ -312,9 +351,12 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, byte> s_Collision2dCheckPointLine;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, byte> s_Collision2dCheckCircles;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, byte> s_Collision2dCheckRectangles;
+        private static delegate* unmanaged[Cdecl]<byte*, int, byte*, int, byte> s_Collision2dCheckPolygons;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, byte> s_Collision2dCheckCircleRectangle;
+        private static delegate* unmanaged[Cdecl]<float, float, float, byte*, int, byte> s_Collision2dCheckCirclePolygon;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, ulong> s_Collision2dGetCircles;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, float, ulong> s_Collision2dGetRectangles;
+        private static delegate* unmanaged[Cdecl]<byte*, int, byte*, int, ulong> s_Collision2dGetPolygons;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, ulong> s_Collision3dGetRayTriangle;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, ulong> s_Collision3dGetRayQuad;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, float, ulong> s_Collision3dGetRaySphere;
@@ -325,6 +367,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, ulong> s_Collision2dfGetRayCircle;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, ulong> s_Collision2dfGetRayRectangle;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, ulong> s_Collision2dfGetRayRectanglex;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, byte*, int, ulong> s_Collision2dfGetRayPolygon;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, byte> s_Collision2dfCheckPointRectangle;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, byte> s_Collision2dfCheckPointCircle;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long> s_Collision2dfGetSquaredDistancePointCircle;
@@ -333,9 +376,16 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, byte> s_Collision2dfCheckPointLine;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, byte> s_Collision2dfCheckCircles;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, byte> s_Collision2dfCheckRectangles;
+        private static delegate* unmanaged[Cdecl]<byte*, int, byte*, int, byte> s_Collision2dfCheckPolygons;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, byte> s_Collision2dfCheckCircleRectangle;
+        private static delegate* unmanaged[Cdecl]<long, long, long, byte*, int, byte> s_Collision2dfCheckCirclePolygon;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, ulong> s_Collision2dfGetCircles;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, ulong> s_Collision2dfGetRectangles;
+        private static delegate* unmanaged[Cdecl]<byte*, int, byte*, int, ulong> s_FindMinSeparation;
+        private static delegate* unmanaged[Cdecl]<byte*, int, byte*, int, ulong> s_Collision2dfGetPolygons;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, int, ulong> s_Collision2dfSweptObb;
+        private static delegate* unmanaged[Cdecl]<long, long, long, byte*, int, int, long, long, ulong> s_JoyMathTilemapSweepX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, byte*, int, int, long, long, long, ulong> s_JoyMathTilemapSweepY;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, ulong> s_Collision3dfGetRayTriangle;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, ulong> s_Collision3dfGetRayQuad;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, ulong> s_Collision3dfGetRaySphere;
@@ -345,8 +395,26 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, long, long, byte> s_Collision3dfCheckBoxes;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, byte> s_Collision3dfCheckBoxSphere;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, long, long, ulong, byte> s_Gjk2dCollide;
+        private static delegate* unmanaged[Cdecl]<long, long, long, ulong> s_Gjk2dInitCircle;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, ulong> s_Gjk2dInitBox;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, ulong> s_Gjk2dInitCapsule;
+        private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_Gjk2dInitPolygon;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, ulong> s_Gjk2dInitPie;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, long, long, long, ulong, byte> s_Gjk3dfCollide;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, ulong> s_Gjk3dfInitSphere;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, ulong> s_Gjk3dfInitBox;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, ulong> s_Gjk3dfInitObb;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, ulong> s_Gjk3dfInitCapsule;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, ulong> s_Gjk3dfInitCylinder;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, ulong> s_Gjk3dfInitCone;
+        private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_Gjk3dfInitMesh;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, ulong, byte> s_Gjk3dCollide;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, ulong> s_Gjk3dInitSphere;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, ulong> s_Gjk3dInitBox;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, ulong> s_Gjk3dInitCapsule;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, ulong> s_Gjk3dInitCylinder;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, ulong> s_Gjk3dInitCone;
+        private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_Gjk3dInitMesh;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_JanimatorCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JanimatorDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, float, void> s_JanimatorSetFloat;
@@ -391,7 +459,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, void> s_JspineInstanceSetAlpha;
         private static delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, void> s_JspineInstanceSetTint;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_JspineInstanceBounds;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, ulong> s_LabelCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_LabelDestroy;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_LabelSetText;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_LabelDraw;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_LabelProcessEvent;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong> s_ButtonCreate;
@@ -405,6 +475,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ButtonSetImage;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ButtonSetPressedImage;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void> s_ButtonSetTextx;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_ButtonSetText;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_ButtonIsHovered;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_ButtonIsPressed;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ButtonSetHovered;
@@ -429,7 +500,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte> s_ScrollviewProcessEvent;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong> s_ComboboxCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxDestroy;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_ComboboxSetText;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void> s_ComboboxAddItem;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_ComboboxAddItemx;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_ComboboxIsPressed;
         private static delegate* unmanaged[Cdecl]<ulong, byte> s_ComboboxIsOpen;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ComboboxSetOpen;
@@ -438,6 +511,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_ComboboxGetSelected;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxDraw;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ComboboxProcessEvent;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, int, byte*, float, ulong> s_JlayoutGridCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JlayoutGridDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JlayoutGridNextRow;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_JlayoutGridSetRow;
@@ -487,7 +561,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong> s_JoystickCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoystickDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, byte*, void> s_JoystickSetTextures;
+        private static delegate* unmanaged[Cdecl]<ulong, int, void> s_JoystickSetDirMode;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_JoystickSetVector;
+        private static delegate* unmanaged[Cdecl]<ulong, int, byte*, byte*, void> s_JoystickSetTexturesForMode;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoystickDraw;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoystickReset;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_JoystickSetPosition;
@@ -694,6 +770,8 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, byte*> s_SceneNodeGetTag;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong> s_SceneFindNodeByName;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong> s_SceneFindNodeByNameDeep;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, ulong> s_SceneFindNodesByTag;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, ulong> s_SceneFindNodesByTagDeep;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_SceneNodeHandleEvent;
         private static delegate* unmanaged[Cdecl]<ulong, float, void> s_SceneNodeUpdate;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_SceneNodeRender;
@@ -769,6 +847,23 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, long, long, long, ulong> s_Box2dCreateBody;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_Box2dDestroyBody;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, long, long, ulong> s_Box2dCreateJoint;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_JoyCodecMsgpackPackInt;
+        private static delegate* unmanaged[Cdecl]<ulong, long, int> s_JoyCodecMsgpackPackInt64;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, int> s_JoyCodecMsgpackPackUint64;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyCodecMsgpackPackNil;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, int> s_JoyCodecMsgpackPackArray;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, int> s_JoyCodecMsgpackPackStr;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong, int> s_JoyCodecMsgpackPackStrBody;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCodecMsgpackUnpackedDestroy;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_JoyCodecMsgpackUnpackedData;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyCodecMsgpackObjectType;
+        private static delegate* unmanaged[Cdecl]<ulong, uint> s_JoyCodecMsgpackObjectArraySize;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, ulong> s_JoyCodecMsgpackObjectArrayAt;
+        private static delegate* unmanaged[Cdecl]<ulong, uint> s_JoyCodecMsgpackObjectStrSize;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_JoyCodecMsgpackObjectU64;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_JoyCodecMsgpackObjectI64;
+        private static delegate* unmanaged[Cdecl]<ulong, byte> s_JoyCodecMsgpackObjectBoolean;
+        private static delegate* unmanaged[Cdecl]<ulong, double> s_JoyCodecMsgpackObjectF64;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, void> s_ImageDrawRect;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyR3dMeshDestroyOne;
         private static delegate* unmanaged[Cdecl]<int, byte, void> s_JoyInputFeedKey;
@@ -1050,23 +1145,83 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_JoyR3dReleaseTexture;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_JoyR3dReleaseSampler;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_JoyR3dReleaseBuffer;
+        private static delegate* unmanaged[Cdecl]<ulong> s_JoyCodecMsgpackPackerCreate;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCodecMsgpackPackerDestroy;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_JoyCodecMsgpackPackerSize;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, uint> s_JoyCodecMsgpackPackerByteAt;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_JoyCodecMsgpackPackBool;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, int> s_JoyCodecMsgpackPackBin;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong, int> s_JoyCodecMsgpackPackBinBody;
+        private static delegate* unmanaged[Cdecl]<ulong, double, int> s_JoyCodecMsgpackPackF64;
+        private static delegate* unmanaged[Cdecl]<ulong> s_JoyCodecMsgpackUnpackedCreate;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong, int> s_JoyCodecMsgpackUnpackedParse;
+        private static delegate* unmanaged[Cdecl]<ulong, uint> s_JoyCodecMsgpackObjectMapSize;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, ulong> s_JoyCodecMsgpackObjectMapKeyAt;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, ulong> s_JoyCodecMsgpackObjectMapValueAt;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, uint> s_JoyCodecMsgpackObjectStrByteAt;
+        private static delegate* unmanaged[Cdecl]<ulong, uint> s_JoyCodecMsgpackObjectBinSize;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, uint> s_JoyCodecMsgpackObjectBinByteAt;
+        private static delegate* unmanaged[Cdecl]<byte*, int> s_JoyCoreLogInfoText;
+        private static delegate* unmanaged[Cdecl]<byte*, int> s_JoyCoreLogDebugText;
+        private static delegate* unmanaged[Cdecl]<byte*, int> s_JoyCoreLogErrorText;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCollisionGjk2dColliderDestroy;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCollisionGjk3dfColliderDestroy;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCollisionGjk3dColliderDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_LcgRandomGetState_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsStrdup_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsStrdup_ret_len;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JoyCoreUtilsStrdup_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsGetCurrentTime_ret;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JoyCoreUtilsGetCurrentTime_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsCurrentDatetime_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsCurrentDatetime_n1;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsReadFile_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsReadFile_ret_len;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JoyCoreUtilsReadFile_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsReadScript_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsReadScript_ret_len;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JoyCoreUtilsReadScript_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsBit2short_ret;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_Out_JoyCoreUtilsBit2short_o0;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_Out_JoyCoreUtilsShort2bit_o0;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsBit2int_ret;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_Out_JoyCoreUtilsBit2int_o0;
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_Out_JoyCoreUtilsInt2bit_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsMd5x_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsMd5x_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsMd5x_n2;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsDesCrypt_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsDesCrypt_ret_len;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JoyCoreUtilsDesCrypt_o3;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsDesDecrypt_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsDesDecrypt_ret_len;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_JoyCoreUtilsDesDecrypt_o3;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_Utf8Decode_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Utf8Decode_o2;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Utf8Next_ret;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_Utf8Next_o2;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Utf8Next_o3;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_Utf8DecodeAll_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_Out_Utf8DecodeAll_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Utf8DecodeAll_n2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt8_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_PackInt8_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt8_n0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt16_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_PackInt16_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt16_n0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt32_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_PackInt32_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt32_n0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackUint32_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_PackUint32_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackUint32_n0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt64_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_PackInt64_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt64_n0;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_UnpackInt8_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_UnpackInt8_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_UnpackInt16_ret;
@@ -1077,8 +1232,30 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, uint> s_Out_UnpackUint32_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_UnpackInt64_ret;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_UnpackInt64_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackString_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_PackString_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackString_n0;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_UnpackString_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_UnpackString_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_UnpackString_n1;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_GetMousePos_o1;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_GetMousePos_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_GetClipboardText_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_GetClipboardText_ret_len;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_GetClipboardText_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_SysAccept_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysAccept_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysAccept_n1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysAccept_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecv_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysRecv_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecv_n1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysRecvfrom_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_n1;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysRecvfrom_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_n2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_o3;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_R2dCoordinatesFromWindow_ret_x;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_R2dCoordinatesFromWindow_ret_y;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_R2dGetColor_ret;
@@ -1129,6 +1306,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_R3dWindowToLogical_o4;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_R3dLogicalToWindow_o3;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_R3dLogicalToWindow_o4;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyR3dFovComputeRadii_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, float> s_Out_JoyR3dFovComputeRadii_o8;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyR3dFovComputeRadii_n8;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dGetRayCircle_ret_hit;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayCircle_ret_distance;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayCircle_ret_point_x;
@@ -1147,6 +1327,12 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayRectanglex_ret_point_y;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayRectanglex_ret_normal_x;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayRectanglex_ret_normal_y;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dGetRayPolygon_ret_hit;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayPolygon_ret_distance;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayPolygon_ret_point_x;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayPolygon_ret_point_y;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayPolygon_ret_normal_x;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRayPolygon_ret_normal_y;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dCheckLines_ret;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dCheckLines_o4_x;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dCheckLines_o4_y;
@@ -1166,6 +1352,14 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRectangles_o4_normal_x;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRectangles_o4_normal_y;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetRectangles_o4_depth;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dGetPolygons_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetPolygons_o4_sp_x;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetPolygons_o4_sp_y;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetPolygons_o4_ep_x;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetPolygons_o4_ep_y;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetPolygons_o4_normal_x;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetPolygons_o4_normal_y;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision2dGetPolygons_o4_depth;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision3dGetRayTriangle_ret_hit;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision3dGetRayTriangle_ret_distance;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_Collision3dGetRayTriangle_ret_point_x;
@@ -1216,6 +1410,12 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRayRectanglex_ret_point_y;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRayRectanglex_ret_normal_x;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRayRectanglex_ret_normal_y;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dfGetRayPolygon_ret_hit;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRayPolygon_ret_distance;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRayPolygon_ret_point_x;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRayPolygon_ret_point_y;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRayPolygon_ret_normal_x;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRayPolygon_ret_normal_y;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dfCheckLines_ret;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfCheckLines_o4_x;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfCheckLines_o4_y;
@@ -1235,6 +1435,29 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRectangles_o4_normal_x;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRectangles_o4_normal_y;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetRectangles_o4_depth;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_FindMinSeparation_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_FindMinSeparation_o4_x;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_FindMinSeparation_o4_y;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_FindMinSeparation_o5_x;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_FindMinSeparation_o5_y;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dfGetPolygons_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetPolygons_o4_sp_x;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetPolygons_o4_sp_y;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetPolygons_o4_ep_x;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetPolygons_o4_ep_y;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetPolygons_o4_normal_x;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetPolygons_o4_normal_y;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision2dfGetPolygons_o4_depth;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dfSweptObb_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, long> s_Out_Collision2dfSweptObb_o6;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision2dfSweptObb_n6;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyMathTilemapSweepX_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_JoyMathTilemapSweepX_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_JoyMathTilemapSweepX_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyMathTilemapSweepY_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_JoyMathTilemapSweepY_o0;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_JoyMathTilemapSweepY_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_JoyMathTilemapSweepY_o2;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Collision3dfGetRayTriangle_ret_hit;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision3dfGetRayTriangle_ret_distance;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision3dfGetRayTriangle_ret_point_x;
@@ -1310,6 +1533,12 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_SceneNodeGetWorldPosition_o2;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_SceneNodeGetScale_o1;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_SceneNodeGetScale_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SceneFindNodesByTag_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_Out_SceneFindNodesByTag_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SceneFindNodesByTag_n2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SceneFindNodesByTagDeep_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_Out_SceneFindNodesByTagDeep_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SceneFindNodesByTagDeep_n2;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JparticleCfgDefault_ret_x;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JparticleCfgDefault_ret_y;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JparticleCfgDefault_ret_spawn_radius;
@@ -1336,6 +1565,7 @@ namespace Joy.Api
             s_JoyCoreUtilsRandomCreate = (delegate* unmanaged[Cdecl]<uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomCreate");
             s_JoyCoreUtilsRandomDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomDestroy");
             s_JoyCoreUtilsRandomNext = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomNext");
+            s_JoyCoreUtilsRandomSetState = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsRandomSetState");
             s_LcgRandomCreate = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomCreate");
             s_LcgRandomDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomDestroy");
             s_LcgRandomNext = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomNext");
@@ -1343,13 +1573,20 @@ namespace Joy.Api
             s_LcgRandomSetState = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LcgRandomSetState");
             s_JpmConfigAddSpawn = (delegate* unmanaged[Cdecl]<ulong, int, int, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JpmConfigAddSpawn");
             s_JpmWaveSeed = (delegate* unmanaged[Cdecl]<uint, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::JpmWaveSeed");
+            s_JoyCoreUtilsStrdup = (delegate* unmanaged[Cdecl]<byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsStrdup");
             s_JoyCoreUtilsGetCurrentTime = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsGetCurrentTime");
+            s_JoyCoreUtilsCurrentDatetime = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsCurrentDatetime");
+            s_JoyCoreUtilsReadFile = (delegate* unmanaged[Cdecl]<byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsReadFile");
             s_JoyCoreUtilsCheckFile = (delegate* unmanaged[Cdecl]<byte*, byte>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsCheckFile");
             s_JoyCoreUtilsAppendFile = (delegate* unmanaged[Cdecl]<byte*, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsAppendFile");
+            s_JoyCoreUtilsReadScript = (delegate* unmanaged[Cdecl]<byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsReadScript");
             s_JoyCoreUtilsBit2short = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsBit2short");
             s_JoyCoreUtilsShort2bit = (delegate* unmanaged[Cdecl]<int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsShort2bit");
             s_JoyCoreUtilsBit2int = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsBit2int");
             s_JoyCoreUtilsInt2bit = (delegate* unmanaged[Cdecl]<int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsInt2bit");
+            s_JoyCoreUtilsMd5x = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsMd5x");
+            s_JoyCoreUtilsDesCrypt = (delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsDesCrypt");
+            s_JoyCoreUtilsDesDecrypt = (delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsDesDecrypt");
             s_SdbmHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SdbmHash");
             s_Fnv1aHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Fnv1aHash");
             s_JenkinsHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JenkinsHash");
@@ -1357,11 +1594,19 @@ namespace Joy.Api
             s_KrHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::KrHash");
             s_Utf8Decode = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8Decode");
             s_Utf8Next = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8Next");
+            s_Utf8DecodeAll = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8DecodeAll");
+            s_PackInt8 = (delegate* unmanaged[Cdecl]<ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackInt8");
+            s_PackInt16 = (delegate* unmanaged[Cdecl]<ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackInt16");
+            s_PackInt32 = (delegate* unmanaged[Cdecl]<ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackInt32");
+            s_PackUint32 = (delegate* unmanaged[Cdecl]<ulong, uint, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackUint32");
+            s_PackInt64 = (delegate* unmanaged[Cdecl]<ulong, long, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackInt64");
             s_UnpackInt8 = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::UnpackInt8");
             s_UnpackInt16 = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::UnpackInt16");
             s_UnpackInt32 = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::UnpackInt32");
             s_UnpackUint32 = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::UnpackUint32");
             s_UnpackInt64 = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::UnpackInt64");
+            s_PackString = (delegate* unmanaged[Cdecl]<ulong, byte*, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackString");
+            s_UnpackString = (delegate* unmanaged[Cdecl]<byte*, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::UnpackString");
             s_JtimerDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JtimerDestroy");
             s_JtimerTrigger = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JtimerTrigger");
             s_JtimerSetInterval = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JtimerSetInterval");
@@ -1403,6 +1648,7 @@ namespace Joy.Api
             s_GameTimerGetTimeScale = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::GameTimerGetTimeScale");
             s_GameTimerSetTargetFps = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::GameTimerSetTargetFps");
             s_GameTimerGetTargetFps = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::GameTimerGetTargetFps");
+            s_GetClipboardText = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::GetClipboardText");
             s_SetClipboardText = (delegate* unmanaged[Cdecl]<byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::SetClipboardText");
             s_SysInitNetenv = (delegate* unmanaged[Cdecl]<byte>)NativeFuncs.Lookup("Joy.Api.Native::SysInitNetenv");
             s_SysReleaseNetenv = (delegate* unmanaged[Cdecl]<byte>)NativeFuncs.Lookup("Joy.Api.Native::SysReleaseNetenv");
@@ -1418,7 +1664,10 @@ namespace Joy.Api
             s_SysBind = (delegate* unmanaged[Cdecl]<long, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::SysBind");
             s_SysConnect = (delegate* unmanaged[Cdecl]<long, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::SysConnect");
             s_SysListen = (delegate* unmanaged[Cdecl]<long, byte>)NativeFuncs.Lookup("Joy.Api.Native::SysListen");
+            s_SysAccept = (delegate* unmanaged[Cdecl]<long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysAccept");
             s_SysSend = (delegate* unmanaged[Cdecl]<long, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::SysSend");
+            s_SysRecv = (delegate* unmanaged[Cdecl]<long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysRecv");
+            s_SysRecvfrom = (delegate* unmanaged[Cdecl]<long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysRecvfrom");
             s_SysSendto = (delegate* unmanaged[Cdecl]<long, byte*, int, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::SysSendto");
             s_SysCurrentTime = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Api.Native::SysCurrentTime");
             s_SysSleep = (delegate* unmanaged[Cdecl]<int, void>)NativeFuncs.Lookup("Joy.Api.Native::SysSleep");
@@ -1450,6 +1699,7 @@ namespace Joy.Api
             s_R2dGetColorf = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R2dGetColorf");
             s_R2dSetBlendMode = (delegate* unmanaged[Cdecl]<ulong, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::R2dSetBlendMode");
             s_R2dDrawPoint = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::R2dDrawPoint");
+            s_R2dDrawPoints = (delegate* unmanaged[Cdecl]<ulong, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::R2dDrawPoints");
             s_R2dSetClipRect = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::R2dSetClipRect");
             s_R2dGetClipRect = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R2dGetClipRect");
             s_R2dClearClip = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::R2dClearClip");
@@ -1458,7 +1708,9 @@ namespace Joy.Api
             s_R2dResetClipStack = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::R2dResetClipStack");
             s_R2dPointInClip = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::R2dPointInClip");
             s_ShapeDrawLine = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawLine");
+            s_R2dDrawLines = (delegate* unmanaged[Cdecl]<ulong, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::R2dDrawLines");
             s_ShapeDrawRectangle = (delegate* unmanaged[Cdecl]<ulong, byte*, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawRectangle");
+            s_ShapeDrawPolygon = (delegate* unmanaged[Cdecl]<ulong, byte*, byte*, int, uint, uint, uint, uint, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawPolygon");
             s_ShapeDrawCircle = (delegate* unmanaged[Cdecl]<ulong, byte*, float, float, float, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawCircle");
             s_ShapeDrawGrid = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawGrid");
             s_ShapeDrawGridx = (delegate* unmanaged[Cdecl]<ulong, float, float, int, int, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawGridx");
@@ -1467,12 +1719,17 @@ namespace Joy.Api
             s_ImageCreateEmpty = (delegate* unmanaged[Cdecl]<ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ImageCreateEmpty");
             s_ImageDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageDestroy");
             s_ImageDraw = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageDraw");
+            s_ImageDraw1 = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageDraw1");
+            s_ImageDrawEx = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageDrawEx");
             s_ImageSetAlpha = (delegate* unmanaged[Cdecl]<ulong, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageSetAlpha");
             s_ImageSetBlendMode = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageSetBlendMode");
             s_ImageGetSize = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ImageGetSize");
+            s_ImageUpdate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageUpdate");
             s_ImageSetScaleMode = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageSetScaleMode");
             s_TextCreatex = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::TextCreatex");
+            s_TextCreate = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::TextCreate");
             s_TextUpdatex = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::TextUpdatex");
+            s_TextUpdate = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::TextUpdate");
             s_TextDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::TextDestroy");
             s_JtextPrint = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrint");
             s_JtextPrintx = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintx");
@@ -1481,6 +1738,7 @@ namespace Joy.Api
             s_R2dDrawPointF = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::R2dDrawPointF");
             s_ShapeDrawRectangleF = (delegate* unmanaged[Cdecl]<ulong, byte*, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawRectangleF");
             s_ShapeDrawLineF = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawLineF");
+            s_ImageDraw1F = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageDraw1F");
             s_JtextPrintf = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintf");
             s_JtextPrintfScaled = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintfScaled");
             s_TextGetWidth = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::TextGetWidth");
@@ -1499,6 +1757,7 @@ namespace Joy.Api
             s_AnimationSetScale = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::AnimationSetScale");
             s_AnimationSetRotation = (delegate* unmanaged[Cdecl]<ulong, float, void>)NativeFuncs.Lookup("Joy.Api.Native::AnimationSetRotation");
             s_AnimationUpdate = (delegate* unmanaged[Cdecl]<ulong, float, void>)NativeFuncs.Lookup("Joy.Api.Native::AnimationUpdate");
+            s_AnimationDraw = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::AnimationDraw");
             s_R3dLoadShader = (delegate* unmanaged[Cdecl]<ulong, byte*, int, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dLoadShader");
             s_R3dCreatePipeline = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dCreatePipeline");
             s_R3dUploadBuffer = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dUploadBuffer");
@@ -1618,7 +1877,9 @@ namespace Joy.Api
             s_R3dDrawMeshTexBasis = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, float, float, float, float, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawMeshTexBasis");
             s_R3dDrawGrid = (delegate* unmanaged[Cdecl]<ulong, int, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawGrid");
             s_R3dDrawMeshSolid = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawMeshSolid");
+            s_R3dDrawMeshSolidBasis = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawMeshSolidBasis");
             s_R3dDrawWire = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawWire");
+            s_R3dDrawWireBasis = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawWireBasis");
             s_R3dCreateLinePipeline = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dCreateLinePipeline");
             s_R3dCreateLightingPipeline = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dCreateLightingPipeline");
             s_R3dMeshCubeLit = (delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dMeshCubeLit");
@@ -1626,9 +1887,16 @@ namespace Joy.Api
             s_R3dMeshPlaneLit = (delegate* unmanaged[Cdecl]<ulong, float, float, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dMeshPlaneLit");
             s_R3dMeshRampLit = (delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dMeshRampLit");
             s_R3dMeshCustomLit = (delegate* unmanaged[Cdecl]<ulong, ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R3dMeshCustomLit");
+            s_R3dDrawMeshLit = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawMeshLit");
+            s_R3dDrawMeshLitColor = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dDrawMeshLitColor");
+            s_JoyR3dFovRayDist = (delegate* unmanaged[Cdecl]<byte*, int, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dFovRayDist");
+            s_JoyR3dFovComputeRadii = (delegate* unmanaged[Cdecl]<byte*, int, float, float, float, float, float, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dFovComputeRadii");
+            s_JoyR3dFovDraw = (delegate* unmanaged[Cdecl]<ulong, float, float, float, byte*, int, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dFovDraw");
+            s_JoyR2dFovDraw2d = (delegate* unmanaged[Cdecl]<ulong, float, float, byte*, int, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dFovDraw2d");
             s_Collision2dGetRayCircle = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dGetRayCircle");
             s_Collision2dGetRayRectangle = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dGetRayRectangle");
             s_Collision2dGetRayRectanglex = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dGetRayRectanglex");
+            s_Collision2dGetRayPolygon = (delegate* unmanaged[Cdecl]<float, float, float, float, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dGetRayPolygon");
             s_Collision2dCheckPointRectangle = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dCheckPointRectangle");
             s_Collision2dCheckPointCircle = (delegate* unmanaged[Cdecl]<float, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dCheckPointCircle");
             s_Collision2dGetSquaredDistancePointCircle = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dGetSquaredDistancePointCircle");
@@ -1637,9 +1905,12 @@ namespace Joy.Api
             s_Collision2dCheckPointLine = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dCheckPointLine");
             s_Collision2dCheckCircles = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dCheckCircles");
             s_Collision2dCheckRectangles = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dCheckRectangles");
+            s_Collision2dCheckPolygons = (delegate* unmanaged[Cdecl]<byte*, int, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dCheckPolygons");
             s_Collision2dCheckCircleRectangle = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dCheckCircleRectangle");
+            s_Collision2dCheckCirclePolygon = (delegate* unmanaged[Cdecl]<float, float, float, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dCheckCirclePolygon");
             s_Collision2dGetCircles = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dGetCircles");
             s_Collision2dGetRectangles = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dGetRectangles");
+            s_Collision2dGetPolygons = (delegate* unmanaged[Cdecl]<byte*, int, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dGetPolygons");
             s_Collision3dGetRayTriangle = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dGetRayTriangle");
             s_Collision3dGetRayQuad = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dGetRayQuad");
             s_Collision3dGetRaySphere = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dGetRaySphere");
@@ -1650,6 +1921,7 @@ namespace Joy.Api
             s_Collision2dfGetRayCircle = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfGetRayCircle");
             s_Collision2dfGetRayRectangle = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfGetRayRectangle");
             s_Collision2dfGetRayRectanglex = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfGetRayRectanglex");
+            s_Collision2dfGetRayPolygon = (delegate* unmanaged[Cdecl]<long, long, long, long, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfGetRayPolygon");
             s_Collision2dfCheckPointRectangle = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfCheckPointRectangle");
             s_Collision2dfCheckPointCircle = (delegate* unmanaged[Cdecl]<long, long, long, long, long, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfCheckPointCircle");
             s_Collision2dfGetSquaredDistancePointCircle = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfGetSquaredDistancePointCircle");
@@ -1658,9 +1930,16 @@ namespace Joy.Api
             s_Collision2dfCheckPointLine = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfCheckPointLine");
             s_Collision2dfCheckCircles = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfCheckCircles");
             s_Collision2dfCheckRectangles = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfCheckRectangles");
+            s_Collision2dfCheckPolygons = (delegate* unmanaged[Cdecl]<byte*, int, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfCheckPolygons");
             s_Collision2dfCheckCircleRectangle = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfCheckCircleRectangle");
+            s_Collision2dfCheckCirclePolygon = (delegate* unmanaged[Cdecl]<long, long, long, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfCheckCirclePolygon");
             s_Collision2dfGetCircles = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfGetCircles");
             s_Collision2dfGetRectangles = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfGetRectangles");
+            s_FindMinSeparation = (delegate* unmanaged[Cdecl]<byte*, int, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::FindMinSeparation");
+            s_Collision2dfGetPolygons = (delegate* unmanaged[Cdecl]<byte*, int, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfGetPolygons");
+            s_Collision2dfSweptObb = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision2dfSweptObb");
+            s_JoyMathTilemapSweepX = (delegate* unmanaged[Cdecl]<long, long, long, byte*, int, int, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyMathTilemapSweepX");
+            s_JoyMathTilemapSweepY = (delegate* unmanaged[Cdecl]<long, long, long, byte*, int, int, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyMathTilemapSweepY");
             s_Collision3dfGetRayTriangle = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dfGetRayTriangle");
             s_Collision3dfGetRayQuad = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dfGetRayQuad");
             s_Collision3dfGetRaySphere = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dfGetRaySphere");
@@ -1670,8 +1949,26 @@ namespace Joy.Api
             s_Collision3dfCheckBoxes = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, long, long, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dfCheckBoxes");
             s_Collision3dfCheckBoxSphere = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, byte>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dfCheckBoxSphere");
             s_Gjk2dCollide = (delegate* unmanaged[Cdecl]<ulong, ulong, long, long, ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::Gjk2dCollide");
+            s_Gjk2dInitCircle = (delegate* unmanaged[Cdecl]<long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk2dInitCircle");
+            s_Gjk2dInitBox = (delegate* unmanaged[Cdecl]<long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk2dInitBox");
+            s_Gjk2dInitCapsule = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk2dInitCapsule");
+            s_Gjk2dInitPolygon = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk2dInitPolygon");
+            s_Gjk2dInitPie = (delegate* unmanaged[Cdecl]<long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk2dInitPie");
             s_Gjk3dfCollide = (delegate* unmanaged[Cdecl]<ulong, ulong, long, long, long, ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dfCollide");
+            s_Gjk3dfInitSphere = (delegate* unmanaged[Cdecl]<long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dfInitSphere");
+            s_Gjk3dfInitBox = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dfInitBox");
+            s_Gjk3dfInitObb = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dfInitObb");
+            s_Gjk3dfInitCapsule = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dfInitCapsule");
+            s_Gjk3dfInitCylinder = (delegate* unmanaged[Cdecl]<long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dfInitCylinder");
+            s_Gjk3dfInitCone = (delegate* unmanaged[Cdecl]<long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dfInitCone");
+            s_Gjk3dfInitMesh = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dfInitMesh");
             s_Gjk3dCollide = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dCollide");
+            s_Gjk3dInitSphere = (delegate* unmanaged[Cdecl]<float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dInitSphere");
+            s_Gjk3dInitBox = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dInitBox");
+            s_Gjk3dInitCapsule = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dInitCapsule");
+            s_Gjk3dInitCylinder = (delegate* unmanaged[Cdecl]<float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dInitCylinder");
+            s_Gjk3dInitCone = (delegate* unmanaged[Cdecl]<float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dInitCone");
+            s_Gjk3dInitMesh = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Gjk3dInitMesh");
             s_JanimatorCreate = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JanimatorCreate");
             s_JanimatorDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JanimatorDestroy");
             s_JanimatorSetFloat = (delegate* unmanaged[Cdecl]<ulong, byte*, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JanimatorSetFloat");
@@ -1716,7 +2013,9 @@ namespace Joy.Api
             s_JspineInstanceSetAlpha = (delegate* unmanaged[Cdecl]<ulong, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JspineInstanceSetAlpha");
             s_JspineInstanceSetTint = (delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::JspineInstanceSetTint");
             s_JspineInstanceBounds = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JspineInstanceBounds");
+            s_LabelCreate = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::LabelCreate");
             s_LabelDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LabelDestroy");
+            s_LabelSetText = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::LabelSetText");
             s_LabelDraw = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LabelDraw");
             s_LabelProcessEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::LabelProcessEvent");
             s_ButtonCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ButtonCreate");
@@ -1730,6 +2029,7 @@ namespace Joy.Api
             s_ButtonSetImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetImage");
             s_ButtonSetPressedImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetPressedImage");
             s_ButtonSetTextx = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetTextx");
+            s_ButtonSetText = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetText");
             s_ButtonIsHovered = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ButtonIsHovered");
             s_ButtonIsPressed = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ButtonIsPressed");
             s_ButtonSetHovered = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetHovered");
@@ -1754,7 +2054,9 @@ namespace Joy.Api
             s_ScrollviewProcessEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::ScrollviewProcessEvent");
             s_ComboboxCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxCreate");
             s_ComboboxDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxDestroy");
+            s_ComboboxSetText = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxSetText");
             s_ComboboxAddItem = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxAddItem");
+            s_ComboboxAddItemx = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxAddItemx");
             s_ComboboxIsPressed = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxIsPressed");
             s_ComboboxIsOpen = (delegate* unmanaged[Cdecl]<ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxIsOpen");
             s_ComboboxSetOpen = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxSetOpen");
@@ -1763,6 +2065,7 @@ namespace Joy.Api
             s_ComboboxGetSelected = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxGetSelected");
             s_ComboboxDraw = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxDraw");
             s_ComboboxProcessEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxProcessEvent");
+            s_JlayoutGridCreate = (delegate* unmanaged[Cdecl]<float, float, float, float, int, byte*, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridCreate");
             s_JlayoutGridDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridDestroy");
             s_JlayoutGridNextRow = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridNextRow");
             s_JlayoutGridSetRow = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridSetRow");
@@ -1812,7 +2115,9 @@ namespace Joy.Api
             s_JoystickCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoystickCreate");
             s_JoystickDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickDestroy");
             s_JoystickSetTextures = (delegate* unmanaged[Cdecl]<ulong, byte*, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickSetTextures");
+            s_JoystickSetDirMode = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickSetDirMode");
             s_JoystickSetVector = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickSetVector");
+            s_JoystickSetTexturesForMode = (delegate* unmanaged[Cdecl]<ulong, int, byte*, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickSetTexturesForMode");
             s_JoystickDraw = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickDraw");
             s_JoystickReset = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickReset");
             s_JoystickSetPosition = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JoystickSetPosition");
@@ -2019,6 +2324,8 @@ namespace Joy.Api
             s_SceneNodeGetTag = (delegate* unmanaged[Cdecl]<ulong, byte*>)NativeFuncs.Lookup("Joy.Api.Native::SceneNodeGetTag");
             s_SceneFindNodeByName = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SceneFindNodeByName");
             s_SceneFindNodeByNameDeep = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SceneFindNodeByNameDeep");
+            s_SceneFindNodesByTag = (delegate* unmanaged[Cdecl]<ulong, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SceneFindNodesByTag");
+            s_SceneFindNodesByTagDeep = (delegate* unmanaged[Cdecl]<ulong, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SceneFindNodesByTagDeep");
             s_SceneNodeHandleEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::SceneNodeHandleEvent");
             s_SceneNodeUpdate = (delegate* unmanaged[Cdecl]<ulong, float, void>)NativeFuncs.Lookup("Joy.Api.Native::SceneNodeUpdate");
             s_SceneNodeRender = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::SceneNodeRender");
@@ -2094,6 +2401,23 @@ namespace Joy.Api
             s_Box2dCreateBody = (delegate* unmanaged[Cdecl]<ulong, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Box2dCreateBody");
             s_Box2dDestroyBody = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::Box2dDestroyBody");
             s_Box2dCreateJoint = (delegate* unmanaged[Cdecl]<ulong, int, int, long, long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Box2dCreateJoint");
+            s_JoyCodecMsgpackPackInt = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackInt");
+            s_JoyCodecMsgpackPackInt64 = (delegate* unmanaged[Cdecl]<ulong, long, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackInt64");
+            s_JoyCodecMsgpackPackUint64 = (delegate* unmanaged[Cdecl]<ulong, ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackUint64");
+            s_JoyCodecMsgpackPackNil = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackNil");
+            s_JoyCodecMsgpackPackArray = (delegate* unmanaged[Cdecl]<ulong, ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackArray");
+            s_JoyCodecMsgpackPackStr = (delegate* unmanaged[Cdecl]<ulong, ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackStr");
+            s_JoyCodecMsgpackPackStrBody = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackStrBody");
+            s_JoyCodecMsgpackUnpackedDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackUnpackedDestroy");
+            s_JoyCodecMsgpackUnpackedData = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackUnpackedData");
+            s_JoyCodecMsgpackObjectType = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectType");
+            s_JoyCodecMsgpackObjectArraySize = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectArraySize");
+            s_JoyCodecMsgpackObjectArrayAt = (delegate* unmanaged[Cdecl]<ulong, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectArrayAt");
+            s_JoyCodecMsgpackObjectStrSize = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectStrSize");
+            s_JoyCodecMsgpackObjectU64 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectU64");
+            s_JoyCodecMsgpackObjectI64 = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectI64");
+            s_JoyCodecMsgpackObjectBoolean = (delegate* unmanaged[Cdecl]<ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectBoolean");
+            s_JoyCodecMsgpackObjectF64 = (delegate* unmanaged[Cdecl]<ulong, double>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectF64");
             s_ImageDrawRect = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageDrawRect");
             s_JoyR3dMeshDestroyOne = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dMeshDestroyOne");
             s_JoyInputFeedKey = (delegate* unmanaged[Cdecl]<int, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyInputFeedKey");
@@ -2375,23 +2699,83 @@ namespace Joy.Api
             s_JoyR3dReleaseTexture = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dReleaseTexture");
             s_JoyR3dReleaseSampler = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dReleaseSampler");
             s_JoyR3dReleaseBuffer = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR3dReleaseBuffer");
+            s_JoyCodecMsgpackPackerCreate = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackerCreate");
+            s_JoyCodecMsgpackPackerDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackerDestroy");
+            s_JoyCodecMsgpackPackerSize = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackerSize");
+            s_JoyCodecMsgpackPackerByteAt = (delegate* unmanaged[Cdecl]<ulong, ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackerByteAt");
+            s_JoyCodecMsgpackPackBool = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackBool");
+            s_JoyCodecMsgpackPackBin = (delegate* unmanaged[Cdecl]<ulong, ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackBin");
+            s_JoyCodecMsgpackPackBinBody = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackBinBody");
+            s_JoyCodecMsgpackPackF64 = (delegate* unmanaged[Cdecl]<ulong, double, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackPackF64");
+            s_JoyCodecMsgpackUnpackedCreate = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackUnpackedCreate");
+            s_JoyCodecMsgpackUnpackedParse = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackUnpackedParse");
+            s_JoyCodecMsgpackObjectMapSize = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectMapSize");
+            s_JoyCodecMsgpackObjectMapKeyAt = (delegate* unmanaged[Cdecl]<ulong, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectMapKeyAt");
+            s_JoyCodecMsgpackObjectMapValueAt = (delegate* unmanaged[Cdecl]<ulong, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectMapValueAt");
+            s_JoyCodecMsgpackObjectStrByteAt = (delegate* unmanaged[Cdecl]<ulong, uint, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectStrByteAt");
+            s_JoyCodecMsgpackObjectBinSize = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectBinSize");
+            s_JoyCodecMsgpackObjectBinByteAt = (delegate* unmanaged[Cdecl]<ulong, uint, uint>)NativeFuncs.Lookup("Joy.Api.Native::JoyCodecMsgpackObjectBinByteAt");
+            s_JoyCoreLogInfoText = (delegate* unmanaged[Cdecl]<byte*, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreLogInfoText");
+            s_JoyCoreLogDebugText = (delegate* unmanaged[Cdecl]<byte*, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreLogDebugText");
+            s_JoyCoreLogErrorText = (delegate* unmanaged[Cdecl]<byte*, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreLogErrorText");
+            s_JoyCollisionGjk2dColliderDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCollisionGjk2dColliderDestroy");
+            s_JoyCollisionGjk3dfColliderDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCollisionGjk3dfColliderDestroy");
+            s_JoyCollisionGjk3dColliderDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCollisionGjk3dColliderDestroy");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
             s_Out_LcgRandomGetState_o1 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_LcgRandomGetState_o1");
+            s_Out_JoyCoreUtilsStrdup_ret = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsStrdup_ret");
+            s_Out_JoyCoreUtilsStrdup_ret_len = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsStrdup_ret_len");
+            s_Out_JoyCoreUtilsStrdup_o1 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsStrdup_o1");
             s_Out_JoyCoreUtilsGetCurrentTime_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsGetCurrentTime_ret");
             s_Out_JoyCoreUtilsGetCurrentTime_o0 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsGetCurrentTime_o0");
+            s_Out_JoyCoreUtilsCurrentDatetime_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsCurrentDatetime_o1");
+            s_Out_JoyCoreUtilsCurrentDatetime_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsCurrentDatetime_n1");
+            s_Out_JoyCoreUtilsReadFile_ret = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsReadFile_ret");
+            s_Out_JoyCoreUtilsReadFile_ret_len = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsReadFile_ret_len");
+            s_Out_JoyCoreUtilsReadFile_o1 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsReadFile_o1");
+            s_Out_JoyCoreUtilsReadScript_ret = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsReadScript_ret");
+            s_Out_JoyCoreUtilsReadScript_ret_len = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsReadScript_ret_len");
+            s_Out_JoyCoreUtilsReadScript_o1 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsReadScript_o1");
             s_Out_JoyCoreUtilsBit2short_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsBit2short_ret");
             s_Out_JoyCoreUtilsBit2short_o0 = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsBit2short_o0");
             s_Out_JoyCoreUtilsShort2bit_o0 = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsShort2bit_o0");
             s_Out_JoyCoreUtilsBit2int_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsBit2int_ret");
             s_Out_JoyCoreUtilsBit2int_o0 = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsBit2int_o0");
             s_Out_JoyCoreUtilsInt2bit_o0 = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsInt2bit_o0");
+            s_Out_JoyCoreUtilsMd5x_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsMd5x_ret");
+            s_Out_JoyCoreUtilsMd5x_o2 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsMd5x_o2");
+            s_Out_JoyCoreUtilsMd5x_n2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsMd5x_n2");
+            s_Out_JoyCoreUtilsDesCrypt_ret = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsDesCrypt_ret");
+            s_Out_JoyCoreUtilsDesCrypt_ret_len = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsDesCrypt_ret_len");
+            s_Out_JoyCoreUtilsDesCrypt_o3 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsDesCrypt_o3");
+            s_Out_JoyCoreUtilsDesDecrypt_ret = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsDesDecrypt_ret");
+            s_Out_JoyCoreUtilsDesDecrypt_ret_len = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsDesDecrypt_ret_len");
+            s_Out_JoyCoreUtilsDesDecrypt_o3 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsDesDecrypt_o3");
             s_Out_Utf8Decode_ret = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8Decode_ret");
             s_Out_Utf8Decode_o2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8Decode_o2");
             s_Out_Utf8Next_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8Next_ret");
             s_Out_Utf8Next_o2 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8Next_o2");
             s_Out_Utf8Next_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8Next_o3");
+            s_Out_Utf8DecodeAll_ret = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8DecodeAll_ret");
+            s_Out_Utf8DecodeAll_o2 = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8DecodeAll_o2");
+            s_Out_Utf8DecodeAll_n2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8DecodeAll_n2");
+            s_Out_PackInt8_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt8_ret");
+            s_Out_PackInt8_o0 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt8_o0");
+            s_Out_PackInt8_n0 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt8_n0");
+            s_Out_PackInt16_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt16_ret");
+            s_Out_PackInt16_o0 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt16_o0");
+            s_Out_PackInt16_n0 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt16_n0");
+            s_Out_PackInt32_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt32_ret");
+            s_Out_PackInt32_o0 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt32_o0");
+            s_Out_PackInt32_n0 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt32_n0");
+            s_Out_PackUint32_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackUint32_ret");
+            s_Out_PackUint32_o0 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackUint32_o0");
+            s_Out_PackUint32_n0 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackUint32_n0");
+            s_Out_PackInt64_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt64_ret");
+            s_Out_PackInt64_o0 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt64_o0");
+            s_Out_PackInt64_n0 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt64_n0");
             s_Out_UnpackInt8_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackInt8_ret");
             s_Out_UnpackInt8_o1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackInt8_o1");
             s_Out_UnpackInt16_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackInt16_ret");
@@ -2402,8 +2786,30 @@ namespace Joy.Api
             s_Out_UnpackUint32_o1 = (delegate* unmanaged[Cdecl]<ulong, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackUint32_o1");
             s_Out_UnpackInt64_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackInt64_ret");
             s_Out_UnpackInt64_o1 = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackInt64_o1");
+            s_Out_PackString_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackString_ret");
+            s_Out_PackString_o0 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackString_o0");
+            s_Out_PackString_n0 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackString_n0");
+            s_Out_UnpackString_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackString_ret");
+            s_Out_UnpackString_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackString_o1");
+            s_Out_UnpackString_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_UnpackString_n1");
             s_Out_GetMousePos_o1 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_GetMousePos_o1");
             s_Out_GetMousePos_o2 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_GetMousePos_o2");
+            s_Out_GetClipboardText_ret = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_GetClipboardText_ret");
+            s_Out_GetClipboardText_ret_len = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_GetClipboardText_ret_len");
+            s_Out_GetClipboardText_o0 = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_GetClipboardText_o0");
+            s_Out_SysAccept_ret = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_ret");
+            s_Out_SysAccept_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_o1");
+            s_Out_SysAccept_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_n1");
+            s_Out_SysAccept_o2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_o2");
+            s_Out_SysRecv_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecv_ret");
+            s_Out_SysRecv_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecv_o1");
+            s_Out_SysRecv_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecv_n1");
+            s_Out_SysRecvfrom_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_ret");
+            s_Out_SysRecvfrom_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_o1");
+            s_Out_SysRecvfrom_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_n1");
+            s_Out_SysRecvfrom_o2 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_o2");
+            s_Out_SysRecvfrom_n2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_n2");
+            s_Out_SysRecvfrom_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_o3");
             s_Out_R2dCoordinatesFromWindow_ret_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_R2dCoordinatesFromWindow_ret_x");
             s_Out_R2dCoordinatesFromWindow_ret_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_R2dCoordinatesFromWindow_ret_y");
             s_Out_R2dGetColor_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_R2dGetColor_ret");
@@ -2454,6 +2860,9 @@ namespace Joy.Api
             s_Out_R3dWindowToLogical_o4 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dWindowToLogical_o4");
             s_Out_R3dLogicalToWindow_o3 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dLogicalToWindow_o3");
             s_Out_R3dLogicalToWindow_o4 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_R3dLogicalToWindow_o4");
+            s_Out_JoyR3dFovComputeRadii_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyR3dFovComputeRadii_ret");
+            s_Out_JoyR3dFovComputeRadii_o8 = (delegate* unmanaged[Cdecl]<ulong, int, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyR3dFovComputeRadii_o8");
+            s_Out_JoyR3dFovComputeRadii_n8 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyR3dFovComputeRadii_n8");
             s_Out_Collision2dGetRayCircle_ret_hit = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayCircle_ret_hit");
             s_Out_Collision2dGetRayCircle_ret_distance = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayCircle_ret_distance");
             s_Out_Collision2dGetRayCircle_ret_point_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayCircle_ret_point_x");
@@ -2472,6 +2881,12 @@ namespace Joy.Api
             s_Out_Collision2dGetRayRectanglex_ret_point_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayRectanglex_ret_point_y");
             s_Out_Collision2dGetRayRectanglex_ret_normal_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayRectanglex_ret_normal_x");
             s_Out_Collision2dGetRayRectanglex_ret_normal_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayRectanglex_ret_normal_y");
+            s_Out_Collision2dGetRayPolygon_ret_hit = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayPolygon_ret_hit");
+            s_Out_Collision2dGetRayPolygon_ret_distance = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayPolygon_ret_distance");
+            s_Out_Collision2dGetRayPolygon_ret_point_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayPolygon_ret_point_x");
+            s_Out_Collision2dGetRayPolygon_ret_point_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayPolygon_ret_point_y");
+            s_Out_Collision2dGetRayPolygon_ret_normal_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayPolygon_ret_normal_x");
+            s_Out_Collision2dGetRayPolygon_ret_normal_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRayPolygon_ret_normal_y");
             s_Out_Collision2dCheckLines_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dCheckLines_ret");
             s_Out_Collision2dCheckLines_o4_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dCheckLines_o4_x");
             s_Out_Collision2dCheckLines_o4_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dCheckLines_o4_y");
@@ -2491,6 +2906,14 @@ namespace Joy.Api
             s_Out_Collision2dGetRectangles_o4_normal_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRectangles_o4_normal_x");
             s_Out_Collision2dGetRectangles_o4_normal_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRectangles_o4_normal_y");
             s_Out_Collision2dGetRectangles_o4_depth = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetRectangles_o4_depth");
+            s_Out_Collision2dGetPolygons_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetPolygons_ret");
+            s_Out_Collision2dGetPolygons_o4_sp_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetPolygons_o4_sp_x");
+            s_Out_Collision2dGetPolygons_o4_sp_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetPolygons_o4_sp_y");
+            s_Out_Collision2dGetPolygons_o4_ep_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetPolygons_o4_ep_x");
+            s_Out_Collision2dGetPolygons_o4_ep_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetPolygons_o4_ep_y");
+            s_Out_Collision2dGetPolygons_o4_normal_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetPolygons_o4_normal_x");
+            s_Out_Collision2dGetPolygons_o4_normal_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetPolygons_o4_normal_y");
+            s_Out_Collision2dGetPolygons_o4_depth = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dGetPolygons_o4_depth");
             s_Out_Collision3dGetRayTriangle_ret_hit = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dGetRayTriangle_ret_hit");
             s_Out_Collision3dGetRayTriangle_ret_distance = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dGetRayTriangle_ret_distance");
             s_Out_Collision3dGetRayTriangle_ret_point_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dGetRayTriangle_ret_point_x");
@@ -2541,6 +2964,12 @@ namespace Joy.Api
             s_Out_Collision2dfGetRayRectanglex_ret_point_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayRectanglex_ret_point_y");
             s_Out_Collision2dfGetRayRectanglex_ret_normal_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayRectanglex_ret_normal_x");
             s_Out_Collision2dfGetRayRectanglex_ret_normal_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayRectanglex_ret_normal_y");
+            s_Out_Collision2dfGetRayPolygon_ret_hit = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayPolygon_ret_hit");
+            s_Out_Collision2dfGetRayPolygon_ret_distance = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayPolygon_ret_distance");
+            s_Out_Collision2dfGetRayPolygon_ret_point_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayPolygon_ret_point_x");
+            s_Out_Collision2dfGetRayPolygon_ret_point_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayPolygon_ret_point_y");
+            s_Out_Collision2dfGetRayPolygon_ret_normal_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayPolygon_ret_normal_x");
+            s_Out_Collision2dfGetRayPolygon_ret_normal_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRayPolygon_ret_normal_y");
             s_Out_Collision2dfCheckLines_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfCheckLines_ret");
             s_Out_Collision2dfCheckLines_o4_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfCheckLines_o4_x");
             s_Out_Collision2dfCheckLines_o4_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfCheckLines_o4_y");
@@ -2560,6 +2989,29 @@ namespace Joy.Api
             s_Out_Collision2dfGetRectangles_o4_normal_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRectangles_o4_normal_x");
             s_Out_Collision2dfGetRectangles_o4_normal_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRectangles_o4_normal_y");
             s_Out_Collision2dfGetRectangles_o4_depth = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetRectangles_o4_depth");
+            s_Out_FindMinSeparation_ret = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_FindMinSeparation_ret");
+            s_Out_FindMinSeparation_o4_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_FindMinSeparation_o4_x");
+            s_Out_FindMinSeparation_o4_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_FindMinSeparation_o4_y");
+            s_Out_FindMinSeparation_o5_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_FindMinSeparation_o5_x");
+            s_Out_FindMinSeparation_o5_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_FindMinSeparation_o5_y");
+            s_Out_Collision2dfGetPolygons_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetPolygons_ret");
+            s_Out_Collision2dfGetPolygons_o4_sp_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetPolygons_o4_sp_x");
+            s_Out_Collision2dfGetPolygons_o4_sp_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetPolygons_o4_sp_y");
+            s_Out_Collision2dfGetPolygons_o4_ep_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetPolygons_o4_ep_x");
+            s_Out_Collision2dfGetPolygons_o4_ep_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetPolygons_o4_ep_y");
+            s_Out_Collision2dfGetPolygons_o4_normal_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetPolygons_o4_normal_x");
+            s_Out_Collision2dfGetPolygons_o4_normal_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetPolygons_o4_normal_y");
+            s_Out_Collision2dfGetPolygons_o4_depth = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfGetPolygons_o4_depth");
+            s_Out_Collision2dfSweptObb_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfSweptObb_ret");
+            s_Out_Collision2dfSweptObb_o6 = (delegate* unmanaged[Cdecl]<ulong, int, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfSweptObb_o6");
+            s_Out_Collision2dfSweptObb_n6 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision2dfSweptObb_n6");
+            s_Out_JoyMathTilemapSweepX_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyMathTilemapSweepX_ret");
+            s_Out_JoyMathTilemapSweepX_o0 = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyMathTilemapSweepX_o0");
+            s_Out_JoyMathTilemapSweepX_o1 = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyMathTilemapSweepX_o1");
+            s_Out_JoyMathTilemapSweepY_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyMathTilemapSweepY_ret");
+            s_Out_JoyMathTilemapSweepY_o0 = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyMathTilemapSweepY_o0");
+            s_Out_JoyMathTilemapSweepY_o1 = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyMathTilemapSweepY_o1");
+            s_Out_JoyMathTilemapSweepY_o2 = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyMathTilemapSweepY_o2");
             s_Out_Collision3dfGetRayTriangle_ret_hit = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dfGetRayTriangle_ret_hit");
             s_Out_Collision3dfGetRayTriangle_ret_distance = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dfGetRayTriangle_ret_distance");
             s_Out_Collision3dfGetRayTriangle_ret_point_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dfGetRayTriangle_ret_point_x");
@@ -2635,6 +3087,12 @@ namespace Joy.Api
             s_Out_SceneNodeGetWorldPosition_o2 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneNodeGetWorldPosition_o2");
             s_Out_SceneNodeGetScale_o1 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneNodeGetScale_o1");
             s_Out_SceneNodeGetScale_o2 = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneNodeGetScale_o2");
+            s_Out_SceneFindNodesByTag_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneFindNodesByTag_ret");
+            s_Out_SceneFindNodesByTag_o2 = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneFindNodesByTag_o2");
+            s_Out_SceneFindNodesByTag_n2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneFindNodesByTag_n2");
+            s_Out_SceneFindNodesByTagDeep_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneFindNodesByTagDeep_ret");
+            s_Out_SceneFindNodesByTagDeep_o2 = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneFindNodesByTagDeep_o2");
+            s_Out_SceneFindNodesByTagDeep_n2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SceneFindNodesByTagDeep_n2");
             s_Out_JparticleCfgDefault_ret_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_x");
             s_Out_JparticleCfgDefault_ret_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_y");
             s_Out_JparticleCfgDefault_ret_spawn_radius = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_spawn_radius");
@@ -2672,6 +3130,15 @@ namespace Joy.Api
             return s_JoyCoreUtilsRandomNext(rnum);
         }
 
+        internal static void JoyCoreUtilsRandomSetState(ulong rnum, uint[] mt_in, int index_in)
+        {
+            if (mt_in.Length < 624) throw new ArgumentException("mt_in 至少需要 624 个元素");
+            fixed (uint* __a1 = mt_in)
+            {
+                s_JoyCoreUtilsRandomSetState(rnum, (byte*)__a1, index_in);
+            }
+        }
+
         internal static ulong LcgRandomCreate(ulong seed)
         {
             return s_LcgRandomCreate(seed);
@@ -2707,9 +3174,30 @@ namespace Joy.Api
             return s_JpmWaveSeed(base_seed, wave);
         }
 
+        internal static ulong JoyCoreUtilsStrdup(string str)
+        {
+            byte* __p0 = NativeFuncs.Utf8(str);
+            try { return s_JoyCoreUtilsStrdup(__p0); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
+        }
+
         internal static ulong JoyCoreUtilsGetCurrentTime()
         {
             return s_JoyCoreUtilsGetCurrentTime();
+        }
+
+        internal static ulong JoyCoreUtilsCurrentDatetime(string fmt, ulong len)
+        {
+            byte* __p0 = NativeFuncs.Utf8(fmt);
+            try { return s_JoyCoreUtilsCurrentDatetime(__p0, len); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
+        }
+
+        internal static ulong JoyCoreUtilsReadFile(string filename)
+        {
+            byte* __p0 = NativeFuncs.Utf8(filename);
+            try { return s_JoyCoreUtilsReadFile(__p0); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
         internal static bool JoyCoreUtilsCheckFile(string filename)
@@ -2725,6 +3213,13 @@ namespace Joy.Api
             byte* __p1 = NativeFuncs.Utf8(data);
             try { s_JoyCoreUtilsAppendFile(__p0, __p1); }
             finally { NativeFuncs.FreeUtf8(__p0); NativeFuncs.FreeUtf8(__p1); }
+        }
+
+        internal static ulong JoyCoreUtilsReadScript(string file)
+        {
+            byte* __p0 = NativeFuncs.Utf8(file);
+            try { return s_JoyCoreUtilsReadScript(__p0); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
         internal static ulong JoyCoreUtilsBit2short()
@@ -2745,6 +3240,29 @@ namespace Joy.Api
         internal static ulong JoyCoreUtilsInt2bit(int value)
         {
             return s_JoyCoreUtilsInt2bit(value);
+        }
+
+        internal static ulong JoyCoreUtilsMd5x(string input, ulong len)
+        {
+            byte* __p0 = NativeFuncs.Utf8(input);
+            try { return s_JoyCoreUtilsMd5x(__p0, len); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
+        }
+
+        internal static ulong JoyCoreUtilsDesCrypt(string key, string text, ulong textsz)
+        {
+            byte* __p0 = NativeFuncs.Utf8(key);
+            byte* __p1 = NativeFuncs.Utf8(text);
+            try { return s_JoyCoreUtilsDesCrypt(__p0, __p1, textsz); }
+            finally { NativeFuncs.FreeUtf8(__p0); NativeFuncs.FreeUtf8(__p1); }
+        }
+
+        internal static ulong JoyCoreUtilsDesDecrypt(string key, string text, ulong textsz)
+        {
+            byte* __p0 = NativeFuncs.Utf8(key);
+            byte* __p1 = NativeFuncs.Utf8(text);
+            try { return s_JoyCoreUtilsDesDecrypt(__p0, __p1, textsz); }
+            finally { NativeFuncs.FreeUtf8(__p0); NativeFuncs.FreeUtf8(__p1); }
         }
 
         internal static ulong SdbmHash(string str, int size)
@@ -2796,6 +3314,38 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
+        internal static ulong Utf8DecodeAll(string s, ulong len, ulong out_capacity)
+        {
+            byte* __p0 = NativeFuncs.Utf8(s);
+            try { return s_Utf8DecodeAll(__p0, len, out_capacity); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
+        }
+
+        internal static ulong PackInt8(ulong cap, int value, int offset)
+        {
+            return s_PackInt8(cap, value, offset);
+        }
+
+        internal static ulong PackInt16(ulong cap, int value, int offset)
+        {
+            return s_PackInt16(cap, value, offset);
+        }
+
+        internal static ulong PackInt32(ulong cap, int value, int offset)
+        {
+            return s_PackInt32(cap, value, offset);
+        }
+
+        internal static ulong PackUint32(ulong cap, uint value, int offset)
+        {
+            return s_PackUint32(cap, value, offset);
+        }
+
+        internal static ulong PackInt64(ulong cap, long value, int offset)
+        {
+            return s_PackInt64(cap, value, offset);
+        }
+
         internal static ulong UnpackInt8(string buf, int offset)
         {
             byte* __p0 = NativeFuncs.Utf8(buf);
@@ -2829,6 +3379,21 @@ namespace Joy.Api
             byte* __p0 = NativeFuncs.Utf8(buf);
             try { return s_UnpackInt64(__p0, offset); }
             finally { NativeFuncs.FreeUtf8(__p0); }
+        }
+
+        internal static ulong PackString(ulong cap, string value, int type_size, int offset)
+        {
+            byte* __p1 = NativeFuncs.Utf8(value);
+            try { return s_PackString(cap, __p1, type_size, offset); }
+            finally { NativeFuncs.FreeUtf8(__p1); }
+        }
+
+        internal static ulong UnpackString(byte[] buf, int offset)
+        {
+            fixed (byte* __p0 = buf)
+            {
+                return s_UnpackString(__p0, (int)(buf == null ? 0 : buf.Length), offset);
+            }
         }
 
         internal static void JtimerDestroy(ulong timer)
@@ -3045,6 +3610,11 @@ namespace Joy.Api
             return s_GameTimerGetTargetFps(clock);
         }
 
+        internal static ulong GetClipboardText()
+        {
+            return s_GetClipboardText();
+        }
+
         internal static void SetClipboardText(string text)
         {
             byte* __p0 = NativeFuncs.Utf8(text);
@@ -3126,11 +3696,26 @@ namespace Joy.Api
             return s_SysListen(sockfd) != 0;
         }
 
+        internal static ulong SysAccept(long sockfd)
+        {
+            return s_SysAccept(sockfd);
+        }
+
         internal static int SysSend(long sockfd, string buf, int len)
         {
             byte* __p1 = NativeFuncs.Utf8(buf);
             try { return s_SysSend(sockfd, __p1, len); }
             finally { NativeFuncs.FreeUtf8(__p1); }
+        }
+
+        internal static ulong SysRecv(long sockfd)
+        {
+            return s_SysRecv(sockfd);
+        }
+
+        internal static ulong SysRecvfrom(long sockfd)
+        {
+            return s_SysRecvfrom(sockfd);
         }
 
         internal static int SysSendto(long sockfd, string buf, int len, string ip, int port)
@@ -3295,6 +3880,14 @@ namespace Joy.Api
             return s_R2dDrawPoint(r2d, x, y) != 0;
         }
 
+        internal static bool R2dDrawPoints(ulong r2d, float[] points)
+        {
+            fixed (float* __a1 = points)
+            {
+                return s_R2dDrawPoints(r2d, (byte*)__a1, (int)(points.Length / 2)) != 0;
+            }
+        }
+
         internal static bool R2dSetClipRect(ulong r2d, float rect_x, float rect_y, float rect_w, float rect_h)
         {
             return s_R2dSetClipRect(r2d, rect_x, rect_y, rect_w, rect_h) != 0;
@@ -3335,11 +3928,29 @@ namespace Joy.Api
             return s_ShapeDrawLine(r2d, x1, y1, x2, y2) != 0;
         }
 
+        internal static bool R2dDrawLines(ulong r2d, float[] points)
+        {
+            fixed (float* __a1 = points)
+            {
+                return s_R2dDrawLines(r2d, (byte*)__a1, (int)(points.Length / 2)) != 0;
+            }
+        }
+
         internal static bool ShapeDrawRectangle(ulong r2d, string mode, float rect_x, float rect_y, float rect_w, float rect_h)
         {
             byte* __p1 = NativeFuncs.Utf8(mode);
             try { return s_ShapeDrawRectangle(r2d, __p1, rect_x, rect_y, rect_w, rect_h) != 0; }
             finally { NativeFuncs.FreeUtf8(__p1); }
+        }
+
+        internal static bool ShapeDrawPolygon(ulong r2d, string mode, float[] points, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            byte* __p1 = NativeFuncs.Utf8(mode);
+            fixed (float* __a2 = points)
+            {
+                try { return s_ShapeDrawPolygon(r2d, __p1, (byte*)__a2, (int)(points.Length / 2), color_r, color_g, color_b, color_a) != 0; }
+                finally { NativeFuncs.FreeUtf8(__p1); }
+            }
         }
 
         internal static bool ShapeDrawCircle(ulong r2d, string mode, float center_x, float center_y, float radius, int segments)
@@ -3386,6 +3997,16 @@ namespace Joy.Api
             s_ImageDraw(image, position_x, position_y);
         }
 
+        internal static void ImageDraw1(ulong image, float srcrect_x, float srcrect_y, float srcrect_w, float srcrect_h, float destrect_x, float destrect_y, float destrect_w, float destrect_h)
+        {
+            s_ImageDraw1(image, srcrect_x, srcrect_y, srcrect_w, srcrect_h, destrect_x, destrect_y, destrect_w, destrect_h);
+        }
+
+        internal static void ImageDrawEx(ulong image, float srcrect_x, float srcrect_y, float srcrect_w, float srcrect_h, float position_x, float position_y, float rotation, float scale_x, float scale_y, float origin_x, float origin_y)
+        {
+            s_ImageDrawEx(image, srcrect_x, srcrect_y, srcrect_w, srcrect_h, position_x, position_y, rotation, scale_x, scale_y, origin_x, origin_y);
+        }
+
         internal static void ImageSetAlpha(ulong image, uint alpha)
         {
             s_ImageSetAlpha(image, alpha);
@@ -3401,6 +4022,11 @@ namespace Joy.Api
             return s_ImageGetSize(image);
         }
 
+        internal static void ImageUpdate(ulong image, float rect_x, float rect_y, float rect_w, float rect_h, ulong pixels, int pitch)
+        {
+            s_ImageUpdate(image, rect_x, rect_y, rect_w, rect_h, pixels, pitch);
+        }
+
         internal static void ImageSetScaleMode(ulong image, int nearest)
         {
             s_ImageSetScaleMode(image, nearest);
@@ -3413,10 +4039,24 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
+        internal static ulong TextCreate(ulong r2d, ulong font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            byte* __p2 = NativeFuncs.Utf8(text_utf8);
+            try { return s_TextCreate(r2d, font, __p2, color_r, color_g, color_b, color_a); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
         internal static void TextUpdatex(ulong text, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
             try { s_TextUpdatex(text, font, __p2, len, color_r, color_g, color_b, color_a); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
+        internal static void TextUpdate(ulong text, ulong font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            byte* __p2 = NativeFuncs.Utf8(text_utf8);
+            try { s_TextUpdate(text, font, __p2, color_r, color_g, color_b, color_a); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -3462,6 +4102,11 @@ namespace Joy.Api
         internal static bool ShapeDrawLineF(ulong r2d, float fx1, float fy1, float fx2, float fy2)
         {
             return s_ShapeDrawLineF(r2d, fx1, fy1, fx2, fy2) != 0;
+        }
+
+        internal static void ImageDraw1F(ulong r2d, ulong image, float srcrect_x, float srcrect_y, float srcrect_w, float srcrect_h, float fx, float fy, float fw, float fh)
+        {
+            s_ImageDraw1F(r2d, image, srcrect_x, srcrect_y, srcrect_w, srcrect_h, fx, fy, fw, fh);
         }
 
         internal static void JtextPrintf(ulong r2d, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy)
@@ -3560,6 +4205,11 @@ namespace Joy.Api
         internal static void AnimationUpdate(ulong animation, float dt)
         {
             s_AnimationUpdate(animation, dt);
+        }
+
+        internal static void AnimationDraw(ulong animation)
+        {
+            s_AnimationDraw(animation);
         }
 
         internal static ulong R3dLoadShader(ulong device, string filename, int stage, int sampler_num, int uniform_buffer_num)
@@ -4197,9 +4847,27 @@ namespace Joy.Api
             s_R3dDrawMeshSolid(r, m, pos_x, pos_y, pos_z, scale_x, scale_y, scale_z, color_r, color_g, color_b, color_a);
         }
 
+        internal static void R3dDrawMeshSolidBasis(ulong r, ulong m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (model.Length < 256) throw new ArgumentException("model 至少需要 256 个元素");
+            fixed (float* __a2 = model)
+            {
+                s_R3dDrawMeshSolidBasis(r, m, (byte*)__a2, color_r, color_g, color_b, color_a);
+            }
+        }
+
         internal static void R3dDrawWire(ulong r, ulong m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             s_R3dDrawWire(r, m, pos_x, pos_y, pos_z, scale_x, scale_y, scale_z, color_r, color_g, color_b, color_a);
+        }
+
+        internal static void R3dDrawWireBasis(ulong r, ulong m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (model.Length < 256) throw new ArgumentException("model 至少需要 256 个元素");
+            fixed (float* __a2 = model)
+            {
+                s_R3dDrawWireBasis(r, m, (byte*)__a2, color_r, color_g, color_b, color_a);
+            }
         }
 
         internal static ulong R3dCreateLinePipeline(ulong device, ulong vertex_shader, ulong fragment_shader, int swapchain_format, int depth_format)
@@ -4237,6 +4905,56 @@ namespace Joy.Api
             return s_R3dMeshCustomLit(r, verts, vertex_count);
         }
 
+        internal static void R3dDrawMeshLit(ulong r, ulong m, float[] model, ulong tex)
+        {
+            if (model.Length < 256) throw new ArgumentException("model 至少需要 256 个元素");
+            fixed (float* __a2 = model)
+            {
+                s_R3dDrawMeshLit(r, m, (byte*)__a2, tex);
+            }
+        }
+
+        internal static void R3dDrawMeshLitColor(ulong r, ulong m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (model.Length < 256) throw new ArgumentException("model 至少需要 256 个元素");
+            fixed (float* __a2 = model)
+            {
+                s_R3dDrawMeshLitColor(r, m, (byte*)__a2, color_r, color_g, color_b, color_a);
+            }
+        }
+
+        internal static float JoyR3dFovRayDist(float[] blockers, float px, float pz, float dx, float dz)
+        {
+            fixed (float* __a0 = blockers)
+            {
+                return s_JoyR3dFovRayDist((byte*)__a0, (int)(blockers.Length / 4), px, pz, dx, dz);
+            }
+        }
+
+        internal static ulong JoyR3dFovComputeRadii(float[] blockers, float px, float pz, float vis_radius, float angle_start, float angle_step, int seg)
+        {
+            fixed (float* __a0 = blockers)
+            {
+                return s_JoyR3dFovComputeRadii((byte*)__a0, (int)(blockers.Length / 4), px, pz, vis_radius, angle_start, angle_step, seg);
+            }
+        }
+
+        internal static void JoyR3dFovDraw(ulong r, float px, float py, float pz, float[] radii, float feather, float outer_radius)
+        {
+            fixed (float* __a4 = radii)
+            {
+                s_JoyR3dFovDraw(r, px, py, pz, (byte*)__a4, (int)(radii.Length / 1), feather, outer_radius);
+            }
+        }
+
+        internal static void JoyR2dFovDraw2d(ulong r, float px, float py, float[] radii, float feather, float outer_radius)
+        {
+            fixed (float* __a3 = radii)
+            {
+                s_JoyR2dFovDraw2d(r, px, py, (byte*)__a3, (int)(radii.Length / 1), feather, outer_radius);
+            }
+        }
+
         internal static ulong Collision2dGetRayCircle(float ray_origin_x, float ray_origin_y, float ray_direction_x, float ray_direction_y, float circle_center_x, float circle_center_y, float circle_radius)
         {
             return s_Collision2dGetRayCircle(ray_origin_x, ray_origin_y, ray_direction_x, ray_direction_y, circle_center_x, circle_center_y, circle_radius);
@@ -4250,6 +4968,14 @@ namespace Joy.Api
         internal static ulong Collision2dGetRayRectanglex(float ray_origin_x, float ray_origin_y, float ray_direction_x, float ray_direction_y, float rect_x, float rect_y, float rect_width, float rect_height, float angle)
         {
             return s_Collision2dGetRayRectanglex(ray_origin_x, ray_origin_y, ray_direction_x, ray_direction_y, rect_x, rect_y, rect_width, rect_height, angle);
+        }
+
+        internal static ulong Collision2dGetRayPolygon(float ray_origin_x, float ray_origin_y, float ray_direction_x, float ray_direction_y, float[] vertices)
+        {
+            fixed (float* __a4 = vertices)
+            {
+                return s_Collision2dGetRayPolygon(ray_origin_x, ray_origin_y, ray_direction_x, ray_direction_y, (byte*)__a4, (int)(vertices.Length / 2));
+            }
         }
 
         internal static bool Collision2dCheckPointRectangle(float point_x, float point_y, float rect_x, float rect_y, float rect_width, float rect_height)
@@ -4292,9 +5018,28 @@ namespace Joy.Api
             return s_Collision2dCheckRectangles(a_x, a_y, a_width, a_height, b_x, b_y, b_width, b_height) != 0;
         }
 
+        internal static bool Collision2dCheckPolygons(float[] a_vertices, float[] b_vertices)
+        {
+            fixed (float* __a0 = a_vertices)
+            {
+            fixed (float* __a2 = b_vertices)
+            {
+                return s_Collision2dCheckPolygons((byte*)__a0, (int)(a_vertices.Length / 2), (byte*)__a2, (int)(b_vertices.Length / 2)) != 0;
+            }
+            }
+        }
+
         internal static bool Collision2dCheckCircleRectangle(float a_center_x, float a_center_y, float a_radius, float b_x, float b_y, float b_width, float b_height)
         {
             return s_Collision2dCheckCircleRectangle(a_center_x, a_center_y, a_radius, b_x, b_y, b_width, b_height) != 0;
+        }
+
+        internal static bool Collision2dCheckCirclePolygon(float a_center_x, float a_center_y, float a_radius, float[] b_vertices)
+        {
+            fixed (float* __a3 = b_vertices)
+            {
+                return s_Collision2dCheckCirclePolygon(a_center_x, a_center_y, a_radius, (byte*)__a3, (int)(b_vertices.Length / 2)) != 0;
+            }
         }
 
         internal static ulong Collision2dGetCircles(float a_center_x, float a_center_y, float a_radius, float b_center_x, float b_center_y, float b_radius)
@@ -4305,6 +5050,17 @@ namespace Joy.Api
         internal static ulong Collision2dGetRectangles(float a_x, float a_y, float a_width, float a_height, float a_angle, float b_x, float b_y, float b_width, float b_height, float b_angle)
         {
             return s_Collision2dGetRectangles(a_x, a_y, a_width, a_height, a_angle, b_x, b_y, b_width, b_height, b_angle);
+        }
+
+        internal static ulong Collision2dGetPolygons(float[] a_vertices, float[] b_vertices)
+        {
+            fixed (float* __a0 = a_vertices)
+            {
+            fixed (float* __a2 = b_vertices)
+            {
+                return s_Collision2dGetPolygons((byte*)__a0, (int)(a_vertices.Length / 2), (byte*)__a2, (int)(b_vertices.Length / 2));
+            }
+            }
         }
 
         internal static ulong Collision3dGetRayTriangle(float ray_position_x, float ray_position_y, float ray_position_z, float ray_direction_x, float ray_direction_y, float ray_direction_z, float p1_x, float p1_y, float p1_z, float p2_x, float p2_y, float p2_z, float p3_x, float p3_y, float p3_z)
@@ -4357,6 +5113,14 @@ namespace Joy.Api
             return s_Collision2dfGetRayRectanglex(ray_origin_x, ray_origin_y, ray_direction_x, ray_direction_y, rect_x, rect_y, rect_width, rect_height, angle);
         }
 
+        internal static ulong Collision2dfGetRayPolygon(long ray_origin_x, long ray_origin_y, long ray_direction_x, long ray_direction_y, long[] vertices)
+        {
+            fixed (long* __a4 = vertices)
+            {
+                return s_Collision2dfGetRayPolygon(ray_origin_x, ray_origin_y, ray_direction_x, ray_direction_y, (byte*)__a4, (int)(vertices.Length / 2));
+            }
+        }
+
         internal static bool Collision2dfCheckPointRectangle(long point_x, long point_y, long rect_x, long rect_y, long rect_width, long rect_height)
         {
             return s_Collision2dfCheckPointRectangle(point_x, point_y, rect_x, rect_y, rect_width, rect_height) != 0;
@@ -4397,9 +5161,28 @@ namespace Joy.Api
             return s_Collision2dfCheckRectangles(a_x, a_y, a_width, a_height, b_x, b_y, b_width, b_height) != 0;
         }
 
+        internal static bool Collision2dfCheckPolygons(long[] a_vertices, long[] b_vertices)
+        {
+            fixed (long* __a0 = a_vertices)
+            {
+            fixed (long* __a2 = b_vertices)
+            {
+                return s_Collision2dfCheckPolygons((byte*)__a0, (int)(a_vertices.Length / 2), (byte*)__a2, (int)(b_vertices.Length / 2)) != 0;
+            }
+            }
+        }
+
         internal static bool Collision2dfCheckCircleRectangle(long a_center_x, long a_center_y, long a_radius, long b_x, long b_y, long b_width, long b_height)
         {
             return s_Collision2dfCheckCircleRectangle(a_center_x, a_center_y, a_radius, b_x, b_y, b_width, b_height) != 0;
+        }
+
+        internal static bool Collision2dfCheckCirclePolygon(long a_center_x, long a_center_y, long a_radius, long[] b_vertices)
+        {
+            fixed (long* __a3 = b_vertices)
+            {
+                return s_Collision2dfCheckCirclePolygon(a_center_x, a_center_y, a_radius, (byte*)__a3, (int)(b_vertices.Length / 2)) != 0;
+            }
         }
 
         internal static ulong Collision2dfGetCircles(long a_center_x, long a_center_y, long a_radius, long b_center_x, long b_center_y, long b_radius)
@@ -4410,6 +5193,49 @@ namespace Joy.Api
         internal static ulong Collision2dfGetRectangles(long a_x, long a_y, long a_width, long a_height, long a_angle, long b_x, long b_y, long b_width, long b_height, long b_angle)
         {
             return s_Collision2dfGetRectangles(a_x, a_y, a_width, a_height, a_angle, b_x, b_y, b_width, b_height, b_angle);
+        }
+
+        internal static ulong FindMinSeparation(long[] a_vertices, long[] b_vertices)
+        {
+            fixed (long* __a0 = a_vertices)
+            {
+            fixed (long* __a2 = b_vertices)
+            {
+                return s_FindMinSeparation((byte*)__a0, (int)(a_vertices.Length / 2), (byte*)__a2, (int)(b_vertices.Length / 2));
+            }
+            }
+        }
+
+        internal static ulong Collision2dfGetPolygons(long[] a_vertices, long[] b_vertices)
+        {
+            fixed (long* __a0 = a_vertices)
+            {
+            fixed (long* __a2 = b_vertices)
+            {
+                return s_Collision2dfGetPolygons((byte*)__a0, (int)(a_vertices.Length / 2), (byte*)__a2, (int)(b_vertices.Length / 2));
+            }
+            }
+        }
+
+        internal static ulong Collision2dfSweptObb(long center_x, long center_y, long axis_x, long axis_y, long half_long, long half_short, long dx, long dy, int cap)
+        {
+            return s_Collision2dfSweptObb(center_x, center_y, axis_x, axis_y, half_long, half_short, dx, dy, cap);
+        }
+
+        internal static ulong JoyMathTilemapSweepX(long dx, long w, long h, bool[] solid, int cols, long px_in, long py_in)
+        {
+            fixed (bool* __a3 = solid)
+            {
+                return s_JoyMathTilemapSweepX(dx, w, h, (byte*)__a3, (int)(solid.Length / 1), cols, px_in, py_in);
+            }
+        }
+
+        internal static ulong JoyMathTilemapSweepY(long tick, long w, long h, bool[] solid, int cols, long px_in, long py_in, long vy_in)
+        {
+            fixed (bool* __a3 = solid)
+            {
+                return s_JoyMathTilemapSweepY(tick, w, h, (byte*)__a3, (int)(solid.Length / 1), cols, px_in, py_in, vy_in);
+            }
         }
 
         internal static ulong Collision3dfGetRayTriangle(long ray_position_x, long ray_position_y, long ray_position_z, long ray_direction_x, long ray_direction_y, long ray_direction_z, long p1_x, long p1_y, long p1_z, long p2_x, long p2_y, long p2_z, long p3_x, long p3_y, long p3_z)
@@ -4457,14 +5283,113 @@ namespace Joy.Api
             return s_Gjk2dCollide(c1, c2, init_dir_x, init_dir_y, contact) != 0;
         }
 
+        internal static ulong Gjk2dInitCircle(long pos_x, long pos_y, long radius)
+        {
+            return s_Gjk2dInitCircle(pos_x, pos_y, radius);
+        }
+
+        internal static ulong Gjk2dInitBox(long pos_x, long pos_y, long half_size_x, long half_size_y)
+        {
+            return s_Gjk2dInitBox(pos_x, pos_y, half_size_x, half_size_y);
+        }
+
+        internal static ulong Gjk2dInitCapsule(long pos_x, long pos_y, long axis_x, long axis_y, long height, long radius)
+        {
+            return s_Gjk2dInitCapsule(pos_x, pos_y, axis_x, axis_y, height, radius);
+        }
+
+        internal static ulong Gjk2dInitPolygon(long[] vertices)
+        {
+            fixed (long* __a0 = vertices)
+            {
+                return s_Gjk2dInitPolygon((byte*)__a0, (int)(vertices.Length / 2));
+            }
+        }
+
+        internal static ulong Gjk2dInitPie(long pos_x, long pos_y, long radius, long sweep)
+        {
+            return s_Gjk2dInitPie(pos_x, pos_y, radius, sweep);
+        }
+
         internal static bool Gjk3dfCollide(ulong c1, ulong c2, long init_dir_x, long init_dir_y, long init_dir_z, ulong contact)
         {
             return s_Gjk3dfCollide(c1, c2, init_dir_x, init_dir_y, init_dir_z, contact) != 0;
         }
 
+        internal static ulong Gjk3dfInitSphere(long pos_x, long pos_y, long pos_z, long radius)
+        {
+            return s_Gjk3dfInitSphere(pos_x, pos_y, pos_z, radius);
+        }
+
+        internal static ulong Gjk3dfInitBox(long pos_x, long pos_y, long pos_z, long half_size_x, long half_size_y, long half_size_z)
+        {
+            return s_Gjk3dfInitBox(pos_x, pos_y, pos_z, half_size_x, half_size_y, half_size_z);
+        }
+
+        internal static ulong Gjk3dfInitObb(long pos_x, long pos_y, long pos_z, long half_size_x, long half_size_y, long half_size_z, long rotation_x, long rotation_y, long rotation_z)
+        {
+            return s_Gjk3dfInitObb(pos_x, pos_y, pos_z, half_size_x, half_size_y, half_size_z, rotation_x, rotation_y, rotation_z);
+        }
+
+        internal static ulong Gjk3dfInitCapsule(long pos_x, long pos_y, long pos_z, long radius, long height, long axis_x, long axis_y, long axis_z)
+        {
+            return s_Gjk3dfInitCapsule(pos_x, pos_y, pos_z, radius, height, axis_x, axis_y, axis_z);
+        }
+
+        internal static ulong Gjk3dfInitCylinder(long pos_x, long pos_y, long pos_z, long radius, long height)
+        {
+            return s_Gjk3dfInitCylinder(pos_x, pos_y, pos_z, radius, height);
+        }
+
+        internal static ulong Gjk3dfInitCone(long pos_x, long pos_y, long pos_z, long radius, long height)
+        {
+            return s_Gjk3dfInitCone(pos_x, pos_y, pos_z, radius, height);
+        }
+
+        internal static ulong Gjk3dfInitMesh(long[] vertices)
+        {
+            fixed (long* __a0 = vertices)
+            {
+                return s_Gjk3dfInitMesh((byte*)__a0, (int)(vertices.Length / 3));
+            }
+        }
+
         internal static bool Gjk3dCollide(ulong c1, ulong c2, float init_dir_x, float init_dir_y, float init_dir_z, ulong contact)
         {
             return s_Gjk3dCollide(c1, c2, init_dir_x, init_dir_y, init_dir_z, contact) != 0;
+        }
+
+        internal static ulong Gjk3dInitSphere(float pos_x, float pos_y, float pos_z, float radius)
+        {
+            return s_Gjk3dInitSphere(pos_x, pos_y, pos_z, radius);
+        }
+
+        internal static ulong Gjk3dInitBox(float pos_x, float pos_y, float pos_z, float half_size_x, float half_size_y, float half_size_z)
+        {
+            return s_Gjk3dInitBox(pos_x, pos_y, pos_z, half_size_x, half_size_y, half_size_z);
+        }
+
+        internal static ulong Gjk3dInitCapsule(float pos_x, float pos_y, float pos_z, float radius, float height, float axis_x, float axis_y, float axis_z)
+        {
+            return s_Gjk3dInitCapsule(pos_x, pos_y, pos_z, radius, height, axis_x, axis_y, axis_z);
+        }
+
+        internal static ulong Gjk3dInitCylinder(float pos_x, float pos_y, float pos_z, float radius, float height)
+        {
+            return s_Gjk3dInitCylinder(pos_x, pos_y, pos_z, radius, height);
+        }
+
+        internal static ulong Gjk3dInitCone(float pos_x, float pos_y, float pos_z, float radius, float height)
+        {
+            return s_Gjk3dInitCone(pos_x, pos_y, pos_z, radius, height);
+        }
+
+        internal static ulong Gjk3dInitMesh(float[] vertices)
+        {
+            fixed (float* __a0 = vertices)
+            {
+                return s_Gjk3dInitMesh((byte*)__a0, (int)(vertices.Length / 3));
+            }
         }
 
         internal static ulong JanimatorCreate(ulong r2d)
@@ -4734,9 +5659,23 @@ namespace Joy.Api
             return s_JspineInstanceBounds(inst);
         }
 
+        internal static ulong LabelCreate(ulong r2d, ulong fontinfo, string text_utf8)
+        {
+            byte* __p2 = NativeFuncs.Utf8(text_utf8);
+            try { return s_LabelCreate(r2d, fontinfo, __p2); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
         internal static void LabelDestroy(ulong label)
         {
             s_LabelDestroy(label);
+        }
+
+        internal static void LabelSetText(ulong label, ulong fontinfo, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            byte* __p2 = NativeFuncs.Utf8(text_utf8);
+            try { s_LabelSetText(label, fontinfo, __p2, color_r, color_g, color_b, color_a); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
         internal static void LabelDraw(ulong label)
@@ -4803,6 +5742,13 @@ namespace Joy.Api
         {
             byte* __p2 = NativeFuncs.Utf8(str);
             try { s_ButtonSetTextx(btn, fontinfo, __p2, len, color_r, color_g, color_b, color_a); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
+        internal static void ButtonSetText(ulong btn, ulong fontinfo, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            byte* __p2 = NativeFuncs.Utf8(text_utf8);
+            try { s_ButtonSetText(btn, fontinfo, __p2, color_r, color_g, color_b, color_a); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -4926,10 +5872,24 @@ namespace Joy.Api
             s_ComboboxDestroy(combobox);
         }
 
+        internal static void ComboboxSetText(ulong combobox, ulong font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            byte* __p2 = NativeFuncs.Utf8(text_utf8);
+            try { s_ComboboxSetText(combobox, font, __p2, color_r, color_g, color_b, color_a); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
         internal static void ComboboxAddItem(ulong combobox, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
             try { s_ComboboxAddItem(combobox, font, __p2, len, color_r, color_g, color_b, color_a); }
+            finally { NativeFuncs.FreeUtf8(__p2); }
+        }
+
+        internal static void ComboboxAddItemx(ulong combobox, ulong font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            byte* __p2 = NativeFuncs.Utf8(text_utf8);
+            try { s_ComboboxAddItemx(combobox, font, __p2, color_r, color_g, color_b, color_a); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -4971,6 +5931,14 @@ namespace Joy.Api
         internal static void ComboboxProcessEvent(ulong cb, ulong @event)
         {
             s_ComboboxProcessEvent(cb, @event);
+        }
+
+        internal static ulong JlayoutGridCreate(float ox, float oy, float width, float row_h, float[] col_fracs, float pad)
+        {
+            fixed (float* __a5 = col_fracs)
+            {
+                return s_JlayoutGridCreate(ox, oy, width, row_h, (int)(col_fracs.Length / 1), (byte*)__a5, pad);
+            }
         }
 
         internal static void JlayoutGridDestroy(ulong g)
@@ -5237,9 +6205,22 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p1); NativeFuncs.FreeUtf8(__p2); }
         }
 
+        internal static void JoystickSetDirMode(ulong joystick, int mode)
+        {
+            s_JoystickSetDirMode(joystick, mode);
+        }
+
         internal static void JoystickSetVector(ulong joystick, float dx, float dy)
         {
             s_JoystickSetVector(joystick, dx, dy);
+        }
+
+        internal static void JoystickSetTexturesForMode(ulong joystick, int mode, string base_path, string thumb_path)
+        {
+            byte* __p2 = NativeFuncs.Utf8(base_path);
+            byte* __p3 = NativeFuncs.Utf8(thumb_path);
+            try { s_JoystickSetTexturesForMode(joystick, mode, __p2, __p3); }
+            finally { NativeFuncs.FreeUtf8(__p2); NativeFuncs.FreeUtf8(__p3); }
         }
 
         internal static void JoystickDraw(ulong joystick)
@@ -6352,6 +7333,20 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
+        internal static ulong SceneFindNodesByTag(ulong root, string tag, int max)
+        {
+            byte* __p1 = NativeFuncs.Utf8(tag);
+            try { return s_SceneFindNodesByTag(root, __p1, max); }
+            finally { NativeFuncs.FreeUtf8(__p1); }
+        }
+
+        internal static ulong SceneFindNodesByTagDeep(ulong scene, string tag, int max)
+        {
+            byte* __p1 = NativeFuncs.Utf8(tag);
+            try { return s_SceneFindNodesByTagDeep(scene, __p1, max); }
+            finally { NativeFuncs.FreeUtf8(__p1); }
+        }
+
         internal static void SceneNodeHandleEvent(ulong node, ulong e)
         {
             s_SceneNodeHandleEvent(node, e);
@@ -6751,6 +7746,94 @@ namespace Joy.Api
         internal static ulong Box2dCreateJoint(ulong world, int id1, int id2, long anchor_x, long anchor_y)
         {
             return s_Box2dCreateJoint(world, id1, id2, anchor_x, anchor_y);
+        }
+
+        internal static int JoyCodecMsgpackPackInt(ulong pk, int d)
+        {
+            return s_JoyCodecMsgpackPackInt(pk, d);
+        }
+
+        internal static int JoyCodecMsgpackPackInt64(ulong pk, long d)
+        {
+            return s_JoyCodecMsgpackPackInt64(pk, d);
+        }
+
+        internal static int JoyCodecMsgpackPackUint64(ulong pk, ulong d)
+        {
+            return s_JoyCodecMsgpackPackUint64(pk, d);
+        }
+
+        internal static int JoyCodecMsgpackPackNil(ulong pk)
+        {
+            return s_JoyCodecMsgpackPackNil(pk);
+        }
+
+        internal static int JoyCodecMsgpackPackArray(ulong pk, ulong n)
+        {
+            return s_JoyCodecMsgpackPackArray(pk, n);
+        }
+
+        internal static int JoyCodecMsgpackPackStr(ulong pk, ulong l)
+        {
+            return s_JoyCodecMsgpackPackStr(pk, l);
+        }
+
+        internal static int JoyCodecMsgpackPackStrBody(ulong pk, byte[] b)
+        {
+            fixed (byte* __p1 = b)
+            {
+                return s_JoyCodecMsgpackPackStrBody(pk, __p1, (ulong)(b == null ? 0 : b.Length));
+            }
+        }
+
+        internal static void JoyCodecMsgpackUnpackedDestroy(ulong result)
+        {
+            s_JoyCodecMsgpackUnpackedDestroy(result);
+        }
+
+        internal static ulong JoyCodecMsgpackUnpackedData(ulong u)
+        {
+            return s_JoyCodecMsgpackUnpackedData(u);
+        }
+
+        internal static int JoyCodecMsgpackObjectType(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectType(o);
+        }
+
+        internal static uint JoyCodecMsgpackObjectArraySize(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectArraySize(o);
+        }
+
+        internal static ulong JoyCodecMsgpackObjectArrayAt(ulong o, uint i)
+        {
+            return s_JoyCodecMsgpackObjectArrayAt(o, i);
+        }
+
+        internal static uint JoyCodecMsgpackObjectStrSize(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectStrSize(o);
+        }
+
+        internal static ulong JoyCodecMsgpackObjectU64(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectU64(o);
+        }
+
+        internal static long JoyCodecMsgpackObjectI64(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectI64(o);
+        }
+
+        internal static bool JoyCodecMsgpackObjectBoolean(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectBoolean(o) != 0;
+        }
+
+        internal static double JoyCodecMsgpackObjectF64(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectF64(o);
         }
 
         internal static void ImageDrawRect(ulong r2d, ulong image, float x, float y, float w, float h)
@@ -8166,6 +9249,128 @@ namespace Joy.Api
             s_JoyR3dReleaseBuffer(device, buffer);
         }
 
+        internal static ulong JoyCodecMsgpackPackerCreate()
+        {
+            return s_JoyCodecMsgpackPackerCreate();
+        }
+
+        internal static void JoyCodecMsgpackPackerDestroy(ulong pk)
+        {
+            s_JoyCodecMsgpackPackerDestroy(pk);
+        }
+
+        internal static ulong JoyCodecMsgpackPackerSize(ulong pk)
+        {
+            return s_JoyCodecMsgpackPackerSize(pk);
+        }
+
+        internal static uint JoyCodecMsgpackPackerByteAt(ulong pk, ulong index)
+        {
+            return s_JoyCodecMsgpackPackerByteAt(pk, index);
+        }
+
+        internal static int JoyCodecMsgpackPackBool(ulong pk, int value)
+        {
+            return s_JoyCodecMsgpackPackBool(pk, value);
+        }
+
+        internal static int JoyCodecMsgpackPackBin(ulong pk, ulong l)
+        {
+            return s_JoyCodecMsgpackPackBin(pk, l);
+        }
+
+        internal static int JoyCodecMsgpackPackBinBody(ulong pk, byte[] b)
+        {
+            fixed (byte* __p1 = b)
+            {
+                return s_JoyCodecMsgpackPackBinBody(pk, __p1, (ulong)(b == null ? 0 : b.Length));
+            }
+        }
+
+        internal static int JoyCodecMsgpackPackF64(ulong pk, double d)
+        {
+            return s_JoyCodecMsgpackPackF64(pk, d);
+        }
+
+        internal static ulong JoyCodecMsgpackUnpackedCreate()
+        {
+            return s_JoyCodecMsgpackUnpackedCreate();
+        }
+
+        internal static int JoyCodecMsgpackUnpackedParse(ulong result, byte[] data)
+        {
+            fixed (byte* __p1 = data)
+            {
+                return s_JoyCodecMsgpackUnpackedParse(result, __p1, (ulong)(data == null ? 0 : data.Length));
+            }
+        }
+
+        internal static uint JoyCodecMsgpackObjectMapSize(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectMapSize(o);
+        }
+
+        internal static ulong JoyCodecMsgpackObjectMapKeyAt(ulong o, uint i)
+        {
+            return s_JoyCodecMsgpackObjectMapKeyAt(o, i);
+        }
+
+        internal static ulong JoyCodecMsgpackObjectMapValueAt(ulong o, uint i)
+        {
+            return s_JoyCodecMsgpackObjectMapValueAt(o, i);
+        }
+
+        internal static uint JoyCodecMsgpackObjectStrByteAt(ulong o, uint i)
+        {
+            return s_JoyCodecMsgpackObjectStrByteAt(o, i);
+        }
+
+        internal static uint JoyCodecMsgpackObjectBinSize(ulong o)
+        {
+            return s_JoyCodecMsgpackObjectBinSize(o);
+        }
+
+        internal static uint JoyCodecMsgpackObjectBinByteAt(ulong o, uint i)
+        {
+            return s_JoyCodecMsgpackObjectBinByteAt(o, i);
+        }
+
+        internal static int JoyCoreLogInfoText(string msg)
+        {
+            byte* __p0 = NativeFuncs.Utf8(msg);
+            try { return s_JoyCoreLogInfoText(__p0); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
+        }
+
+        internal static int JoyCoreLogDebugText(string msg)
+        {
+            byte* __p0 = NativeFuncs.Utf8(msg);
+            try { return s_JoyCoreLogDebugText(__p0); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
+        }
+
+        internal static int JoyCoreLogErrorText(string msg)
+        {
+            byte* __p0 = NativeFuncs.Utf8(msg);
+            try { return s_JoyCoreLogErrorText(__p0); }
+            finally { NativeFuncs.FreeUtf8(__p0); }
+        }
+
+        internal static void JoyCollisionGjk2dColliderDestroy(ulong c)
+        {
+            s_JoyCollisionGjk2dColliderDestroy(c);
+        }
+
+        internal static void JoyCollisionGjk3dfColliderDestroy(ulong c)
+        {
+            s_JoyCollisionGjk3dfColliderDestroy(c);
+        }
+
+        internal static void JoyCollisionGjk3dColliderDestroy(ulong c)
+        {
+            s_JoyCollisionGjk3dColliderDestroy(c);
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -8186,6 +9391,21 @@ namespace Joy.Api
             return s_Out_LcgRandomGetState_o1(h);
         }
 
+        internal static uint Out_JoyCoreUtilsStrdup_ret(ulong h, int idx)
+        {
+            return s_Out_JoyCoreUtilsStrdup_ret(h, idx);
+        }
+
+        internal static int Out_JoyCoreUtilsStrdup_ret_len(ulong h)
+        {
+            return s_Out_JoyCoreUtilsStrdup_ret_len(h);
+        }
+
+        internal static ulong Out_JoyCoreUtilsStrdup_o1(ulong h)
+        {
+            return s_Out_JoyCoreUtilsStrdup_o1(h);
+        }
+
         internal static int Out_JoyCoreUtilsGetCurrentTime_ret(ulong h)
         {
             return s_Out_JoyCoreUtilsGetCurrentTime_ret(h);
@@ -8194,6 +9414,46 @@ namespace Joy.Api
         internal static ulong Out_JoyCoreUtilsGetCurrentTime_o0(ulong h)
         {
             return s_Out_JoyCoreUtilsGetCurrentTime_o0(h);
+        }
+
+        internal static uint Out_JoyCoreUtilsCurrentDatetime_o1(ulong h, int idx)
+        {
+            return s_Out_JoyCoreUtilsCurrentDatetime_o1(h, idx);
+        }
+
+        internal static int Out_JoyCoreUtilsCurrentDatetime_n1(ulong h)
+        {
+            return s_Out_JoyCoreUtilsCurrentDatetime_n1(h);
+        }
+
+        internal static uint Out_JoyCoreUtilsReadFile_ret(ulong h, int idx)
+        {
+            return s_Out_JoyCoreUtilsReadFile_ret(h, idx);
+        }
+
+        internal static int Out_JoyCoreUtilsReadFile_ret_len(ulong h)
+        {
+            return s_Out_JoyCoreUtilsReadFile_ret_len(h);
+        }
+
+        internal static ulong Out_JoyCoreUtilsReadFile_o1(ulong h)
+        {
+            return s_Out_JoyCoreUtilsReadFile_o1(h);
+        }
+
+        internal static uint Out_JoyCoreUtilsReadScript_ret(ulong h, int idx)
+        {
+            return s_Out_JoyCoreUtilsReadScript_ret(h, idx);
+        }
+
+        internal static int Out_JoyCoreUtilsReadScript_ret_len(ulong h)
+        {
+            return s_Out_JoyCoreUtilsReadScript_ret_len(h);
+        }
+
+        internal static ulong Out_JoyCoreUtilsReadScript_o1(ulong h)
+        {
+            return s_Out_JoyCoreUtilsReadScript_o1(h);
         }
 
         internal static int Out_JoyCoreUtilsBit2short_ret(ulong h)
@@ -8226,6 +9486,51 @@ namespace Joy.Api
             return s_Out_JoyCoreUtilsInt2bit_o0(h);
         }
 
+        internal static int Out_JoyCoreUtilsMd5x_ret(ulong h)
+        {
+            return s_Out_JoyCoreUtilsMd5x_ret(h);
+        }
+
+        internal static uint Out_JoyCoreUtilsMd5x_o2(ulong h, int idx)
+        {
+            return s_Out_JoyCoreUtilsMd5x_o2(h, idx);
+        }
+
+        internal static int Out_JoyCoreUtilsMd5x_n2(ulong h)
+        {
+            return s_Out_JoyCoreUtilsMd5x_n2(h);
+        }
+
+        internal static uint Out_JoyCoreUtilsDesCrypt_ret(ulong h, int idx)
+        {
+            return s_Out_JoyCoreUtilsDesCrypt_ret(h, idx);
+        }
+
+        internal static int Out_JoyCoreUtilsDesCrypt_ret_len(ulong h)
+        {
+            return s_Out_JoyCoreUtilsDesCrypt_ret_len(h);
+        }
+
+        internal static ulong Out_JoyCoreUtilsDesCrypt_o3(ulong h)
+        {
+            return s_Out_JoyCoreUtilsDesCrypt_o3(h);
+        }
+
+        internal static uint Out_JoyCoreUtilsDesDecrypt_ret(ulong h, int idx)
+        {
+            return s_Out_JoyCoreUtilsDesDecrypt_ret(h, idx);
+        }
+
+        internal static int Out_JoyCoreUtilsDesDecrypt_ret_len(ulong h)
+        {
+            return s_Out_JoyCoreUtilsDesDecrypt_ret_len(h);
+        }
+
+        internal static ulong Out_JoyCoreUtilsDesDecrypt_o3(ulong h)
+        {
+            return s_Out_JoyCoreUtilsDesDecrypt_o3(h);
+        }
+
         internal static ulong Out_Utf8Decode_ret(ulong h)
         {
             return s_Out_Utf8Decode_ret(h);
@@ -8249,6 +9554,96 @@ namespace Joy.Api
         internal static int Out_Utf8Next_o3(ulong h)
         {
             return s_Out_Utf8Next_o3(h);
+        }
+
+        internal static ulong Out_Utf8DecodeAll_ret(ulong h)
+        {
+            return s_Out_Utf8DecodeAll_ret(h);
+        }
+
+        internal static int Out_Utf8DecodeAll_o2(ulong h, int idx)
+        {
+            return s_Out_Utf8DecodeAll_o2(h, idx);
+        }
+
+        internal static int Out_Utf8DecodeAll_n2(ulong h)
+        {
+            return s_Out_Utf8DecodeAll_n2(h);
+        }
+
+        internal static int Out_PackInt8_ret(ulong h)
+        {
+            return s_Out_PackInt8_ret(h);
+        }
+
+        internal static uint Out_PackInt8_o0(ulong h, int idx)
+        {
+            return s_Out_PackInt8_o0(h, idx);
+        }
+
+        internal static int Out_PackInt8_n0(ulong h)
+        {
+            return s_Out_PackInt8_n0(h);
+        }
+
+        internal static int Out_PackInt16_ret(ulong h)
+        {
+            return s_Out_PackInt16_ret(h);
+        }
+
+        internal static uint Out_PackInt16_o0(ulong h, int idx)
+        {
+            return s_Out_PackInt16_o0(h, idx);
+        }
+
+        internal static int Out_PackInt16_n0(ulong h)
+        {
+            return s_Out_PackInt16_n0(h);
+        }
+
+        internal static int Out_PackInt32_ret(ulong h)
+        {
+            return s_Out_PackInt32_ret(h);
+        }
+
+        internal static uint Out_PackInt32_o0(ulong h, int idx)
+        {
+            return s_Out_PackInt32_o0(h, idx);
+        }
+
+        internal static int Out_PackInt32_n0(ulong h)
+        {
+            return s_Out_PackInt32_n0(h);
+        }
+
+        internal static int Out_PackUint32_ret(ulong h)
+        {
+            return s_Out_PackUint32_ret(h);
+        }
+
+        internal static uint Out_PackUint32_o0(ulong h, int idx)
+        {
+            return s_Out_PackUint32_o0(h, idx);
+        }
+
+        internal static int Out_PackUint32_n0(ulong h)
+        {
+            return s_Out_PackUint32_n0(h);
+        }
+
+        internal static int Out_PackInt64_ret(ulong h)
+        {
+            return s_Out_PackInt64_ret(h);
+        }
+
+        internal static uint Out_PackInt64_o0(ulong h, int idx)
+        {
+            return s_Out_PackInt64_o0(h, idx);
+        }
+
+        internal static int Out_PackInt64_n0(ulong h)
+        {
+            return s_Out_PackInt64_n0(h);
         }
 
         internal static int Out_UnpackInt8_ret(ulong h)
@@ -8301,6 +9696,36 @@ namespace Joy.Api
             return s_Out_UnpackInt64_o1(h);
         }
 
+        internal static int Out_PackString_ret(ulong h)
+        {
+            return s_Out_PackString_ret(h);
+        }
+
+        internal static uint Out_PackString_o0(ulong h, int idx)
+        {
+            return s_Out_PackString_o0(h, idx);
+        }
+
+        internal static int Out_PackString_n0(ulong h)
+        {
+            return s_Out_PackString_n0(h);
+        }
+
+        internal static int Out_UnpackString_ret(ulong h)
+        {
+            return s_Out_UnpackString_ret(h);
+        }
+
+        internal static uint Out_UnpackString_o1(ulong h, int idx)
+        {
+            return s_Out_UnpackString_o1(h, idx);
+        }
+
+        internal static int Out_UnpackString_n1(ulong h)
+        {
+            return s_Out_UnpackString_n1(h);
+        }
+
         internal static float Out_GetMousePos_o1(ulong h)
         {
             return s_Out_GetMousePos_o1(h);
@@ -8309,6 +9734,86 @@ namespace Joy.Api
         internal static float Out_GetMousePos_o2(ulong h)
         {
             return s_Out_GetMousePos_o2(h);
+        }
+
+        internal static uint Out_GetClipboardText_ret(ulong h, int idx)
+        {
+            return s_Out_GetClipboardText_ret(h, idx);
+        }
+
+        internal static int Out_GetClipboardText_ret_len(ulong h)
+        {
+            return s_Out_GetClipboardText_ret_len(h);
+        }
+
+        internal static ulong Out_GetClipboardText_o0(ulong h)
+        {
+            return s_Out_GetClipboardText_o0(h);
+        }
+
+        internal static long Out_SysAccept_ret(ulong h)
+        {
+            return s_Out_SysAccept_ret(h);
+        }
+
+        internal static uint Out_SysAccept_o1(ulong h, int idx)
+        {
+            return s_Out_SysAccept_o1(h, idx);
+        }
+
+        internal static int Out_SysAccept_n1(ulong h)
+        {
+            return s_Out_SysAccept_n1(h);
+        }
+
+        internal static int Out_SysAccept_o2(ulong h)
+        {
+            return s_Out_SysAccept_o2(h);
+        }
+
+        internal static int Out_SysRecv_ret(ulong h)
+        {
+            return s_Out_SysRecv_ret(h);
+        }
+
+        internal static uint Out_SysRecv_o1(ulong h, int idx)
+        {
+            return s_Out_SysRecv_o1(h, idx);
+        }
+
+        internal static int Out_SysRecv_n1(ulong h)
+        {
+            return s_Out_SysRecv_n1(h);
+        }
+
+        internal static int Out_SysRecvfrom_ret(ulong h)
+        {
+            return s_Out_SysRecvfrom_ret(h);
+        }
+
+        internal static uint Out_SysRecvfrom_o1(ulong h, int idx)
+        {
+            return s_Out_SysRecvfrom_o1(h, idx);
+        }
+
+        internal static int Out_SysRecvfrom_n1(ulong h)
+        {
+            return s_Out_SysRecvfrom_n1(h);
+        }
+
+        internal static uint Out_SysRecvfrom_o2(ulong h, int idx)
+        {
+            return s_Out_SysRecvfrom_o2(h, idx);
+        }
+
+        internal static int Out_SysRecvfrom_n2(ulong h)
+        {
+            return s_Out_SysRecvfrom_n2(h);
+        }
+
+        internal static int Out_SysRecvfrom_o3(ulong h)
+        {
+            return s_Out_SysRecvfrom_o3(h);
         }
 
         internal static float Out_R2dCoordinatesFromWindow_ret_x(ulong h)
@@ -8561,6 +10066,21 @@ namespace Joy.Api
             return s_Out_R3dLogicalToWindow_o4(h);
         }
 
+        internal static int Out_JoyR3dFovComputeRadii_ret(ulong h)
+        {
+            return s_Out_JoyR3dFovComputeRadii_ret(h);
+        }
+
+        internal static float Out_JoyR3dFovComputeRadii_o8(ulong h, int idx)
+        {
+            return s_Out_JoyR3dFovComputeRadii_o8(h, idx);
+        }
+
+        internal static int Out_JoyR3dFovComputeRadii_n8(ulong h)
+        {
+            return s_Out_JoyR3dFovComputeRadii_n8(h);
+        }
+
         internal static int Out_Collision2dGetRayCircle_ret_hit(ulong h)
         {
             return s_Out_Collision2dGetRayCircle_ret_hit(h);
@@ -8649,6 +10169,36 @@ namespace Joy.Api
         internal static float Out_Collision2dGetRayRectanglex_ret_normal_y(ulong h)
         {
             return s_Out_Collision2dGetRayRectanglex_ret_normal_y(h);
+        }
+
+        internal static int Out_Collision2dGetRayPolygon_ret_hit(ulong h)
+        {
+            return s_Out_Collision2dGetRayPolygon_ret_hit(h);
+        }
+
+        internal static float Out_Collision2dGetRayPolygon_ret_distance(ulong h)
+        {
+            return s_Out_Collision2dGetRayPolygon_ret_distance(h);
+        }
+
+        internal static float Out_Collision2dGetRayPolygon_ret_point_x(ulong h)
+        {
+            return s_Out_Collision2dGetRayPolygon_ret_point_x(h);
+        }
+
+        internal static float Out_Collision2dGetRayPolygon_ret_point_y(ulong h)
+        {
+            return s_Out_Collision2dGetRayPolygon_ret_point_y(h);
+        }
+
+        internal static float Out_Collision2dGetRayPolygon_ret_normal_x(ulong h)
+        {
+            return s_Out_Collision2dGetRayPolygon_ret_normal_x(h);
+        }
+
+        internal static float Out_Collision2dGetRayPolygon_ret_normal_y(ulong h)
+        {
+            return s_Out_Collision2dGetRayPolygon_ret_normal_y(h);
         }
 
         internal static int Out_Collision2dCheckLines_ret(ulong h)
@@ -8744,6 +10294,46 @@ namespace Joy.Api
         internal static float Out_Collision2dGetRectangles_o4_depth(ulong h)
         {
             return s_Out_Collision2dGetRectangles_o4_depth(h);
+        }
+
+        internal static int Out_Collision2dGetPolygons_ret(ulong h)
+        {
+            return s_Out_Collision2dGetPolygons_ret(h);
+        }
+
+        internal static float Out_Collision2dGetPolygons_o4_sp_x(ulong h)
+        {
+            return s_Out_Collision2dGetPolygons_o4_sp_x(h);
+        }
+
+        internal static float Out_Collision2dGetPolygons_o4_sp_y(ulong h)
+        {
+            return s_Out_Collision2dGetPolygons_o4_sp_y(h);
+        }
+
+        internal static float Out_Collision2dGetPolygons_o4_ep_x(ulong h)
+        {
+            return s_Out_Collision2dGetPolygons_o4_ep_x(h);
+        }
+
+        internal static float Out_Collision2dGetPolygons_o4_ep_y(ulong h)
+        {
+            return s_Out_Collision2dGetPolygons_o4_ep_y(h);
+        }
+
+        internal static float Out_Collision2dGetPolygons_o4_normal_x(ulong h)
+        {
+            return s_Out_Collision2dGetPolygons_o4_normal_x(h);
+        }
+
+        internal static float Out_Collision2dGetPolygons_o4_normal_y(ulong h)
+        {
+            return s_Out_Collision2dGetPolygons_o4_normal_y(h);
+        }
+
+        internal static float Out_Collision2dGetPolygons_o4_depth(ulong h)
+        {
+            return s_Out_Collision2dGetPolygons_o4_depth(h);
         }
 
         internal static int Out_Collision3dGetRayTriangle_ret_hit(ulong h)
@@ -8996,6 +10586,36 @@ namespace Joy.Api
             return s_Out_Collision2dfGetRayRectanglex_ret_normal_y(h);
         }
 
+        internal static int Out_Collision2dfGetRayPolygon_ret_hit(ulong h)
+        {
+            return s_Out_Collision2dfGetRayPolygon_ret_hit(h);
+        }
+
+        internal static long Out_Collision2dfGetRayPolygon_ret_distance(ulong h)
+        {
+            return s_Out_Collision2dfGetRayPolygon_ret_distance(h);
+        }
+
+        internal static long Out_Collision2dfGetRayPolygon_ret_point_x(ulong h)
+        {
+            return s_Out_Collision2dfGetRayPolygon_ret_point_x(h);
+        }
+
+        internal static long Out_Collision2dfGetRayPolygon_ret_point_y(ulong h)
+        {
+            return s_Out_Collision2dfGetRayPolygon_ret_point_y(h);
+        }
+
+        internal static long Out_Collision2dfGetRayPolygon_ret_normal_x(ulong h)
+        {
+            return s_Out_Collision2dfGetRayPolygon_ret_normal_x(h);
+        }
+
+        internal static long Out_Collision2dfGetRayPolygon_ret_normal_y(ulong h)
+        {
+            return s_Out_Collision2dfGetRayPolygon_ret_normal_y(h);
+        }
+
         internal static int Out_Collision2dfCheckLines_ret(ulong h)
         {
             return s_Out_Collision2dfCheckLines_ret(h);
@@ -9089,6 +10709,121 @@ namespace Joy.Api
         internal static long Out_Collision2dfGetRectangles_o4_depth(ulong h)
         {
             return s_Out_Collision2dfGetRectangles_o4_depth(h);
+        }
+
+        internal static long Out_FindMinSeparation_ret(ulong h)
+        {
+            return s_Out_FindMinSeparation_ret(h);
+        }
+
+        internal static long Out_FindMinSeparation_o4_x(ulong h)
+        {
+            return s_Out_FindMinSeparation_o4_x(h);
+        }
+
+        internal static long Out_FindMinSeparation_o4_y(ulong h)
+        {
+            return s_Out_FindMinSeparation_o4_y(h);
+        }
+
+        internal static long Out_FindMinSeparation_o5_x(ulong h)
+        {
+            return s_Out_FindMinSeparation_o5_x(h);
+        }
+
+        internal static long Out_FindMinSeparation_o5_y(ulong h)
+        {
+            return s_Out_FindMinSeparation_o5_y(h);
+        }
+
+        internal static int Out_Collision2dfGetPolygons_ret(ulong h)
+        {
+            return s_Out_Collision2dfGetPolygons_ret(h);
+        }
+
+        internal static long Out_Collision2dfGetPolygons_o4_sp_x(ulong h)
+        {
+            return s_Out_Collision2dfGetPolygons_o4_sp_x(h);
+        }
+
+        internal static long Out_Collision2dfGetPolygons_o4_sp_y(ulong h)
+        {
+            return s_Out_Collision2dfGetPolygons_o4_sp_y(h);
+        }
+
+        internal static long Out_Collision2dfGetPolygons_o4_ep_x(ulong h)
+        {
+            return s_Out_Collision2dfGetPolygons_o4_ep_x(h);
+        }
+
+        internal static long Out_Collision2dfGetPolygons_o4_ep_y(ulong h)
+        {
+            return s_Out_Collision2dfGetPolygons_o4_ep_y(h);
+        }
+
+        internal static long Out_Collision2dfGetPolygons_o4_normal_x(ulong h)
+        {
+            return s_Out_Collision2dfGetPolygons_o4_normal_x(h);
+        }
+
+        internal static long Out_Collision2dfGetPolygons_o4_normal_y(ulong h)
+        {
+            return s_Out_Collision2dfGetPolygons_o4_normal_y(h);
+        }
+
+        internal static long Out_Collision2dfGetPolygons_o4_depth(ulong h)
+        {
+            return s_Out_Collision2dfGetPolygons_o4_depth(h);
+        }
+
+        internal static int Out_Collision2dfSweptObb_ret(ulong h)
+        {
+            return s_Out_Collision2dfSweptObb_ret(h);
+        }
+
+        internal static long Out_Collision2dfSweptObb_o6(ulong h, int idx)
+        {
+            return s_Out_Collision2dfSweptObb_o6(h, idx);
+        }
+
+        internal static int Out_Collision2dfSweptObb_n6(ulong h)
+        {
+            return s_Out_Collision2dfSweptObb_n6(h);
+        }
+
+        internal static int Out_JoyMathTilemapSweepX_ret(ulong h)
+        {
+            return s_Out_JoyMathTilemapSweepX_ret(h);
+        }
+
+        internal static long Out_JoyMathTilemapSweepX_o0(ulong h)
+        {
+            return s_Out_JoyMathTilemapSweepX_o0(h);
+        }
+
+        internal static long Out_JoyMathTilemapSweepX_o1(ulong h)
+        {
+            return s_Out_JoyMathTilemapSweepX_o1(h);
+        }
+
+        internal static int Out_JoyMathTilemapSweepY_ret(ulong h)
+        {
+            return s_Out_JoyMathTilemapSweepY_ret(h);
+        }
+
+        internal static long Out_JoyMathTilemapSweepY_o0(ulong h)
+        {
+            return s_Out_JoyMathTilemapSweepY_o0(h);
+        }
+
+        internal static long Out_JoyMathTilemapSweepY_o1(ulong h)
+        {
+            return s_Out_JoyMathTilemapSweepY_o1(h);
+        }
+
+        internal static long Out_JoyMathTilemapSweepY_o2(ulong h)
+        {
+            return s_Out_JoyMathTilemapSweepY_o2(h);
         }
 
         internal static int Out_Collision3dfGetRayTriangle_ret_hit(ulong h)
@@ -9464,6 +11199,36 @@ namespace Joy.Api
         internal static float Out_SceneNodeGetScale_o2(ulong h)
         {
             return s_Out_SceneNodeGetScale_o2(h);
+        }
+
+        internal static int Out_SceneFindNodesByTag_ret(ulong h)
+        {
+            return s_Out_SceneFindNodesByTag_ret(h);
+        }
+
+        internal static ulong Out_SceneFindNodesByTag_o2(ulong h, int idx)
+        {
+            return s_Out_SceneFindNodesByTag_o2(h, idx);
+        }
+
+        internal static int Out_SceneFindNodesByTag_n2(ulong h)
+        {
+            return s_Out_SceneFindNodesByTag_n2(h);
+        }
+
+        internal static int Out_SceneFindNodesByTagDeep_ret(ulong h)
+        {
+            return s_Out_SceneFindNodesByTagDeep_ret(h);
+        }
+
+        internal static ulong Out_SceneFindNodesByTagDeep_o2(ulong h, int idx)
+        {
+            return s_Out_SceneFindNodesByTagDeep_o2(h, idx);
+        }
+
+        internal static int Out_SceneFindNodesByTagDeep_n2(ulong h)
+        {
+            return s_Out_SceneFindNodesByTagDeep_n2(h);
         }
 
         internal static float Out_JparticleCfgDefault_ret_x(ulong h)
@@ -9970,6 +11735,42 @@ namespace Joy.Api
         }
     }
 
+    public sealed class JoyMsgpackConstObject
+    {
+        internal ulong Handle { get; private set; }
+        internal JoyMsgpackConstObject(ulong handle) { Handle = handle; }
+        ~JoyMsgpackConstObject()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class JoyMsgpackPacker
+    {
+        internal ulong Handle { get; private set; }
+        internal JoyMsgpackPacker(ulong handle) { Handle = handle; }
+        ~JoyMsgpackPacker()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class JoyMsgpackUnpacked
+    {
+        internal ulong Handle { get; private set; }
+        internal JoyMsgpackUnpacked(ulong handle) { Handle = handle; }
+        ~JoyMsgpackUnpacked()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
     public sealed class NetMessage
     {
         internal ulong Handle { get; private set; }
@@ -10468,6 +12269,11 @@ namespace Joy.Api
             if (rnum == null) throw new ArgumentNullException(nameof(rnum));
             return Native.JoyCoreUtilsRandomNext(rnum.Handle);
         }
+        public static void JoyCoreUtilsRandomSetState(RandomNum rnum, uint[] mt_in, int index_in)
+        {
+            if (rnum == null) throw new ArgumentNullException(nameof(rnum));
+            Native.JoyCoreUtilsRandomSetState(rnum.Handle, mt_in, index_in);
+        }
         public static LcgNum LcgRandomCreate(ulong seed)
         {
             ulong __h = Native.LcgRandomCreate(seed);
@@ -10505,6 +12311,17 @@ namespace Joy.Api
         {
             return Native.JpmWaveSeed(base_seed, wave);
         }
+        public static byte[] JoyCoreUtilsStrdup(string str)
+        {
+            ulong __b = Native.JoyCoreUtilsStrdup(str);
+            int __n_ret = Native.Out_JoyCoreUtilsStrdup_ret_len(__b);
+            if (__n_ret < 0) __n_ret = 0;
+            var __a_ret = new byte[__n_ret];
+            for (int __i = 0; __i < __n_ret; ++__i)
+                __a_ret[__i] = (byte)Native.Out_JoyCoreUtilsStrdup_ret(__b, __i);
+            Native.Release(__b);
+            return __a_ret;
+        }
         public static bool JoyCoreUtilsGetCurrentTime(out ulong ms_ticks)
         {
             ulong __b = Native.JoyCoreUtilsGetCurrentTime();
@@ -10513,6 +12330,33 @@ namespace Joy.Api
             Native.Release(__b);
             return __r;
         }
+        public static void JoyCoreUtilsCurrentDatetime(string fmt, ulong len, out string buf)
+        {
+            ulong __b = Native.JoyCoreUtilsCurrentDatetime(fmt, len);
+            int __n_o1 = Native.Out_JoyCoreUtilsCurrentDatetime_n1(__b);
+            if (__n_o1 < 0) __n_o1 = 0;
+            {
+                var __sb_o1 = new System.Text.StringBuilder();
+                for (int __i = 0; __i < __n_o1; ++__i) {
+                    int __c = (int)Native.Out_JoyCoreUtilsCurrentDatetime_o1(__b, __i);
+                    if (__c == 0) break;
+                    __sb_o1.Append((char)__c);
+                }
+                buf = __sb_o1.ToString();
+            }
+            Native.Release(__b);
+        }
+        public static byte[] JoyCoreUtilsReadFile(string filename)
+        {
+            ulong __b = Native.JoyCoreUtilsReadFile(filename);
+            int __n_ret = Native.Out_JoyCoreUtilsReadFile_ret_len(__b);
+            if (__n_ret < 0) __n_ret = 0;
+            var __a_ret = new byte[__n_ret];
+            for (int __i = 0; __i < __n_ret; ++__i)
+                __a_ret[__i] = (byte)Native.Out_JoyCoreUtilsReadFile_ret(__b, __i);
+            Native.Release(__b);
+            return __a_ret;
+        }
         public static bool JoyCoreUtilsCheckFile(string filename)
         {
             return Native.JoyCoreUtilsCheckFile(filename);
@@ -10520,6 +12364,17 @@ namespace Joy.Api
         public static void JoyCoreUtilsAppendFile(string filename, string data)
         {
             Native.JoyCoreUtilsAppendFile(filename, data);
+        }
+        public static byte[] JoyCoreUtilsReadScript(string file)
+        {
+            ulong __b = Native.JoyCoreUtilsReadScript(file);
+            int __n_ret = Native.Out_JoyCoreUtilsReadScript_ret_len(__b);
+            if (__n_ret < 0) __n_ret = 0;
+            var __a_ret = new byte[__n_ret];
+            for (int __i = 0; __i < __n_ret; ++__i)
+                __a_ret[__i] = (byte)Native.Out_JoyCoreUtilsReadScript_ret(__b, __i);
+            Native.Release(__b);
+            return __a_ret;
         }
         public static int JoyCoreUtilsBit2short(out uint buf)
         {
@@ -10548,6 +12403,46 @@ namespace Joy.Api
             ulong __b = Native.JoyCoreUtilsInt2bit(value);
             buf = Native.Out_JoyCoreUtilsInt2bit_o0(__b);
             Native.Release(__b);
+        }
+        public static int JoyCoreUtilsMd5x(string input, ulong len, out string output)
+        {
+            ulong __b = Native.JoyCoreUtilsMd5x(input, len);
+            int __n_o2 = Native.Out_JoyCoreUtilsMd5x_n2(__b);
+            if (__n_o2 < 0) __n_o2 = 0;
+            {
+                var __sb_o2 = new System.Text.StringBuilder();
+                for (int __i = 0; __i < __n_o2; ++__i) {
+                    int __c = (int)Native.Out_JoyCoreUtilsMd5x_o2(__b, __i);
+                    if (__c == 0) break;
+                    __sb_o2.Append((char)__c);
+                }
+                output = __sb_o2.ToString();
+            }
+            int __r = Native.Out_JoyCoreUtilsMd5x_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static byte[] JoyCoreUtilsDesCrypt(string key, string text, ulong textsz)
+        {
+            ulong __b = Native.JoyCoreUtilsDesCrypt(key, text, textsz);
+            int __n_ret = Native.Out_JoyCoreUtilsDesCrypt_ret_len(__b);
+            if (__n_ret < 0) __n_ret = 0;
+            var __a_ret = new byte[__n_ret];
+            for (int __i = 0; __i < __n_ret; ++__i)
+                __a_ret[__i] = (byte)Native.Out_JoyCoreUtilsDesCrypt_ret(__b, __i);
+            Native.Release(__b);
+            return __a_ret;
+        }
+        public static byte[] JoyCoreUtilsDesDecrypt(string key, string text, ulong textsz)
+        {
+            ulong __b = Native.JoyCoreUtilsDesDecrypt(key, text, textsz);
+            int __n_ret = Native.Out_JoyCoreUtilsDesDecrypt_ret_len(__b);
+            if (__n_ret < 0) __n_ret = 0;
+            var __a_ret = new byte[__n_ret];
+            for (int __i = 0; __i < __n_ret; ++__i)
+                __a_ret[__i] = (byte)Native.Out_JoyCoreUtilsDesDecrypt_ret(__b, __i);
+            Native.Release(__b);
+            return __a_ret;
         }
         public static ulong SdbmHash(string str, int size)
         {
@@ -10583,6 +12478,81 @@ namespace Joy.Api
             pos = Native.Out_Utf8Next_o2(__b);
             code = Native.Out_Utf8Next_o3(__b);
             int __r = Native.Out_Utf8Next_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int[] Utf8DecodeAll(string s, ulong len, ulong out_capacity)
+        {
+            ulong __b = Native.Utf8DecodeAll(s, len, out_capacity);
+            int __n = Native.Out_Utf8DecodeAll_n2(__b);
+            var __r = new int[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_Utf8DecodeAll_o2(__b, __i);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int PackInt8(ulong cap, int value, int offset, out byte[] buf)
+        {
+            ulong __b = Native.PackInt8(cap, value, offset);
+            int __n_o0 = Native.Out_PackInt8_n0(__b);
+            if (__n_o0 < 0) __n_o0 = 0;
+            var __a_o0 = new byte[__n_o0];
+            for (int __i = 0; __i < __n_o0; ++__i)
+                __a_o0[__i] = (byte)Native.Out_PackInt8_o0(__b, __i);
+            buf = __a_o0;
+            int __r = Native.Out_PackInt8_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int PackInt16(ulong cap, int value, int offset, out byte[] buf)
+        {
+            ulong __b = Native.PackInt16(cap, value, offset);
+            int __n_o0 = Native.Out_PackInt16_n0(__b);
+            if (__n_o0 < 0) __n_o0 = 0;
+            var __a_o0 = new byte[__n_o0];
+            for (int __i = 0; __i < __n_o0; ++__i)
+                __a_o0[__i] = (byte)Native.Out_PackInt16_o0(__b, __i);
+            buf = __a_o0;
+            int __r = Native.Out_PackInt16_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int PackInt32(ulong cap, int value, int offset, out byte[] buf)
+        {
+            ulong __b = Native.PackInt32(cap, value, offset);
+            int __n_o0 = Native.Out_PackInt32_n0(__b);
+            if (__n_o0 < 0) __n_o0 = 0;
+            var __a_o0 = new byte[__n_o0];
+            for (int __i = 0; __i < __n_o0; ++__i)
+                __a_o0[__i] = (byte)Native.Out_PackInt32_o0(__b, __i);
+            buf = __a_o0;
+            int __r = Native.Out_PackInt32_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int PackUint32(ulong cap, uint value, int offset, out byte[] buf)
+        {
+            ulong __b = Native.PackUint32(cap, value, offset);
+            int __n_o0 = Native.Out_PackUint32_n0(__b);
+            if (__n_o0 < 0) __n_o0 = 0;
+            var __a_o0 = new byte[__n_o0];
+            for (int __i = 0; __i < __n_o0; ++__i)
+                __a_o0[__i] = (byte)Native.Out_PackUint32_o0(__b, __i);
+            buf = __a_o0;
+            int __r = Native.Out_PackUint32_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int PackInt64(ulong cap, long value, int offset, out byte[] buf)
+        {
+            ulong __b = Native.PackInt64(cap, value, offset);
+            int __n_o0 = Native.Out_PackInt64_n0(__b);
+            if (__n_o0 < 0) __n_o0 = 0;
+            var __a_o0 = new byte[__n_o0];
+            for (int __i = 0; __i < __n_o0; ++__i)
+                __a_o0[__i] = (byte)Native.Out_PackInt64_o0(__b, __i);
+            buf = __a_o0;
+            int __r = Native.Out_PackInt64_ret(__b);
             Native.Release(__b);
             return __r;
         }
@@ -10623,6 +12593,32 @@ namespace Joy.Api
             ulong __b = Native.UnpackInt64(buf, offset);
             value = Native.Out_UnpackInt64_o1(__b);
             int __r = Native.Out_UnpackInt64_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int PackString(ulong cap, string value, int type_size, int offset, out byte[] buf)
+        {
+            ulong __b = Native.PackString(cap, value, type_size, offset);
+            int __n_o0 = Native.Out_PackString_n0(__b);
+            if (__n_o0 < 0) __n_o0 = 0;
+            var __a_o0 = new byte[__n_o0];
+            for (int __i = 0; __i < __n_o0; ++__i)
+                __a_o0[__i] = (byte)Native.Out_PackString_o0(__b, __i);
+            buf = __a_o0;
+            int __r = Native.Out_PackString_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int UnpackString(byte[] buf, int offset, out byte[] value)
+        {
+            ulong __b = Native.UnpackString(buf, offset);
+            int __n_o1 = Native.Out_UnpackString_n1(__b);
+            if (__n_o1 < 0) __n_o1 = 0;
+            var __a_o1 = new byte[__n_o1];
+            for (int __i = 0; __i < __n_o1; ++__i)
+                __a_o1[__i] = (byte)Native.Out_UnpackString_o1(__b, __i);
+            value = __a_o1;
+            int __r = Native.Out_UnpackString_ret(__b);
             Native.Release(__b);
             return __r;
         }
@@ -10832,6 +12828,17 @@ namespace Joy.Api
             if (clock == null) throw new ArgumentNullException(nameof(clock));
             return Native.GameTimerGetTargetFps(clock.Handle);
         }
+        public static byte[] GetClipboardText()
+        {
+            ulong __b = Native.GetClipboardText();
+            int __n_ret = Native.Out_GetClipboardText_ret_len(__b);
+            if (__n_ret < 0) __n_ret = 0;
+            var __a_ret = new byte[__n_ret];
+            for (int __i = 0; __i < __n_ret; ++__i)
+                __a_ret[__i] = (byte)Native.Out_GetClipboardText_ret(__b, __i);
+            Native.Release(__b);
+            return __a_ret;
+        }
         public static void SetClipboardText(string text)
         {
             Native.SetClipboardText(text);
@@ -10892,9 +12899,70 @@ namespace Joy.Api
         {
             return Native.SysListen(sockfd);
         }
+        public static long SysAccept(long sockfd, out string ip, out int port)
+        {
+            ulong __b = Native.SysAccept(sockfd);
+            int __n_o1 = Native.Out_SysAccept_n1(__b);
+            if (__n_o1 < 0) __n_o1 = 0;
+            {
+                var __sb_o1 = new System.Text.StringBuilder();
+                for (int __i = 0; __i < __n_o1; ++__i) {
+                    int __c = (int)Native.Out_SysAccept_o1(__b, __i);
+                    if (__c == 0) break;
+                    __sb_o1.Append((char)__c);
+                }
+                ip = __sb_o1.ToString();
+            }
+            port = Native.Out_SysAccept_o2(__b);
+            long __r = Native.Out_SysAccept_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
         public static int SysSend(long sockfd, string buf, int len)
         {
             return Native.SysSend(sockfd, buf, len);
+        }
+        public static int SysRecv(long sockfd, out byte[] buf)
+        {
+            ulong __b = Native.SysRecv(sockfd);
+            int __ret = Native.Out_SysRecv_ret(__b);
+            int __n_o1 = Native.Out_SysRecv_n1(__b);
+            if (__n_o1 < 0) __n_o1 = 0;
+            if (__ret >= 0 && __ret < __n_o1) __n_o1 = __ret;
+            var __a_o1 = new byte[__n_o1];
+            for (int __i = 0; __i < __n_o1; ++__i)
+                __a_o1[__i] = (byte)Native.Out_SysRecv_o1(__b, __i);
+            buf = __a_o1;
+            int __r = __ret;
+            Native.Release(__b);
+            return __r;
+        }
+        public static int SysRecvfrom(long sockfd, out byte[] buf, out string ip, out int port)
+        {
+            ulong __b = Native.SysRecvfrom(sockfd);
+            int __ret = Native.Out_SysRecvfrom_ret(__b);
+            int __n_o1 = Native.Out_SysRecvfrom_n1(__b);
+            if (__n_o1 < 0) __n_o1 = 0;
+            if (__ret >= 0 && __ret < __n_o1) __n_o1 = __ret;
+            var __a_o1 = new byte[__n_o1];
+            for (int __i = 0; __i < __n_o1; ++__i)
+                __a_o1[__i] = (byte)Native.Out_SysRecvfrom_o1(__b, __i);
+            buf = __a_o1;
+            int __n_o2 = Native.Out_SysRecvfrom_n2(__b);
+            if (__n_o2 < 0) __n_o2 = 0;
+            {
+                var __sb_o2 = new System.Text.StringBuilder();
+                for (int __i = 0; __i < __n_o2; ++__i) {
+                    int __c = (int)Native.Out_SysRecvfrom_o2(__b, __i);
+                    if (__c == 0) break;
+                    __sb_o2.Append((char)__c);
+                }
+                ip = __sb_o2.ToString();
+            }
+            port = Native.Out_SysRecvfrom_o3(__b);
+            int __r = __ret;
+            Native.Release(__b);
+            return __r;
         }
         public static int SysSendto(long sockfd, string buf, int len, string ip, int port)
         {
@@ -11079,6 +13147,11 @@ namespace Joy.Api
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.R2dDrawPoint(r2d.Handle, x, y);
         }
+        public static bool R2dDrawPoints(Jr2d r2d, float[] points)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dDrawPoints(r2d.Handle, points);
+        }
         public static bool R2dSetClipRect(Jr2d r2d, float rect_x, float rect_y, float rect_w, float rect_h)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
@@ -11126,10 +13199,20 @@ namespace Joy.Api
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawLine(r2d.Handle, x1, y1, x2, y2);
         }
+        public static bool R2dDrawLines(Jr2d r2d, float[] points)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dDrawLines(r2d.Handle, points);
+        }
         public static bool ShapeDrawRectangle(Jr2d r2d, string mode, float rect_x, float rect_y, float rect_w, float rect_h)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawRectangle(r2d.Handle, mode, rect_x, rect_y, rect_w, rect_h);
+        }
+        public static bool ShapeDrawPolygon(Jr2d r2d, string mode, float[] points, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.ShapeDrawPolygon(r2d.Handle, mode, points, color_r, color_g, color_b, color_a);
         }
         public static bool ShapeDrawCircle(Jr2d r2d, string mode, float center_x, float center_y, float radius, int segments)
         {
@@ -11178,6 +13261,16 @@ namespace Joy.Api
             if (image == null) throw new ArgumentNullException(nameof(image));
             Native.ImageDraw(image.Handle, position_x, position_y);
         }
+        public static void ImageDraw1(Image image, float srcrect_x, float srcrect_y, float srcrect_w, float srcrect_h, float destrect_x, float destrect_y, float destrect_w, float destrect_h)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.ImageDraw1(image.Handle, srcrect_x, srcrect_y, srcrect_w, srcrect_h, destrect_x, destrect_y, destrect_w, destrect_h);
+        }
+        public static void ImageDrawEx(Image image, float srcrect_x, float srcrect_y, float srcrect_w, float srcrect_h, float position_x, float position_y, float rotation, float scale_x, float scale_y, float origin_x, float origin_y)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.ImageDrawEx(image.Handle, srcrect_x, srcrect_y, srcrect_w, srcrect_h, position_x, position_y, rotation, scale_x, scale_y, origin_x, origin_y);
+        }
         public static void ImageSetAlpha(Image image, uint alpha)
         {
             if (image == null) throw new ArgumentNullException(nameof(image));
@@ -11198,6 +13291,12 @@ namespace Joy.Api
             Native.Release(__b);
             return __r;
         }
+        public static void ImageUpdate(Image image, float rect_x, float rect_y, float rect_w, float rect_h, JoyConstRaw pixels, int pitch)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            if (pixels == null) throw new ArgumentNullException(nameof(pixels));
+            Native.ImageUpdate(image.Handle, rect_x, rect_y, rect_w, rect_h, pixels.Handle, pitch);
+        }
         public static void ImageSetScaleMode(Image image, int nearest)
         {
             if (image == null) throw new ArgumentNullException(nameof(image));
@@ -11211,11 +13310,25 @@ namespace Joy.Api
             if (__h == 0) throw new InvalidOperationException("joy_r2d_text_createx failed");
             return new Jtext(__h);
         }
+        public static Jtext TextCreate(Jr2d r2d, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            ulong __h = Native.TextCreate(r2d.Handle, font.Handle, text_utf8, color_r, color_g, color_b, color_a);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_text_create failed");
+            return new Jtext(__h);
+        }
         public static void TextUpdatex(Jtext text, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (text == null) throw new ArgumentNullException(nameof(text));
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.TextUpdatex(text.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a);
+        }
+        public static void TextUpdate(Jtext text, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (text == null) throw new ArgumentNullException(nameof(text));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            Native.TextUpdate(text.Handle, font.Handle, text_utf8, color_r, color_g, color_b, color_a);
         }
         public static void TextDestroy(Jtext jtext_tex)
         {
@@ -11268,6 +13381,12 @@ namespace Joy.Api
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawLineF(r2d.Handle, fx1, fy1, fx2, fy2);
+        }
+        public static void ImageDraw1F(Jr2d r2d, Image image, float srcrect_x, float srcrect_y, float srcrect_w, float srcrect_h, float fx, float fy, float fw, float fh)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.ImageDraw1F(r2d.Handle, image.Handle, srcrect_x, srcrect_y, srcrect_w, srcrect_h, fx, fy, fw, fh);
         }
         public static void JtextPrintf(Jr2d r2d, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy)
         {
@@ -11364,6 +13483,11 @@ namespace Joy.Api
         {
             if (animation == null) throw new ArgumentNullException(nameof(animation));
             Native.AnimationUpdate(animation.Handle, dt);
+        }
+        public static void AnimationDraw(Animation animation)
+        {
+            if (animation == null) throw new ArgumentNullException(nameof(animation));
+            Native.AnimationDraw(animation.Handle);
         }
         public static JoyRaw R3dLoadShader(JoyRaw device, string filename, int stage, int sampler_num, int uniform_buffer_num)
         {
@@ -12083,11 +14207,23 @@ namespace Joy.Api
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dDrawMeshSolid(r.Handle, m.Handle, pos_x, pos_y, pos_z, scale_x, scale_y, scale_z, color_r, color_g, color_b, color_a);
         }
+        public static void R3dDrawMeshSolidBasis(Jr3d r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            if (m == null) throw new ArgumentNullException(nameof(m));
+            Native.R3dDrawMeshSolidBasis(r.Handle, m.Handle, model, color_r, color_g, color_b, color_a);
+        }
         public static void R3dDrawWire(Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dDrawWire(r.Handle, m.Handle, pos_x, pos_y, pos_z, scale_x, scale_y, scale_z, color_r, color_g, color_b, color_a);
+        }
+        public static void R3dDrawWireBasis(Jr3d r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            if (m == null) throw new ArgumentNullException(nameof(m));
+            Native.R3dDrawWireBasis(r.Handle, m.Handle, model, color_r, color_g, color_b, color_a);
         }
         public static JoyRaw R3dCreateLinePipeline(JoyRaw device, JoyRaw vertex_shader, JoyRaw fragment_shader, int swapchain_format, int depth_format)
         {
@@ -12143,6 +14279,43 @@ namespace Joy.Api
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_custom_lit failed");
             return new RenderMesh(__h);
         }
+        public static void R3dDrawMeshLit(Jr3d r, RenderMesh m, float[] model, JoyRaw tex)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            if (m == null) throw new ArgumentNullException(nameof(m));
+            if (tex == null) throw new ArgumentNullException(nameof(tex));
+            Native.R3dDrawMeshLit(r.Handle, m.Handle, model, tex.Handle);
+        }
+        public static void R3dDrawMeshLitColor(Jr3d r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            if (m == null) throw new ArgumentNullException(nameof(m));
+            Native.R3dDrawMeshLitColor(r.Handle, m.Handle, model, color_r, color_g, color_b, color_a);
+        }
+        public static float JoyR3dFovRayDist(float[] blockers, float px, float pz, float dx, float dz)
+        {
+            return Native.JoyR3dFovRayDist(blockers, px, pz, dx, dz);
+        }
+        public static float[] JoyR3dFovComputeRadii(float[] blockers, float px, float pz, float vis_radius, float angle_start, float angle_step, int seg)
+        {
+            ulong __b = Native.JoyR3dFovComputeRadii(blockers, px, pz, vis_radius, angle_start, angle_step, seg);
+            int __n = Native.Out_JoyR3dFovComputeRadii_n8(__b);
+            var __r = new float[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_JoyR3dFovComputeRadii_o8(__b, __i);
+            Native.Release(__b);
+            return __r;
+        }
+        public static void JoyR3dFovDraw(Jr3d r, float px, float py, float pz, float[] radii, float feather, float outer_radius)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            Native.JoyR3dFovDraw(r.Handle, px, py, pz, radii, feather, outer_radius);
+        }
+        public static void JoyR2dFovDraw2d(Jr2d r, float px, float py, float[] radii, float feather, float outer_radius)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            Native.JoyR2dFovDraw2d(r.Handle, px, py, radii, feather, outer_radius);
+        }
         public static void Collision2dGetRayCircle(float ray_origin_x, float ray_origin_y, float ray_direction_x, float ray_direction_y, float circle_center_x, float circle_center_y, float circle_radius, out bool ret_hit, out float ret_distance, out float ret_point_x, out float ret_point_y, out float ret_normal_x, out float ret_normal_y)
         {
             ulong __b = Native.Collision2dGetRayCircle(ray_origin_x, ray_origin_y, ray_direction_x, ray_direction_y, circle_center_x, circle_center_y, circle_radius);
@@ -12174,6 +14347,17 @@ namespace Joy.Api
             ret_point_y = Native.Out_Collision2dGetRayRectanglex_ret_point_y(__b);
             ret_normal_x = Native.Out_Collision2dGetRayRectanglex_ret_normal_x(__b);
             ret_normal_y = Native.Out_Collision2dGetRayRectanglex_ret_normal_y(__b);
+            Native.Release(__b);
+        }
+        public static void Collision2dGetRayPolygon(float ray_origin_x, float ray_origin_y, float ray_direction_x, float ray_direction_y, float[] vertices, out bool ret_hit, out float ret_distance, out float ret_point_x, out float ret_point_y, out float ret_normal_x, out float ret_normal_y)
+        {
+            ulong __b = Native.Collision2dGetRayPolygon(ray_origin_x, ray_origin_y, ray_direction_x, ray_direction_y, vertices);
+            ret_hit = Native.Out_Collision2dGetRayPolygon_ret_hit(__b) != 0;
+            ret_distance = Native.Out_Collision2dGetRayPolygon_ret_distance(__b);
+            ret_point_x = Native.Out_Collision2dGetRayPolygon_ret_point_x(__b);
+            ret_point_y = Native.Out_Collision2dGetRayPolygon_ret_point_y(__b);
+            ret_normal_x = Native.Out_Collision2dGetRayPolygon_ret_normal_x(__b);
+            ret_normal_y = Native.Out_Collision2dGetRayPolygon_ret_normal_y(__b);
             Native.Release(__b);
         }
         public static bool Collision2dCheckPointRectangle(float point_x, float point_y, float rect_x, float rect_y, float rect_width, float rect_height)
@@ -12213,9 +14397,17 @@ namespace Joy.Api
         {
             return Native.Collision2dCheckRectangles(a_x, a_y, a_width, a_height, b_x, b_y, b_width, b_height);
         }
+        public static bool Collision2dCheckPolygons(float[] a_vertices, float[] b_vertices)
+        {
+            return Native.Collision2dCheckPolygons(a_vertices, b_vertices);
+        }
         public static bool Collision2dCheckCircleRectangle(float a_center_x, float a_center_y, float a_radius, float b_x, float b_y, float b_width, float b_height)
         {
             return Native.Collision2dCheckCircleRectangle(a_center_x, a_center_y, a_radius, b_x, b_y, b_width, b_height);
+        }
+        public static bool Collision2dCheckCirclePolygon(float a_center_x, float a_center_y, float a_radius, float[] b_vertices)
+        {
+            return Native.Collision2dCheckCirclePolygon(a_center_x, a_center_y, a_radius, b_vertices);
         }
         public static int Collision2dGetCircles(float a_center_x, float a_center_y, float a_radius, float b_center_x, float b_center_y, float b_radius, out float contact_sp_x, out float contact_sp_y, out float contact_ep_x, out float contact_ep_y, out float contact_normal_x, out float contact_normal_y, out float contact_depth)
         {
@@ -12242,6 +14434,20 @@ namespace Joy.Api
             contact_normal_y = Native.Out_Collision2dGetRectangles_o4_normal_y(__b);
             contact_depth = Native.Out_Collision2dGetRectangles_o4_depth(__b);
             int __r = Native.Out_Collision2dGetRectangles_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int Collision2dGetPolygons(float[] a_vertices, float[] b_vertices, out float contact_sp_x, out float contact_sp_y, out float contact_ep_x, out float contact_ep_y, out float contact_normal_x, out float contact_normal_y, out float contact_depth)
+        {
+            ulong __b = Native.Collision2dGetPolygons(a_vertices, b_vertices);
+            contact_sp_x = Native.Out_Collision2dGetPolygons_o4_sp_x(__b);
+            contact_sp_y = Native.Out_Collision2dGetPolygons_o4_sp_y(__b);
+            contact_ep_x = Native.Out_Collision2dGetPolygons_o4_ep_x(__b);
+            contact_ep_y = Native.Out_Collision2dGetPolygons_o4_ep_y(__b);
+            contact_normal_x = Native.Out_Collision2dGetPolygons_o4_normal_x(__b);
+            contact_normal_y = Native.Out_Collision2dGetPolygons_o4_normal_y(__b);
+            contact_depth = Native.Out_Collision2dGetPolygons_o4_depth(__b);
+            int __r = Native.Out_Collision2dGetPolygons_ret(__b);
             Native.Release(__b);
             return __r;
         }
@@ -12342,6 +14548,17 @@ namespace Joy.Api
             ret_normal_y = Native.Out_Collision2dfGetRayRectanglex_ret_normal_y(__b);
             Native.Release(__b);
         }
+        public static void Collision2dfGetRayPolygon(long ray_origin_x, long ray_origin_y, long ray_direction_x, long ray_direction_y, long[] vertices, out bool ret_hit, out long ret_distance, out long ret_point_x, out long ret_point_y, out long ret_normal_x, out long ret_normal_y)
+        {
+            ulong __b = Native.Collision2dfGetRayPolygon(ray_origin_x, ray_origin_y, ray_direction_x, ray_direction_y, vertices);
+            ret_hit = Native.Out_Collision2dfGetRayPolygon_ret_hit(__b) != 0;
+            ret_distance = Native.Out_Collision2dfGetRayPolygon_ret_distance(__b);
+            ret_point_x = Native.Out_Collision2dfGetRayPolygon_ret_point_x(__b);
+            ret_point_y = Native.Out_Collision2dfGetRayPolygon_ret_point_y(__b);
+            ret_normal_x = Native.Out_Collision2dfGetRayPolygon_ret_normal_x(__b);
+            ret_normal_y = Native.Out_Collision2dfGetRayPolygon_ret_normal_y(__b);
+            Native.Release(__b);
+        }
         public static bool Collision2dfCheckPointRectangle(long point_x, long point_y, long rect_x, long rect_y, long rect_width, long rect_height)
         {
             return Native.Collision2dfCheckPointRectangle(point_x, point_y, rect_x, rect_y, rect_width, rect_height);
@@ -12379,9 +14596,17 @@ namespace Joy.Api
         {
             return Native.Collision2dfCheckRectangles(a_x, a_y, a_width, a_height, b_x, b_y, b_width, b_height);
         }
+        public static bool Collision2dfCheckPolygons(long[] a_vertices, long[] b_vertices)
+        {
+            return Native.Collision2dfCheckPolygons(a_vertices, b_vertices);
+        }
         public static bool Collision2dfCheckCircleRectangle(long a_center_x, long a_center_y, long a_radius, long b_x, long b_y, long b_width, long b_height)
         {
             return Native.Collision2dfCheckCircleRectangle(a_center_x, a_center_y, a_radius, b_x, b_y, b_width, b_height);
+        }
+        public static bool Collision2dfCheckCirclePolygon(long a_center_x, long a_center_y, long a_radius, long[] b_vertices)
+        {
+            return Native.Collision2dfCheckCirclePolygon(a_center_x, a_center_y, a_radius, b_vertices);
         }
         public static int Collision2dfGetCircles(long a_center_x, long a_center_y, long a_radius, long b_center_x, long b_center_y, long b_radius, out long contact_sp_x, out long contact_sp_y, out long contact_ep_x, out long contact_ep_y, out long contact_normal_x, out long contact_normal_y, out long contact_depth)
         {
@@ -12408,6 +14633,60 @@ namespace Joy.Api
             contact_normal_y = Native.Out_Collision2dfGetRectangles_o4_normal_y(__b);
             contact_depth = Native.Out_Collision2dfGetRectangles_o4_depth(__b);
             int __r = Native.Out_Collision2dfGetRectangles_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static long FindMinSeparation(long[] a_vertices, long[] b_vertices, out long axis_x, out long axis_y, out long point_x, out long point_y)
+        {
+            ulong __b = Native.FindMinSeparation(a_vertices, b_vertices);
+            axis_x = Native.Out_FindMinSeparation_o4_x(__b);
+            axis_y = Native.Out_FindMinSeparation_o4_y(__b);
+            point_x = Native.Out_FindMinSeparation_o5_x(__b);
+            point_y = Native.Out_FindMinSeparation_o5_y(__b);
+            long __r = Native.Out_FindMinSeparation_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int Collision2dfGetPolygons(long[] a_vertices, long[] b_vertices, out long contact_sp_x, out long contact_sp_y, out long contact_ep_x, out long contact_ep_y, out long contact_normal_x, out long contact_normal_y, out long contact_depth)
+        {
+            ulong __b = Native.Collision2dfGetPolygons(a_vertices, b_vertices);
+            contact_sp_x = Native.Out_Collision2dfGetPolygons_o4_sp_x(__b);
+            contact_sp_y = Native.Out_Collision2dfGetPolygons_o4_sp_y(__b);
+            contact_ep_x = Native.Out_Collision2dfGetPolygons_o4_ep_x(__b);
+            contact_ep_y = Native.Out_Collision2dfGetPolygons_o4_ep_y(__b);
+            contact_normal_x = Native.Out_Collision2dfGetPolygons_o4_normal_x(__b);
+            contact_normal_y = Native.Out_Collision2dfGetPolygons_o4_normal_y(__b);
+            contact_depth = Native.Out_Collision2dfGetPolygons_o4_depth(__b);
+            int __r = Native.Out_Collision2dfGetPolygons_ret(__b);
+            Native.Release(__b);
+            return __r;
+        }
+        public static long[] Collision2dfSweptObb(long center_x, long center_y, long axis_x, long axis_y, long half_long, long half_short, long dx, long dy, int cap)
+        {
+            ulong __b = Native.Collision2dfSweptObb(center_x, center_y, axis_x, axis_y, half_long, half_short, dx, dy, cap);
+            int __n = Native.Out_Collision2dfSweptObb_n6(__b);
+            var __r = new long[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_Collision2dfSweptObb_o6(__b, __i);
+            Native.Release(__b);
+            return __r;
+        }
+        public static bool JoyMathTilemapSweepX(long dx, long w, long h, bool[] solid, int cols, long px_in, long py_in, out long px, out long py)
+        {
+            ulong __b = Native.JoyMathTilemapSweepX(dx, w, h, solid, cols, px_in, py_in);
+            px = Native.Out_JoyMathTilemapSweepX_o0(__b);
+            py = Native.Out_JoyMathTilemapSweepX_o1(__b);
+            bool __r = Native.Out_JoyMathTilemapSweepX_ret(__b) != 0;
+            Native.Release(__b);
+            return __r;
+        }
+        public static bool JoyMathTilemapSweepY(long tick, long w, long h, bool[] solid, int cols, long px_in, long py_in, long vy_in, out long px, out long py, out long vy)
+        {
+            ulong __b = Native.JoyMathTilemapSweepY(tick, w, h, solid, cols, px_in, py_in, vy_in);
+            px = Native.Out_JoyMathTilemapSweepY_o0(__b);
+            py = Native.Out_JoyMathTilemapSweepY_o1(__b);
+            vy = Native.Out_JoyMathTilemapSweepY_o2(__b);
+            bool __r = Native.Out_JoyMathTilemapSweepY_ret(__b) != 0;
             Native.Release(__b);
             return __r;
         }
@@ -12495,6 +14774,36 @@ namespace Joy.Api
             if (contact == null) throw new ArgumentNullException(nameof(contact));
             return Native.Gjk2dCollide(c1.Handle, c2.Handle, init_dir_x, init_dir_y, contact.Handle);
         }
+        public static Gjk2dCollider Gjk2dInitCircle(long pos_x, long pos_y, long radius)
+        {
+            ulong __h = Native.Gjk2dInitCircle(pos_x, pos_y, radius);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk2d_init_circle failed");
+            return new Gjk2dCollider(__h);
+        }
+        public static Gjk2dCollider Gjk2dInitBox(long pos_x, long pos_y, long half_size_x, long half_size_y)
+        {
+            ulong __h = Native.Gjk2dInitBox(pos_x, pos_y, half_size_x, half_size_y);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk2d_init_box failed");
+            return new Gjk2dCollider(__h);
+        }
+        public static Gjk2dCollider Gjk2dInitCapsule(long pos_x, long pos_y, long axis_x, long axis_y, long height, long radius)
+        {
+            ulong __h = Native.Gjk2dInitCapsule(pos_x, pos_y, axis_x, axis_y, height, radius);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk2d_init_capsule failed");
+            return new Gjk2dCollider(__h);
+        }
+        public static Gjk2dCollider Gjk2dInitPolygon(long[] vertices)
+        {
+            ulong __h = Native.Gjk2dInitPolygon(vertices);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk2d_init_polygon failed");
+            return new Gjk2dCollider(__h);
+        }
+        public static Gjk2dCollider Gjk2dInitPie(long pos_x, long pos_y, long radius, long sweep)
+        {
+            ulong __h = Native.Gjk2dInitPie(pos_x, pos_y, radius, sweep);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk2d_init_pie failed");
+            return new Gjk2dCollider(__h);
+        }
         public static bool Gjk3dfCollide(Gjk3dfCollider c1, Gjk3dfCollider c2, long init_dir_x, long init_dir_y, long init_dir_z, Gjk3dfContact contact)
         {
             if (c1 == null) throw new ArgumentNullException(nameof(c1));
@@ -12502,12 +14811,90 @@ namespace Joy.Api
             if (contact == null) throw new ArgumentNullException(nameof(contact));
             return Native.Gjk3dfCollide(c1.Handle, c2.Handle, init_dir_x, init_dir_y, init_dir_z, contact.Handle);
         }
+        public static Gjk3dfCollider Gjk3dfInitSphere(long pos_x, long pos_y, long pos_z, long radius)
+        {
+            ulong __h = Native.Gjk3dfInitSphere(pos_x, pos_y, pos_z, radius);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3df_init_sphere failed");
+            return new Gjk3dfCollider(__h);
+        }
+        public static Gjk3dfCollider Gjk3dfInitBox(long pos_x, long pos_y, long pos_z, long half_size_x, long half_size_y, long half_size_z)
+        {
+            ulong __h = Native.Gjk3dfInitBox(pos_x, pos_y, pos_z, half_size_x, half_size_y, half_size_z);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3df_init_box failed");
+            return new Gjk3dfCollider(__h);
+        }
+        public static Gjk3dfCollider Gjk3dfInitObb(long pos_x, long pos_y, long pos_z, long half_size_x, long half_size_y, long half_size_z, long rotation_x, long rotation_y, long rotation_z)
+        {
+            ulong __h = Native.Gjk3dfInitObb(pos_x, pos_y, pos_z, half_size_x, half_size_y, half_size_z, rotation_x, rotation_y, rotation_z);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3df_init_obb failed");
+            return new Gjk3dfCollider(__h);
+        }
+        public static Gjk3dfCollider Gjk3dfInitCapsule(long pos_x, long pos_y, long pos_z, long radius, long height, long axis_x, long axis_y, long axis_z)
+        {
+            ulong __h = Native.Gjk3dfInitCapsule(pos_x, pos_y, pos_z, radius, height, axis_x, axis_y, axis_z);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3df_init_capsule failed");
+            return new Gjk3dfCollider(__h);
+        }
+        public static Gjk3dfCollider Gjk3dfInitCylinder(long pos_x, long pos_y, long pos_z, long radius, long height)
+        {
+            ulong __h = Native.Gjk3dfInitCylinder(pos_x, pos_y, pos_z, radius, height);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3df_init_cylinder failed");
+            return new Gjk3dfCollider(__h);
+        }
+        public static Gjk3dfCollider Gjk3dfInitCone(long pos_x, long pos_y, long pos_z, long radius, long height)
+        {
+            ulong __h = Native.Gjk3dfInitCone(pos_x, pos_y, pos_z, radius, height);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3df_init_cone failed");
+            return new Gjk3dfCollider(__h);
+        }
+        public static Gjk3dfCollider Gjk3dfInitMesh(long[] vertices)
+        {
+            ulong __h = Native.Gjk3dfInitMesh(vertices);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3df_init_mesh failed");
+            return new Gjk3dfCollider(__h);
+        }
         public static bool Gjk3dCollide(Gjk3dCollider c1, Gjk3dCollider c2, float init_dir_x, float init_dir_y, float init_dir_z, Gjk3dContact contact)
         {
             if (c1 == null) throw new ArgumentNullException(nameof(c1));
             if (c2 == null) throw new ArgumentNullException(nameof(c2));
             if (contact == null) throw new ArgumentNullException(nameof(contact));
             return Native.Gjk3dCollide(c1.Handle, c2.Handle, init_dir_x, init_dir_y, init_dir_z, contact.Handle);
+        }
+        public static Gjk3dCollider Gjk3dInitSphere(float pos_x, float pos_y, float pos_z, float radius)
+        {
+            ulong __h = Native.Gjk3dInitSphere(pos_x, pos_y, pos_z, radius);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3d_init_sphere failed");
+            return new Gjk3dCollider(__h);
+        }
+        public static Gjk3dCollider Gjk3dInitBox(float pos_x, float pos_y, float pos_z, float half_size_x, float half_size_y, float half_size_z)
+        {
+            ulong __h = Native.Gjk3dInitBox(pos_x, pos_y, pos_z, half_size_x, half_size_y, half_size_z);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3d_init_box failed");
+            return new Gjk3dCollider(__h);
+        }
+        public static Gjk3dCollider Gjk3dInitCapsule(float pos_x, float pos_y, float pos_z, float radius, float height, float axis_x, float axis_y, float axis_z)
+        {
+            ulong __h = Native.Gjk3dInitCapsule(pos_x, pos_y, pos_z, radius, height, axis_x, axis_y, axis_z);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3d_init_capsule failed");
+            return new Gjk3dCollider(__h);
+        }
+        public static Gjk3dCollider Gjk3dInitCylinder(float pos_x, float pos_y, float pos_z, float radius, float height)
+        {
+            ulong __h = Native.Gjk3dInitCylinder(pos_x, pos_y, pos_z, radius, height);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3d_init_cylinder failed");
+            return new Gjk3dCollider(__h);
+        }
+        public static Gjk3dCollider Gjk3dInitCone(float pos_x, float pos_y, float pos_z, float radius, float height)
+        {
+            ulong __h = Native.Gjk3dInitCone(pos_x, pos_y, pos_z, radius, height);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3d_init_cone failed");
+            return new Gjk3dCollider(__h);
+        }
+        public static Gjk3dCollider Gjk3dInitMesh(float[] vertices)
+        {
+            ulong __h = Native.Gjk3dInitMesh(vertices);
+            if (__h == 0) throw new InvalidOperationException("joy_collision_gjk3d_init_mesh failed");
+            return new Gjk3dCollider(__h);
         }
         public static Janimator JanimatorCreate(Jr2d r2d)
         {
@@ -12742,10 +15129,24 @@ namespace Joy.Api
             Native.Release(__b);
             return __r;
         }
+        public static Label LabelCreate(Jr2d r2d, Font fontinfo, string text_utf8)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (fontinfo == null) throw new ArgumentNullException(nameof(fontinfo));
+            ulong __h = Native.LabelCreate(r2d.Handle, fontinfo.Handle, text_utf8);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_label_create failed");
+            return new Label(__h);
+        }
         public static void LabelDestroy(Label label)
         {
             if (label == null) throw new ArgumentNullException(nameof(label));
             Native.LabelDestroy(label.Handle);
+        }
+        public static void LabelSetText(Label label, Font fontinfo, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (label == null) throw new ArgumentNullException(nameof(label));
+            if (fontinfo == null) throw new ArgumentNullException(nameof(fontinfo));
+            Native.LabelSetText(label.Handle, fontinfo.Handle, text_utf8, color_r, color_g, color_b, color_a);
         }
         public static void LabelDraw(Label label)
         {
@@ -12820,6 +15221,12 @@ namespace Joy.Api
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             if (fontinfo == null) throw new ArgumentNullException(nameof(fontinfo));
             Native.ButtonSetTextx(btn.Handle, fontinfo.Handle, str, len, color_r, color_g, color_b, color_a);
+        }
+        public static void ButtonSetText(Button btn, Font fontinfo, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (btn == null) throw new ArgumentNullException(nameof(btn));
+            if (fontinfo == null) throw new ArgumentNullException(nameof(fontinfo));
+            Native.ButtonSetText(btn.Handle, fontinfo.Handle, text_utf8, color_r, color_g, color_b, color_a);
         }
         public static bool ButtonIsHovered(Button btn, float x, float y)
         {
@@ -12947,11 +15354,23 @@ namespace Joy.Api
             if (combobox == null) throw new ArgumentNullException(nameof(combobox));
             Native.ComboboxDestroy(combobox.Handle);
         }
+        public static void ComboboxSetText(Combobox combobox, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (combobox == null) throw new ArgumentNullException(nameof(combobox));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            Native.ComboboxSetText(combobox.Handle, font.Handle, text_utf8, color_r, color_g, color_b, color_a);
+        }
         public static void ComboboxAddItem(Combobox combobox, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (combobox == null) throw new ArgumentNullException(nameof(combobox));
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.ComboboxAddItem(combobox.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a);
+        }
+        public static void ComboboxAddItemx(Combobox combobox, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        {
+            if (combobox == null) throw new ArgumentNullException(nameof(combobox));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            Native.ComboboxAddItemx(combobox.Handle, font.Handle, text_utf8, color_r, color_g, color_b, color_a);
         }
         public static bool ComboboxIsPressed(Combobox combobox, float x, float y)
         {
@@ -12993,6 +15412,12 @@ namespace Joy.Api
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             if (@event == null) throw new ArgumentNullException(nameof(@event));
             Native.ComboboxProcessEvent(cb.Handle, @event.Handle);
+        }
+        public static JoyLayoutGrid JlayoutGridCreate(float ox, float oy, float width, float row_h, float[] col_fracs, float pad)
+        {
+            ulong __h = Native.JlayoutGridCreate(ox, oy, width, row_h, col_fracs, pad);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_layout_grid_create failed");
+            return new JoyLayoutGrid(__h);
         }
         public static void JlayoutGridDestroy(JoyLayoutGrid g)
         {
@@ -13270,10 +15695,20 @@ namespace Joy.Api
             if (joystick == null) throw new ArgumentNullException(nameof(joystick));
             Native.JoystickSetTextures(joystick.Handle, base_path, thumb_path);
         }
+        public static void JoystickSetDirMode(Joystick joystick, int mode)
+        {
+            if (joystick == null) throw new ArgumentNullException(nameof(joystick));
+            Native.JoystickSetDirMode(joystick.Handle, mode);
+        }
         public static void JoystickSetVector(Joystick joystick, float dx, float dy)
         {
             if (joystick == null) throw new ArgumentNullException(nameof(joystick));
             Native.JoystickSetVector(joystick.Handle, dx, dy);
+        }
+        public static void JoystickSetTexturesForMode(Joystick joystick, int mode, string base_path, string thumb_path)
+        {
+            if (joystick == null) throw new ArgumentNullException(nameof(joystick));
+            Native.JoystickSetTexturesForMode(joystick.Handle, mode, base_path, thumb_path);
         }
         public static void JoystickDraw(Joystick joystick)
         {
@@ -14398,6 +16833,32 @@ namespace Joy.Api
             if (__h == 0) throw new InvalidOperationException("joy_scene_find_node_by_name_deep failed");
             return new SceneNode(__h);
         }
+        public static SceneNode[] SceneFindNodesByTag(SceneNode root, string tag, int max)
+        {
+            if (root == null) throw new ArgumentNullException(nameof(root));
+            ulong __b = Native.SceneFindNodesByTag(root.Handle, tag, max);
+            int __n = Native.Out_SceneFindNodesByTag_n2(__b);
+            var __list = new System.Collections.Generic.List<SceneNode>(__n < 0 ? 0 : __n);
+            for (int __i = 0; __i < __n; ++__i) {
+                ulong __h = Native.Out_SceneFindNodesByTag_o2(__b, __i);
+                if (__h != 0) __list.Add(new SceneNode(__h));
+            }
+            Native.Release(__b);
+            return __list.ToArray();
+        }
+        public static SceneNode[] SceneFindNodesByTagDeep(Scene scene, string tag, int max)
+        {
+            if (scene == null) throw new ArgumentNullException(nameof(scene));
+            ulong __b = Native.SceneFindNodesByTagDeep(scene.Handle, tag, max);
+            int __n = Native.Out_SceneFindNodesByTagDeep_n2(__b);
+            var __list = new System.Collections.Generic.List<SceneNode>(__n < 0 ? 0 : __n);
+            for (int __i = 0; __i < __n; ++__i) {
+                ulong __h = Native.Out_SceneFindNodesByTagDeep_o2(__b, __i);
+                if (__h != 0) __list.Add(new SceneNode(__h));
+            }
+            Native.Release(__b);
+            return __list.ToArray();
+        }
         public static void SceneNodeHandleEvent(SceneNode node, JoyConstRaw e)
         {
             if (node == null) throw new ArgumentNullException(nameof(node));
@@ -14825,6 +17286,95 @@ namespace Joy.Api
             ulong __h = Native.Box2dCreateJoint(world.Handle, id1, id2, anchor_x, anchor_y);
             if (__h == 0) throw new InvalidOperationException("joy_collision_box2d_create_joint failed");
             return new JoyBox2dJoint(__h);
+        }
+        public static int JoyCodecMsgpackPackInt(JoyMsgpackPacker pk, int d)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackInt(pk.Handle, d);
+        }
+        public static int JoyCodecMsgpackPackInt64(JoyMsgpackPacker pk, long d)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackInt64(pk.Handle, d);
+        }
+        public static int JoyCodecMsgpackPackUint64(JoyMsgpackPacker pk, ulong d)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackUint64(pk.Handle, d);
+        }
+        public static int JoyCodecMsgpackPackNil(JoyMsgpackPacker pk)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackNil(pk.Handle);
+        }
+        public static int JoyCodecMsgpackPackArray(JoyMsgpackPacker pk, ulong n)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackArray(pk.Handle, n);
+        }
+        public static int JoyCodecMsgpackPackStr(JoyMsgpackPacker pk, ulong l)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackStr(pk.Handle, l);
+        }
+        public static int JoyCodecMsgpackPackStrBody(JoyMsgpackPacker pk, byte[] b)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackStrBody(pk.Handle, b);
+        }
+        public static void JoyCodecMsgpackUnpackedDestroy(JoyMsgpackUnpacked result)
+        {
+            if (result == null) throw new ArgumentNullException(nameof(result));
+            Native.JoyCodecMsgpackUnpackedDestroy(result.Handle);
+        }
+        public static JoyMsgpackConstObject JoyCodecMsgpackUnpackedData(JoyMsgpackUnpacked u)
+        {
+            if (u == null) throw new ArgumentNullException(nameof(u));
+            ulong __h = Native.JoyCodecMsgpackUnpackedData(u.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_codec_msgpack_unpacked_data failed");
+            return new JoyMsgpackConstObject(__h);
+        }
+        public static int JoyCodecMsgpackObjectType(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectType(o.Handle);
+        }
+        public static uint JoyCodecMsgpackObjectArraySize(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectArraySize(o.Handle);
+        }
+        public static JoyMsgpackConstObject JoyCodecMsgpackObjectArrayAt(JoyMsgpackConstObject o, uint i)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            ulong __h = Native.JoyCodecMsgpackObjectArrayAt(o.Handle, i);
+            if (__h == 0) throw new InvalidOperationException("joy_codec_msgpack_object_array_at failed");
+            return new JoyMsgpackConstObject(__h);
+        }
+        public static uint JoyCodecMsgpackObjectStrSize(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectStrSize(o.Handle);
+        }
+        public static ulong JoyCodecMsgpackObjectU64(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectU64(o.Handle);
+        }
+        public static long JoyCodecMsgpackObjectI64(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectI64(o.Handle);
+        }
+        public static bool JoyCodecMsgpackObjectBoolean(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectBoolean(o.Handle);
+        }
+        public static double JoyCodecMsgpackObjectF64(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectF64(o.Handle);
         }
         public static void ImageDrawRect(Jr2d r2d, Image image, float x, float y, float w, float h)
         {
@@ -15999,6 +18549,119 @@ namespace Joy.Api
             if (device == null) throw new ArgumentNullException(nameof(device));
             if (buffer == null) throw new ArgumentNullException(nameof(buffer));
             Native.JoyR3dReleaseBuffer(device.Handle, buffer.Handle);
+        }
+        public static JoyMsgpackPacker JoyCodecMsgpackPackerCreate()
+        {
+            ulong __h = Native.JoyCodecMsgpackPackerCreate();
+            if (__h == 0) throw new InvalidOperationException("joy_codec_msgpack_packer_create failed");
+            return new JoyMsgpackPacker(__h);
+        }
+        public static void JoyCodecMsgpackPackerDestroy(JoyMsgpackPacker pk)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            Native.JoyCodecMsgpackPackerDestroy(pk.Handle);
+        }
+        public static ulong JoyCodecMsgpackPackerSize(JoyMsgpackPacker pk)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackerSize(pk.Handle);
+        }
+        public static uint JoyCodecMsgpackPackerByteAt(JoyMsgpackPacker pk, ulong index)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackerByteAt(pk.Handle, index);
+        }
+        public static int JoyCodecMsgpackPackBool(JoyMsgpackPacker pk, int value)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackBool(pk.Handle, value);
+        }
+        public static int JoyCodecMsgpackPackBin(JoyMsgpackPacker pk, ulong l)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackBin(pk.Handle, l);
+        }
+        public static int JoyCodecMsgpackPackBinBody(JoyMsgpackPacker pk, byte[] b)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackBinBody(pk.Handle, b);
+        }
+        public static int JoyCodecMsgpackPackF64(JoyMsgpackPacker pk, double d)
+        {
+            if (pk == null) throw new ArgumentNullException(nameof(pk));
+            return Native.JoyCodecMsgpackPackF64(pk.Handle, d);
+        }
+        public static JoyMsgpackUnpacked JoyCodecMsgpackUnpackedCreate()
+        {
+            ulong __h = Native.JoyCodecMsgpackUnpackedCreate();
+            if (__h == 0) throw new InvalidOperationException("joy_codec_msgpack_unpacked_create failed");
+            return new JoyMsgpackUnpacked(__h);
+        }
+        public static int JoyCodecMsgpackUnpackedParse(JoyMsgpackUnpacked result, byte[] data)
+        {
+            if (result == null) throw new ArgumentNullException(nameof(result));
+            return Native.JoyCodecMsgpackUnpackedParse(result.Handle, data);
+        }
+        public static uint JoyCodecMsgpackObjectMapSize(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectMapSize(o.Handle);
+        }
+        public static JoyMsgpackConstObject JoyCodecMsgpackObjectMapKeyAt(JoyMsgpackConstObject o, uint i)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            ulong __h = Native.JoyCodecMsgpackObjectMapKeyAt(o.Handle, i);
+            if (__h == 0) throw new InvalidOperationException("joy_codec_msgpack_object_map_key_at failed");
+            return new JoyMsgpackConstObject(__h);
+        }
+        public static JoyMsgpackConstObject JoyCodecMsgpackObjectMapValueAt(JoyMsgpackConstObject o, uint i)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            ulong __h = Native.JoyCodecMsgpackObjectMapValueAt(o.Handle, i);
+            if (__h == 0) throw new InvalidOperationException("joy_codec_msgpack_object_map_value_at failed");
+            return new JoyMsgpackConstObject(__h);
+        }
+        public static uint JoyCodecMsgpackObjectStrByteAt(JoyMsgpackConstObject o, uint i)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectStrByteAt(o.Handle, i);
+        }
+        public static uint JoyCodecMsgpackObjectBinSize(JoyMsgpackConstObject o)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectBinSize(o.Handle);
+        }
+        public static uint JoyCodecMsgpackObjectBinByteAt(JoyMsgpackConstObject o, uint i)
+        {
+            if (o == null) throw new ArgumentNullException(nameof(o));
+            return Native.JoyCodecMsgpackObjectBinByteAt(o.Handle, i);
+        }
+        public static int JoyCoreLogInfoText(string msg)
+        {
+            return Native.JoyCoreLogInfoText(msg);
+        }
+        public static int JoyCoreLogDebugText(string msg)
+        {
+            return Native.JoyCoreLogDebugText(msg);
+        }
+        public static int JoyCoreLogErrorText(string msg)
+        {
+            return Native.JoyCoreLogErrorText(msg);
+        }
+        public static void JoyCollisionGjk2dColliderDestroy(Gjk2dCollider c)
+        {
+            if (c == null) throw new ArgumentNullException(nameof(c));
+            Native.JoyCollisionGjk2dColliderDestroy(c.Handle);
+        }
+        public static void JoyCollisionGjk3dfColliderDestroy(Gjk3dfCollider c)
+        {
+            if (c == null) throw new ArgumentNullException(nameof(c));
+            Native.JoyCollisionGjk3dfColliderDestroy(c.Handle);
+        }
+        public static void JoyCollisionGjk3dColliderDestroy(Gjk3dCollider c)
+        {
+            if (c == null) throw new ArgumentNullException(nameof(c));
+            Native.JoyCollisionGjk3dColliderDestroy(c.Handle);
         }
     }
 }

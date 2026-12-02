@@ -177,7 +177,6 @@ extern "C" {
         /* 按下测试: 鼠标在按钮内且 mouse_down 为 true 时返回 true(并置为 pressed 状态) */
         JOY_API bool joy_r3d_button_is_pressed(joy_r3d_p r, joy_r3d_button_p btn, bool mouse_down, float mx, float my);
         /* 设置点击回调(按下并松开均在按钮内时触发) */
-        JOY_API void joy_r3d_button_set_onclick(joy_r3d_button_p btn, void (*cb)(joy_r3d_button_p));
         /* 释放按钮: 更新状态为 hover/normal */
         JOY_API void joy_r3d_button_release(joy_r3d_p r, joy_r3d_button_p btn, float mx, float my);
         /* 销毁按钮 */
@@ -270,7 +269,6 @@ extern "C" {
            返回 true 表示事件已被输入框消费(调用方应停止后续处理, 如相机旋转)。 */
         JOY_API bool   joy_r3d_input_handle_event(joy_r3d_p r, joy_r3d_input_p inp, joy_const_raw_p event);
         /* 设置回车提交回调 */
-        JOY_API void   joy_r3d_input_set_onsubmit(joy_r3d_input_p inp, void (*cb)(joy_r3d_input_p));
         /* 触发提交(调用 on_submit); 供回车事件调用 */
         JOY_API void   joy_r3d_input_submit(joy_r3d_input_p inp);
         /* 绘制输入框(需先 joy_r3d_font_init; m 为单位 quad) */
@@ -451,7 +449,7 @@ extern "C" {
                 float px, float pz, float dx, float dz);
         /* 计算观察点周围 seg 个方向的可见半径(每方向=min(视距,遮挡距离), 逐角精确射线)。
            angle_start/angle_step 单位度；out 长度 seg。返回 false 仅当入参非法。 */
-        JOY_API bool joy_r3d_fov_compute_radii(const joy_fov_rect* blockers, int n,
+        JOY_API int joy_r3d_fov_compute_radii(const joy_fov_rect* blockers, int n,
                 float px, float pz, float vis_radius,
                 float angle_start, float angle_step, int seg, float* out);
         /* 绘制羽化视野网格: 观察点(py 为雾面高度), radii[seg] 每方向可见半径,

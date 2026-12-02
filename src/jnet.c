@@ -9,6 +9,7 @@
  ******************************************************************************/
 
 #include "jnet.h"
+#include "joy_internal.h"
 
 /* ==================== 合并自 src/jnetwork.c ==================== */
 #include "external/klib/khash.h"

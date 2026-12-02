@@ -8,6 +8,7 @@
  ******************************************************************************/
 
 #include "jscene.h"
+#include "joy_internal.h"
 #include "external/klib/kvec.h"
 #include "external/stb_image.h"
 #include "external/klib/khash.h"

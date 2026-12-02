@@ -30,11 +30,16 @@ static void dtor_joy_r3d_input_destroy(void* p) { joy_r3d_input_destroy((joy_r3d
 static void dtor_joy_r3d_combobox_input_destroy(void* p) { joy_r3d_combobox_input_destroy((joy_r3d_combobox_input_p)p); }
 static void dtor_joy_r3d_slider_destroy(void* p) { joy_r3d_slider_destroy((joy_r3d_slider_p)p); }
 static void dtor_joy_r3d_checkbox_destroy(void* p) { joy_r3d_checkbox_destroy((joy_r3d_checkbox_p)p); }
+static void dtor_joy_collision_gjk2d_collider_destroy(void* p) { joy_collision_gjk2d_collider_destroy((joy_gjk2d_collider_p)p); }
+static void dtor_joy_collision_gjk3df_collider_destroy(void* p) { joy_collision_gjk3df_collider_destroy((joy_gjk3df_collider_p)p); }
+static void dtor_joy_collision_gjk3d_collider_destroy(void* p) { joy_collision_gjk3d_collider_destroy((joy_gjk3d_collider_p)p); }
 static void dtor_joy_scene_animator_destroy(void* p) { joy_scene_animator_destroy((joy_animator_p)p); }
 static void dtor_joy_r2d_spine_asset_free(void* p) { joy_r2d_spine_asset_free((joy_spine_asset_p)p); }
+static void dtor_joy_r2d_label_destroy(void* p) { joy_r2d_label_destroy((joy_label_p)p); }
 static void dtor_joy_r2d_button_destroy(void* p) { joy_r2d_button_destroy((joy_button_p)p); }
 static void dtor_joy_r2d_scrollview_destroy(void* p) { joy_r2d_scrollview_destroy((joy_scrollview_p)p); }
 static void dtor_joy_r2d_combobox_destroy(void* p) { joy_r2d_combobox_destroy((joy_combobox_p)p); }
+static void dtor_joy_r2d_layout_grid_destroy(void* p) { joy_r2d_layout_grid_destroy((joy_layout_grid_p)p); }
 static void dtor_joy_r2d_combobox_input_destroy(void* p) { joy_r2d_combobox_input_destroy((joy_combobox_input_p)p); }
 static void dtor_joy_r2d_datagrid_destroy(void* p) { joy_r2d_datagrid_destroy((joy_datagrid_p)p); }
 static void dtor_joy_r2d_radio_destroy(void* p) { joy_r2d_radio_destroy((joy_radio_p)p); }
@@ -64,6 +69,8 @@ static void dtor_joy_audio_bgm_destroy(void* p) { joy_audio_bgm_destroy((joy_aud
 static void dtor_joy_collision_box2d_destroy_world(void* p) { joy_collision_box2d_destroy_world((joy_box2d_world_p)p); }
 static void dtor_joy_core_lib_unload(void* p) { joy_core_lib_unload((joy_lib_p)p); }
 static void dtor_joy_net_netmessage_destroy(void* p) { joy_net_netmessage_destroy((joy_net_message_p)p); }
+static void dtor_joy_codec_msgpack_packer_destroy(void* p) { joy_codec_msgpack_packer_destroy((joy_msgpack_packer_p)p); }
+static void dtor_joy_codec_msgpack_unpacked_destroy(void* p) { joy_codec_msgpack_unpacked_destroy((joy_msgpack_unpacked_p)p); }
 
 static joy_value_t t_joy_core_utils_random_create(joy_value_t* a, int n, joy_status_t* st)
 {
@@ -101,6 +108,23 @@ static joy_value_t t_joy_core_utils_random_next(joy_value_t* a, int n, joy_statu
         if (!p0) return joy_v_err(st, *st, "joy_core_utils_random_next.arg0");
         _r = joy_core_utils_random_next(p0);
         return joy_v_u32((uint32_t)_r);
+}
+
+static joy_value_t t_joy_core_utils_random_set_state(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_random_num_p p0;
+        const uint32_t* p1;
+        int p2;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_random_set_state");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_random_set_state.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_random_set_state.arg1");
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_random_set_state.arg2");
+        p0 = (joy_random_num_p)joy_obj_deref(a[0].as.handle, "joy_random_num_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_core_utils_random_set_state.arg0");
+        p1 = (const uint32_t*)a[1].as.str;
+        p2 = (int)a[2].as.i32;
+        joy_core_utils_random_set_state(p0, p1, p2);
+        return joy_v_null();
 }
 
 static joy_value_t t_joy_core_lcg_random_create(joy_value_t* a, int n, joy_status_t* st)
@@ -210,6 +234,32 @@ static joy_value_t t_joy_scene_procmap_wave_seed(joy_value_t* a, int n, joy_stat
         return joy_v_u32((uint32_t)_r);
 }
 
+static void dtor_out_joy_core_utils_strdup(void* p)
+{
+        joy_out_joy_core_utils_strdup_t* b = (joy_out_joy_core_utils_strdup_t*)p;
+        if (b->ret) free(b->ret);
+        free(b);
+}
+
+static joy_value_t t_joy_core_utils_strdup(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        joy_out_joy_core_utils_strdup_t* b;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_strdup");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_strdup.arg0");
+        p0 = (const char*)a[0].as.str;
+        b = (joy_out_joy_core_utils_strdup_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_strdup");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_core_utils_strdup(p0, &b->o1);
+        b->ret_len = b->ret ? (int32_t)b->o1 : 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_strdup_t", dtor_out_joy_core_utils_strdup, "joy_core_utils_strdup");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_strdup"); }
+                return joy_v_handle(_h);
+        }
+}
+
 static void dtor_out_joy_core_utils_get_current_time(void* p) { free(p); }
 
 static joy_value_t t_joy_core_utils_get_current_time(joy_value_t* a, int n, joy_status_t* st)
@@ -223,6 +273,59 @@ static joy_value_t t_joy_core_utils_get_current_time(joy_value_t* a, int n, joy_
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_get_current_time_t", dtor_out_joy_core_utils_get_current_time, "joy_core_utils_get_current_time");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_get_current_time"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_utils_current_datetime(void* p) { free(p); }
+
+static joy_value_t t_joy_core_utils_current_datetime(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        size_t p1;
+        joy_out_joy_core_utils_current_datetime_t* b;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_current_datetime");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_current_datetime.arg0");
+        p0 = (const char*)a[0].as.str;
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_current_datetime.arg1");
+        p1 = (size_t)a[1].as.u64;
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_core_utils_current_datetime_t*)malloc(sizeof *b + (size_t)cap1);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_current_datetime");
+        memset(b, 0, sizeof *b);
+        b->o1 = (char*)(b + 1);
+        joy_core_utils_current_datetime(p0, b->o1, p1);
+        b->n1 = cap1;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_current_datetime_t", dtor_out_joy_core_utils_current_datetime, "joy_core_utils_current_datetime");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_current_datetime"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_utils_read_file(void* p)
+{
+        joy_out_joy_core_utils_read_file_t* b = (joy_out_joy_core_utils_read_file_t*)p;
+        if (b->ret) SDL_free(b->ret);
+        free(b);
+}
+
+static joy_value_t t_joy_core_utils_read_file(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        joy_out_joy_core_utils_read_file_t* b;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_read_file");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_read_file.arg0");
+        p0 = (const char*)a[0].as.str;
+        b = (joy_out_joy_core_utils_read_file_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_read_file");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_core_utils_read_file(p0, &b->o1);
+        b->ret_len = b->ret ? (int32_t)b->o1 : 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_read_file_t", dtor_out_joy_core_utils_read_file, "joy_core_utils_read_file");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_read_file"); }
                 return joy_v_handle(_h);
         }
 }
@@ -249,6 +352,32 @@ static joy_value_t t_joy_core_utils_append_file(joy_value_t* a, int n, joy_statu
         p1 = (const char*)a[1].as.str;
         joy_core_utils_append_file(p0, p1);
         return joy_v_null();
+}
+
+static void dtor_out_joy_core_utils_read_script(void* p)
+{
+        joy_out_joy_core_utils_read_script_t* b = (joy_out_joy_core_utils_read_script_t*)p;
+        if (b->ret) SDL_free(b->ret);
+        free(b);
+}
+
+static joy_value_t t_joy_core_utils_read_script(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        joy_out_joy_core_utils_read_script_t* b;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_read_script");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_read_script.arg0");
+        p0 = (const char*)a[0].as.str;
+        b = (joy_out_joy_core_utils_read_script_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_read_script");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_core_utils_read_script(p0, &b->o1);
+        b->ret_len = b->ret ? (int32_t)b->o1 : 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_read_script_t", dtor_out_joy_core_utils_read_script, "joy_core_utils_read_script");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_read_script"); }
+                return joy_v_handle(_h);
+        }
 }
 
 static void dtor_out_joy_core_utils_bit2short(void* p) { free(p); }
@@ -321,6 +450,96 @@ static joy_value_t t_joy_core_utils_int2bit(joy_value_t* a, int n, joy_status_t*
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_int2bit_t", dtor_out_joy_core_utils_int2bit, "joy_core_utils_int2bit");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_int2bit"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_utils_md5x(void* p) { free(p); }
+
+static joy_value_t t_joy_core_utils_md5x(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        size_t p1;
+        joy_out_joy_core_utils_md5x_t* b;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_md5x");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_md5x.arg0");
+        p0 = (const char*)a[0].as.str;
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_md5x.arg1");
+        p1 = (size_t)a[1].as.u64;
+        int32_t cap2 = 33;
+        b = (joy_out_joy_core_utils_md5x_t*)malloc(sizeof *b + (size_t)cap2);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_md5x");
+        memset(b, 0, sizeof *b);
+        b->o2 = (char*)(b + 1);
+        b->ret = joy_core_utils_md5x(p0, p1, b->o2);
+        b->n2 = cap2;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_md5x_t", dtor_out_joy_core_utils_md5x, "joy_core_utils_md5x");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_md5x"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_utils_des_crypt(void* p)
+{
+        joy_out_joy_core_utils_des_crypt_t* b = (joy_out_joy_core_utils_des_crypt_t*)p;
+        if (b->ret) SDL_free(b->ret);
+        free(b);
+}
+
+static joy_value_t t_joy_core_utils_des_crypt(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        const char* p1;
+        size_t p2;
+        joy_out_joy_core_utils_des_crypt_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_des_crypt");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_des_crypt.arg0");
+        p0 = (const char*)a[0].as.str;
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_des_crypt.arg1");
+        p1 = (const char*)a[1].as.str;
+        if (a[2].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_des_crypt.arg2");
+        p2 = (size_t)a[2].as.u64;
+        b = (joy_out_joy_core_utils_des_crypt_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_des_crypt");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_core_utils_des_crypt(p0, p1, p2, &b->o3);
+        b->ret_len = b->ret ? (int32_t)b->o3 : 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_des_crypt_t", dtor_out_joy_core_utils_des_crypt, "joy_core_utils_des_crypt");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_des_crypt"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_utils_des_decrypt(void* p)
+{
+        joy_out_joy_core_utils_des_decrypt_t* b = (joy_out_joy_core_utils_des_decrypt_t*)p;
+        if (b->ret) SDL_free(b->ret);
+        free(b);
+}
+
+static joy_value_t t_joy_core_utils_des_decrypt(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        const char* p1;
+        size_t p2;
+        joy_out_joy_core_utils_des_decrypt_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_des_decrypt");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_des_decrypt.arg0");
+        p0 = (const char*)a[0].as.str;
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_des_decrypt.arg1");
+        p1 = (const char*)a[1].as.str;
+        if (a[2].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_des_decrypt.arg2");
+        p2 = (size_t)a[2].as.u64;
+        b = (joy_out_joy_core_utils_des_decrypt_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_des_decrypt");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_core_utils_des_decrypt(p0, p1, p2, &b->o3);
+        b->ret_len = b->ret ? (int32_t)b->o3 : 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_des_decrypt_t", dtor_out_joy_core_utils_des_decrypt, "joy_core_utils_des_decrypt");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_des_decrypt"); }
                 return joy_v_handle(_h);
         }
 }
@@ -442,6 +661,188 @@ static joy_value_t t_joy_core_utf8_next(joy_value_t* a, int n, joy_status_t* st)
         }
 }
 
+static void dtor_out_joy_core_utf8_decode_all(void* p) { free(p); }
+
+static joy_value_t t_joy_core_utf8_decode_all(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        size_t p1;
+        size_t p2;
+        joy_out_joy_core_utf8_decode_all_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utf8_decode_all");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utf8_decode_all.arg0");
+        p0 = (const char*)a[0].as.str;
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utf8_decode_all.arg1");
+        p1 = (size_t)a[1].as.u64;
+        if (a[2].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utf8_decode_all.arg2");
+        p2 = (size_t)a[2].as.u64;
+        int32_t cap2 = (int32_t)p2;
+        if (cap2 < 0) cap2 = 0;
+        b = (joy_out_joy_core_utf8_decode_all_t*)malloc(sizeof *b + (size_t)cap2 * sizeof(*b->o2));
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utf8_decode_all");
+        memset(b, 0, sizeof *b);
+        b->o2 = (int32_t*)(b + 1);
+        b->ret = joy_core_utf8_decode_all(p0, p1, (int32_t*)b->o2, p2);
+        b->n2 = (b->ret);
+        if (b->n2 > cap2) b->n2 = cap2;
+        if (b->n2 < 0) b->n2 = 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utf8_decode_all_t", dtor_out_joy_core_utf8_decode_all, "joy_core_utf8_decode_all");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utf8_decode_all"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_pack_int8(void* p) { free(p); }
+
+static joy_value_t t_joy_core_pack_int8(joy_value_t* a, int n, joy_status_t* st)
+{
+        size_t p0;
+        int8_t p1;
+        int p2;
+        joy_out_joy_core_pack_int8_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_pack_int8");
+        if (a[0].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int8.arg0");
+        p0 = (size_t)a[0].as.u64;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int8.arg1");
+        p1 = (int8_t)a[1].as.i32;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int8.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_int8_t*)malloc(sizeof *b + (size_t)cap0);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int8");
+        memset(b, 0, sizeof *b);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_int8(b->o0, p0, p1, p2);
+        b->n0 = cap0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_int8_t", dtor_out_joy_core_pack_int8, "joy_core_pack_int8");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int8"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_pack_int16(void* p) { free(p); }
+
+static joy_value_t t_joy_core_pack_int16(joy_value_t* a, int n, joy_status_t* st)
+{
+        size_t p0;
+        int16_t p1;
+        int p2;
+        joy_out_joy_core_pack_int16_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_pack_int16");
+        if (a[0].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int16.arg0");
+        p0 = (size_t)a[0].as.u64;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int16.arg1");
+        p1 = (int16_t)a[1].as.i32;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int16.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_int16_t*)malloc(sizeof *b + (size_t)cap0);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int16");
+        memset(b, 0, sizeof *b);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_int16(b->o0, p0, p1, p2);
+        b->n0 = cap0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_int16_t", dtor_out_joy_core_pack_int16, "joy_core_pack_int16");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int16"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_pack_int32(void* p) { free(p); }
+
+static joy_value_t t_joy_core_pack_int32(joy_value_t* a, int n, joy_status_t* st)
+{
+        size_t p0;
+        int32_t p1;
+        int p2;
+        joy_out_joy_core_pack_int32_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_pack_int32");
+        if (a[0].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int32.arg0");
+        p0 = (size_t)a[0].as.u64;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int32.arg1");
+        p1 = (int32_t)a[1].as.i32;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int32.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_int32_t*)malloc(sizeof *b + (size_t)cap0);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int32");
+        memset(b, 0, sizeof *b);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_int32(b->o0, p0, p1, p2);
+        b->n0 = cap0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_int32_t", dtor_out_joy_core_pack_int32, "joy_core_pack_int32");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int32"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_pack_uint32(void* p) { free(p); }
+
+static joy_value_t t_joy_core_pack_uint32(joy_value_t* a, int n, joy_status_t* st)
+{
+        size_t p0;
+        uint32_t p1;
+        int p2;
+        joy_out_joy_core_pack_uint32_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_pack_uint32");
+        if (a[0].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_uint32.arg0");
+        p0 = (size_t)a[0].as.u64;
+        if (a[1].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_uint32.arg1");
+        p1 = (uint32_t)a[1].as.u32;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_uint32.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_uint32_t*)malloc(sizeof *b + (size_t)cap0);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_uint32");
+        memset(b, 0, sizeof *b);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_uint32(b->o0, p0, p1, p2);
+        b->n0 = cap0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_uint32_t", dtor_out_joy_core_pack_uint32, "joy_core_pack_uint32");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_uint32"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_pack_int64(void* p) { free(p); }
+
+static joy_value_t t_joy_core_pack_int64(joy_value_t* a, int n, joy_status_t* st)
+{
+        size_t p0;
+        int64_t p1;
+        int p2;
+        joy_out_joy_core_pack_int64_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_pack_int64");
+        if (a[0].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int64.arg0");
+        p0 = (size_t)a[0].as.u64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int64.arg1");
+        p1 = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int64.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_int64_t*)malloc(sizeof *b + (size_t)cap0);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int64");
+        memset(b, 0, sizeof *b);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_int64(b->o0, p0, p1, p2);
+        b->n0 = cap0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_int64_t", dtor_out_joy_core_pack_int64, "joy_core_pack_int64");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int64"); }
+                return joy_v_handle(_h);
+        }
+}
+
 static void dtor_out_joy_core_unpack_int8(void* p) { free(p); }
 
 static joy_value_t t_joy_core_unpack_int8(joy_value_t* a, int n, joy_status_t* st)
@@ -553,6 +954,69 @@ static joy_value_t t_joy_core_unpack_int64(joy_value_t* a, int n, joy_status_t* 
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_unpack_int64_t", dtor_out_joy_core_unpack_int64, "joy_core_unpack_int64");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_unpack_int64"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_pack_string(void* p) { free(p); }
+
+static joy_value_t t_joy_core_pack_string(joy_value_t* a, int n, joy_status_t* st)
+{
+        size_t p0;
+        const char* p1;
+        int p2;
+        int p3;
+        joy_out_joy_core_pack_string_t* b;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_pack_string");
+        if (a[0].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_string.arg0");
+        p0 = (size_t)a[0].as.u64;
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_string.arg1");
+        p1 = (const char*)a[1].as.str;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_string.arg2");
+        p2 = (int)a[2].as.i32;
+        if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_string.arg3");
+        p3 = (int)a[3].as.i32;
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_string_t*)malloc(sizeof *b + (size_t)cap0);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_string");
+        memset(b, 0, sizeof *b);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_string(b->o0, p0, p1, p2, p3);
+        b->n0 = cap0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_string_t", dtor_out_joy_core_pack_string, "joy_core_pack_string");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_string"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_core_unpack_string(void* p) { free(p); }
+
+static joy_value_t t_joy_core_unpack_string(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        int p1;
+        int p2;
+        joy_out_joy_core_unpack_string_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_unpack_string");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_unpack_string.arg0");
+        p0 = (const char*)a[0].as.str;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_unpack_string.arg1");
+        p1 = (int)a[1].as.i32;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_unpack_string.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_core_unpack_string_t*)malloc(sizeof *b + (size_t)cap1);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_unpack_string");
+        memset(b, 0, sizeof *b);
+        b->o1 = (char*)(b + 1);
+        b->ret = joy_core_unpack_string(p0, b->o1, p1, p2);
+        b->n1 = cap1;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_unpack_string_t", dtor_out_joy_core_unpack_string, "joy_core_unpack_string");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_unpack_string"); }
                 return joy_v_handle(_h);
         }
 }
@@ -1064,6 +1528,29 @@ static joy_value_t t_joy_core_game_timer_get_target_fps(joy_value_t* a, int n, j
         return joy_v_i32((int)_r);
 }
 
+static void dtor_out_joy_core_get_clipboard_text(void* p)
+{
+        joy_out_joy_core_get_clipboard_text_t* b = (joy_out_joy_core_get_clipboard_text_t*)p;
+        if (b->ret) free(b->ret);
+        free(b);
+}
+
+static joy_value_t t_joy_core_get_clipboard_text(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_out_joy_core_get_clipboard_text_t* b;
+        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_get_clipboard_text");
+        b = (joy_out_joy_core_get_clipboard_text_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_get_clipboard_text");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_core_get_clipboard_text(&b->o0);
+        b->ret_len = b->ret ? (int32_t)b->o0 : 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_get_clipboard_text_t", dtor_out_joy_core_get_clipboard_text, "joy_core_get_clipboard_text");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_get_clipboard_text"); }
+                return joy_v_handle(_h);
+        }
+}
+
 static joy_value_t t_joy_core_set_clipboard_text(joy_value_t* a, int n, joy_status_t* st)
 {
         const char* p0;
@@ -1234,6 +1721,29 @@ static joy_value_t t_joy_sys_listen(joy_value_t* a, int n, joy_status_t* st)
         return joy_v_bool((bool)_r);
 }
 
+static void dtor_out_joy_sys_accept(void* p) { free(p); }
+
+static joy_value_t t_joy_sys_accept(joy_value_t* a, int n, joy_status_t* st)
+{
+        int64_t p0;
+        joy_out_joy_sys_accept_t* b;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_accept");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_accept.arg0");
+        p0 = (int64_t)a[0].as.i64;
+        int32_t cap1 = 127;
+        b = (joy_out_joy_sys_accept_t*)malloc(sizeof *b + (size_t)cap1);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_accept");
+        memset(b, 0, sizeof *b);
+        b->o1 = (char*)(b + 1);
+        b->ret = joy_sys_accept(p0, b->o1, &b->o2);
+        b->n1 = cap1;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_accept_t", dtor_out_joy_sys_accept, "joy_sys_accept");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_accept"); }
+                return joy_v_handle(_h);
+        }
+}
+
 static joy_value_t t_joy_sys_send(joy_value_t* a, int n, joy_status_t* st)
 {
         int64_t p0;
@@ -1249,6 +1759,55 @@ static joy_value_t t_joy_sys_send(joy_value_t* a, int n, joy_status_t* st)
         p2 = (int)a[2].as.i32;
         _r = joy_sys_send(p0, p1, p2);
         return joy_v_i32((int)_r);
+}
+
+static void dtor_out_joy_sys_recv(void* p) { free(p); }
+
+static joy_value_t t_joy_sys_recv(joy_value_t* a, int n, joy_status_t* st)
+{
+        int64_t p0;
+        joy_out_joy_sys_recv_t* b;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_recv");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recv.arg0");
+        p0 = (int64_t)a[0].as.i64;
+        int32_t cap1 = 1024;
+        b = (joy_out_joy_sys_recv_t*)malloc(sizeof *b + (size_t)cap1);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recv");
+        memset(b, 0, sizeof *b);
+        b->o1 = (char*)(b + 1);
+        b->ret = joy_sys_recv(p0, b->o1);
+        b->n1 = cap1;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_recv_t", dtor_out_joy_sys_recv, "joy_sys_recv");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recv"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_sys_recvfrom(void* p) { free(p); }
+
+static joy_value_t t_joy_sys_recvfrom(joy_value_t* a, int n, joy_status_t* st)
+{
+        int64_t p0;
+        joy_out_joy_sys_recvfrom_t* b;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_recvfrom");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recvfrom.arg0");
+        p0 = (int64_t)a[0].as.i64;
+        int32_t cap1 = 1024;
+        int32_t cap2 = 127;
+        b = (joy_out_joy_sys_recvfrom_t*)malloc(sizeof *b + (size_t)cap1 + (size_t)cap2);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recvfrom");
+        memset(b, 0, sizeof *b);
+        b->o1 = (char*)(b + 1);
+        b->o2 = (char*)(((b + 1) + cap1));
+        b->ret = joy_sys_recvfrom(p0, b->o1, b->o2, &b->o3);
+        b->n1 = cap1;
+        b->n2 = cap2;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_recvfrom_t", dtor_out_joy_sys_recvfrom, "joy_sys_recvfrom");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recvfrom"); }
+                return joy_v_handle(_h);
+        }
 }
 
 static joy_value_t t_joy_sys_sendto(joy_value_t* a, int n, joy_status_t* st)
@@ -1751,6 +2310,24 @@ static joy_value_t t_joy_r2d_draw_point(joy_value_t* a, int n, joy_status_t* st)
         return joy_v_bool((bool)_r);
 }
 
+static joy_value_t t_joy_r2d_draw_points(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        const joy_vec2_t* p1;
+        int p2;
+        bool _r;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_draw_points");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_draw_points.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_draw_points.arg1");
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_draw_points.arg2");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_draw_points.arg0");
+        p1 = (const joy_vec2_t*)a[1].as.str;
+        p2 = (int)a[2].as.i32;
+        _r = joy_r2d_draw_points(p0, p1, p2);
+        return joy_v_bool((bool)_r);
+}
+
 static joy_value_t t_joy_r2d_set_clip_rect(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_r2d_p p0;
@@ -1889,6 +2466,24 @@ static joy_value_t t_joy_r2d_shape_draw_line(joy_value_t* a, int n, joy_status_t
         return joy_v_bool((bool)_r);
 }
 
+static joy_value_t t_joy_r2d_draw_lines(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        const joy_vec2_t* p1;
+        int p2;
+        bool _r;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_draw_lines");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_draw_lines.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_draw_lines.arg1");
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_draw_lines.arg2");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_draw_lines.arg0");
+        p1 = (const joy_vec2_t*)a[1].as.str;
+        p2 = (int)a[2].as.i32;
+        _r = joy_r2d_draw_lines(p0, p1, p2);
+        return joy_v_bool((bool)_r);
+}
+
 static joy_value_t t_joy_r2d_shape_draw_rectangle(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_r2d_p p0;
@@ -1910,6 +2505,36 @@ static joy_value_t t_joy_r2d_shape_draw_rectangle(joy_value_t* a, int n, joy_sta
         if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_rectangle.arg5");
         p2.h = (float)a[5].as.f64;
         _r = joy_r2d_shape_draw_rectangle(p0, p1, p2);
+        return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_r2d_shape_draw_polygon(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        const char* p1;
+        joy_vec2_t* p2;
+        int p3;
+        joy_color_t p4 = { 0 };
+        bool _r;
+        if (n != 8) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_shape_draw_polygon");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg0");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_shape_draw_polygon.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg1");
+        p1 = (const char*)a[1].as.str;
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg2");
+        p2 = (joy_vec2_t*)a[2].as.str;
+        if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg3");
+        p3 = (int)a[3].as.i32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg4");
+        p4.r = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg5");
+        p4.g = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg6");
+        p4.b = (uint8_t)a[6].as.u32;
+        if (a[7].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg7");
+        p4.a = (uint8_t)a[7].as.u32;
+        _r = joy_r2d_shape_draw_polygon(p0, p1, p2, p3, p4);
         return joy_v_bool((bool)_r);
 }
 
@@ -2084,6 +2709,73 @@ static joy_value_t t_joy_r2d_image_draw(joy_value_t* a, int n, joy_status_t* st)
         return joy_v_null();
 }
 
+static joy_value_t t_joy_r2d_image_draw1(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_image_p p0;
+        joy_rect_t p1 = { 0 };
+        joy_rect_t p2 = { 0 };
+        if (n != 9) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_image_draw1");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg0");
+        p0 = (joy_image_p)joy_obj_deref(a[0].as.handle, "joy_image_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_image_draw1.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg1");
+        p1.x = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg2");
+        p1.y = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg3");
+        p1.w = (float)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg4");
+        p1.h = (float)a[4].as.f64;
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg5");
+        p2.x = (float)a[5].as.f64;
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg6");
+        p2.y = (float)a[6].as.f64;
+        if (a[7].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg7");
+        p2.w = (float)a[7].as.f64;
+        if (a[8].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1.arg8");
+        p2.h = (float)a[8].as.f64;
+        joy_r2d_image_draw1(p0, &p1, &p2);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_image_draw_ex(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_image_p p0;
+        joy_rect_t p1 = { 0 };
+        joy_vec2_t p2 = { 0 };
+        float p3;
+        joy_vec2_t p4 = { 0 };
+        joy_vec2_t p5 = { 0 };
+        if (n != 12) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_image_draw_ex");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg0");
+        p0 = (joy_image_p)joy_obj_deref(a[0].as.handle, "joy_image_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_image_draw_ex.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg1");
+        p1.x = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg2");
+        p1.y = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg3");
+        p1.w = (float)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg4");
+        p1.h = (float)a[4].as.f64;
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg5");
+        p2.x = (float)a[5].as.f64;
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg6");
+        p2.y = (float)a[6].as.f64;
+        if (a[7].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg7");
+        p3 = (float)a[7].as.f64;
+        if (a[8].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg8");
+        p4.x = (float)a[8].as.f64;
+        if (a[9].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg9");
+        p4.y = (float)a[9].as.f64;
+        if (a[10].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg10");
+        p5.x = (float)a[10].as.f64;
+        if (a[11].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw_ex.arg11");
+        p5.y = (float)a[11].as.f64;
+        joy_r2d_image_draw_ex(p0, &p1, p2, p3, p4, p5);
+        return joy_v_null();
+}
+
 static joy_value_t t_joy_r2d_image_set_alpha(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_image_p p0;
@@ -2131,6 +2823,33 @@ static joy_value_t t_joy_r2d_image_get_size(joy_value_t* a, int n, joy_status_t*
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_image_get_size"); }
                 return joy_v_handle(_h);
         }
+}
+
+static joy_value_t t_joy_r2d_image_update(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_image_p p0;
+        joy_rect_t p1 = { 0 };
+        joy_const_raw_p p2;
+        int p3;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_image_update");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_update.arg0");
+        p0 = (joy_image_p)joy_obj_deref(a[0].as.handle, "joy_image_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_image_update.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_update.arg1");
+        p1.x = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_update.arg2");
+        p1.y = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_update.arg3");
+        p1.w = (float)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_update.arg4");
+        p1.h = (float)a[4].as.f64;
+        if (a[5].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_update.arg5");
+        p2 = (joy_const_raw_p)joy_obj_deref(a[5].as.handle, "joy_const_raw_p", st);
+        if (!p2) return joy_v_err(st, *st, "joy_r2d_image_update.arg5");
+        if (a[6].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_update.arg6");
+        p3 = (int)a[6].as.i32;
+        joy_r2d_image_update(p0, &p1, p2, p3);
+        return joy_v_null();
 }
 
 static joy_value_t t_joy_r2d_image_set_scale_mode(joy_value_t* a, int n, joy_status_t* st)
@@ -2182,6 +2901,51 @@ static joy_value_t t_joy_r2d_text_createx(joy_value_t* a, int n, joy_status_t* s
         return joy_v_handle(_h);
 }
 
+static joy_value_t t_joy_r2d_text_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        joy_font_p p1;
+        const char* p2;
+        joy_color_t p3 = { 0 };
+        joy_text_p _r;
+        uint64_t _h;
+        int32_t* cps = NULL;
+        int n_cps = 0;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_text_create");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.arg0");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_text_create.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.arg1");
+        p1 = (joy_font_p)joy_obj_deref(a[1].as.handle, "joy_font_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r2d_text_create.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.arg2");
+        p2 = (const char*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        {
+                size_t clen = strlen(p2);
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
+                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.text");
+                if (need) {
+                        cps = (int32_t*)malloc(need * sizeof *cps);
+                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_text_create");
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
+                }
+        }
+        _r = joy_r2d_text_create(p0, p1, cps, n_cps, p3);
+        free(cps);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_r2d_text_create");
+        _h = joy_obj_register((void*)_r, "joy_text_p", dtor_joy_r2d_text_destroy, "joy_r2d_text_create");
+        if (!_h) { joy_r2d_text_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_text_create"); }
+        return joy_v_handle(_h);
+}
+
 static joy_value_t t_joy_r2d_text_updatex(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_text_p p0;
@@ -2209,6 +2973,46 @@ static joy_value_t t_joy_r2d_text_updatex(joy_value_t* a, int n, joy_status_t* s
         if (a[7].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_updatex.arg7");
         p4.a = (uint8_t)a[7].as.u32;
         joy_r2d_text_updatex(p0, p1, p2, p3, p4);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_text_update(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_text_p p0;
+        joy_font_p p1;
+        const char* p2;
+        joy_color_t p3 = { 0 };
+        int32_t* cps = NULL;
+        int n_cps = 0;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_text_update");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.arg0");
+        p0 = (joy_text_p)joy_obj_deref(a[0].as.handle, "joy_text_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_text_update.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.arg1");
+        p1 = (joy_font_p)joy_obj_deref(a[1].as.handle, "joy_font_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r2d_text_update.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.arg2");
+        p2 = (const char*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        {
+                size_t clen = strlen(p2);
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
+                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.text");
+                if (need) {
+                        cps = (int32_t*)malloc(need * sizeof *cps);
+                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_text_update");
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
+                }
+        }
+        joy_r2d_text_update(p0, p1, cps, n_cps, p3);
+        free(cps);
         return joy_v_null();
 }
 
@@ -2413,6 +3217,42 @@ static joy_value_t t_joy_r2d_shape_draw_line_f(joy_value_t* a, int n, joy_status
         p4 = (float)a[4].as.f64;
         _r = joy_r2d_shape_draw_line_f(p0, p1, p2, p3, p4);
         return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_r2d_image_draw1_f(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        joy_image_p p1;
+        joy_rect_t p2 = { 0 };
+        float p3;
+        float p4;
+        float p5;
+        float p6;
+        if (n != 10) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_image_draw1_f");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg0");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_image_draw1_f.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg1");
+        p1 = (joy_image_p)joy_obj_deref(a[1].as.handle, "joy_image_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r2d_image_draw1_f.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg2");
+        p2.x = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg3");
+        p2.y = (float)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg4");
+        p2.w = (float)a[4].as.f64;
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg5");
+        p2.h = (float)a[5].as.f64;
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg6");
+        p3 = (float)a[6].as.f64;
+        if (a[7].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg7");
+        p4 = (float)a[7].as.f64;
+        if (a[8].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg8");
+        p5 = (float)a[8].as.f64;
+        if (a[9].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_image_draw1_f.arg9");
+        p6 = (float)a[9].as.f64;
+        joy_r2d_image_draw1_f(p0, p1, &p2, p3, p4, p5, p6);
+        return joy_v_null();
 }
 
 static joy_value_t t_joy_r2d_text_printf(joy_value_t* a, int n, joy_status_t* st)
@@ -2724,6 +3564,17 @@ static joy_value_t t_joy_r2d_animation_update(joy_value_t* a, int n, joy_status_
         if (!p0) return joy_v_err(st, *st, "joy_r2d_animation_update.arg0");
         p1 = (float)a[1].as.f64;
         joy_r2d_animation_update(p0, p1);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_animation_draw(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_animation_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_animation_draw");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_animation_draw.arg0");
+        p0 = (joy_animation_p)joy_obj_deref(a[0].as.handle, "joy_animation_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_animation_draw.arg0");
+        joy_r2d_animation_draw(p0);
         return joy_v_null();
 }
 
@@ -5328,6 +6179,33 @@ static joy_value_t t_joy_r3d_draw_mesh_solid(joy_value_t* a, int n, joy_status_t
         return joy_v_null();
 }
 
+static joy_value_t t_joy_r3d_draw_mesh_solid_basis(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r3d_p p0;
+        joy_render_mesh_p p1;
+        const joy_mat44_t* p2;
+        joy_color_t p3 = { 0 };
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r3d_draw_mesh_solid_basis");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_solid_basis.arg0");
+        p0 = (joy_r3d_p)joy_obj_deref(a[0].as.handle, "joy_r3d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r3d_draw_mesh_solid_basis.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_solid_basis.arg1");
+        p1 = (joy_render_mesh_p)joy_obj_deref(a[1].as.handle, "joy_render_mesh_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r3d_draw_mesh_solid_basis.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_solid_basis.arg2");
+        p2 = (const joy_mat44_t*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_solid_basis.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_solid_basis.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_solid_basis.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_solid_basis.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        joy_r3d_draw_mesh_solid_basis(p0, p1, p2, p3);
+        return joy_v_null();
+}
+
 static joy_value_t t_joy_r3d_draw_wire(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_r3d_p p0;
@@ -5363,6 +6241,33 @@ static joy_value_t t_joy_r3d_draw_wire(joy_value_t* a, int n, joy_status_t* st)
         if (a[11].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_wire.arg11");
         p4.a = (uint8_t)a[11].as.u32;
         joy_r3d_draw_wire(p0, p1, p2, p3, p4);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r3d_draw_wire_basis(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r3d_p p0;
+        joy_render_mesh_p p1;
+        const joy_mat44_t* p2;
+        joy_color_t p3 = { 0 };
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r3d_draw_wire_basis");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_wire_basis.arg0");
+        p0 = (joy_r3d_p)joy_obj_deref(a[0].as.handle, "joy_r3d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r3d_draw_wire_basis.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_wire_basis.arg1");
+        p1 = (joy_render_mesh_p)joy_obj_deref(a[1].as.handle, "joy_render_mesh_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r3d_draw_wire_basis.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_wire_basis.arg2");
+        p2 = (const joy_mat44_t*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_wire_basis.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_wire_basis.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_wire_basis.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_wire_basis.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        joy_r3d_draw_wire_basis(p0, p1, p2, p3);
         return joy_v_null();
 }
 
@@ -5549,6 +6454,189 @@ static joy_value_t t_joy_r3d_mesh_custom_lit(joy_value_t* a, int n, joy_status_t
         return joy_v_handle(_h);
 }
 
+static joy_value_t t_joy_r3d_draw_mesh_lit(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r3d_p p0;
+        joy_render_mesh_p p1;
+        const joy_mat44_t* p2;
+        joy_raw_p p3;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_r3d_draw_mesh_lit");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit.arg2");
+        if (a[3].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit.arg3");
+        p0 = (joy_r3d_p)joy_obj_deref(a[0].as.handle, "joy_r3d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r3d_draw_mesh_lit.arg0");
+        p1 = (joy_render_mesh_p)joy_obj_deref(a[1].as.handle, "joy_render_mesh_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r3d_draw_mesh_lit.arg1");
+        p2 = (const joy_mat44_t*)a[2].as.str;
+        p3 = (joy_raw_p)joy_obj_deref(a[3].as.handle, "joy_raw_p", st);
+        if (!p3) return joy_v_err(st, *st, "joy_r3d_draw_mesh_lit.arg3");
+        joy_r3d_draw_mesh_lit(p0, p1, p2, p3);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r3d_draw_mesh_lit_color(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r3d_p p0;
+        joy_render_mesh_p p1;
+        const joy_mat44_t* p2;
+        joy_color_t p3 = { 0 };
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r3d_draw_mesh_lit_color");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit_color.arg0");
+        p0 = (joy_r3d_p)joy_obj_deref(a[0].as.handle, "joy_r3d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r3d_draw_mesh_lit_color.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit_color.arg1");
+        p1 = (joy_render_mesh_p)joy_obj_deref(a[1].as.handle, "joy_render_mesh_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r3d_draw_mesh_lit_color.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit_color.arg2");
+        p2 = (const joy_mat44_t*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit_color.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit_color.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit_color.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_draw_mesh_lit_color.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        joy_r3d_draw_mesh_lit_color(p0, p1, p2, p3);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r3d_fov_ray_dist(joy_value_t* a, int n, joy_status_t* st)
+{
+        const joy_fov_rect* p0;
+        int p1;
+        float p2;
+        float p3;
+        float p4;
+        float p5;
+        float _r;
+        if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_r3d_fov_ray_dist");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_ray_dist.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_ray_dist.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_ray_dist.arg2");
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_ray_dist.arg3");
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_ray_dist.arg4");
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_ray_dist.arg5");
+        p0 = (const joy_fov_rect*)a[0].as.str;
+        p1 = (int)a[1].as.i32;
+        p2 = (float)a[2].as.f64;
+        p3 = (float)a[3].as.f64;
+        p4 = (float)a[4].as.f64;
+        p5 = (float)a[5].as.f64;
+        _r = joy_r3d_fov_ray_dist(p0, p1, p2, p3, p4, p5);
+        return joy_v_f64((float)_r);
+}
+
+static void dtor_out_joy_r3d_fov_compute_radii(void* p) { free(p); }
+
+static joy_value_t t_joy_r3d_fov_compute_radii(joy_value_t* a, int n, joy_status_t* st)
+{
+        const joy_fov_rect* p0;
+        int p1;
+        float p2;
+        float p3;
+        float p4;
+        float p5;
+        float p6;
+        int p7;
+        joy_out_joy_r3d_fov_compute_radii_t* b;
+        if (n != 8) return joy_v_err(st, JOY_ERR_ARGC, "joy_r3d_fov_compute_radii");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg0");
+        p0 = (const joy_fov_rect*)a[0].as.str;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg1");
+        p1 = (int)a[1].as.i32;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg2");
+        p2 = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg3");
+        p3 = (float)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg4");
+        p4 = (float)a[4].as.f64;
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg5");
+        p5 = (float)a[5].as.f64;
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg6");
+        p6 = (float)a[6].as.f64;
+        if (a[7].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg7");
+        p7 = (int)a[7].as.i32;
+        int32_t cap8 = (int32_t)p7;
+        if (cap8 < 0) cap8 = 0;
+        b = (joy_out_joy_r3d_fov_compute_radii_t*)malloc(sizeof *b + (size_t)cap8 * sizeof(*b->o8));
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r3d_fov_compute_radii");
+        memset(b, 0, sizeof *b);
+        b->o8 = (float*)(b + 1);
+        b->ret = joy_r3d_fov_compute_radii(p0, p1, p2, p3, p4, p5, p6, p7, (float*)b->o8);
+        b->n8 = (b->ret);
+        if (b->n8 > cap8) b->n8 = cap8;
+        if (b->n8 < 0) b->n8 = 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_r3d_fov_compute_radii_t", dtor_out_joy_r3d_fov_compute_radii, "joy_r3d_fov_compute_radii");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r3d_fov_compute_radii"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static joy_value_t t_joy_r3d_fov_draw(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r3d_p p0;
+        float p1;
+        float p2;
+        float p3;
+        const float* p4;
+        int p5;
+        float p6;
+        float p7;
+        if (n != 8) return joy_v_err(st, JOY_ERR_ARGC, "joy_r3d_fov_draw");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_draw.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_draw.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_draw.arg2");
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_draw.arg3");
+        if (a[4].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_draw.arg4");
+        if (a[5].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_draw.arg5");
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_draw.arg6");
+        if (a[7].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_draw.arg7");
+        p0 = (joy_r3d_p)joy_obj_deref(a[0].as.handle, "joy_r3d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r3d_fov_draw.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        p3 = (float)a[3].as.f64;
+        p4 = (const float*)a[4].as.str;
+        p5 = (int)a[5].as.i32;
+        p6 = (float)a[6].as.f64;
+        p7 = (float)a[7].as.f64;
+        joy_r3d_fov_draw(p0, p1, p2, p3, p4, p5, p6, p7);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_fov_draw_2d(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        float p1;
+        float p2;
+        const float* p3;
+        int p4;
+        float p5;
+        float p6;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_fov_draw_2d");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_fov_draw_2d.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_fov_draw_2d.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_fov_draw_2d.arg2");
+        if (a[3].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_fov_draw_2d.arg3");
+        if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_fov_draw_2d.arg4");
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_fov_draw_2d.arg5");
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_fov_draw_2d.arg6");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_fov_draw_2d.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        p3 = (const float*)a[3].as.str;
+        p4 = (int)a[4].as.i32;
+        p5 = (float)a[5].as.f64;
+        p6 = (float)a[6].as.f64;
+        joy_r2d_fov_draw_2d(p0, p1, p2, p3, p4, p5, p6);
+        return joy_v_null();
+}
+
 static void dtor_out_joy_collision_2d_get_ray_circle(void* p) { free(p); }
 
 static joy_value_t t_joy_collision_2d_get_ray_circle(joy_value_t* a, int n, joy_status_t* st)
@@ -5651,6 +6739,38 @@ static joy_value_t t_joy_collision_2d_get_ray_rectanglex(joy_value_t* a, int n, 
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2d_get_ray_rectanglex_t", dtor_out_joy_collision_2d_get_ray_rectanglex, "joy_collision_2d_get_ray_rectanglex");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2d_get_ray_rectanglex"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_collision_2d_get_ray_polygon(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_2d_get_ray_polygon(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_ray2d_t p0 = { 0 };
+        joy_vec2_t* p4;
+        int p5;
+        joy_out_joy_collision_2d_get_ray_polygon_t* b;
+        if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2d_get_ray_polygon");
+        if (a[0].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg0");
+        p0.origin.x = (float)a[0].as.f64;
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg1");
+        p0.origin.y = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg2");
+        p0.direction.x = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg3");
+        p0.direction.y = (float)a[3].as.f64;
+        if (a[4].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg4");
+        p4 = (joy_vec2_t*)a[4].as.str;
+        if (a[5].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg5");
+        p5 = (int)a[5].as.i32;
+        b = (joy_out_joy_collision_2d_get_ray_polygon_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2d_get_ray_polygon");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_collision_2d_get_ray_polygon(p0, p4, p5);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2d_get_ray_polygon_t", dtor_out_joy_collision_2d_get_ray_polygon, "joy_collision_2d_get_ray_polygon");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2d_get_ray_polygon"); }
                 return joy_v_handle(_h);
         }
 }
@@ -5856,6 +6976,26 @@ static joy_value_t t_joy_collision_2d_check_rectangles(joy_value_t* a, int n, jo
         return joy_v_bool((bool)_r);
 }
 
+static joy_value_t t_joy_collision_2d_check_polygons(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2_t* p0;
+        int p1;
+        joy_vec2_t* p2;
+        int p3;
+        bool _r;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2d_check_polygons");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_polygons.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_polygons.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_polygons.arg2");
+        if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_polygons.arg3");
+        p0 = (joy_vec2_t*)a[0].as.str;
+        p1 = (int)a[1].as.i32;
+        p2 = (joy_vec2_t*)a[2].as.str;
+        p3 = (int)a[3].as.i32;
+        _r = joy_collision_2d_check_polygons(p0, p1, p2, p3);
+        return joy_v_bool((bool)_r);
+}
+
 static joy_value_t t_joy_collision_2d_check_circle_rectangle(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_circle_t p0 = { 0 };
@@ -5877,6 +7017,27 @@ static joy_value_t t_joy_collision_2d_check_circle_rectangle(joy_value_t* a, int
         if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_rectangle.arg6");
         p1.height = (float)a[6].as.f64;
         _r = joy_collision_2d_check_circle_rectangle(p0, p1);
+        return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_collision_2d_check_circle_polygon(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_circle_t p0 = { 0 };
+        joy_vec2_t* p1;
+        int p2;
+        bool _r;
+        if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2d_check_circle_polygon");
+        if (a[0].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_polygon.arg0");
+        p0.center.x = (float)a[0].as.f64;
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_polygon.arg1");
+        p0.center.y = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_polygon.arg2");
+        p0.radius = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_polygon.arg3");
+        p1 = (joy_vec2_t*)a[3].as.str;
+        if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_polygon.arg4");
+        p2 = (int)a[4].as.i32;
+        _r = joy_collision_2d_check_circle_polygon(p0, p1, p2);
         return joy_v_bool((bool)_r);
 }
 
@@ -5948,6 +7109,35 @@ static joy_value_t t_joy_collision_2d_get_rectangles(joy_value_t* a, int n, joy_
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2d_get_rectangles_t", dtor_out_joy_collision_2d_get_rectangles, "joy_collision_2d_get_rectangles");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2d_get_rectangles"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_collision_2d_get_polygons(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_2d_get_polygons(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2_t* p0;
+        int p1;
+        joy_vec2_t* p2;
+        int p3;
+        joy_out_joy_collision_2d_get_polygons_t* b;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2d_get_polygons");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_polygons.arg0");
+        p0 = (joy_vec2_t*)a[0].as.str;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_polygons.arg1");
+        p1 = (int)a[1].as.i32;
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_polygons.arg2");
+        p2 = (joy_vec2_t*)a[2].as.str;
+        if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_polygons.arg3");
+        p3 = (int)a[3].as.i32;
+        b = (joy_out_joy_collision_2d_get_polygons_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2d_get_polygons");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_collision_2d_get_polygons(p0, p1, p2, p3, &b->o4);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2d_get_polygons_t", dtor_out_joy_collision_2d_get_polygons, "joy_collision_2d_get_polygons");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2d_get_polygons"); }
                 return joy_v_handle(_h);
         }
 }
@@ -6339,6 +7529,38 @@ static joy_value_t t_joy_collision_2df_get_ray_rectanglex(joy_value_t* a, int n,
         }
 }
 
+static void dtor_out_joy_collision_2df_get_ray_polygon(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_2df_get_ray_polygon(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_ray2df_t p0 = { 0 };
+        joy_vec2f_t* p4;
+        int p5;
+        joy_out_joy_collision_2df_get_ray_polygon_t* b;
+        if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_get_ray_polygon");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg0");
+        p0.origin.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg1");
+        p0.origin.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg2");
+        p0.direction.x = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg3");
+        p0.direction.y = (int64_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg4");
+        p4 = (joy_vec2f_t*)a[4].as.str;
+        if (a[5].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg5");
+        p5 = (int)a[5].as.i32;
+        b = (joy_out_joy_collision_2df_get_ray_polygon_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_get_ray_polygon");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_collision_2df_get_ray_polygon(p0, p4, p5);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2df_get_ray_polygon_t", dtor_out_joy_collision_2df_get_ray_polygon, "joy_collision_2df_get_ray_polygon");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_get_ray_polygon"); }
+                return joy_v_handle(_h);
+        }
+}
+
 static joy_value_t t_joy_collision_2df_check_point_rectangle(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_vec2f_t p0 = { 0 };
@@ -6540,6 +7762,26 @@ static joy_value_t t_joy_collision_2df_check_rectangles(joy_value_t* a, int n, j
         return joy_v_bool((bool)_r);
 }
 
+static joy_value_t t_joy_collision_2df_check_polygons(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t* p0;
+        int p1;
+        joy_vec2f_t* p2;
+        int p3;
+        bool _r;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_check_polygons");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_polygons.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_polygons.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_polygons.arg2");
+        if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_polygons.arg3");
+        p0 = (joy_vec2f_t*)a[0].as.str;
+        p1 = (int)a[1].as.i32;
+        p2 = (joy_vec2f_t*)a[2].as.str;
+        p3 = (int)a[3].as.i32;
+        _r = joy_collision_2df_check_polygons(p0, p1, p2, p3);
+        return joy_v_bool((bool)_r);
+}
+
 static joy_value_t t_joy_collision_2df_check_circle_rectangle(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_circlef_t p0 = { 0 };
@@ -6561,6 +7803,27 @@ static joy_value_t t_joy_collision_2df_check_circle_rectangle(joy_value_t* a, in
         if (a[6].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_rectangle.arg6");
         p1.height = (int64_t)a[6].as.i64;
         _r = joy_collision_2df_check_circle_rectangle(p0, p1);
+        return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_collision_2df_check_circle_polygon(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_circlef_t p0 = { 0 };
+        joy_vec2f_t* p1;
+        int p2;
+        bool _r;
+        if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_check_circle_polygon");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_polygon.arg0");
+        p0.center.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_polygon.arg1");
+        p0.center.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_polygon.arg2");
+        p0.radius = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_polygon.arg3");
+        p1 = (joy_vec2f_t*)a[3].as.str;
+        if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_polygon.arg4");
+        p2 = (int)a[4].as.i32;
+        _r = joy_collision_2df_check_circle_polygon(p0, p1, p2);
         return joy_v_bool((bool)_r);
 }
 
@@ -6632,6 +7895,202 @@ static joy_value_t t_joy_collision_2df_get_rectangles(joy_value_t* a, int n, joy
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2df_get_rectangles_t", dtor_out_joy_collision_2df_get_rectangles, "joy_collision_2df_get_rectangles");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_get_rectangles"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_collision_find_min_separation(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_find_min_separation(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t* p0;
+        int p1;
+        joy_vec2f_t* p2;
+        int p3;
+        joy_out_joy_collision_find_min_separation_t* b;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_find_min_separation");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_find_min_separation.arg0");
+        p0 = (joy_vec2f_t*)a[0].as.str;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_find_min_separation.arg1");
+        p1 = (int)a[1].as.i32;
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_find_min_separation.arg2");
+        p2 = (joy_vec2f_t*)a[2].as.str;
+        if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_find_min_separation.arg3");
+        p3 = (int)a[3].as.i32;
+        b = (joy_out_joy_collision_find_min_separation_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_find_min_separation");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_collision_find_min_separation(p0, p1, p2, p3, &b->o4, &b->o5);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_find_min_separation_t", dtor_out_joy_collision_find_min_separation, "joy_collision_find_min_separation");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_find_min_separation"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_collision_2df_get_polygons(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_2df_get_polygons(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t* p0;
+        int p1;
+        joy_vec2f_t* p2;
+        int p3;
+        joy_out_joy_collision_2df_get_polygons_t* b;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_get_polygons");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_polygons.arg0");
+        p0 = (joy_vec2f_t*)a[0].as.str;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_polygons.arg1");
+        p1 = (int)a[1].as.i32;
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_polygons.arg2");
+        p2 = (joy_vec2f_t*)a[2].as.str;
+        if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_polygons.arg3");
+        p3 = (int)a[3].as.i32;
+        b = (joy_out_joy_collision_2df_get_polygons_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_get_polygons");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_collision_2df_get_polygons(p0, p1, p2, p3, &b->o4);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2df_get_polygons_t", dtor_out_joy_collision_2df_get_polygons, "joy_collision_2df_get_polygons");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_get_polygons"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_collision_2df_swept_obb(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_2df_swept_obb(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t p0 = { 0 };
+        joy_vec2f_t p2 = { 0 };
+        joy_fp_t p4;
+        joy_fp_t p5;
+        joy_fp_t p6;
+        joy_fp_t p7;
+        int p8;
+        joy_out_joy_collision_2df_swept_obb_t* b;
+        if (n != 9) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_swept_obb");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg2");
+        p2.x = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg3");
+        p2.y = (int64_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg4");
+        p4 = (joy_fp_t)a[4].as.i64;
+        if (a[5].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg5");
+        p5 = (joy_fp_t)a[5].as.i64;
+        if (a[6].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg6");
+        p6 = (joy_fp_t)a[6].as.i64;
+        if (a[7].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg7");
+        p7 = (joy_fp_t)a[7].as.i64;
+        if (a[8].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg8");
+        p8 = (int)a[8].as.i32;
+        int32_t cap6 = (int32_t)p8;
+        if (cap6 < 0) cap6 = 0;
+        b = (joy_out_joy_collision_2df_swept_obb_t*)malloc(sizeof *b + (size_t)cap6 * sizeof(*b->o6));
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_swept_obb");
+        memset(b, 0, sizeof *b);
+        b->o6 = (joy_fp_t*)(b + 1);
+        b->ret = joy_collision_2df_swept_obb(p0, p2, p4, p5, p6, p7, (joy_fp_t*)b->o6, p8);
+        b->n6 = (b->ret);
+        if (b->n6 > cap6) b->n6 = cap6;
+        if (b->n6 < 0) b->n6 = 0;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2df_swept_obb_t", dtor_out_joy_collision_2df_swept_obb, "joy_collision_2df_swept_obb");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_swept_obb"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_collision_tilemap_sweep_x(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_tilemap_sweep_x(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_fp_t p0;
+        joy_fp_t p1;
+        joy_fp_t p2;
+        const bool* p3;
+        int p4;
+        int p5;
+        joy_fp_t p6;
+        joy_fp_t p7;
+        joy_out_joy_collision_tilemap_sweep_x_t* b;
+        if (n != 8) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_tilemap_sweep_x");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_x.arg0");
+        p0 = (joy_fp_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_x.arg1");
+        p1 = (joy_fp_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_x.arg2");
+        p2 = (joy_fp_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_x.arg3");
+        p3 = (const bool*)a[3].as.str;
+        if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_x.arg4");
+        p4 = (int)a[4].as.i32;
+        if (a[5].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_x.arg5");
+        p5 = (int)a[5].as.i32;
+        if (a[6].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_x.arg6");
+        p6 = (joy_fp_t)a[6].as.i64;
+        if (a[7].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_x.arg7");
+        p7 = (joy_fp_t)a[7].as.i64;
+        b = (joy_out_joy_collision_tilemap_sweep_x_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_tilemap_sweep_x");
+        memset(b, 0, sizeof *b);
+        b->o0 = p6;
+        b->o1 = p7;
+        b->ret = joy_collision_tilemap_sweep_x(&b->o0, &b->o1, p0, p1, p2, p3, p4, p5);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_tilemap_sweep_x_t", dtor_out_joy_collision_tilemap_sweep_x, "joy_collision_tilemap_sweep_x");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_tilemap_sweep_x"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_collision_tilemap_sweep_y(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_tilemap_sweep_y(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_fp_t p0;
+        joy_fp_t p1;
+        joy_fp_t p2;
+        const bool* p3;
+        int p4;
+        int p5;
+        joy_fp_t p6;
+        joy_fp_t p7;
+        joy_fp_t p8;
+        joy_out_joy_collision_tilemap_sweep_y_t* b;
+        if (n != 9) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_tilemap_sweep_y");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg0");
+        p0 = (joy_fp_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg1");
+        p1 = (joy_fp_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg2");
+        p2 = (joy_fp_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg3");
+        p3 = (const bool*)a[3].as.str;
+        if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg4");
+        p4 = (int)a[4].as.i32;
+        if (a[5].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg5");
+        p5 = (int)a[5].as.i32;
+        if (a[6].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg6");
+        p6 = (joy_fp_t)a[6].as.i64;
+        if (a[7].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg7");
+        p7 = (joy_fp_t)a[7].as.i64;
+        if (a[8].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_tilemap_sweep_y.arg8");
+        p8 = (joy_fp_t)a[8].as.i64;
+        b = (joy_out_joy_collision_tilemap_sweep_y_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_tilemap_sweep_y");
+        memset(b, 0, sizeof *b);
+        b->o0 = p6;
+        b->o1 = p7;
+        b->o2 = p8;
+        b->ret = joy_collision_tilemap_sweep_y(&b->o0, &b->o1, &b->o2, p0, p1, p2, p3, p4, p5);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_tilemap_sweep_y_t", dtor_out_joy_collision_tilemap_sweep_y, "joy_collision_tilemap_sweep_y");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_tilemap_sweep_y"); }
                 return joy_v_handle(_h);
         }
 }
@@ -6993,6 +8452,117 @@ static joy_value_t t_joy_collision_gjk2d_collide(joy_value_t* a, int n, joy_stat
         return joy_v_bool((bool)_r);
 }
 
+static joy_value_t t_joy_collision_gjk2d_init_circle(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t p0 = { 0 };
+        joy_fp_t p1;
+        joy_gjk2d_collider_p _r;
+        uint64_t _h;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk2d_init_circle");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_circle.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_circle.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_circle.arg2");
+        p1 = (joy_fp_t)a[2].as.i64;
+        _r = joy_collision_gjk2d_init_circle(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk2d_init_circle");
+        _h = joy_obj_register((void*)_r, "joy_gjk2d_collider_p", dtor_joy_collision_gjk2d_collider_destroy, "joy_collision_gjk2d_init_circle");
+        if (!_h) { joy_collision_gjk2d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk2d_init_circle"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk2d_init_box(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t p0 = { 0 };
+        joy_vec2f_t p1 = { 0 };
+        joy_gjk2d_collider_p _r;
+        uint64_t _h;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk2d_init_box");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_box.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_box.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_box.arg2");
+        p1.x = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_box.arg3");
+        p1.y = (int64_t)a[3].as.i64;
+        _r = joy_collision_gjk2d_init_box(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk2d_init_box");
+        _h = joy_obj_register((void*)_r, "joy_gjk2d_collider_p", dtor_joy_collision_gjk2d_collider_destroy, "joy_collision_gjk2d_init_box");
+        if (!_h) { joy_collision_gjk2d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk2d_init_box"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk2d_init_capsule(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t p0 = { 0 };
+        joy_vec2f_t p1 = { 0 };
+        joy_fp_t p2;
+        joy_fp_t p3;
+        joy_gjk2d_collider_p _r;
+        uint64_t _h;
+        if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk2d_init_capsule");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_capsule.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_capsule.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_capsule.arg2");
+        p1.x = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_capsule.arg3");
+        p1.y = (int64_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_capsule.arg4");
+        p2 = (joy_fp_t)a[4].as.i64;
+        if (a[5].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_capsule.arg5");
+        p3 = (joy_fp_t)a[5].as.i64;
+        _r = joy_collision_gjk2d_init_capsule(p0, p1, p2, p3);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk2d_init_capsule");
+        _h = joy_obj_register((void*)_r, "joy_gjk2d_collider_p", dtor_joy_collision_gjk2d_collider_destroy, "joy_collision_gjk2d_init_capsule");
+        if (!_h) { joy_collision_gjk2d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk2d_init_capsule"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk2d_init_polygon(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t* p0;
+        int p1;
+        joy_gjk2d_collider_p _r;
+        uint64_t _h;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk2d_init_polygon");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_polygon.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_polygon.arg1");
+        p0 = (joy_vec2f_t*)a[0].as.str;
+        p1 = (int)a[1].as.i32;
+        _r = joy_collision_gjk2d_init_polygon(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk2d_init_polygon");
+        _h = joy_obj_register((void*)_r, "joy_gjk2d_collider_p", dtor_joy_collision_gjk2d_collider_destroy, "joy_collision_gjk2d_init_polygon");
+        if (!_h) { joy_collision_gjk2d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk2d_init_polygon"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk2d_init_pie(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec2f_t p0 = { 0 };
+        joy_fp_t p1;
+        joy_fp_t p2;
+        joy_gjk2d_collider_p _r;
+        uint64_t _h;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk2d_init_pie");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_pie.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_pie.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_pie.arg2");
+        p1 = (joy_fp_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_pie.arg3");
+        p2 = (joy_fp_t)a[3].as.i64;
+        _r = joy_collision_gjk2d_init_pie(p0, p1, p2);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk2d_init_pie");
+        _h = joy_obj_register((void*)_r, "joy_gjk2d_collider_p", dtor_joy_collision_gjk2d_collider_destroy, "joy_collision_gjk2d_init_pie");
+        if (!_h) { joy_collision_gjk2d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk2d_init_pie"); }
+        return joy_v_handle(_h);
+}
+
 static joy_value_t t_joy_collision_gjk3df_collide(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_gjk3df_collider_p p0;
@@ -7020,6 +8590,187 @@ static joy_value_t t_joy_collision_gjk3df_collide(joy_value_t* a, int n, joy_sta
         return joy_v_bool((bool)_r);
 }
 
+static joy_value_t t_joy_collision_gjk3df_init_sphere(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3f_t p0 = { 0 };
+        joy_fp_t p1;
+        joy_gjk3df_collider_p _r;
+        uint64_t _h;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_init_sphere");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_sphere.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_sphere.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_sphere.arg2");
+        p0.z = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_sphere.arg3");
+        p1 = (joy_fp_t)a[3].as.i64;
+        _r = joy_collision_gjk3df_init_sphere(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3df_init_sphere");
+        _h = joy_obj_register((void*)_r, "joy_gjk3df_collider_p", dtor_joy_collision_gjk3df_collider_destroy, "joy_collision_gjk3df_init_sphere");
+        if (!_h) { joy_collision_gjk3df_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_init_sphere"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3df_init_box(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3f_t p0 = { 0 };
+        joy_vec3f_t p1 = { 0 };
+        joy_gjk3df_collider_p _r;
+        uint64_t _h;
+        if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_init_box");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_box.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_box.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_box.arg2");
+        p0.z = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_box.arg3");
+        p1.x = (int64_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_box.arg4");
+        p1.y = (int64_t)a[4].as.i64;
+        if (a[5].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_box.arg5");
+        p1.z = (int64_t)a[5].as.i64;
+        _r = joy_collision_gjk3df_init_box(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3df_init_box");
+        _h = joy_obj_register((void*)_r, "joy_gjk3df_collider_p", dtor_joy_collision_gjk3df_collider_destroy, "joy_collision_gjk3df_init_box");
+        if (!_h) { joy_collision_gjk3df_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_init_box"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3df_init_obb(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3f_t p0 = { 0 };
+        joy_vec3f_t p1 = { 0 };
+        joy_vec3f_t p2 = { 0 };
+        joy_gjk3df_collider_p _r;
+        uint64_t _h;
+        if (n != 9) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_init_obb");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg2");
+        p0.z = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg3");
+        p1.x = (int64_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg4");
+        p1.y = (int64_t)a[4].as.i64;
+        if (a[5].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg5");
+        p1.z = (int64_t)a[5].as.i64;
+        if (a[6].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg6");
+        p2.x = (int64_t)a[6].as.i64;
+        if (a[7].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg7");
+        p2.y = (int64_t)a[7].as.i64;
+        if (a[8].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_obb.arg8");
+        p2.z = (int64_t)a[8].as.i64;
+        _r = joy_collision_gjk3df_init_obb(p0, p1, p2);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3df_init_obb");
+        _h = joy_obj_register((void*)_r, "joy_gjk3df_collider_p", dtor_joy_collision_gjk3df_collider_destroy, "joy_collision_gjk3df_init_obb");
+        if (!_h) { joy_collision_gjk3df_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_init_obb"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3df_init_capsule(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3f_t p0 = { 0 };
+        joy_fp_t p1;
+        joy_fp_t p2;
+        joy_vec3f_t p3 = { 0 };
+        joy_gjk3df_collider_p _r;
+        uint64_t _h;
+        if (n != 8) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_init_capsule");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_capsule.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_capsule.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_capsule.arg2");
+        p0.z = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_capsule.arg3");
+        p1 = (joy_fp_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_capsule.arg4");
+        p2 = (joy_fp_t)a[4].as.i64;
+        if (a[5].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_capsule.arg5");
+        p3.x = (int64_t)a[5].as.i64;
+        if (a[6].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_capsule.arg6");
+        p3.y = (int64_t)a[6].as.i64;
+        if (a[7].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_capsule.arg7");
+        p3.z = (int64_t)a[7].as.i64;
+        _r = joy_collision_gjk3df_init_capsule(p0, p1, p2, p3);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3df_init_capsule");
+        _h = joy_obj_register((void*)_r, "joy_gjk3df_collider_p", dtor_joy_collision_gjk3df_collider_destroy, "joy_collision_gjk3df_init_capsule");
+        if (!_h) { joy_collision_gjk3df_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_init_capsule"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3df_init_cylinder(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3f_t p0 = { 0 };
+        joy_fp_t p1;
+        joy_fp_t p2;
+        joy_gjk3df_collider_p _r;
+        uint64_t _h;
+        if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_init_cylinder");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cylinder.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cylinder.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cylinder.arg2");
+        p0.z = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cylinder.arg3");
+        p1 = (joy_fp_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cylinder.arg4");
+        p2 = (joy_fp_t)a[4].as.i64;
+        _r = joy_collision_gjk3df_init_cylinder(p0, p1, p2);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3df_init_cylinder");
+        _h = joy_obj_register((void*)_r, "joy_gjk3df_collider_p", dtor_joy_collision_gjk3df_collider_destroy, "joy_collision_gjk3df_init_cylinder");
+        if (!_h) { joy_collision_gjk3df_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_init_cylinder"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3df_init_cone(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3f_t p0 = { 0 };
+        joy_fp_t p1;
+        joy_fp_t p2;
+        joy_gjk3df_collider_p _r;
+        uint64_t _h;
+        if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_init_cone");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cone.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cone.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cone.arg2");
+        p0.z = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cone.arg3");
+        p1 = (joy_fp_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_cone.arg4");
+        p2 = (joy_fp_t)a[4].as.i64;
+        _r = joy_collision_gjk3df_init_cone(p0, p1, p2);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3df_init_cone");
+        _h = joy_obj_register((void*)_r, "joy_gjk3df_collider_p", dtor_joy_collision_gjk3df_collider_destroy, "joy_collision_gjk3df_init_cone");
+        if (!_h) { joy_collision_gjk3df_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_init_cone"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3df_init_mesh(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3f_t* p0;
+        int p1;
+        joy_gjk3df_collider_p _r;
+        uint64_t _h;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_init_mesh");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_mesh.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_mesh.arg1");
+        p0 = (joy_vec3f_t*)a[0].as.str;
+        p1 = (int)a[1].as.i32;
+        _r = joy_collision_gjk3df_init_mesh(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3df_init_mesh");
+        _h = joy_obj_register((void*)_r, "joy_gjk3df_collider_p", dtor_joy_collision_gjk3df_collider_destroy, "joy_collision_gjk3df_init_mesh");
+        if (!_h) { joy_collision_gjk3df_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_init_mesh"); }
+        return joy_v_handle(_h);
+}
+
 static joy_value_t t_joy_collision_gjk3d_collide(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_gjk3d_collider_p p0;
@@ -7045,6 +8796,154 @@ static joy_value_t t_joy_collision_gjk3d_collide(joy_value_t* a, int n, joy_stat
         if (!p3) return joy_v_err(st, *st, "joy_collision_gjk3d_collide.arg5");
         _r = joy_collision_gjk3d_collide(p0, p1, p2, p3);
         return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_collision_gjk3d_init_sphere(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3_t p0 = { 0 };
+        joy_ft_t p1;
+        joy_gjk3d_collider_p _r;
+        uint64_t _h;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3d_init_sphere");
+        if (a[0].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_sphere.arg0");
+        p0.x = (float)a[0].as.f64;
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_sphere.arg1");
+        p0.y = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_sphere.arg2");
+        p0.z = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_sphere.arg3");
+        p1 = (joy_ft_t)a[3].as.f64;
+        _r = joy_collision_gjk3d_init_sphere(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3d_init_sphere");
+        _h = joy_obj_register((void*)_r, "joy_gjk3d_collider_p", dtor_joy_collision_gjk3d_collider_destroy, "joy_collision_gjk3d_init_sphere");
+        if (!_h) { joy_collision_gjk3d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3d_init_sphere"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3d_init_box(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3_t p0 = { 0 };
+        joy_vec3_t p1 = { 0 };
+        joy_gjk3d_collider_p _r;
+        uint64_t _h;
+        if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3d_init_box");
+        if (a[0].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_box.arg0");
+        p0.x = (float)a[0].as.f64;
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_box.arg1");
+        p0.y = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_box.arg2");
+        p0.z = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_box.arg3");
+        p1.x = (float)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_box.arg4");
+        p1.y = (float)a[4].as.f64;
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_box.arg5");
+        p1.z = (float)a[5].as.f64;
+        _r = joy_collision_gjk3d_init_box(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3d_init_box");
+        _h = joy_obj_register((void*)_r, "joy_gjk3d_collider_p", dtor_joy_collision_gjk3d_collider_destroy, "joy_collision_gjk3d_init_box");
+        if (!_h) { joy_collision_gjk3d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3d_init_box"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3d_init_capsule(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3_t p0 = { 0 };
+        joy_ft_t p1;
+        joy_ft_t p2;
+        joy_vec3_t p3 = { 0 };
+        joy_gjk3d_collider_p _r;
+        uint64_t _h;
+        if (n != 8) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3d_init_capsule");
+        if (a[0].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_capsule.arg0");
+        p0.x = (float)a[0].as.f64;
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_capsule.arg1");
+        p0.y = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_capsule.arg2");
+        p0.z = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_capsule.arg3");
+        p1 = (joy_ft_t)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_capsule.arg4");
+        p2 = (joy_ft_t)a[4].as.f64;
+        if (a[5].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_capsule.arg5");
+        p3.x = (float)a[5].as.f64;
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_capsule.arg6");
+        p3.y = (float)a[6].as.f64;
+        if (a[7].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_capsule.arg7");
+        p3.z = (float)a[7].as.f64;
+        _r = joy_collision_gjk3d_init_capsule(p0, p1, p2, p3);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3d_init_capsule");
+        _h = joy_obj_register((void*)_r, "joy_gjk3d_collider_p", dtor_joy_collision_gjk3d_collider_destroy, "joy_collision_gjk3d_init_capsule");
+        if (!_h) { joy_collision_gjk3d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3d_init_capsule"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3d_init_cylinder(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3_t p0 = { 0 };
+        joy_ft_t p1;
+        joy_ft_t p2;
+        joy_gjk3d_collider_p _r;
+        uint64_t _h;
+        if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3d_init_cylinder");
+        if (a[0].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cylinder.arg0");
+        p0.x = (float)a[0].as.f64;
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cylinder.arg1");
+        p0.y = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cylinder.arg2");
+        p0.z = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cylinder.arg3");
+        p1 = (joy_ft_t)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cylinder.arg4");
+        p2 = (joy_ft_t)a[4].as.f64;
+        _r = joy_collision_gjk3d_init_cylinder(p0, p1, p2);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3d_init_cylinder");
+        _h = joy_obj_register((void*)_r, "joy_gjk3d_collider_p", dtor_joy_collision_gjk3d_collider_destroy, "joy_collision_gjk3d_init_cylinder");
+        if (!_h) { joy_collision_gjk3d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3d_init_cylinder"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3d_init_cone(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3_t p0 = { 0 };
+        joy_ft_t p1;
+        joy_ft_t p2;
+        joy_gjk3d_collider_p _r;
+        uint64_t _h;
+        if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3d_init_cone");
+        if (a[0].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cone.arg0");
+        p0.x = (float)a[0].as.f64;
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cone.arg1");
+        p0.y = (float)a[1].as.f64;
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cone.arg2");
+        p0.z = (float)a[2].as.f64;
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cone.arg3");
+        p1 = (joy_ft_t)a[3].as.f64;
+        if (a[4].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_cone.arg4");
+        p2 = (joy_ft_t)a[4].as.f64;
+        _r = joy_collision_gjk3d_init_cone(p0, p1, p2);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3d_init_cone");
+        _h = joy_obj_register((void*)_r, "joy_gjk3d_collider_p", dtor_joy_collision_gjk3d_collider_destroy, "joy_collision_gjk3d_init_cone");
+        if (!_h) { joy_collision_gjk3d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3d_init_cone"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_collision_gjk3d_init_mesh(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3_t* p0;
+        int p1;
+        joy_gjk3d_collider_p _r;
+        uint64_t _h;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3d_init_mesh");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_mesh.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_mesh.arg1");
+        p0 = (joy_vec3_t*)a[0].as.str;
+        p1 = (int)a[1].as.i32;
+        _r = joy_collision_gjk3d_init_mesh(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3d_init_mesh");
+        _h = joy_obj_register((void*)_r, "joy_gjk3d_collider_p", dtor_joy_collision_gjk3d_collider_destroy, "joy_collision_gjk3d_init_mesh");
+        if (!_h) { joy_collision_gjk3d_collider_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3d_init_mesh"); }
+        return joy_v_handle(_h);
 }
 
 static joy_value_t t_joy_scene_animator_create(joy_value_t* a, int n, joy_status_t* st)
@@ -7792,6 +9691,42 @@ static joy_value_t t_joy_r2d_spine_instance_bounds(joy_value_t* a, int n, joy_st
         }
 }
 
+static joy_value_t t_joy_r2d_label_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_r2d_p p0;
+        joy_font_p p1;
+        const char* p2;
+        joy_label_p _r;
+        uint64_t _h;
+        int32_t* cps = NULL;
+        int n_cps = 0;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_label_create");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_create.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_create.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_create.arg2");
+        p0 = (joy_r2d_p)joy_obj_deref(a[0].as.handle, "joy_r2d_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_label_create.arg0");
+        p1 = (joy_font_p)joy_obj_deref(a[1].as.handle, "joy_font_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r2d_label_create.arg1");
+        p2 = (const char*)a[2].as.str;
+        {
+                size_t clen = strlen(p2);
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
+                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_create.text");
+                if (need) {
+                        cps = (int32_t*)malloc(need * sizeof *cps);
+                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_label_create");
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
+                }
+        }
+        _r = joy_r2d_label_create(p0, p1, cps, n_cps);
+        free(cps);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_r2d_label_create");
+        _h = joy_obj_register((void*)_r, "joy_label_p", dtor_joy_r2d_label_destroy, "joy_r2d_label_create");
+        if (!_h) { joy_r2d_label_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_label_create"); }
+        return joy_v_handle(_h);
+}
+
 static joy_value_t t_joy_r2d_label_destroy(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_label_p p0;
@@ -7800,6 +9735,46 @@ static joy_value_t t_joy_r2d_label_destroy(joy_value_t* a, int n, joy_status_t* 
         p0 = (joy_label_p)joy_obj_deref(a[0].as.handle, "joy_label_p", st);
         if (!p0) return joy_v_err(st, *st, "joy_r2d_label_destroy.arg0");
         joy_r2d_label_destroy(p0);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_label_set_text(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_label_p p0;
+        joy_font_p p1;
+        const char* p2;
+        joy_color_t p3 = { 0 };
+        int32_t* cps = NULL;
+        int n_cps = 0;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_label_set_text");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.arg0");
+        p0 = (joy_label_p)joy_obj_deref(a[0].as.handle, "joy_label_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_label_set_text.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.arg1");
+        p1 = (joy_font_p)joy_obj_deref(a[1].as.handle, "joy_font_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r2d_label_set_text.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.arg2");
+        p2 = (const char*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        {
+                size_t clen = strlen(p2);
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
+                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.text");
+                if (need) {
+                        cps = (int32_t*)malloc(need * sizeof *cps);
+                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_label_set_text");
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
+                }
+        }
+        joy_r2d_label_set_text(p0, p1, cps, n_cps, p3);
+        free(cps);
         return joy_v_null();
 }
 
@@ -8040,6 +10015,46 @@ static joy_value_t t_joy_r2d_button_set_textx(joy_value_t* a, int n, joy_status_
         if (a[7].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_textx.arg7");
         p4.a = (uint8_t)a[7].as.u32;
         joy_r2d_button_set_textx(p0, p1, p2, p3, p4);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_button_set_text(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_button_p p0;
+        joy_font_p p1;
+        const char* p2;
+        joy_color_t p3 = { 0 };
+        int32_t* cps = NULL;
+        int n_cps = 0;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_button_set_text");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.arg0");
+        p0 = (joy_button_p)joy_obj_deref(a[0].as.handle, "joy_button_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_button_set_text.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.arg1");
+        p1 = (joy_font_p)joy_obj_deref(a[1].as.handle, "joy_font_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r2d_button_set_text.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.arg2");
+        p2 = (const char*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        {
+                size_t clen = strlen(p2);
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
+                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.text");
+                if (need) {
+                        cps = (int32_t*)malloc(need * sizeof *cps);
+                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_button_set_text");
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
+                }
+        }
+        joy_r2d_button_set_text(p0, p1, cps, n_cps, p3);
+        free(cps);
         return joy_v_null();
 }
 
@@ -8414,6 +10429,46 @@ static joy_value_t t_joy_r2d_combobox_destroy(joy_value_t* a, int n, joy_status_
         return joy_v_null();
 }
 
+static joy_value_t t_joy_r2d_combobox_set_text(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_combobox_p p0;
+        joy_font_p p1;
+        const char* p2;
+        joy_color_t p3 = { 0 };
+        int32_t* cps = NULL;
+        int n_cps = 0;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_combobox_set_text");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.arg0");
+        p0 = (joy_combobox_p)joy_obj_deref(a[0].as.handle, "joy_combobox_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_combobox_set_text.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.arg1");
+        p1 = (joy_font_p)joy_obj_deref(a[1].as.handle, "joy_font_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r2d_combobox_set_text.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.arg2");
+        p2 = (const char*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        {
+                size_t clen = strlen(p2);
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
+                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.text");
+                if (need) {
+                        cps = (int32_t*)malloc(need * sizeof *cps);
+                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_combobox_set_text");
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
+                }
+        }
+        joy_r2d_combobox_set_text(p0, p1, cps, n_cps, p3);
+        free(cps);
+        return joy_v_null();
+}
+
 static joy_value_t t_joy_r2d_combobox_add_item(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_combobox_p p0;
@@ -8441,6 +10496,46 @@ static joy_value_t t_joy_r2d_combobox_add_item(joy_value_t* a, int n, joy_status
         if (a[7].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_item.arg7");
         p4.a = (uint8_t)a[7].as.u32;
         joy_r2d_combobox_add_item(p0, p1, p2, p3, p4);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_combobox_add_itemx(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_combobox_p p0;
+        joy_font_p p1;
+        const char* p2;
+        joy_color_t p3 = { 0 };
+        int32_t* cps = NULL;
+        int n_cps = 0;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_combobox_add_itemx");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.arg0");
+        p0 = (joy_combobox_p)joy_obj_deref(a[0].as.handle, "joy_combobox_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_combobox_add_itemx.arg0");
+        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.arg1");
+        p1 = (joy_font_p)joy_obj_deref(a[1].as.handle, "joy_font_p", st);
+        if (!p1) return joy_v_err(st, *st, "joy_r2d_combobox_add_itemx.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.arg2");
+        p2 = (const char*)a[2].as.str;
+        if (a[3].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.arg3");
+        p3.r = (uint8_t)a[3].as.u32;
+        if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.arg4");
+        p3.g = (uint8_t)a[4].as.u32;
+        if (a[5].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.arg5");
+        p3.b = (uint8_t)a[5].as.u32;
+        if (a[6].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.arg6");
+        p3.a = (uint8_t)a[6].as.u32;
+        {
+                size_t clen = strlen(p2);
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
+                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.text");
+                if (need) {
+                        cps = (int32_t*)malloc(need * sizeof *cps);
+                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_combobox_add_itemx");
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
+                }
+        }
+        joy_r2d_combobox_add_itemx(p0, p1, cps, n_cps, p3);
+        free(cps);
         return joy_v_null();
 }
 
@@ -8556,6 +10651,39 @@ static joy_value_t t_joy_r2d_combobox_process_event(joy_value_t* a, int n, joy_s
         if (!p1) return joy_v_err(st, *st, "joy_r2d_combobox_process_event.arg1");
         joy_r2d_combobox_process_event(p0, p1);
         return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_layout_grid_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        float p0;
+        float p1;
+        float p2;
+        float p3;
+        int p4;
+        const float* p5;
+        float p6;
+        joy_layout_grid_p _r;
+        uint64_t _h;
+        if (n != 7) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_layout_grid_create");
+        if (a[0].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_layout_grid_create.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_layout_grid_create.arg1");
+        if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_layout_grid_create.arg2");
+        if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_layout_grid_create.arg3");
+        if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_layout_grid_create.arg4");
+        if (a[5].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_layout_grid_create.arg5");
+        if (a[6].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_layout_grid_create.arg6");
+        p0 = (float)a[0].as.f64;
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        p3 = (float)a[3].as.f64;
+        p4 = (int)a[4].as.i32;
+        p5 = (const float*)a[5].as.str;
+        p6 = (float)a[6].as.f64;
+        _r = joy_r2d_layout_grid_create(p0, p1, p2, p3, p4, p5, p6);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_r2d_layout_grid_create");
+        _h = joy_obj_register((void*)_r, "joy_layout_grid_p", dtor_joy_r2d_layout_grid_destroy, "joy_r2d_layout_grid_create");
+        if (!_h) { joy_r2d_layout_grid_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_layout_grid_create"); }
+        return joy_v_handle(_h);
 }
 
 static joy_value_t t_joy_r2d_layout_grid_destroy(joy_value_t* a, int n, joy_status_t* st)
@@ -9403,6 +11531,20 @@ static joy_value_t t_joy_r2d_joystick_set_textures(joy_value_t* a, int n, joy_st
         return joy_v_null();
 }
 
+static joy_value_t t_joy_r2d_joystick_set_dir_mode(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_joystick_p p0;
+        joy_joystick_dir_mode p1;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_joystick_set_dir_mode");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_joystick_set_dir_mode.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_joystick_set_dir_mode.arg1");
+        p0 = (joy_joystick_p)joy_obj_deref(a[0].as.handle, "joy_joystick_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_joystick_set_dir_mode.arg0");
+        p1 = (joy_joystick_dir_mode)a[1].as.i32;
+        joy_r2d_joystick_set_dir_mode(p0, p1);
+        return joy_v_null();
+}
+
 static joy_value_t t_joy_r2d_joystick_set_vector(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_joystick_p p0;
@@ -9417,6 +11559,26 @@ static joy_value_t t_joy_r2d_joystick_set_vector(joy_value_t* a, int n, joy_stat
         p1 = (float)a[1].as.f64;
         p2 = (float)a[2].as.f64;
         joy_r2d_joystick_set_vector(p0, p1, p2);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_joystick_set_textures_for_mode(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_joystick_p p0;
+        joy_joystick_dir_mode p1;
+        const char* p2;
+        const char* p3;
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_joystick_set_textures_for_mode");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_joystick_set_textures_for_mode.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_joystick_set_textures_for_mode.arg1");
+        if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_joystick_set_textures_for_mode.arg2");
+        if (a[3].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_joystick_set_textures_for_mode.arg3");
+        p0 = (joy_joystick_p)joy_obj_deref(a[0].as.handle, "joy_joystick_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_joystick_set_textures_for_mode.arg0");
+        p1 = (joy_joystick_dir_mode)a[1].as.i32;
+        p2 = (const char*)a[2].as.str;
+        p3 = (const char*)a[3].as.str;
+        joy_r2d_joystick_set_textures_for_mode(p0, p1, p2, p3);
         return joy_v_null();
 }
 
@@ -12736,6 +14898,78 @@ static joy_value_t t_joy_scene_find_node_by_name_deep(joy_value_t* a, int n, joy
         return joy_v_handle(_h);
 }
 
+static void dtor_out_joy_scene_find_nodes_by_tag(void* p) { free(p); }
+
+static joy_value_t t_joy_scene_find_nodes_by_tag(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_scene_node_p p0;
+        const char* p1;
+        int p2;
+        joy_out_joy_scene_find_nodes_by_tag_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_find_nodes_by_tag");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag.arg0");
+        p0 = (joy_scene_node_p)joy_obj_deref(a[0].as.handle, "joy_scene_node_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_scene_find_nodes_by_tag.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag.arg1");
+        p1 = (const char*)a[1].as.str;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap2 = (int32_t)p2;
+        if (cap2 < 0) cap2 = 0;
+        b = (joy_out_joy_scene_find_nodes_by_tag_t*)malloc(sizeof *b + (size_t)cap2 * sizeof(*b->o2));
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_find_nodes_by_tag");
+        memset(b, 0, sizeof *b);
+        b->o2 = (uint64_t*)(b + 1);
+        b->ret = joy_scene_find_nodes_by_tag(p0, p1, (joy_scene_node_p*)b->o2, p2);
+        b->n2 = (b->ret);
+        if (b->n2 > cap2) b->n2 = cap2;
+        if (b->n2 < 0) b->n2 = 0;
+        for (int32_t _i = 0; _i < b->n2; ++_i) {
+                b->o2[_i] = joy_obj_register((void*)b->o2[_i], "joy_scene_node_p", NULL, "joy_scene_find_nodes_by_tag");
+        }
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_find_nodes_by_tag_t", dtor_out_joy_scene_find_nodes_by_tag, "joy_scene_find_nodes_by_tag");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_find_nodes_by_tag"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_scene_find_nodes_by_tag_deep(void* p) { free(p); }
+
+static joy_value_t t_joy_scene_find_nodes_by_tag_deep(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_scene_p p0;
+        const char* p1;
+        int p2;
+        joy_out_joy_scene_find_nodes_by_tag_deep_t* b;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_find_nodes_by_tag_deep");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag_deep.arg0");
+        p0 = (joy_scene_p)joy_obj_deref(a[0].as.handle, "joy_scene_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_scene_find_nodes_by_tag_deep.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag_deep.arg1");
+        p1 = (const char*)a[1].as.str;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag_deep.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap2 = (int32_t)p2;
+        if (cap2 < 0) cap2 = 0;
+        b = (joy_out_joy_scene_find_nodes_by_tag_deep_t*)malloc(sizeof *b + (size_t)cap2 * sizeof(*b->o2));
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_find_nodes_by_tag_deep");
+        memset(b, 0, sizeof *b);
+        b->o2 = (uint64_t*)(b + 1);
+        b->ret = joy_scene_find_nodes_by_tag_deep(p0, p1, (joy_scene_node_p*)b->o2, p2);
+        b->n2 = (b->ret);
+        if (b->n2 > cap2) b->n2 = cap2;
+        if (b->n2 < 0) b->n2 = 0;
+        for (int32_t _i = 0; _i < b->n2; ++_i) {
+                b->o2[_i] = joy_obj_register((void*)b->o2[_i], "joy_scene_node_p", NULL, "joy_scene_find_nodes_by_tag_deep");
+        }
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_find_nodes_by_tag_deep_t", dtor_out_joy_scene_find_nodes_by_tag_deep, "joy_scene_find_nodes_by_tag_deep");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_find_nodes_by_tag_deep"); }
+                return joy_v_handle(_h);
+        }
+}
+
 static joy_value_t t_joy_scene_node_handle_event(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_scene_node_p p0;
@@ -13901,6 +16135,241 @@ static joy_value_t t_joy_collision_box2d_create_joint(joy_value_t* a, int n, joy
         _h = joy_obj_register((void*)_r, "joy_box2d_joint_p", NULL, "joy_collision_box2d_create_joint");
         if (!_h) {  return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_box2d_create_joint"); }
         return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_int(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        int p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_int");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_int.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_int.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_int.arg0");
+        p1 = (int)a[1].as.i32;
+        _r = joy_codec_msgpack_pack_int(p0, p1);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_int64(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        int64_t p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_int64");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_int64.arg0");
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_int64.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_int64.arg0");
+        p1 = (int64_t)a[1].as.i64;
+        _r = joy_codec_msgpack_pack_int64(p0, p1);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_uint64(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        uint64_t p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_uint64");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_uint64.arg0");
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_uint64.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_uint64.arg0");
+        p1 = (uint64_t)a[1].as.u64;
+        _r = joy_codec_msgpack_pack_uint64(p0, p1);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_nil(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_nil");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_nil.arg0");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_nil.arg0");
+        _r = joy_codec_msgpack_pack_nil(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_array(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        size_t p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_array");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_array.arg0");
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_array.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_array.arg0");
+        p1 = (size_t)a[1].as.u64;
+        _r = joy_codec_msgpack_pack_array(p0, p1);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_str(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        size_t p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_str");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_str.arg0");
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_str.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_str.arg0");
+        p1 = (size_t)a[1].as.u64;
+        _r = joy_codec_msgpack_pack_str(p0, p1);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_str_body(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        const char* p1;
+        size_t p2;
+        int _r;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_str_body");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_str_body.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_str_body.arg1");
+        if (a[2].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_str_body.arg2");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_str_body.arg0");
+        p1 = (const char*)a[1].as.str;
+        p2 = (size_t)a[2].as.u64;
+        _r = joy_codec_msgpack_pack_str_body(p0, p1, p2);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_unpacked_destroy(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_unpacked_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_unpacked_destroy");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_unpacked_destroy.arg0");
+        p0 = (joy_msgpack_unpacked_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_unpacked_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_unpacked_destroy.arg0");
+        joy_codec_msgpack_unpacked_destroy(p0);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_codec_msgpack_unpacked_data(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_unpacked_p p0;
+        joy_msgpack_const_object_p _r;
+        uint64_t _h;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_unpacked_data");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_unpacked_data.arg0");
+        p0 = (joy_msgpack_unpacked_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_unpacked_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_unpacked_data.arg0");
+        _r = joy_codec_msgpack_unpacked_data(p0);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_codec_msgpack_unpacked_data");
+        _h = joy_obj_register((void*)_r, "joy_msgpack_const_object_p", NULL, "joy_codec_msgpack_unpacked_data");
+        if (!_h) {  return joy_v_err(st, JOY_ERR_CAPACITY, "joy_codec_msgpack_unpacked_data"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_type(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        joy_msgpack_object_type_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_type");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_type.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_type.arg0");
+        _r = joy_codec_msgpack_object_type(p0);
+        return joy_v_i32((joy_msgpack_object_type_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_array_size(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_array_size");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_array_size.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_array_size.arg0");
+        _r = joy_codec_msgpack_object_array_size(p0);
+        return joy_v_u32((uint32_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_array_at(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t p1;
+        joy_msgpack_const_object_p _r;
+        uint64_t _h;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_array_at");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_array_at.arg0");
+        if (a[1].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_array_at.arg1");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_array_at.arg0");
+        p1 = (uint32_t)a[1].as.u32;
+        _r = joy_codec_msgpack_object_array_at(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_codec_msgpack_object_array_at");
+        _h = joy_obj_register((void*)_r, "joy_msgpack_const_object_p", NULL, "joy_codec_msgpack_object_array_at");
+        if (!_h) {  return joy_v_err(st, JOY_ERR_CAPACITY, "joy_codec_msgpack_object_array_at"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_str_size(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_str_size");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_str_size.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_str_size.arg0");
+        _r = joy_codec_msgpack_object_str_size(p0);
+        return joy_v_u32((uint32_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_u64(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint64_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_u64");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_u64.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_u64.arg0");
+        _r = joy_codec_msgpack_object_u64(p0);
+        return joy_v_u64((uint64_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_i64(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        int64_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_i64");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_i64.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_i64.arg0");
+        _r = joy_codec_msgpack_object_i64(p0);
+        return joy_v_i64((int64_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_boolean(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        bool _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_boolean");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_boolean.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_boolean.arg0");
+        _r = joy_codec_msgpack_object_boolean(p0);
+        return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_f64(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        double _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_f64");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_f64.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_f64.arg0");
+        _r = joy_codec_msgpack_object_f64(p0);
+        return joy_v_f64((double)_r);
 }
 
 static joy_value_t t_joy_r2d_image_draw_rect(joy_value_t* a, int n, joy_status_t* st)
@@ -18844,9 +21313,311 @@ static joy_value_t t_joy_r3d_release_buffer(joy_value_t* a, int n, joy_status_t*
         return joy_v_null();
 }
 
+static joy_value_t t_joy_codec_msgpack_packer_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p _r;
+        uint64_t _h;
+        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_packer_create");
+        _r = joy_codec_msgpack_packer_create();
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_codec_msgpack_packer_create");
+        _h = joy_obj_register((void*)_r, "joy_msgpack_packer_p", dtor_joy_codec_msgpack_packer_destroy, "joy_codec_msgpack_packer_create");
+        if (!_h) { joy_codec_msgpack_packer_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_codec_msgpack_packer_create"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_codec_msgpack_packer_destroy(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_packer_destroy");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_packer_destroy.arg0");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_packer_destroy.arg0");
+        joy_codec_msgpack_packer_destroy(p0);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_codec_msgpack_packer_size(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        size_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_packer_size");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_packer_size.arg0");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_packer_size.arg0");
+        _r = joy_codec_msgpack_packer_size(p0);
+        return joy_v_u64((size_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_packer_byte_at(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        size_t p1;
+        uint8_t _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_packer_byte_at");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_packer_byte_at.arg0");
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_packer_byte_at.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_packer_byte_at.arg0");
+        p1 = (size_t)a[1].as.u64;
+        _r = joy_codec_msgpack_packer_byte_at(p0, p1);
+        return joy_v_u32((uint8_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_bool(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        int p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_bool");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_bool.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_bool.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_bool.arg0");
+        p1 = (int)a[1].as.i32;
+        _r = joy_codec_msgpack_pack_bool(p0, p1);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_bin(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        size_t p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_bin");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_bin.arg0");
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_bin.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_bin.arg0");
+        p1 = (size_t)a[1].as.u64;
+        _r = joy_codec_msgpack_pack_bin(p0, p1);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_bin_body(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        const char* p1;
+        size_t p2;
+        int _r;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_bin_body");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_bin_body.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_bin_body.arg1");
+        if (a[2].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_bin_body.arg2");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_bin_body.arg0");
+        p1 = (const char*)a[1].as.str;
+        p2 = (size_t)a[2].as.u64;
+        _r = joy_codec_msgpack_pack_bin_body(p0, p1, p2);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_pack_f64(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_packer_p p0;
+        double p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_pack_f64");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_f64.arg0");
+        if (a[1].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_pack_f64.arg1");
+        p0 = (joy_msgpack_packer_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_packer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_pack_f64.arg0");
+        p1 = (double)a[1].as.f64;
+        _r = joy_codec_msgpack_pack_f64(p0, p1);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_unpacked_create(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_unpacked_p _r;
+        uint64_t _h;
+        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_unpacked_create");
+        _r = joy_codec_msgpack_unpacked_create();
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_codec_msgpack_unpacked_create");
+        _h = joy_obj_register((void*)_r, "joy_msgpack_unpacked_p", dtor_joy_codec_msgpack_unpacked_destroy, "joy_codec_msgpack_unpacked_create");
+        if (!_h) { joy_codec_msgpack_unpacked_destroy(_r); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_codec_msgpack_unpacked_create"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_codec_msgpack_unpacked_parse(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_unpacked_p p0;
+        const char* p1;
+        size_t p2;
+        int _r;
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_unpacked_parse");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_unpacked_parse.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_unpacked_parse.arg1");
+        if (a[2].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_unpacked_parse.arg2");
+        p0 = (joy_msgpack_unpacked_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_unpacked_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_unpacked_parse.arg0");
+        p1 = (const char*)a[1].as.str;
+        p2 = (size_t)a[2].as.u64;
+        _r = joy_codec_msgpack_unpacked_parse(p0, p1, p2);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_map_size(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_map_size");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_map_size.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_map_size.arg0");
+        _r = joy_codec_msgpack_object_map_size(p0);
+        return joy_v_u32((uint32_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_map_key_at(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t p1;
+        joy_msgpack_const_object_p _r;
+        uint64_t _h;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_map_key_at");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_map_key_at.arg0");
+        if (a[1].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_map_key_at.arg1");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_map_key_at.arg0");
+        p1 = (uint32_t)a[1].as.u32;
+        _r = joy_codec_msgpack_object_map_key_at(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_codec_msgpack_object_map_key_at");
+        _h = joy_obj_register((void*)_r, "joy_msgpack_const_object_p", NULL, "joy_codec_msgpack_object_map_key_at");
+        if (!_h) {  return joy_v_err(st, JOY_ERR_CAPACITY, "joy_codec_msgpack_object_map_key_at"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_map_value_at(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t p1;
+        joy_msgpack_const_object_p _r;
+        uint64_t _h;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_map_value_at");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_map_value_at.arg0");
+        if (a[1].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_map_value_at.arg1");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_map_value_at.arg0");
+        p1 = (uint32_t)a[1].as.u32;
+        _r = joy_codec_msgpack_object_map_value_at(p0, p1);
+        if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_codec_msgpack_object_map_value_at");
+        _h = joy_obj_register((void*)_r, "joy_msgpack_const_object_p", NULL, "joy_codec_msgpack_object_map_value_at");
+        if (!_h) {  return joy_v_err(st, JOY_ERR_CAPACITY, "joy_codec_msgpack_object_map_value_at"); }
+        return joy_v_handle(_h);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_str_byte_at(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t p1;
+        uint8_t _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_str_byte_at");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_str_byte_at.arg0");
+        if (a[1].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_str_byte_at.arg1");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_str_byte_at.arg0");
+        p1 = (uint32_t)a[1].as.u32;
+        _r = joy_codec_msgpack_object_str_byte_at(p0, p1);
+        return joy_v_u32((uint8_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_bin_size(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_bin_size");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_bin_size.arg0");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_bin_size.arg0");
+        _r = joy_codec_msgpack_object_bin_size(p0);
+        return joy_v_u32((uint32_t)_r);
+}
+
+static joy_value_t t_joy_codec_msgpack_object_bin_byte_at(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_msgpack_const_object_p p0;
+        uint32_t p1;
+        uint8_t _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_codec_msgpack_object_bin_byte_at");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_bin_byte_at.arg0");
+        if (a[1].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_codec_msgpack_object_bin_byte_at.arg1");
+        p0 = (joy_msgpack_const_object_p)joy_obj_deref(a[0].as.handle, "joy_msgpack_const_object_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_codec_msgpack_object_bin_byte_at.arg0");
+        p1 = (uint32_t)a[1].as.u32;
+        _r = joy_codec_msgpack_object_bin_byte_at(p0, p1);
+        return joy_v_u32((uint8_t)_r);
+}
+
+static joy_value_t t_joy_core_log_info_text(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_log_info_text");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_log_info_text.arg0");
+        p0 = (const char*)a[0].as.str;
+        _r = joy_core_log_info_text(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_core_log_debug_text(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_log_debug_text");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_log_debug_text.arg0");
+        p0 = (const char*)a[0].as.str;
+        _r = joy_core_log_debug_text(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_core_log_error_text(joy_value_t* a, int n, joy_status_t* st)
+{
+        const char* p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_log_error_text");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_log_error_text.arg0");
+        p0 = (const char*)a[0].as.str;
+        _r = joy_core_log_error_text(p0);
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_collision_gjk2d_collider_destroy(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_gjk2d_collider_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk2d_collider_destroy");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_collider_destroy.arg0");
+        p0 = (joy_gjk2d_collider_p)joy_obj_deref(a[0].as.handle, "joy_gjk2d_collider_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_collision_gjk2d_collider_destroy.arg0");
+        joy_collision_gjk2d_collider_destroy(p0);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_collision_gjk3df_collider_destroy(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_gjk3df_collider_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_collider_destroy");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_collider_destroy.arg0");
+        p0 = (joy_gjk3df_collider_p)joy_obj_deref(a[0].as.handle, "joy_gjk3df_collider_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_collision_gjk3df_collider_destroy.arg0");
+        joy_collision_gjk3df_collider_destroy(p0);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_collision_gjk3d_collider_destroy(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_gjk3d_collider_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3d_collider_destroy");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_collider_destroy.arg0");
+        p0 = (joy_gjk3d_collider_p)joy_obj_deref(a[0].as.handle, "joy_gjk3d_collider_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_collision_gjk3d_collider_destroy.arg0");
+        joy_collision_gjk3d_collider_destroy(p0);
+        return joy_v_null();
+}
+
 static const joy_value_kind k_joy_core_utils_random_create[] = { JOY_V_U32 };
 static const joy_value_kind k_joy_core_utils_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_utils_random_next[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_core_utils_random_set_state[] = { JOY_V_HANDLE, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_core_lcg_random_create[] = { JOY_V_U64 };
 static const joy_value_kind k_joy_core_lcg_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_lcg_random_next[] = { JOY_V_HANDLE };
@@ -18854,10 +21625,17 @@ static const joy_value_kind k_joy_core_lcg_random_get_state[] = { JOY_V_HANDLE }
 static const joy_value_kind k_joy_core_lcg_random_set_state[] = { JOY_V_HANDLE, JOY_V_U64 };
 static const joy_value_kind k_joy_scene_procmap_config_add_spawn[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_procmap_wave_seed[] = { JOY_V_U32, JOY_V_I32 };
+static const joy_value_kind k_joy_core_utils_strdup[] = { JOY_V_STR };
+static const joy_value_kind k_joy_core_utils_current_datetime[] = { JOY_V_STR, JOY_V_U64 };
+static const joy_value_kind k_joy_core_utils_read_file[] = { JOY_V_STR };
 static const joy_value_kind k_joy_core_utils_check_file[] = { JOY_V_STR };
 static const joy_value_kind k_joy_core_utils_append_file[] = { JOY_V_STR, JOY_V_STR };
+static const joy_value_kind k_joy_core_utils_read_script[] = { JOY_V_STR };
 static const joy_value_kind k_joy_core_utils_short2bit[] = { JOY_V_I32 };
 static const joy_value_kind k_joy_core_utils_int2bit[] = { JOY_V_I32 };
+static const joy_value_kind k_joy_core_utils_md5x[] = { JOY_V_STR, JOY_V_U64 };
+static const joy_value_kind k_joy_core_utils_des_crypt[] = { JOY_V_STR, JOY_V_STR, JOY_V_U64 };
+static const joy_value_kind k_joy_core_utils_des_decrypt[] = { JOY_V_STR, JOY_V_STR, JOY_V_U64 };
 static const joy_value_kind k_joy_core_sdbm_hash[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_fnv1a_hash[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_jenkins_hash[] = { JOY_V_STR, JOY_V_I32 };
@@ -18865,11 +21643,19 @@ static const joy_value_kind k_joy_core_murmur3_hash[] = { JOY_V_STR };
 static const joy_value_kind k_joy_core_kr_hash[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_utf8_decode[] = { JOY_V_STR, JOY_V_U64 };
 static const joy_value_kind k_joy_core_utf8_next[] = { JOY_V_STR, JOY_V_U64, JOY_V_U64 };
+static const joy_value_kind k_joy_core_utf8_decode_all[] = { JOY_V_STR, JOY_V_U64, JOY_V_U64 };
+static const joy_value_kind k_joy_core_pack_int8[] = { JOY_V_U64, JOY_V_I32, JOY_V_I32 };
+static const joy_value_kind k_joy_core_pack_int16[] = { JOY_V_U64, JOY_V_I32, JOY_V_I32 };
+static const joy_value_kind k_joy_core_pack_int32[] = { JOY_V_U64, JOY_V_I32, JOY_V_I32 };
+static const joy_value_kind k_joy_core_pack_uint32[] = { JOY_V_U64, JOY_V_U32, JOY_V_I32 };
+static const joy_value_kind k_joy_core_pack_int64[] = { JOY_V_U64, JOY_V_I64, JOY_V_I32 };
 static const joy_value_kind k_joy_core_unpack_int8[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_unpack_int16[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_unpack_int32[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_unpack_uint32[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_unpack_int64[] = { JOY_V_STR, JOY_V_I32 };
+static const joy_value_kind k_joy_core_pack_string[] = { JOY_V_U64, JOY_V_STR, JOY_V_I32, JOY_V_I32 };
+static const joy_value_kind k_joy_core_unpack_string[] = { JOY_V_STR, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_core_timer_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_timer_trigger[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_timer_set_interval[] = { JOY_V_HANDLE, JOY_V_I32 };
@@ -18914,7 +21700,10 @@ static const joy_value_kind k_joy_sys_set_sock_reuseaddr[] = { JOY_V_I64 };
 static const joy_value_kind k_joy_sys_bind[] = { JOY_V_I64, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_sys_connect[] = { JOY_V_I64, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_sys_listen[] = { JOY_V_I64 };
+static const joy_value_kind k_joy_sys_accept[] = { JOY_V_I64 };
 static const joy_value_kind k_joy_sys_send[] = { JOY_V_I64, JOY_V_STR, JOY_V_I32 };
+static const joy_value_kind k_joy_sys_recv[] = { JOY_V_I64 };
+static const joy_value_kind k_joy_sys_recvfrom[] = { JOY_V_I64 };
 static const joy_value_kind k_joy_sys_sendto[] = { JOY_V_I64, JOY_V_STR, JOY_V_I32, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_sys_sleep[] = { JOY_V_I32 };
 static const joy_value_kind k_joy_net_iocp_server_create[] = { JOY_V_STR, JOY_V_I32 };
@@ -18944,6 +21733,7 @@ static const joy_value_kind k_joy_r2d_set_colorf[] = { JOY_V_HANDLE, JOY_V_F64, 
 static const joy_value_kind k_joy_r2d_get_colorf[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_set_blend_mode[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_draw_point[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_draw_points[] = { JOY_V_HANDLE, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_set_clip_rect[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_get_clip_rect[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_clear_clip[] = { JOY_V_HANDLE };
@@ -18952,7 +21742,9 @@ static const joy_value_kind k_joy_r2d_pop_clip_rect[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_reset_clip_stack[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_point_in_clip[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_shape_draw_line[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_draw_lines[] = { JOY_V_HANDLE, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_shape_draw_rectangle[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_shape_draw_polygon[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_NULL, JOY_V_I32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_shape_draw_circle[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_shape_draw_grid[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_shape_draw_gridx[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_I32, JOY_V_I32, JOY_V_F64 };
@@ -18961,12 +21753,17 @@ static const joy_value_kind k_joy_r2d_image_create_from_data[] = { JOY_V_HANDLE,
 static const joy_value_kind k_joy_r2d_image_create_empty[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_image_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_image_draw[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_image_draw1[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_image_draw_ex[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_image_set_alpha[] = { JOY_V_HANDLE, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_image_set_blend_mode[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_image_get_size[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_image_update[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_image_set_scale_mode[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_text_createx[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
+static const joy_value_kind k_joy_r2d_text_create[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_text_updatex[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
+static const joy_value_kind k_joy_r2d_text_update[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_text_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_text_print[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_text_printx[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_F64, JOY_V_F64 };
@@ -18975,6 +21772,7 @@ static const joy_value_kind k_joy_r2d_fpx[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F
 static const joy_value_kind k_joy_r2d_draw_point_f[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_shape_draw_rectangle_f[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_shape_draw_line_f[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_image_draw1_f[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_text_printf[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_text_printf_scaled[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_text_get_width[] = { JOY_V_HANDLE };
@@ -18991,6 +21789,7 @@ static const joy_value_kind k_joy_r2d_animation_set_position[] = { JOY_V_HANDLE,
 static const joy_value_kind k_joy_r2d_animation_set_scale[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_animation_set_rotation[] = { JOY_V_HANDLE, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_animation_update[] = { JOY_V_HANDLE, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_animation_draw[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r3d_load_shader[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_I32, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_r3d_create_pipeline[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_r3d_upload_buffer[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_U64 };
@@ -19110,7 +21909,9 @@ static const joy_value_kind k_joy_r3d_draw_mesh_tex[] = { JOY_V_HANDLE, JOY_V_HA
 static const joy_value_kind k_joy_r3d_draw_mesh_tex_basis[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_HANDLE };
 static const joy_value_kind k_joy_r3d_draw_grid[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r3d_draw_mesh_solid[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
+static const joy_value_kind k_joy_r3d_draw_mesh_solid_basis[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_NULL, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r3d_draw_wire[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
+static const joy_value_kind k_joy_r3d_draw_wire_basis[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_NULL, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r3d_create_line_pipeline[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_r3d_create_lighting_pipeline[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_r3d_mesh_cube_lit[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
@@ -19118,9 +21919,16 @@ static const joy_value_kind k_joy_r3d_mesh_sphere_lit[] = { JOY_V_HANDLE, JOY_V_
 static const joy_value_kind k_joy_r3d_mesh_plane_lit[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_I32 };
 static const joy_value_kind k_joy_r3d_mesh_ramp_lit[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r3d_mesh_custom_lit[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_I32 };
+static const joy_value_kind k_joy_r3d_draw_mesh_lit[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_NULL, JOY_V_HANDLE };
+static const joy_value_kind k_joy_r3d_draw_mesh_lit_color[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_NULL, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
+static const joy_value_kind k_joy_r3d_fov_ray_dist[] = { JOY_V_NULL, JOY_V_I32, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r3d_fov_compute_radii[] = { JOY_V_NULL, JOY_V_I32, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_I32 };
+static const joy_value_kind k_joy_r3d_fov_draw[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_NULL, JOY_V_I32, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_fov_draw_2d[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_NULL, JOY_V_I32, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_2d_get_ray_circle[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_2d_get_ray_rectangle[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_2d_get_ray_rectanglex[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_2d_get_ray_polygon[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_2d_check_point_rectangle[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_2d_check_point_circle[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_2d_get_squared_distance_point_circle[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
@@ -19129,9 +21937,12 @@ static const joy_value_kind k_joy_collision_2d_check_lines[] = { JOY_V_F64, JOY_
 static const joy_value_kind k_joy_collision_2d_check_point_line[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_2d_check_circles[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_2d_check_rectangles[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_2d_check_polygons[] = { JOY_V_NULL, JOY_V_I32, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_2d_check_circle_rectangle[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_2d_check_circle_polygon[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_2d_get_circles[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_2d_get_rectangles[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_2d_get_polygons[] = { JOY_V_NULL, JOY_V_I32, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_3d_get_ray_triangle[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_3d_get_ray_quad[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_collision_3d_get_ray_sphere[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
@@ -19142,6 +21953,7 @@ static const joy_value_kind k_joy_collision_3d_check_box_sphere[] = { JOY_V_F64,
 static const joy_value_kind k_joy_collision_2df_get_ray_circle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_2df_get_ray_rectangle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_2df_get_ray_rectanglex[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_2df_get_ray_polygon[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_2df_check_point_rectangle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_2df_check_point_circle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_2df_get_squared_distance_point_circle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
@@ -19150,9 +21962,16 @@ static const joy_value_kind k_joy_collision_2df_check_lines[] = { JOY_V_I64, JOY
 static const joy_value_kind k_joy_collision_2df_check_point_line[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_2df_check_circles[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_2df_check_rectangles[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_2df_check_polygons[] = { JOY_V_NULL, JOY_V_I32, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_2df_check_circle_rectangle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_2df_check_circle_polygon[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_2df_get_circles[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_2df_get_rectangles[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_find_min_separation[] = { JOY_V_NULL, JOY_V_I32, JOY_V_NULL, JOY_V_I32 };
+static const joy_value_kind k_joy_collision_2df_get_polygons[] = { JOY_V_NULL, JOY_V_I32, JOY_V_NULL, JOY_V_I32 };
+static const joy_value_kind k_joy_collision_2df_swept_obb[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I32 };
+static const joy_value_kind k_joy_collision_tilemap_sweep_x[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_NULL, JOY_V_I32, JOY_V_I32, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_tilemap_sweep_y[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_NULL, JOY_V_I32, JOY_V_I32, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_3df_get_ray_triangle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_3df_get_ray_quad[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_3df_get_ray_sphere[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
@@ -19162,8 +21981,26 @@ static const joy_value_kind k_joy_collision_3df_check_spheres[] = { JOY_V_I64, J
 static const joy_value_kind k_joy_collision_3df_check_boxes[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_3df_check_box_sphere[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_gjk2d_collide[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_I64, JOY_V_I64, JOY_V_HANDLE };
+static const joy_value_kind k_joy_collision_gjk2d_init_circle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk2d_init_box[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk2d_init_capsule[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk2d_init_polygon[] = { JOY_V_NULL, JOY_V_I32 };
+static const joy_value_kind k_joy_collision_gjk2d_init_pie[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_gjk3df_collide[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_HANDLE };
+static const joy_value_kind k_joy_collision_gjk3df_init_sphere[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk3df_init_box[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk3df_init_obb[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk3df_init_capsule[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk3df_init_cylinder[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk3df_init_cone[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk3df_init_mesh[] = { JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_gjk3d_collide[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_HANDLE };
+static const joy_value_kind k_joy_collision_gjk3d_init_sphere[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_gjk3d_init_box[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_gjk3d_init_capsule[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_gjk3d_init_cylinder[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_gjk3d_init_cone[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_collision_gjk3d_init_mesh[] = { JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_animator_create[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_scene_animator_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_scene_animator_set_float[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_F64 };
@@ -19208,7 +22045,9 @@ static const joy_value_kind k_joy_r2d_spine_instance_set_flip_x[] = { JOY_V_HAND
 static const joy_value_kind k_joy_r2d_spine_instance_set_alpha[] = { JOY_V_HANDLE, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_spine_instance_set_tint[] = { JOY_V_HANDLE, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_spine_instance_bounds[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_label_create[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR };
 static const joy_value_kind k_joy_r2d_label_destroy[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_label_set_text[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_label_draw[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_label_process_event[] = { JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_button_create[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
@@ -19222,6 +22061,7 @@ static const joy_value_kind k_joy_r2d_button_set_pressed_color[] = { JOY_V_HANDL
 static const joy_value_kind k_joy_r2d_button_set_image[] = { JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_button_set_pressed_image[] = { JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_button_set_textx[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
+static const joy_value_kind k_joy_r2d_button_set_text[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_button_is_hovered[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_button_is_pressed[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_button_set_hovered[] = { JOY_V_HANDLE, JOY_V_BOOL };
@@ -19246,7 +22086,9 @@ static const joy_value_kind k_joy_r2d_scrollview_end[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_scrollview_process_event[] = { JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_combobox_create[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_combobox_destroy[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_combobox_set_text[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_combobox_add_item[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_I32, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
+static const joy_value_kind k_joy_r2d_combobox_add_itemx[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_STR, JOY_V_U32, JOY_V_U32, JOY_V_U32, JOY_V_U32 };
 static const joy_value_kind k_joy_r2d_combobox_is_pressed[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_combobox_is_open[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_combobox_set_open[] = { JOY_V_HANDLE, JOY_V_BOOL };
@@ -19255,6 +22097,7 @@ static const joy_value_kind k_joy_r2d_combobox_set_selected[] = { JOY_V_HANDLE, 
 static const joy_value_kind k_joy_r2d_combobox_get_selected[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_combobox_draw[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_combobox_process_event[] = { JOY_V_HANDLE, JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_layout_grid_create[] = { JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_I32, JOY_V_NULL, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_layout_grid_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_layout_grid_next_row[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_layout_grid_set_row[] = { JOY_V_HANDLE, JOY_V_I32 };
@@ -19304,7 +22147,9 @@ static const joy_value_kind k_joy_r2d_checkbox_process_event[] = { JOY_V_HANDLE,
 static const joy_value_kind k_joy_r2d_joystick_create[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_joystick_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_joystick_set_textures[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_STR };
+static const joy_value_kind k_joy_r2d_joystick_set_dir_mode[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_joystick_set_vector[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_joystick_set_textures_for_mode[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_STR, JOY_V_STR };
 static const joy_value_kind k_joy_r2d_joystick_draw[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_joystick_reset[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_joystick_set_position[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64 };
@@ -19510,6 +22355,8 @@ static const joy_value_kind k_joy_scene_node_set_tag[] = { JOY_V_HANDLE, JOY_V_S
 static const joy_value_kind k_joy_scene_node_get_tag[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_scene_find_node_by_name[] = { JOY_V_HANDLE, JOY_V_STR };
 static const joy_value_kind k_joy_scene_find_node_by_name_deep[] = { JOY_V_HANDLE, JOY_V_STR };
+static const joy_value_kind k_joy_scene_find_nodes_by_tag[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
+static const joy_value_kind k_joy_scene_find_nodes_by_tag_deep[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_node_handle_event[] = { JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_scene_node_update[] = { JOY_V_HANDLE, JOY_V_F64 };
 static const joy_value_kind k_joy_scene_node_render[] = { JOY_V_HANDLE, JOY_V_HANDLE };
@@ -19582,6 +22429,23 @@ static const joy_value_kind k_joy_collision_box2d_step[] = { JOY_V_HANDLE, JOY_V
 static const joy_value_kind k_joy_collision_box2d_create_body[] = { JOY_V_HANDLE, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_box2d_destroy_body[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_box2d_create_joint[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_I32, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_codec_msgpack_pack_int[] = { JOY_V_HANDLE, JOY_V_I32 };
+static const joy_value_kind k_joy_codec_msgpack_pack_int64[] = { JOY_V_HANDLE, JOY_V_I64 };
+static const joy_value_kind k_joy_codec_msgpack_pack_uint64[] = { JOY_V_HANDLE, JOY_V_U64 };
+static const joy_value_kind k_joy_codec_msgpack_pack_nil[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_pack_array[] = { JOY_V_HANDLE, JOY_V_U64 };
+static const joy_value_kind k_joy_codec_msgpack_pack_str[] = { JOY_V_HANDLE, JOY_V_U64 };
+static const joy_value_kind k_joy_codec_msgpack_pack_str_body[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_U64 };
+static const joy_value_kind k_joy_codec_msgpack_unpacked_destroy[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_unpacked_data[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_type[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_array_size[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_array_at[] = { JOY_V_HANDLE, JOY_V_U32 };
+static const joy_value_kind k_joy_codec_msgpack_object_str_size[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_u64[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_i64[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_boolean[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_f64[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_image_draw_rect[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r3d_mesh_destroy_one[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_input_feed_key[] = { JOY_V_I32, JOY_V_BOOL };
@@ -19845,11 +22709,32 @@ static const joy_value_kind k_joy_r3d_release_pipeline[] = { JOY_V_HANDLE, JOY_V
 static const joy_value_kind k_joy_r3d_release_texture[] = { JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_r3d_release_sampler[] = { JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_r3d_release_buffer[] = { JOY_V_HANDLE, JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_packer_destroy[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_packer_size[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_packer_byte_at[] = { JOY_V_HANDLE, JOY_V_U64 };
+static const joy_value_kind k_joy_codec_msgpack_pack_bool[] = { JOY_V_HANDLE, JOY_V_I32 };
+static const joy_value_kind k_joy_codec_msgpack_pack_bin[] = { JOY_V_HANDLE, JOY_V_U64 };
+static const joy_value_kind k_joy_codec_msgpack_pack_bin_body[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_U64 };
+static const joy_value_kind k_joy_codec_msgpack_pack_f64[] = { JOY_V_HANDLE, JOY_V_F64 };
+static const joy_value_kind k_joy_codec_msgpack_unpacked_parse[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_U64 };
+static const joy_value_kind k_joy_codec_msgpack_object_map_size[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_map_key_at[] = { JOY_V_HANDLE, JOY_V_U32 };
+static const joy_value_kind k_joy_codec_msgpack_object_map_value_at[] = { JOY_V_HANDLE, JOY_V_U32 };
+static const joy_value_kind k_joy_codec_msgpack_object_str_byte_at[] = { JOY_V_HANDLE, JOY_V_U32 };
+static const joy_value_kind k_joy_codec_msgpack_object_bin_size[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_codec_msgpack_object_bin_byte_at[] = { JOY_V_HANDLE, JOY_V_U32 };
+static const joy_value_kind k_joy_core_log_info_text[] = { JOY_V_STR };
+static const joy_value_kind k_joy_core_log_debug_text[] = { JOY_V_STR };
+static const joy_value_kind k_joy_core_log_error_text[] = { JOY_V_STR };
+static const joy_value_kind k_joy_collision_gjk2d_collider_destroy[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_collision_gjk3df_collider_destroy[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_collision_gjk3d_collider_destroy[] = { JOY_V_HANDLE };
 
 static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_utils_random_create", "JoyCoreUtilsRandomCreate", t_joy_core_utils_random_create, 1, k_joy_core_utils_random_create, JOY_V_HANDLE },
         { "core", "joy_core_utils_random_destroy", "JoyCoreUtilsRandomDestroy", t_joy_core_utils_random_destroy, 1, k_joy_core_utils_random_destroy, JOY_V_NULL },
         { "core", "joy_core_utils_random_next", "JoyCoreUtilsRandomNext", t_joy_core_utils_random_next, 1, k_joy_core_utils_random_next, JOY_V_U32 },
+        { "core", "joy_core_utils_random_set_state", "JoyCoreUtilsRandomSetState", t_joy_core_utils_random_set_state, 3, k_joy_core_utils_random_set_state, JOY_V_NULL },
         { "core", "joy_core_lcg_random_create", "LcgRandomCreate", t_joy_core_lcg_random_create, 1, k_joy_core_lcg_random_create, JOY_V_HANDLE },
         { "core", "joy_core_lcg_random_destroy", "LcgRandomDestroy", t_joy_core_lcg_random_destroy, 1, k_joy_core_lcg_random_destroy, JOY_V_NULL },
         { "core", "joy_core_lcg_random_next", "LcgRandomNext", t_joy_core_lcg_random_next, 1, k_joy_core_lcg_random_next, JOY_V_U32 },
@@ -19857,13 +22742,20 @@ static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_lcg_random_set_state", "LcgRandomSetState", t_joy_core_lcg_random_set_state, 2, k_joy_core_lcg_random_set_state, JOY_V_NULL },
         { "scene", "joy_scene_procmap_config_add_spawn", "JpmConfigAddSpawn", t_joy_scene_procmap_config_add_spawn, 4, k_joy_scene_procmap_config_add_spawn, JOY_V_NULL },
         { "scene", "joy_scene_procmap_wave_seed", "JpmWaveSeed", t_joy_scene_procmap_wave_seed, 2, k_joy_scene_procmap_wave_seed, JOY_V_U32 },
+        { "core", "joy_core_utils_strdup", "JoyCoreUtilsStrdup", t_joy_core_utils_strdup, 1, k_joy_core_utils_strdup, JOY_V_HANDLE },
         { "core", "joy_core_utils_get_current_time", "JoyCoreUtilsGetCurrentTime", t_joy_core_utils_get_current_time, 0, NULL, JOY_V_HANDLE },
+        { "core", "joy_core_utils_current_datetime", "JoyCoreUtilsCurrentDatetime", t_joy_core_utils_current_datetime, 2, k_joy_core_utils_current_datetime, JOY_V_HANDLE },
+        { "core", "joy_core_utils_read_file", "JoyCoreUtilsReadFile", t_joy_core_utils_read_file, 1, k_joy_core_utils_read_file, JOY_V_HANDLE },
         { "core", "joy_core_utils_check_file", "JoyCoreUtilsCheckFile", t_joy_core_utils_check_file, 1, k_joy_core_utils_check_file, JOY_V_BOOL },
         { "core", "joy_core_utils_append_file", "JoyCoreUtilsAppendFile", t_joy_core_utils_append_file, 2, k_joy_core_utils_append_file, JOY_V_NULL },
+        { "core", "joy_core_utils_read_script", "JoyCoreUtilsReadScript", t_joy_core_utils_read_script, 1, k_joy_core_utils_read_script, JOY_V_HANDLE },
         { "core", "joy_core_utils_bit2short", "JoyCoreUtilsBit2short", t_joy_core_utils_bit2short, 0, NULL, JOY_V_HANDLE },
         { "core", "joy_core_utils_short2bit", "JoyCoreUtilsShort2bit", t_joy_core_utils_short2bit, 1, k_joy_core_utils_short2bit, JOY_V_HANDLE },
         { "core", "joy_core_utils_bit2int", "JoyCoreUtilsBit2int", t_joy_core_utils_bit2int, 0, NULL, JOY_V_HANDLE },
         { "core", "joy_core_utils_int2bit", "JoyCoreUtilsInt2bit", t_joy_core_utils_int2bit, 1, k_joy_core_utils_int2bit, JOY_V_HANDLE },
+        { "core", "joy_core_utils_md5x", "JoyCoreUtilsMd5x", t_joy_core_utils_md5x, 2, k_joy_core_utils_md5x, JOY_V_HANDLE },
+        { "core", "joy_core_utils_des_crypt", "JoyCoreUtilsDesCrypt", t_joy_core_utils_des_crypt, 3, k_joy_core_utils_des_crypt, JOY_V_HANDLE },
+        { "core", "joy_core_utils_des_decrypt", "JoyCoreUtilsDesDecrypt", t_joy_core_utils_des_decrypt, 3, k_joy_core_utils_des_decrypt, JOY_V_HANDLE },
         { "core", "joy_core_sdbm_hash", "SdbmHash", t_joy_core_sdbm_hash, 2, k_joy_core_sdbm_hash, JOY_V_U64 },
         { "core", "joy_core_fnv1a_hash", "Fnv1aHash", t_joy_core_fnv1a_hash, 2, k_joy_core_fnv1a_hash, JOY_V_U64 },
         { "core", "joy_core_jenkins_hash", "JenkinsHash", t_joy_core_jenkins_hash, 2, k_joy_core_jenkins_hash, JOY_V_U64 },
@@ -19871,11 +22763,19 @@ static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_kr_hash", "KrHash", t_joy_core_kr_hash, 2, k_joy_core_kr_hash, JOY_V_U64 },
         { "core", "joy_core_utf8_decode", "Utf8Decode", t_joy_core_utf8_decode, 2, k_joy_core_utf8_decode, JOY_V_HANDLE },
         { "core", "joy_core_utf8_next", "Utf8Next", t_joy_core_utf8_next, 3, k_joy_core_utf8_next, JOY_V_HANDLE },
+        { "core", "joy_core_utf8_decode_all", "Utf8DecodeAll", t_joy_core_utf8_decode_all, 3, k_joy_core_utf8_decode_all, JOY_V_HANDLE },
+        { "core", "joy_core_pack_int8", "PackInt8", t_joy_core_pack_int8, 3, k_joy_core_pack_int8, JOY_V_HANDLE },
+        { "core", "joy_core_pack_int16", "PackInt16", t_joy_core_pack_int16, 3, k_joy_core_pack_int16, JOY_V_HANDLE },
+        { "core", "joy_core_pack_int32", "PackInt32", t_joy_core_pack_int32, 3, k_joy_core_pack_int32, JOY_V_HANDLE },
+        { "core", "joy_core_pack_uint32", "PackUint32", t_joy_core_pack_uint32, 3, k_joy_core_pack_uint32, JOY_V_HANDLE },
+        { "core", "joy_core_pack_int64", "PackInt64", t_joy_core_pack_int64, 3, k_joy_core_pack_int64, JOY_V_HANDLE },
         { "core", "joy_core_unpack_int8", "UnpackInt8", t_joy_core_unpack_int8, 2, k_joy_core_unpack_int8, JOY_V_HANDLE },
         { "core", "joy_core_unpack_int16", "UnpackInt16", t_joy_core_unpack_int16, 2, k_joy_core_unpack_int16, JOY_V_HANDLE },
         { "core", "joy_core_unpack_int32", "UnpackInt32", t_joy_core_unpack_int32, 2, k_joy_core_unpack_int32, JOY_V_HANDLE },
         { "core", "joy_core_unpack_uint32", "UnpackUint32", t_joy_core_unpack_uint32, 2, k_joy_core_unpack_uint32, JOY_V_HANDLE },
         { "core", "joy_core_unpack_int64", "UnpackInt64", t_joy_core_unpack_int64, 2, k_joy_core_unpack_int64, JOY_V_HANDLE },
+        { "core", "joy_core_pack_string", "PackString", t_joy_core_pack_string, 4, k_joy_core_pack_string, JOY_V_HANDLE },
+        { "core", "joy_core_unpack_string", "UnpackString", t_joy_core_unpack_string, 3, k_joy_core_unpack_string, JOY_V_HANDLE },
         { "core", "joy_core_timer_destroy", "JtimerDestroy", t_joy_core_timer_destroy, 1, k_joy_core_timer_destroy, JOY_V_NULL },
         { "core", "joy_core_timer_trigger", "JtimerTrigger", t_joy_core_timer_trigger, 1, k_joy_core_timer_trigger, JOY_V_NULL },
         { "core", "joy_core_timer_set_interval", "JtimerSetInterval", t_joy_core_timer_set_interval, 2, k_joy_core_timer_set_interval, JOY_V_NULL },
@@ -19917,6 +22817,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_game_timer_get_time_scale", "GameTimerGetTimeScale", t_joy_core_game_timer_get_time_scale, 1, k_joy_core_game_timer_get_time_scale, JOY_V_F64 },
         { "core", "joy_core_game_timer_set_target_fps", "GameTimerSetTargetFps", t_joy_core_game_timer_set_target_fps, 2, k_joy_core_game_timer_set_target_fps, JOY_V_NULL },
         { "core", "joy_core_game_timer_get_target_fps", "GameTimerGetTargetFps", t_joy_core_game_timer_get_target_fps, 1, k_joy_core_game_timer_get_target_fps, JOY_V_I32 },
+        { "core", "joy_core_get_clipboard_text", "GetClipboardText", t_joy_core_get_clipboard_text, 0, NULL, JOY_V_HANDLE },
         { "core", "joy_core_set_clipboard_text", "SetClipboardText", t_joy_core_set_clipboard_text, 1, k_joy_core_set_clipboard_text, JOY_V_NULL },
         { "sys", "joy_sys_init_netenv", "SysInitNetenv", t_joy_sys_init_netenv, 0, NULL, JOY_V_BOOL },
         { "sys", "joy_sys_release_netenv", "SysReleaseNetenv", t_joy_sys_release_netenv, 0, NULL, JOY_V_BOOL },
@@ -19932,7 +22833,10 @@ static const joy_thunk_entry s_thunks[] = {
         { "sys", "joy_sys_bind", "SysBind", t_joy_sys_bind, 3, k_joy_sys_bind, JOY_V_BOOL },
         { "sys", "joy_sys_connect", "SysConnect", t_joy_sys_connect, 3, k_joy_sys_connect, JOY_V_BOOL },
         { "sys", "joy_sys_listen", "SysListen", t_joy_sys_listen, 1, k_joy_sys_listen, JOY_V_BOOL },
+        { "sys", "joy_sys_accept", "SysAccept", t_joy_sys_accept, 1, k_joy_sys_accept, JOY_V_HANDLE },
         { "sys", "joy_sys_send", "SysSend", t_joy_sys_send, 3, k_joy_sys_send, JOY_V_I32 },
+        { "sys", "joy_sys_recv", "SysRecv", t_joy_sys_recv, 1, k_joy_sys_recv, JOY_V_HANDLE },
+        { "sys", "joy_sys_recvfrom", "SysRecvfrom", t_joy_sys_recvfrom, 1, k_joy_sys_recvfrom, JOY_V_HANDLE },
         { "sys", "joy_sys_sendto", "SysSendto", t_joy_sys_sendto, 5, k_joy_sys_sendto, JOY_V_I32 },
         { "sys", "joy_sys_current_time", "SysCurrentTime", t_joy_sys_current_time, 0, NULL, JOY_V_I64 },
         { "sys", "joy_sys_sleep", "SysSleep", t_joy_sys_sleep, 1, k_joy_sys_sleep, JOY_V_NULL },
@@ -19964,6 +22868,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_get_colorf", "R2dGetColorf", t_joy_r2d_get_colorf, 1, k_joy_r2d_get_colorf, JOY_V_HANDLE },
         { "r2d", "joy_r2d_set_blend_mode", "R2dSetBlendMode", t_joy_r2d_set_blend_mode, 2, k_joy_r2d_set_blend_mode, JOY_V_BOOL },
         { "r2d", "joy_r2d_draw_point", "R2dDrawPoint", t_joy_r2d_draw_point, 3, k_joy_r2d_draw_point, JOY_V_BOOL },
+        { "r2d", "joy_r2d_draw_points", "R2dDrawPoints", t_joy_r2d_draw_points, 3, k_joy_r2d_draw_points, JOY_V_BOOL },
         { "r2d", "joy_r2d_set_clip_rect", "R2dSetClipRect", t_joy_r2d_set_clip_rect, 5, k_joy_r2d_set_clip_rect, JOY_V_BOOL },
         { "r2d", "joy_r2d_get_clip_rect", "R2dGetClipRect", t_joy_r2d_get_clip_rect, 1, k_joy_r2d_get_clip_rect, JOY_V_HANDLE },
         { "r2d", "joy_r2d_clear_clip", "R2dClearClip", t_joy_r2d_clear_clip, 1, k_joy_r2d_clear_clip, JOY_V_NULL },
@@ -19972,7 +22877,9 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_reset_clip_stack", "R2dResetClipStack", t_joy_r2d_reset_clip_stack, 1, k_joy_r2d_reset_clip_stack, JOY_V_NULL },
         { "r2d", "joy_r2d_point_in_clip", "R2dPointInClip", t_joy_r2d_point_in_clip, 3, k_joy_r2d_point_in_clip, JOY_V_BOOL },
         { "r2d", "joy_r2d_shape_draw_line", "ShapeDrawLine", t_joy_r2d_shape_draw_line, 5, k_joy_r2d_shape_draw_line, JOY_V_BOOL },
+        { "r2d", "joy_r2d_draw_lines", "R2dDrawLines", t_joy_r2d_draw_lines, 3, k_joy_r2d_draw_lines, JOY_V_BOOL },
         { "r2d", "joy_r2d_shape_draw_rectangle", "ShapeDrawRectangle", t_joy_r2d_shape_draw_rectangle, 6, k_joy_r2d_shape_draw_rectangle, JOY_V_BOOL },
+        { "r2d", "joy_r2d_shape_draw_polygon", "ShapeDrawPolygon", t_joy_r2d_shape_draw_polygon, 8, k_joy_r2d_shape_draw_polygon, JOY_V_BOOL },
         { "r2d", "joy_r2d_shape_draw_circle", "ShapeDrawCircle", t_joy_r2d_shape_draw_circle, 6, k_joy_r2d_shape_draw_circle, JOY_V_BOOL },
         { "r2d", "joy_r2d_shape_draw_grid", "ShapeDrawGrid", t_joy_r2d_shape_draw_grid, 6, k_joy_r2d_shape_draw_grid, JOY_V_BOOL },
         { "r2d", "joy_r2d_shape_draw_gridx", "ShapeDrawGridx", t_joy_r2d_shape_draw_gridx, 6, k_joy_r2d_shape_draw_gridx, JOY_V_BOOL },
@@ -19981,12 +22888,17 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_image_create_empty", "ImageCreateEmpty", t_joy_r2d_image_create_empty, 3, k_joy_r2d_image_create_empty, JOY_V_HANDLE },
         { "r2d", "joy_r2d_image_destroy", "ImageDestroy", t_joy_r2d_image_destroy, 1, k_joy_r2d_image_destroy, JOY_V_NULL },
         { "r2d", "joy_r2d_image_draw", "ImageDraw", t_joy_r2d_image_draw, 3, k_joy_r2d_image_draw, JOY_V_NULL },
+        { "r2d", "joy_r2d_image_draw1", "ImageDraw1", t_joy_r2d_image_draw1, 9, k_joy_r2d_image_draw1, JOY_V_NULL },
+        { "r2d", "joy_r2d_image_draw_ex", "ImageDrawEx", t_joy_r2d_image_draw_ex, 12, k_joy_r2d_image_draw_ex, JOY_V_NULL },
         { "r2d", "joy_r2d_image_set_alpha", "ImageSetAlpha", t_joy_r2d_image_set_alpha, 2, k_joy_r2d_image_set_alpha, JOY_V_NULL },
         { "r2d", "joy_r2d_image_set_blend_mode", "ImageSetBlendMode", t_joy_r2d_image_set_blend_mode, 2, k_joy_r2d_image_set_blend_mode, JOY_V_NULL },
         { "r2d", "joy_r2d_image_get_size", "ImageGetSize", t_joy_r2d_image_get_size, 1, k_joy_r2d_image_get_size, JOY_V_HANDLE },
+        { "r2d", "joy_r2d_image_update", "ImageUpdate", t_joy_r2d_image_update, 7, k_joy_r2d_image_update, JOY_V_NULL },
         { "r2d", "joy_r2d_image_set_scale_mode", "ImageSetScaleMode", t_joy_r2d_image_set_scale_mode, 2, k_joy_r2d_image_set_scale_mode, JOY_V_NULL },
         { "r2d", "joy_r2d_text_createx", "TextCreatex", t_joy_r2d_text_createx, 8, k_joy_r2d_text_createx, JOY_V_HANDLE },
+        { "r2d", "joy_r2d_text_create", "TextCreate", t_joy_r2d_text_create, 7, k_joy_r2d_text_create, JOY_V_HANDLE },
         { "r2d", "joy_r2d_text_updatex", "TextUpdatex", t_joy_r2d_text_updatex, 8, k_joy_r2d_text_updatex, JOY_V_NULL },
+        { "r2d", "joy_r2d_text_update", "TextUpdate", t_joy_r2d_text_update, 7, k_joy_r2d_text_update, JOY_V_NULL },
         { "r2d", "joy_r2d_text_destroy", "TextDestroy", t_joy_r2d_text_destroy, 1, k_joy_r2d_text_destroy, JOY_V_NULL },
         { "r2d", "joy_r2d_text_print", "JtextPrint", t_joy_r2d_text_print, 4, k_joy_r2d_text_print, JOY_V_NULL },
         { "r2d", "joy_r2d_text_printx", "JtextPrintx", t_joy_r2d_text_printx, 10, k_joy_r2d_text_printx, JOY_V_NULL },
@@ -19995,6 +22907,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_draw_point_f", "R2dDrawPointF", t_joy_r2d_draw_point_f, 3, k_joy_r2d_draw_point_f, JOY_V_BOOL },
         { "r2d", "joy_r2d_shape_draw_rectangle_f", "ShapeDrawRectangleF", t_joy_r2d_shape_draw_rectangle_f, 6, k_joy_r2d_shape_draw_rectangle_f, JOY_V_BOOL },
         { "r2d", "joy_r2d_shape_draw_line_f", "ShapeDrawLineF", t_joy_r2d_shape_draw_line_f, 5, k_joy_r2d_shape_draw_line_f, JOY_V_BOOL },
+        { "r2d", "joy_r2d_image_draw1_f", "ImageDraw1F", t_joy_r2d_image_draw1_f, 10, k_joy_r2d_image_draw1_f, JOY_V_NULL },
         { "r2d", "joy_r2d_text_printf", "JtextPrintf", t_joy_r2d_text_printf, 10, k_joy_r2d_text_printf, JOY_V_NULL },
         { "r2d", "joy_r2d_text_printf_scaled", "JtextPrintfScaled", t_joy_r2d_text_printf_scaled, 11, k_joy_r2d_text_printf_scaled, JOY_V_NULL },
         { "r2d", "joy_r2d_text_get_width", "TextGetWidth", t_joy_r2d_text_get_width, 1, k_joy_r2d_text_get_width, JOY_V_I32 },
@@ -20013,6 +22926,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_animation_set_scale", "AnimationSetScale", t_joy_r2d_animation_set_scale, 3, k_joy_r2d_animation_set_scale, JOY_V_NULL },
         { "r2d", "joy_r2d_animation_set_rotation", "AnimationSetRotation", t_joy_r2d_animation_set_rotation, 2, k_joy_r2d_animation_set_rotation, JOY_V_NULL },
         { "r2d", "joy_r2d_animation_update", "AnimationUpdate", t_joy_r2d_animation_update, 2, k_joy_r2d_animation_update, JOY_V_NULL },
+        { "r2d", "joy_r2d_animation_draw", "AnimationDraw", t_joy_r2d_animation_draw, 1, k_joy_r2d_animation_draw, JOY_V_NULL },
         { "r3d", "joy_r3d_load_shader", "R3dLoadShader", t_joy_r3d_load_shader, 5, k_joy_r3d_load_shader, JOY_V_HANDLE },
         { "r3d", "joy_r3d_create_pipeline", "R3dCreatePipeline", t_joy_r3d_create_pipeline, 5, k_joy_r3d_create_pipeline, JOY_V_HANDLE },
         { "r3d", "joy_r3d_upload_buffer", "R3dUploadBuffer", t_joy_r3d_upload_buffer, 3, k_joy_r3d_upload_buffer, JOY_V_HANDLE },
@@ -20132,7 +23046,9 @@ static const joy_thunk_entry s_thunks[] = {
         { "r3d", "joy_r3d_draw_mesh_tex_basis", "R3dDrawMeshTexBasis", t_joy_r3d_draw_mesh_tex_basis, 13, k_joy_r3d_draw_mesh_tex_basis, JOY_V_NULL },
         { "r3d", "joy_r3d_draw_grid", "R3dDrawGrid", t_joy_r3d_draw_grid, 4, k_joy_r3d_draw_grid, JOY_V_NULL },
         { "r3d", "joy_r3d_draw_mesh_solid", "R3dDrawMeshSolid", t_joy_r3d_draw_mesh_solid, 12, k_joy_r3d_draw_mesh_solid, JOY_V_NULL },
+        { "r3d", "joy_r3d_draw_mesh_solid_basis", "R3dDrawMeshSolidBasis", t_joy_r3d_draw_mesh_solid_basis, 7, k_joy_r3d_draw_mesh_solid_basis, JOY_V_NULL },
         { "r3d", "joy_r3d_draw_wire", "R3dDrawWire", t_joy_r3d_draw_wire, 12, k_joy_r3d_draw_wire, JOY_V_NULL },
+        { "r3d", "joy_r3d_draw_wire_basis", "R3dDrawWireBasis", t_joy_r3d_draw_wire_basis, 7, k_joy_r3d_draw_wire_basis, JOY_V_NULL },
         { "r3d", "joy_r3d_create_line_pipeline", "R3dCreateLinePipeline", t_joy_r3d_create_line_pipeline, 5, k_joy_r3d_create_line_pipeline, JOY_V_HANDLE },
         { "r3d", "joy_r3d_create_lighting_pipeline", "R3dCreateLightingPipeline", t_joy_r3d_create_lighting_pipeline, 5, k_joy_r3d_create_lighting_pipeline, JOY_V_HANDLE },
         { "r3d", "joy_r3d_mesh_cube_lit", "R3dMeshCubeLit", t_joy_r3d_mesh_cube_lit, 4, k_joy_r3d_mesh_cube_lit, JOY_V_HANDLE },
@@ -20140,9 +23056,16 @@ static const joy_thunk_entry s_thunks[] = {
         { "r3d", "joy_r3d_mesh_plane_lit", "R3dMeshPlaneLit", t_joy_r3d_mesh_plane_lit, 4, k_joy_r3d_mesh_plane_lit, JOY_V_HANDLE },
         { "r3d", "joy_r3d_mesh_ramp_lit", "R3dMeshRampLit", t_joy_r3d_mesh_ramp_lit, 4, k_joy_r3d_mesh_ramp_lit, JOY_V_HANDLE },
         { "r3d", "joy_r3d_mesh_custom_lit", "R3dMeshCustomLit", t_joy_r3d_mesh_custom_lit, 3, k_joy_r3d_mesh_custom_lit, JOY_V_HANDLE },
+        { "r3d", "joy_r3d_draw_mesh_lit", "R3dDrawMeshLit", t_joy_r3d_draw_mesh_lit, 4, k_joy_r3d_draw_mesh_lit, JOY_V_NULL },
+        { "r3d", "joy_r3d_draw_mesh_lit_color", "R3dDrawMeshLitColor", t_joy_r3d_draw_mesh_lit_color, 7, k_joy_r3d_draw_mesh_lit_color, JOY_V_NULL },
+        { "r3d", "joy_r3d_fov_ray_dist", "JoyR3dFovRayDist", t_joy_r3d_fov_ray_dist, 6, k_joy_r3d_fov_ray_dist, JOY_V_F64 },
+        { "r3d", "joy_r3d_fov_compute_radii", "JoyR3dFovComputeRadii", t_joy_r3d_fov_compute_radii, 8, k_joy_r3d_fov_compute_radii, JOY_V_HANDLE },
+        { "r3d", "joy_r3d_fov_draw", "JoyR3dFovDraw", t_joy_r3d_fov_draw, 8, k_joy_r3d_fov_draw, JOY_V_NULL },
+        { "r2d", "joy_r2d_fov_draw_2d", "JoyR2dFovDraw2d", t_joy_r2d_fov_draw_2d, 7, k_joy_r2d_fov_draw_2d, JOY_V_NULL },
         { "collision", "joy_collision_2d_get_ray_circle", "Collision2dGetRayCircle", t_joy_collision_2d_get_ray_circle, 7, k_joy_collision_2d_get_ray_circle, JOY_V_HANDLE },
         { "collision", "joy_collision_2d_get_ray_rectangle", "Collision2dGetRayRectangle", t_joy_collision_2d_get_ray_rectangle, 8, k_joy_collision_2d_get_ray_rectangle, JOY_V_HANDLE },
         { "collision", "joy_collision_2d_get_ray_rectanglex", "Collision2dGetRayRectanglex", t_joy_collision_2d_get_ray_rectanglex, 9, k_joy_collision_2d_get_ray_rectanglex, JOY_V_HANDLE },
+        { "collision", "joy_collision_2d_get_ray_polygon", "Collision2dGetRayPolygon", t_joy_collision_2d_get_ray_polygon, 6, k_joy_collision_2d_get_ray_polygon, JOY_V_HANDLE },
         { "collision", "joy_collision_2d_check_point_rectangle", "Collision2dCheckPointRectangle", t_joy_collision_2d_check_point_rectangle, 6, k_joy_collision_2d_check_point_rectangle, JOY_V_BOOL },
         { "collision", "joy_collision_2d_check_point_circle", "Collision2dCheckPointCircle", t_joy_collision_2d_check_point_circle, 5, k_joy_collision_2d_check_point_circle, JOY_V_BOOL },
         { "collision", "joy_collision_2d_get_squared_distance_point_circle", "Collision2dGetSquaredDistancePointCircle", t_joy_collision_2d_get_squared_distance_point_circle, 5, k_joy_collision_2d_get_squared_distance_point_circle, JOY_V_F64 },
@@ -20151,9 +23074,12 @@ static const joy_thunk_entry s_thunks[] = {
         { "collision", "joy_collision_2d_check_point_line", "Collision2dCheckPointLine", t_joy_collision_2d_check_point_line, 7, k_joy_collision_2d_check_point_line, JOY_V_BOOL },
         { "collision", "joy_collision_2d_check_circles", "Collision2dCheckCircles", t_joy_collision_2d_check_circles, 6, k_joy_collision_2d_check_circles, JOY_V_BOOL },
         { "collision", "joy_collision_2d_check_rectangles", "Collision2dCheckRectangles", t_joy_collision_2d_check_rectangles, 8, k_joy_collision_2d_check_rectangles, JOY_V_BOOL },
+        { "collision", "joy_collision_2d_check_polygons", "Collision2dCheckPolygons", t_joy_collision_2d_check_polygons, 4, k_joy_collision_2d_check_polygons, JOY_V_BOOL },
         { "collision", "joy_collision_2d_check_circle_rectangle", "Collision2dCheckCircleRectangle", t_joy_collision_2d_check_circle_rectangle, 7, k_joy_collision_2d_check_circle_rectangle, JOY_V_BOOL },
+        { "collision", "joy_collision_2d_check_circle_polygon", "Collision2dCheckCirclePolygon", t_joy_collision_2d_check_circle_polygon, 5, k_joy_collision_2d_check_circle_polygon, JOY_V_BOOL },
         { "collision", "joy_collision_2d_get_circles", "Collision2dGetCircles", t_joy_collision_2d_get_circles, 6, k_joy_collision_2d_get_circles, JOY_V_HANDLE },
         { "collision", "joy_collision_2d_get_rectangles", "Collision2dGetRectangles", t_joy_collision_2d_get_rectangles, 10, k_joy_collision_2d_get_rectangles, JOY_V_HANDLE },
+        { "collision", "joy_collision_2d_get_polygons", "Collision2dGetPolygons", t_joy_collision_2d_get_polygons, 4, k_joy_collision_2d_get_polygons, JOY_V_HANDLE },
         { "collision", "joy_collision_3d_get_ray_triangle", "Collision3dGetRayTriangle", t_joy_collision_3d_get_ray_triangle, 15, k_joy_collision_3d_get_ray_triangle, JOY_V_HANDLE },
         { "collision", "joy_collision_3d_get_ray_quad", "Collision3dGetRayQuad", t_joy_collision_3d_get_ray_quad, 18, k_joy_collision_3d_get_ray_quad, JOY_V_HANDLE },
         { "collision", "joy_collision_3d_get_ray_sphere", "Collision3dGetRaySphere", t_joy_collision_3d_get_ray_sphere, 10, k_joy_collision_3d_get_ray_sphere, JOY_V_HANDLE },
@@ -20164,6 +23090,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "collision", "joy_collision_2df_get_ray_circle", "Collision2dfGetRayCircle", t_joy_collision_2df_get_ray_circle, 7, k_joy_collision_2df_get_ray_circle, JOY_V_HANDLE },
         { "collision", "joy_collision_2df_get_ray_rectangle", "Collision2dfGetRayRectangle", t_joy_collision_2df_get_ray_rectangle, 8, k_joy_collision_2df_get_ray_rectangle, JOY_V_HANDLE },
         { "collision", "joy_collision_2df_get_ray_rectanglex", "Collision2dfGetRayRectanglex", t_joy_collision_2df_get_ray_rectanglex, 9, k_joy_collision_2df_get_ray_rectanglex, JOY_V_HANDLE },
+        { "collision", "joy_collision_2df_get_ray_polygon", "Collision2dfGetRayPolygon", t_joy_collision_2df_get_ray_polygon, 6, k_joy_collision_2df_get_ray_polygon, JOY_V_HANDLE },
         { "collision", "joy_collision_2df_check_point_rectangle", "Collision2dfCheckPointRectangle", t_joy_collision_2df_check_point_rectangle, 6, k_joy_collision_2df_check_point_rectangle, JOY_V_BOOL },
         { "collision", "joy_collision_2df_check_point_circle", "Collision2dfCheckPointCircle", t_joy_collision_2df_check_point_circle, 5, k_joy_collision_2df_check_point_circle, JOY_V_BOOL },
         { "collision", "joy_collision_2df_get_squared_distance_point_circle", "Collision2dfGetSquaredDistancePointCircle", t_joy_collision_2df_get_squared_distance_point_circle, 5, k_joy_collision_2df_get_squared_distance_point_circle, JOY_V_I64 },
@@ -20172,9 +23099,16 @@ static const joy_thunk_entry s_thunks[] = {
         { "collision", "joy_collision_2df_check_point_line", "Collision2dfCheckPointLine", t_joy_collision_2df_check_point_line, 7, k_joy_collision_2df_check_point_line, JOY_V_BOOL },
         { "collision", "joy_collision_2df_check_circles", "Collision2dfCheckCircles", t_joy_collision_2df_check_circles, 6, k_joy_collision_2df_check_circles, JOY_V_BOOL },
         { "collision", "joy_collision_2df_check_rectangles", "Collision2dfCheckRectangles", t_joy_collision_2df_check_rectangles, 8, k_joy_collision_2df_check_rectangles, JOY_V_BOOL },
+        { "collision", "joy_collision_2df_check_polygons", "Collision2dfCheckPolygons", t_joy_collision_2df_check_polygons, 4, k_joy_collision_2df_check_polygons, JOY_V_BOOL },
         { "collision", "joy_collision_2df_check_circle_rectangle", "Collision2dfCheckCircleRectangle", t_joy_collision_2df_check_circle_rectangle, 7, k_joy_collision_2df_check_circle_rectangle, JOY_V_BOOL },
+        { "collision", "joy_collision_2df_check_circle_polygon", "Collision2dfCheckCirclePolygon", t_joy_collision_2df_check_circle_polygon, 5, k_joy_collision_2df_check_circle_polygon, JOY_V_BOOL },
         { "collision", "joy_collision_2df_get_circles", "Collision2dfGetCircles", t_joy_collision_2df_get_circles, 6, k_joy_collision_2df_get_circles, JOY_V_HANDLE },
         { "collision", "joy_collision_2df_get_rectangles", "Collision2dfGetRectangles", t_joy_collision_2df_get_rectangles, 10, k_joy_collision_2df_get_rectangles, JOY_V_HANDLE },
+        { "collision", "joy_collision_find_min_separation", "FindMinSeparation", t_joy_collision_find_min_separation, 4, k_joy_collision_find_min_separation, JOY_V_HANDLE },
+        { "collision", "joy_collision_2df_get_polygons", "Collision2dfGetPolygons", t_joy_collision_2df_get_polygons, 4, k_joy_collision_2df_get_polygons, JOY_V_HANDLE },
+        { "collision", "joy_collision_2df_swept_obb", "Collision2dfSweptObb", t_joy_collision_2df_swept_obb, 9, k_joy_collision_2df_swept_obb, JOY_V_HANDLE },
+        { "collision", "joy_collision_tilemap_sweep_x", "JoyMathTilemapSweepX", t_joy_collision_tilemap_sweep_x, 8, k_joy_collision_tilemap_sweep_x, JOY_V_HANDLE },
+        { "collision", "joy_collision_tilemap_sweep_y", "JoyMathTilemapSweepY", t_joy_collision_tilemap_sweep_y, 9, k_joy_collision_tilemap_sweep_y, JOY_V_HANDLE },
         { "collision", "joy_collision_3df_get_ray_triangle", "Collision3dfGetRayTriangle", t_joy_collision_3df_get_ray_triangle, 15, k_joy_collision_3df_get_ray_triangle, JOY_V_HANDLE },
         { "collision", "joy_collision_3df_get_ray_quad", "Collision3dfGetRayQuad", t_joy_collision_3df_get_ray_quad, 18, k_joy_collision_3df_get_ray_quad, JOY_V_HANDLE },
         { "collision", "joy_collision_3df_get_ray_sphere", "Collision3dfGetRaySphere", t_joy_collision_3df_get_ray_sphere, 10, k_joy_collision_3df_get_ray_sphere, JOY_V_HANDLE },
@@ -20184,8 +23118,26 @@ static const joy_thunk_entry s_thunks[] = {
         { "collision", "joy_collision_3df_check_boxes", "Collision3dfCheckBoxes", t_joy_collision_3df_check_boxes, 12, k_joy_collision_3df_check_boxes, JOY_V_BOOL },
         { "collision", "joy_collision_3df_check_box_sphere", "Collision3dfCheckBoxSphere", t_joy_collision_3df_check_box_sphere, 10, k_joy_collision_3df_check_box_sphere, JOY_V_BOOL },
         { "collision", "joy_collision_gjk2d_collide", "Gjk2dCollide", t_joy_collision_gjk2d_collide, 5, k_joy_collision_gjk2d_collide, JOY_V_BOOL },
+        { "collision", "joy_collision_gjk2d_init_circle", "Gjk2dInitCircle", t_joy_collision_gjk2d_init_circle, 3, k_joy_collision_gjk2d_init_circle, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk2d_init_box", "Gjk2dInitBox", t_joy_collision_gjk2d_init_box, 4, k_joy_collision_gjk2d_init_box, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk2d_init_capsule", "Gjk2dInitCapsule", t_joy_collision_gjk2d_init_capsule, 6, k_joy_collision_gjk2d_init_capsule, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk2d_init_polygon", "Gjk2dInitPolygon", t_joy_collision_gjk2d_init_polygon, 2, k_joy_collision_gjk2d_init_polygon, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk2d_init_pie", "Gjk2dInitPie", t_joy_collision_gjk2d_init_pie, 4, k_joy_collision_gjk2d_init_pie, JOY_V_HANDLE },
         { "collision", "joy_collision_gjk3df_collide", "Gjk3dfCollide", t_joy_collision_gjk3df_collide, 6, k_joy_collision_gjk3df_collide, JOY_V_BOOL },
+        { "collision", "joy_collision_gjk3df_init_sphere", "Gjk3dfInitSphere", t_joy_collision_gjk3df_init_sphere, 4, k_joy_collision_gjk3df_init_sphere, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3df_init_box", "Gjk3dfInitBox", t_joy_collision_gjk3df_init_box, 6, k_joy_collision_gjk3df_init_box, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3df_init_obb", "Gjk3dfInitObb", t_joy_collision_gjk3df_init_obb, 9, k_joy_collision_gjk3df_init_obb, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3df_init_capsule", "Gjk3dfInitCapsule", t_joy_collision_gjk3df_init_capsule, 8, k_joy_collision_gjk3df_init_capsule, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3df_init_cylinder", "Gjk3dfInitCylinder", t_joy_collision_gjk3df_init_cylinder, 5, k_joy_collision_gjk3df_init_cylinder, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3df_init_cone", "Gjk3dfInitCone", t_joy_collision_gjk3df_init_cone, 5, k_joy_collision_gjk3df_init_cone, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3df_init_mesh", "Gjk3dfInitMesh", t_joy_collision_gjk3df_init_mesh, 2, k_joy_collision_gjk3df_init_mesh, JOY_V_HANDLE },
         { "collision", "joy_collision_gjk3d_collide", "Gjk3dCollide", t_joy_collision_gjk3d_collide, 6, k_joy_collision_gjk3d_collide, JOY_V_BOOL },
+        { "collision", "joy_collision_gjk3d_init_sphere", "Gjk3dInitSphere", t_joy_collision_gjk3d_init_sphere, 4, k_joy_collision_gjk3d_init_sphere, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3d_init_box", "Gjk3dInitBox", t_joy_collision_gjk3d_init_box, 6, k_joy_collision_gjk3d_init_box, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3d_init_capsule", "Gjk3dInitCapsule", t_joy_collision_gjk3d_init_capsule, 8, k_joy_collision_gjk3d_init_capsule, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3d_init_cylinder", "Gjk3dInitCylinder", t_joy_collision_gjk3d_init_cylinder, 5, k_joy_collision_gjk3d_init_cylinder, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3d_init_cone", "Gjk3dInitCone", t_joy_collision_gjk3d_init_cone, 5, k_joy_collision_gjk3d_init_cone, JOY_V_HANDLE },
+        { "collision", "joy_collision_gjk3d_init_mesh", "Gjk3dInitMesh", t_joy_collision_gjk3d_init_mesh, 2, k_joy_collision_gjk3d_init_mesh, JOY_V_HANDLE },
         { "scene", "joy_scene_animator_create", "JanimatorCreate", t_joy_scene_animator_create, 1, k_joy_scene_animator_create, JOY_V_HANDLE },
         { "scene", "joy_scene_animator_destroy", "JanimatorDestroy", t_joy_scene_animator_destroy, 1, k_joy_scene_animator_destroy, JOY_V_NULL },
         { "scene", "joy_scene_animator_set_float", "JanimatorSetFloat", t_joy_scene_animator_set_float, 3, k_joy_scene_animator_set_float, JOY_V_NULL },
@@ -20230,7 +23182,9 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_spine_instance_set_alpha", "JspineInstanceSetAlpha", t_joy_r2d_spine_instance_set_alpha, 2, k_joy_r2d_spine_instance_set_alpha, JOY_V_NULL },
         { "r2d", "joy_r2d_spine_instance_set_tint", "JspineInstanceSetTint", t_joy_r2d_spine_instance_set_tint, 5, k_joy_r2d_spine_instance_set_tint, JOY_V_NULL },
         { "r2d", "joy_r2d_spine_instance_bounds", "JspineInstanceBounds", t_joy_r2d_spine_instance_bounds, 1, k_joy_r2d_spine_instance_bounds, JOY_V_HANDLE },
+        { "r2d", "joy_r2d_label_create", "LabelCreate", t_joy_r2d_label_create, 3, k_joy_r2d_label_create, JOY_V_HANDLE },
         { "r2d", "joy_r2d_label_destroy", "LabelDestroy", t_joy_r2d_label_destroy, 1, k_joy_r2d_label_destroy, JOY_V_NULL },
+        { "r2d", "joy_r2d_label_set_text", "LabelSetText", t_joy_r2d_label_set_text, 7, k_joy_r2d_label_set_text, JOY_V_NULL },
         { "r2d", "joy_r2d_label_draw", "LabelDraw", t_joy_r2d_label_draw, 1, k_joy_r2d_label_draw, JOY_V_NULL },
         { "r2d", "joy_r2d_label_process_event", "LabelProcessEvent", t_joy_r2d_label_process_event, 2, k_joy_r2d_label_process_event, JOY_V_NULL },
         { "r2d", "joy_r2d_button_create", "ButtonCreate", t_joy_r2d_button_create, 5, k_joy_r2d_button_create, JOY_V_HANDLE },
@@ -20244,6 +23198,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_button_set_image", "ButtonSetImage", t_joy_r2d_button_set_image, 2, k_joy_r2d_button_set_image, JOY_V_NULL },
         { "r2d", "joy_r2d_button_set_pressed_image", "ButtonSetPressedImage", t_joy_r2d_button_set_pressed_image, 2, k_joy_r2d_button_set_pressed_image, JOY_V_NULL },
         { "r2d", "joy_r2d_button_set_textx", "ButtonSetTextx", t_joy_r2d_button_set_textx, 8, k_joy_r2d_button_set_textx, JOY_V_NULL },
+        { "r2d", "joy_r2d_button_set_text", "ButtonSetText", t_joy_r2d_button_set_text, 7, k_joy_r2d_button_set_text, JOY_V_NULL },
         { "r2d", "joy_r2d_button_is_hovered", "ButtonIsHovered", t_joy_r2d_button_is_hovered, 3, k_joy_r2d_button_is_hovered, JOY_V_BOOL },
         { "r2d", "joy_r2d_button_is_pressed", "ButtonIsPressed", t_joy_r2d_button_is_pressed, 3, k_joy_r2d_button_is_pressed, JOY_V_BOOL },
         { "r2d", "joy_r2d_button_set_hovered", "ButtonSetHovered", t_joy_r2d_button_set_hovered, 2, k_joy_r2d_button_set_hovered, JOY_V_NULL },
@@ -20268,7 +23223,9 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_scrollview_process_event", "ScrollviewProcessEvent", t_joy_r2d_scrollview_process_event, 2, k_joy_r2d_scrollview_process_event, JOY_V_BOOL },
         { "r2d", "joy_r2d_combobox_create", "ComboboxCreate", t_joy_r2d_combobox_create, 5, k_joy_r2d_combobox_create, JOY_V_HANDLE },
         { "r2d", "joy_r2d_combobox_destroy", "ComboboxDestroy", t_joy_r2d_combobox_destroy, 1, k_joy_r2d_combobox_destroy, JOY_V_NULL },
+        { "r2d", "joy_r2d_combobox_set_text", "ComboboxSetText", t_joy_r2d_combobox_set_text, 7, k_joy_r2d_combobox_set_text, JOY_V_NULL },
         { "r2d", "joy_r2d_combobox_add_item", "ComboboxAddItem", t_joy_r2d_combobox_add_item, 8, k_joy_r2d_combobox_add_item, JOY_V_NULL },
+        { "r2d", "joy_r2d_combobox_add_itemx", "ComboboxAddItemx", t_joy_r2d_combobox_add_itemx, 7, k_joy_r2d_combobox_add_itemx, JOY_V_NULL },
         { "r2d", "joy_r2d_combobox_is_pressed", "ComboboxIsPressed", t_joy_r2d_combobox_is_pressed, 3, k_joy_r2d_combobox_is_pressed, JOY_V_BOOL },
         { "r2d", "joy_r2d_combobox_is_open", "ComboboxIsOpen", t_joy_r2d_combobox_is_open, 1, k_joy_r2d_combobox_is_open, JOY_V_BOOL },
         { "r2d", "joy_r2d_combobox_set_open", "ComboboxSetOpen", t_joy_r2d_combobox_set_open, 2, k_joy_r2d_combobox_set_open, JOY_V_NULL },
@@ -20277,6 +23234,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_combobox_get_selected", "ComboboxGetSelected", t_joy_r2d_combobox_get_selected, 1, k_joy_r2d_combobox_get_selected, JOY_V_I32 },
         { "r2d", "joy_r2d_combobox_draw", "ComboboxDraw", t_joy_r2d_combobox_draw, 1, k_joy_r2d_combobox_draw, JOY_V_NULL },
         { "r2d", "joy_r2d_combobox_process_event", "ComboboxProcessEvent", t_joy_r2d_combobox_process_event, 2, k_joy_r2d_combobox_process_event, JOY_V_NULL },
+        { "r2d", "joy_r2d_layout_grid_create", "JlayoutGridCreate", t_joy_r2d_layout_grid_create, 7, k_joy_r2d_layout_grid_create, JOY_V_HANDLE },
         { "r2d", "joy_r2d_layout_grid_destroy", "JlayoutGridDestroy", t_joy_r2d_layout_grid_destroy, 1, k_joy_r2d_layout_grid_destroy, JOY_V_NULL },
         { "r2d", "joy_r2d_layout_grid_next_row", "JlayoutGridNextRow", t_joy_r2d_layout_grid_next_row, 1, k_joy_r2d_layout_grid_next_row, JOY_V_NULL },
         { "r2d", "joy_r2d_layout_grid_set_row", "JlayoutGridSetRow", t_joy_r2d_layout_grid_set_row, 2, k_joy_r2d_layout_grid_set_row, JOY_V_NULL },
@@ -20326,7 +23284,9 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "joy_r2d_joystick_create", "JoystickCreate", t_joy_r2d_joystick_create, 4, k_joy_r2d_joystick_create, JOY_V_HANDLE },
         { "r2d", "joy_r2d_joystick_destroy", "JoystickDestroy", t_joy_r2d_joystick_destroy, 1, k_joy_r2d_joystick_destroy, JOY_V_NULL },
         { "r2d", "joy_r2d_joystick_set_textures", "JoystickSetTextures", t_joy_r2d_joystick_set_textures, 3, k_joy_r2d_joystick_set_textures, JOY_V_NULL },
+        { "r2d", "joy_r2d_joystick_set_dir_mode", "JoystickSetDirMode", t_joy_r2d_joystick_set_dir_mode, 2, k_joy_r2d_joystick_set_dir_mode, JOY_V_NULL },
         { "r2d", "joy_r2d_joystick_set_vector", "JoystickSetVector", t_joy_r2d_joystick_set_vector, 3, k_joy_r2d_joystick_set_vector, JOY_V_NULL },
+        { "r2d", "joy_r2d_joystick_set_textures_for_mode", "JoystickSetTexturesForMode", t_joy_r2d_joystick_set_textures_for_mode, 4, k_joy_r2d_joystick_set_textures_for_mode, JOY_V_NULL },
         { "r2d", "joy_r2d_joystick_draw", "JoystickDraw", t_joy_r2d_joystick_draw, 1, k_joy_r2d_joystick_draw, JOY_V_NULL },
         { "r2d", "joy_r2d_joystick_reset", "JoystickReset", t_joy_r2d_joystick_reset, 1, k_joy_r2d_joystick_reset, JOY_V_NULL },
         { "r2d", "joy_r2d_joystick_set_position", "JoystickSetPosition", t_joy_r2d_joystick_set_position, 3, k_joy_r2d_joystick_set_position, JOY_V_NULL },
@@ -20533,6 +23493,8 @@ static const joy_thunk_entry s_thunks[] = {
         { "scene", "joy_scene_node_get_tag", "SceneNodeGetTag", t_joy_scene_node_get_tag, 1, k_joy_scene_node_get_tag, JOY_V_STR },
         { "scene", "joy_scene_find_node_by_name", "SceneFindNodeByName", t_joy_scene_find_node_by_name, 2, k_joy_scene_find_node_by_name, JOY_V_HANDLE },
         { "scene", "joy_scene_find_node_by_name_deep", "SceneFindNodeByNameDeep", t_joy_scene_find_node_by_name_deep, 2, k_joy_scene_find_node_by_name_deep, JOY_V_HANDLE },
+        { "scene", "joy_scene_find_nodes_by_tag", "SceneFindNodesByTag", t_joy_scene_find_nodes_by_tag, 3, k_joy_scene_find_nodes_by_tag, JOY_V_HANDLE },
+        { "scene", "joy_scene_find_nodes_by_tag_deep", "SceneFindNodesByTagDeep", t_joy_scene_find_nodes_by_tag_deep, 3, k_joy_scene_find_nodes_by_tag_deep, JOY_V_HANDLE },
         { "scene", "joy_scene_node_handle_event", "SceneNodeHandleEvent", t_joy_scene_node_handle_event, 2, k_joy_scene_node_handle_event, JOY_V_NULL },
         { "scene", "joy_scene_node_update", "SceneNodeUpdate", t_joy_scene_node_update, 2, k_joy_scene_node_update, JOY_V_NULL },
         { "scene", "joy_scene_node_render", "SceneNodeRender", t_joy_scene_node_render, 2, k_joy_scene_node_render, JOY_V_NULL },
@@ -20608,6 +23570,23 @@ static const joy_thunk_entry s_thunks[] = {
         { "collision", "joy_collision_box2d_create_body", "Box2dCreateBody", t_joy_collision_box2d_create_body, 4, k_joy_collision_box2d_create_body, JOY_V_HANDLE },
         { "collision", "joy_collision_box2d_destroy_body", "Box2dDestroyBody", t_joy_collision_box2d_destroy_body, 2, k_joy_collision_box2d_destroy_body, JOY_V_NULL },
         { "collision", "joy_collision_box2d_create_joint", "Box2dCreateJoint", t_joy_collision_box2d_create_joint, 5, k_joy_collision_box2d_create_joint, JOY_V_HANDLE },
+        { "codec", "joy_codec_msgpack_pack_int", "JoyCodecMsgpackPackInt", t_joy_codec_msgpack_pack_int, 2, k_joy_codec_msgpack_pack_int, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_int64", "JoyCodecMsgpackPackInt64", t_joy_codec_msgpack_pack_int64, 2, k_joy_codec_msgpack_pack_int64, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_uint64", "JoyCodecMsgpackPackUint64", t_joy_codec_msgpack_pack_uint64, 2, k_joy_codec_msgpack_pack_uint64, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_nil", "JoyCodecMsgpackPackNil", t_joy_codec_msgpack_pack_nil, 1, k_joy_codec_msgpack_pack_nil, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_array", "JoyCodecMsgpackPackArray", t_joy_codec_msgpack_pack_array, 2, k_joy_codec_msgpack_pack_array, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_str", "JoyCodecMsgpackPackStr", t_joy_codec_msgpack_pack_str, 2, k_joy_codec_msgpack_pack_str, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_str_body", "JoyCodecMsgpackPackStrBody", t_joy_codec_msgpack_pack_str_body, 3, k_joy_codec_msgpack_pack_str_body, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_unpacked_destroy", "JoyCodecMsgpackUnpackedDestroy", t_joy_codec_msgpack_unpacked_destroy, 1, k_joy_codec_msgpack_unpacked_destroy, JOY_V_NULL },
+        { "codec", "joy_codec_msgpack_unpacked_data", "JoyCodecMsgpackUnpackedData", t_joy_codec_msgpack_unpacked_data, 1, k_joy_codec_msgpack_unpacked_data, JOY_V_HANDLE },
+        { "codec", "joy_codec_msgpack_object_type", "JoyCodecMsgpackObjectType", t_joy_codec_msgpack_object_type, 1, k_joy_codec_msgpack_object_type, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_object_array_size", "JoyCodecMsgpackObjectArraySize", t_joy_codec_msgpack_object_array_size, 1, k_joy_codec_msgpack_object_array_size, JOY_V_U32 },
+        { "codec", "joy_codec_msgpack_object_array_at", "JoyCodecMsgpackObjectArrayAt", t_joy_codec_msgpack_object_array_at, 2, k_joy_codec_msgpack_object_array_at, JOY_V_HANDLE },
+        { "codec", "joy_codec_msgpack_object_str_size", "JoyCodecMsgpackObjectStrSize", t_joy_codec_msgpack_object_str_size, 1, k_joy_codec_msgpack_object_str_size, JOY_V_U32 },
+        { "codec", "joy_codec_msgpack_object_u64", "JoyCodecMsgpackObjectU64", t_joy_codec_msgpack_object_u64, 1, k_joy_codec_msgpack_object_u64, JOY_V_U64 },
+        { "codec", "joy_codec_msgpack_object_i64", "JoyCodecMsgpackObjectI64", t_joy_codec_msgpack_object_i64, 1, k_joy_codec_msgpack_object_i64, JOY_V_I64 },
+        { "codec", "joy_codec_msgpack_object_boolean", "JoyCodecMsgpackObjectBoolean", t_joy_codec_msgpack_object_boolean, 1, k_joy_codec_msgpack_object_boolean, JOY_V_BOOL },
+        { "codec", "joy_codec_msgpack_object_f64", "JoyCodecMsgpackObjectF64", t_joy_codec_msgpack_object_f64, 1, k_joy_codec_msgpack_object_f64, JOY_V_F64 },
         { "r2d", "joy_r2d_image_draw_rect", "ImageDrawRect", t_joy_r2d_image_draw_rect, 6, k_joy_r2d_image_draw_rect, JOY_V_NULL },
         { "r3d", "joy_r3d_mesh_destroy_one", "JoyR3dMeshDestroyOne", t_joy_r3d_mesh_destroy_one, 1, k_joy_r3d_mesh_destroy_one, JOY_V_NULL },
         { "core", "joy_core_input_feed_key", "JoyInputFeedKey", t_joy_core_input_feed_key, 2, k_joy_core_input_feed_key, JOY_V_NULL },
@@ -20889,6 +23868,28 @@ static const joy_thunk_entry s_thunks[] = {
         { "r3d", "joy_r3d_release_texture", "JoyR3dReleaseTexture", t_joy_r3d_release_texture, 2, k_joy_r3d_release_texture, JOY_V_NULL },
         { "r3d", "joy_r3d_release_sampler", "JoyR3dReleaseSampler", t_joy_r3d_release_sampler, 2, k_joy_r3d_release_sampler, JOY_V_NULL },
         { "r3d", "joy_r3d_release_buffer", "JoyR3dReleaseBuffer", t_joy_r3d_release_buffer, 2, k_joy_r3d_release_buffer, JOY_V_NULL },
+        { "codec", "joy_codec_msgpack_packer_create", "JoyCodecMsgpackPackerCreate", t_joy_codec_msgpack_packer_create, 0, NULL, JOY_V_HANDLE },
+        { "codec", "joy_codec_msgpack_packer_destroy", "JoyCodecMsgpackPackerDestroy", t_joy_codec_msgpack_packer_destroy, 1, k_joy_codec_msgpack_packer_destroy, JOY_V_NULL },
+        { "codec", "joy_codec_msgpack_packer_size", "JoyCodecMsgpackPackerSize", t_joy_codec_msgpack_packer_size, 1, k_joy_codec_msgpack_packer_size, JOY_V_U64 },
+        { "codec", "joy_codec_msgpack_packer_byte_at", "JoyCodecMsgpackPackerByteAt", t_joy_codec_msgpack_packer_byte_at, 2, k_joy_codec_msgpack_packer_byte_at, JOY_V_U32 },
+        { "codec", "joy_codec_msgpack_pack_bool", "JoyCodecMsgpackPackBool", t_joy_codec_msgpack_pack_bool, 2, k_joy_codec_msgpack_pack_bool, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_bin", "JoyCodecMsgpackPackBin", t_joy_codec_msgpack_pack_bin, 2, k_joy_codec_msgpack_pack_bin, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_bin_body", "JoyCodecMsgpackPackBinBody", t_joy_codec_msgpack_pack_bin_body, 3, k_joy_codec_msgpack_pack_bin_body, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_pack_f64", "JoyCodecMsgpackPackF64", t_joy_codec_msgpack_pack_f64, 2, k_joy_codec_msgpack_pack_f64, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_unpacked_create", "JoyCodecMsgpackUnpackedCreate", t_joy_codec_msgpack_unpacked_create, 0, NULL, JOY_V_HANDLE },
+        { "codec", "joy_codec_msgpack_unpacked_parse", "JoyCodecMsgpackUnpackedParse", t_joy_codec_msgpack_unpacked_parse, 3, k_joy_codec_msgpack_unpacked_parse, JOY_V_I32 },
+        { "codec", "joy_codec_msgpack_object_map_size", "JoyCodecMsgpackObjectMapSize", t_joy_codec_msgpack_object_map_size, 1, k_joy_codec_msgpack_object_map_size, JOY_V_U32 },
+        { "codec", "joy_codec_msgpack_object_map_key_at", "JoyCodecMsgpackObjectMapKeyAt", t_joy_codec_msgpack_object_map_key_at, 2, k_joy_codec_msgpack_object_map_key_at, JOY_V_HANDLE },
+        { "codec", "joy_codec_msgpack_object_map_value_at", "JoyCodecMsgpackObjectMapValueAt", t_joy_codec_msgpack_object_map_value_at, 2, k_joy_codec_msgpack_object_map_value_at, JOY_V_HANDLE },
+        { "codec", "joy_codec_msgpack_object_str_byte_at", "JoyCodecMsgpackObjectStrByteAt", t_joy_codec_msgpack_object_str_byte_at, 2, k_joy_codec_msgpack_object_str_byte_at, JOY_V_U32 },
+        { "codec", "joy_codec_msgpack_object_bin_size", "JoyCodecMsgpackObjectBinSize", t_joy_codec_msgpack_object_bin_size, 1, k_joy_codec_msgpack_object_bin_size, JOY_V_U32 },
+        { "codec", "joy_codec_msgpack_object_bin_byte_at", "JoyCodecMsgpackObjectBinByteAt", t_joy_codec_msgpack_object_bin_byte_at, 2, k_joy_codec_msgpack_object_bin_byte_at, JOY_V_U32 },
+        { "core", "joy_core_log_info_text", "JoyCoreLogInfoText", t_joy_core_log_info_text, 1, k_joy_core_log_info_text, JOY_V_I32 },
+        { "core", "joy_core_log_debug_text", "JoyCoreLogDebugText", t_joy_core_log_debug_text, 1, k_joy_core_log_debug_text, JOY_V_I32 },
+        { "core", "joy_core_log_error_text", "JoyCoreLogErrorText", t_joy_core_log_error_text, 1, k_joy_core_log_error_text, JOY_V_I32 },
+        { "collision", "joy_collision_gjk2d_collider_destroy", "JoyCollisionGjk2dColliderDestroy", t_joy_collision_gjk2d_collider_destroy, 1, k_joy_collision_gjk2d_collider_destroy, JOY_V_NULL },
+        { "collision", "joy_collision_gjk3df_collider_destroy", "JoyCollisionGjk3dfColliderDestroy", t_joy_collision_gjk3df_collider_destroy, 1, k_joy_collision_gjk3df_collider_destroy, JOY_V_NULL },
+        { "collision", "joy_collision_gjk3d_collider_destroy", "JoyCollisionGjk3dColliderDestroy", t_joy_collision_gjk3d_collider_destroy, 1, k_joy_collision_gjk3d_collider_destroy, JOY_V_NULL },
 };
 
 const joy_thunk_entry* joy_thunks_table(int* count)
@@ -20919,6 +23920,9 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_utils_random_next", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_random_next";
         st = JOY_OK;
+        joy_api_call("joy_core_utils_random_set_state", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_random_set_state";
+        st = JOY_OK;
         joy_api_call("joy_core_lcg_random_create", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_lcg_random_create";
         st = JOY_OK;
@@ -20940,14 +23944,26 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_scene_procmap_wave_seed", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_procmap_wave_seed";
         st = JOY_OK;
+        joy_api_call("joy_core_utils_strdup", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_strdup";
+        st = JOY_OK;
         joy_api_call("joy_core_utils_get_current_time", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_get_current_time";
+        st = JOY_OK;
+        joy_api_call("joy_core_utils_current_datetime", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_current_datetime";
+        st = JOY_OK;
+        joy_api_call("joy_core_utils_read_file", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_read_file";
         st = JOY_OK;
         joy_api_call("joy_core_utils_check_file", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_check_file";
         st = JOY_OK;
         joy_api_call("joy_core_utils_append_file", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_append_file";
+        st = JOY_OK;
+        joy_api_call("joy_core_utils_read_script", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_read_script";
         st = JOY_OK;
         joy_api_call("joy_core_utils_bit2short", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_bit2short";
@@ -20960,6 +23976,15 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_core_utils_int2bit", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_int2bit";
+        st = JOY_OK;
+        joy_api_call("joy_core_utils_md5x", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_md5x";
+        st = JOY_OK;
+        joy_api_call("joy_core_utils_des_crypt", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_des_crypt";
+        st = JOY_OK;
+        joy_api_call("joy_core_utils_des_decrypt", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_des_decrypt";
         st = JOY_OK;
         joy_api_call("joy_core_sdbm_hash", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_sdbm_hash";
@@ -20982,6 +24007,24 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_utf8_next", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utf8_next";
         st = JOY_OK;
+        joy_api_call("joy_core_utf8_decode_all", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_utf8_decode_all";
+        st = JOY_OK;
+        joy_api_call("joy_core_pack_int8", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_int8";
+        st = JOY_OK;
+        joy_api_call("joy_core_pack_int16", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_int16";
+        st = JOY_OK;
+        joy_api_call("joy_core_pack_int32", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_int32";
+        st = JOY_OK;
+        joy_api_call("joy_core_pack_uint32", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_uint32";
+        st = JOY_OK;
+        joy_api_call("joy_core_pack_int64", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_int64";
+        st = JOY_OK;
         joy_api_call("joy_core_unpack_int8", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_unpack_int8";
         st = JOY_OK;
@@ -20996,6 +24039,12 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_core_unpack_int64", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_unpack_int64";
+        st = JOY_OK;
+        joy_api_call("joy_core_pack_string", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_string";
+        st = JOY_OK;
+        joy_api_call("joy_core_unpack_string", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_unpack_string";
         st = JOY_OK;
         joy_api_call("joy_core_timer_destroy", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_timer_destroy";
@@ -21120,6 +24169,9 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_game_timer_get_target_fps", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_game_timer_get_target_fps";
         st = JOY_OK;
+        joy_api_call("joy_core_get_clipboard_text", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_get_clipboard_text";
+        st = JOY_OK;
         joy_api_call("joy_core_set_clipboard_text", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_set_clipboard_text";
         st = JOY_OK;
@@ -21165,8 +24217,17 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_sys_listen", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_listen";
         st = JOY_OK;
+        joy_api_call("joy_sys_accept", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_sys_accept";
+        st = JOY_OK;
         joy_api_call("joy_sys_send", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_send";
+        st = JOY_OK;
+        joy_api_call("joy_sys_recv", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_sys_recv";
+        st = JOY_OK;
+        joy_api_call("joy_sys_recvfrom", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_sys_recvfrom";
         st = JOY_OK;
         joy_api_call("joy_sys_sendto", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_sendto";
@@ -21261,6 +24322,9 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r2d_draw_point", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_draw_point";
         st = JOY_OK;
+        joy_api_call("joy_r2d_draw_points", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_draw_points";
+        st = JOY_OK;
         joy_api_call("joy_r2d_set_clip_rect", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_set_clip_rect";
         st = JOY_OK;
@@ -21285,8 +24349,14 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r2d_shape_draw_line", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_shape_draw_line";
         st = JOY_OK;
+        joy_api_call("joy_r2d_draw_lines", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_draw_lines";
+        st = JOY_OK;
         joy_api_call("joy_r2d_shape_draw_rectangle", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_shape_draw_rectangle";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_shape_draw_polygon", NULL, 9, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_shape_draw_polygon";
         st = JOY_OK;
         joy_api_call("joy_r2d_shape_draw_circle", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_shape_draw_circle";
@@ -21312,6 +24382,12 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r2d_image_draw", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_draw";
         st = JOY_OK;
+        joy_api_call("joy_r2d_image_draw1", NULL, 10, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_draw1";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_image_draw_ex", NULL, 13, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_draw_ex";
+        st = JOY_OK;
         joy_api_call("joy_r2d_image_set_alpha", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_set_alpha";
         st = JOY_OK;
@@ -21321,14 +24397,23 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r2d_image_get_size", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_get_size";
         st = JOY_OK;
+        joy_api_call("joy_r2d_image_update", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_update";
+        st = JOY_OK;
         joy_api_call("joy_r2d_image_set_scale_mode", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_set_scale_mode";
         st = JOY_OK;
         joy_api_call("joy_r2d_text_createx", NULL, 9, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_text_createx";
         st = JOY_OK;
+        joy_api_call("joy_r2d_text_create", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_text_create";
+        st = JOY_OK;
         joy_api_call("joy_r2d_text_updatex", NULL, 9, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_text_updatex";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_text_update", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_text_update";
         st = JOY_OK;
         joy_api_call("joy_r2d_text_destroy", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_text_destroy";
@@ -21353,6 +24438,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r2d_shape_draw_line_f", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_shape_draw_line_f";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_image_draw1_f", NULL, 11, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_draw1_f";
         st = JOY_OK;
         joy_api_call("joy_r2d_text_printf", NULL, 11, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_text_printf";
@@ -21407,6 +24495,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r2d_animation_update", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_animation_update";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_animation_draw", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_animation_draw";
         st = JOY_OK;
         joy_api_call("joy_r3d_load_shader", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_load_shader";
@@ -21765,8 +24856,14 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r3d_draw_mesh_solid", NULL, 13, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_draw_mesh_solid";
         st = JOY_OK;
+        joy_api_call("joy_r3d_draw_mesh_solid_basis", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r3d_draw_mesh_solid_basis";
+        st = JOY_OK;
         joy_api_call("joy_r3d_draw_wire", NULL, 13, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_draw_wire";
+        st = JOY_OK;
+        joy_api_call("joy_r3d_draw_wire_basis", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r3d_draw_wire_basis";
         st = JOY_OK;
         joy_api_call("joy_r3d_create_line_pipeline", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_create_line_pipeline";
@@ -21789,6 +24886,24 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r3d_mesh_custom_lit", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_mesh_custom_lit";
         st = JOY_OK;
+        joy_api_call("joy_r3d_draw_mesh_lit", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r3d_draw_mesh_lit";
+        st = JOY_OK;
+        joy_api_call("joy_r3d_draw_mesh_lit_color", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r3d_draw_mesh_lit_color";
+        st = JOY_OK;
+        joy_api_call("joy_r3d_fov_ray_dist", NULL, 7, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r3d_fov_ray_dist";
+        st = JOY_OK;
+        joy_api_call("joy_r3d_fov_compute_radii", NULL, 10, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r3d_fov_compute_radii";
+        st = JOY_OK;
+        joy_api_call("joy_r3d_fov_draw", NULL, 9, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r3d_fov_draw";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_fov_draw_2d", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_fov_draw_2d";
+        st = JOY_OK;
         joy_api_call("joy_collision_2d_get_ray_circle", NULL, 8, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_get_ray_circle";
         st = JOY_OK;
@@ -21797,6 +24912,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_collision_2d_get_ray_rectanglex", NULL, 10, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_get_ray_rectanglex";
+        st = JOY_OK;
+        joy_api_call("joy_collision_2d_get_ray_polygon", NULL, 7, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_get_ray_polygon";
         st = JOY_OK;
         joy_api_call("joy_collision_2d_check_point_rectangle", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_check_point_rectangle";
@@ -21822,14 +24940,23 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_collision_2d_check_rectangles", NULL, 9, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_check_rectangles";
         st = JOY_OK;
+        joy_api_call("joy_collision_2d_check_polygons", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_check_polygons";
+        st = JOY_OK;
         joy_api_call("joy_collision_2d_check_circle_rectangle", NULL, 8, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_check_circle_rectangle";
+        st = JOY_OK;
+        joy_api_call("joy_collision_2d_check_circle_polygon", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_check_circle_polygon";
         st = JOY_OK;
         joy_api_call("joy_collision_2d_get_circles", NULL, 8, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_get_circles";
         st = JOY_OK;
         joy_api_call("joy_collision_2d_get_rectangles", NULL, 12, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_get_rectangles";
+        st = JOY_OK;
+        joy_api_call("joy_collision_2d_get_polygons", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2d_get_polygons";
         st = JOY_OK;
         joy_api_call("joy_collision_3d_get_ray_triangle", NULL, 16, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_3d_get_ray_triangle";
@@ -21861,6 +24988,9 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_collision_2df_get_ray_rectanglex", NULL, 10, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_get_ray_rectanglex";
         st = JOY_OK;
+        joy_api_call("joy_collision_2df_get_ray_polygon", NULL, 7, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_get_ray_polygon";
+        st = JOY_OK;
         joy_api_call("joy_collision_2df_check_point_rectangle", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_check_point_rectangle";
         st = JOY_OK;
@@ -21885,14 +25015,35 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_collision_2df_check_rectangles", NULL, 9, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_check_rectangles";
         st = JOY_OK;
+        joy_api_call("joy_collision_2df_check_polygons", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_check_polygons";
+        st = JOY_OK;
         joy_api_call("joy_collision_2df_check_circle_rectangle", NULL, 8, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_check_circle_rectangle";
+        st = JOY_OK;
+        joy_api_call("joy_collision_2df_check_circle_polygon", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_check_circle_polygon";
         st = JOY_OK;
         joy_api_call("joy_collision_2df_get_circles", NULL, 8, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_get_circles";
         st = JOY_OK;
         joy_api_call("joy_collision_2df_get_rectangles", NULL, 12, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_get_rectangles";
+        st = JOY_OK;
+        joy_api_call("joy_collision_find_min_separation", NULL, 7, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_find_min_separation";
+        st = JOY_OK;
+        joy_api_call("joy_collision_2df_get_polygons", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_get_polygons";
+        st = JOY_OK;
+        joy_api_call("joy_collision_2df_swept_obb", NULL, 11, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_swept_obb";
+        st = JOY_OK;
+        joy_api_call("joy_collision_tilemap_sweep_x", NULL, 9, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_tilemap_sweep_x";
+        st = JOY_OK;
+        joy_api_call("joy_collision_tilemap_sweep_y", NULL, 10, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_tilemap_sweep_y";
         st = JOY_OK;
         joy_api_call("joy_collision_3df_get_ray_triangle", NULL, 16, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_3df_get_ray_triangle";
@@ -21921,11 +25072,65 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_collision_gjk2d_collide", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk2d_collide";
         st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_circle", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk2d_init_circle";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_box", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk2d_init_box";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_capsule", NULL, 7, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk2d_init_capsule";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_polygon", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk2d_init_polygon";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_pie", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk2d_init_pie";
+        st = JOY_OK;
         joy_api_call("joy_collision_gjk3df_collide", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_collide";
         st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_sphere", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_init_sphere";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_box", NULL, 7, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_init_box";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_obb", NULL, 10, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_init_obb";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_capsule", NULL, 9, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_init_capsule";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_cylinder", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_init_cylinder";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_cone", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_init_cone";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_mesh", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_init_mesh";
+        st = JOY_OK;
         joy_api_call("joy_collision_gjk3d_collide", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3d_collide";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_sphere", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3d_init_sphere";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_box", NULL, 7, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3d_init_box";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_capsule", NULL, 9, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3d_init_capsule";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_cylinder", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3d_init_cylinder";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_cone", NULL, 6, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3d_init_cone";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_mesh", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3d_init_mesh";
         st = JOY_OK;
         joy_api_call("joy_scene_animator_create", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_animator_create";
@@ -22059,8 +25264,14 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r2d_spine_instance_bounds", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_spine_instance_bounds";
         st = JOY_OK;
+        joy_api_call("joy_r2d_label_create", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_label_create";
+        st = JOY_OK;
         joy_api_call("joy_r2d_label_destroy", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_label_destroy";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_label_set_text", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_label_set_text";
         st = JOY_OK;
         joy_api_call("joy_r2d_label_draw", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_label_draw";
@@ -22100,6 +25311,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r2d_button_set_textx", NULL, 9, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_button_set_textx";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_button_set_text", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_button_set_text";
         st = JOY_OK;
         joy_api_call("joy_r2d_button_is_hovered", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_button_is_hovered";
@@ -22173,8 +25387,14 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r2d_combobox_destroy", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_destroy";
         st = JOY_OK;
+        joy_api_call("joy_r2d_combobox_set_text", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_set_text";
+        st = JOY_OK;
         joy_api_call("joy_r2d_combobox_add_item", NULL, 9, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_add_item";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_combobox_add_itemx", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_add_itemx";
         st = JOY_OK;
         joy_api_call("joy_r2d_combobox_is_pressed", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_is_pressed";
@@ -22199,6 +25419,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r2d_combobox_process_event", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_process_event";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_layout_grid_create", NULL, 8, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_layout_grid_create";
         st = JOY_OK;
         joy_api_call("joy_r2d_layout_grid_destroy", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_layout_grid_destroy";
@@ -22347,8 +25570,14 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r2d_joystick_set_textures", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_joystick_set_textures";
         st = JOY_OK;
+        joy_api_call("joy_r2d_joystick_set_dir_mode", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_joystick_set_dir_mode";
+        st = JOY_OK;
         joy_api_call("joy_r2d_joystick_set_vector", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_joystick_set_vector";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_joystick_set_textures_for_mode", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_joystick_set_textures_for_mode";
         st = JOY_OK;
         joy_api_call("joy_r2d_joystick_draw", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_joystick_draw";
@@ -22968,6 +26197,12 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_scene_find_node_by_name_deep", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_find_node_by_name_deep";
         st = JOY_OK;
+        joy_api_call("joy_scene_find_nodes_by_tag", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_scene_find_nodes_by_tag";
+        st = JOY_OK;
+        joy_api_call("joy_scene_find_nodes_by_tag_deep", NULL, 5, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_scene_find_nodes_by_tag_deep";
+        st = JOY_OK;
         joy_api_call("joy_scene_node_handle_event", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_node_handle_event";
         st = JOY_OK;
@@ -23192,6 +26427,57 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_collision_box2d_create_joint", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_box2d_create_joint";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_int", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_int";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_int64", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_int64";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_uint64", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_uint64";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_nil", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_nil";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_array", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_array";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_str", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_str";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_str_body", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_str_body";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_unpacked_destroy", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_unpacked_destroy";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_unpacked_data", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_unpacked_data";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_type", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_type";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_array_size", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_array_size";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_array_at", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_array_at";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_str_size", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_str_size";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_u64", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_u64";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_i64", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_i64";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_boolean", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_boolean";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_f64", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_f64";
         st = JOY_OK;
         joy_api_call("joy_r2d_image_draw_rect", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_image_draw_rect";
@@ -24035,6 +27321,72 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r3d_release_buffer", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_release_buffer";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_packer_create", NULL, 1, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_packer_create";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_packer_destroy", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_packer_destroy";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_packer_size", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_packer_size";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_packer_byte_at", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_packer_byte_at";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_bool", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_bool";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_bin", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_bin";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_bin_body", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_bin_body";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_pack_f64", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_pack_f64";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_unpacked_create", NULL, 1, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_unpacked_create";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_unpacked_parse", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_unpacked_parse";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_map_size", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_map_size";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_map_key_at", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_map_key_at";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_map_value_at", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_map_value_at";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_str_byte_at", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_str_byte_at";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_bin_size", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_bin_size";
+        st = JOY_OK;
+        joy_api_call("joy_codec_msgpack_object_bin_byte_at", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_codec_msgpack_object_bin_byte_at";
+        st = JOY_OK;
+        joy_api_call("joy_core_log_info_text", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_log_info_text";
+        st = JOY_OK;
+        joy_api_call("joy_core_log_debug_text", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_log_debug_text";
+        st = JOY_OK;
+        joy_api_call("joy_core_log_error_text", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_log_error_text";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_collider_destroy", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk2d_collider_destroy";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_collider_destroy", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_collider_destroy";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_collider_destroy", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3d_collider_destroy";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 joy 业务函数。 */
@@ -24184,11 +27536,56 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_collision_gjk2d_collide", args, 5, &st);
         if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk2d_collide";
         st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_circle", args, 3, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk2d_init_circle";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_box", args, 4, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk2d_init_box";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_capsule", args, 6, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk2d_init_capsule";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk2d_init_pie", args, 4, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk2d_init_pie";
+        st = JOY_OK;
         joy_api_call("joy_collision_gjk3df_collide", args, 6, &st);
         if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_collide";
         st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_sphere", args, 4, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_init_sphere";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_box", args, 6, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_init_box";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_obb", args, 9, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_init_obb";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_capsule", args, 8, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_init_capsule";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_cylinder", args, 5, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_init_cylinder";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_init_cone", args, 5, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_init_cone";
+        st = JOY_OK;
         joy_api_call("joy_collision_gjk3d_collide", args, 6, &st);
         if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3d_collide";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_sphere", args, 4, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3d_init_sphere";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_box", args, 6, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3d_init_box";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_capsule", args, 8, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3d_init_capsule";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_cylinder", args, 5, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3d_init_cylinder";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3d_init_cone", args, 5, &st);
+        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3d_init_cone";
         st = JOY_OK;
         joy_api_call("joy_scene_animator_state_add_clip", args, 8, &st);
         if (st != JOY_ERR_TYPE) return "L2/joy_scene_animator_state_add_clip";

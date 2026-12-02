@@ -10,6 +10,7 @@
  ******************************************************************************/
 
 #include "jr2d.h"
+#include "joy_internal.h"
 #include <float.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1473,7 +1474,7 @@ void joy_r2d_animation_update(joy_animation_p animation, float dt)
         }
 }
 
-void joy_r2d_animation_draw(joy_animation_p animation, joy_rect_t* camera)
+void joy_r2d_animation_draw(joy_animation_p animation)
 {
         joy_animation_clip_p animation_clip;
         float r_x, r_y;
@@ -5125,7 +5126,7 @@ void joy_r2d_inputbox_delete(joy_inputbox_p ti)
 void joy_r2d_inputbox_paste(joy_inputbox_p ti)
 {
         if (!ti) return;
-        const char* clip = joy_core_get_clipboard_text();
+        const char* clip = joy_core_get_clipboard_text(NULL);
         if (clip) joy_r2d_inputbox_insert(ti, clip, (int)strlen(clip));
 }
 

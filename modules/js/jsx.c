@@ -1,6 +1,7 @@
 #include <SDL3/SDL.h>
 #include "duktape/duktape.h"
 #include <joy/joy.h>
+#include "../../src/joy_internal.h"
 #include "joy_js.h"
 
 /* setEnv / getEnv 前向声明 */

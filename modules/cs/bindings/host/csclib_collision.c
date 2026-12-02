@@ -25,16 +25,16 @@ static bool w_gjk_box_box(
         int64_t dirx, int64_t diry, int64_t dirz,
         int64_t* out_nx, int64_t* out_ny, int64_t* out_nz, int64_t* out_depth)
 {
-        joy_gjk3df_collider_t A, B;
         joy_gjk3df_contact_t contact;
         joy_vec3f_t pa = { ax, ay, az }, ha = { ahx, ahy, ahz };
         joy_vec3f_t pb = { bx, by, bz }, hb = { bhx, bhy, bhz };
         joy_vec3f_t dir = { dirx, diry, dirz };
+        joy_gjk3df_collider_p A = joy_collision_gjk3df_init_box(pa, ha);
+        joy_gjk3df_collider_p B = joy_collision_gjk3df_init_box(pb, hb);
 
-        joy_collision_gjk3df_init_box(&A, pa, ha);
-        joy_collision_gjk3df_init_box(&B, pb, hb);
-
-        bool hit = joy_collision_gjk3df_collide(&A, &B, dir, &contact);
+        bool hit = A && B && joy_collision_gjk3df_collide(A, B, dir, &contact);
+        if (A) joy_collision_gjk3df_collider_destroy(A);
+        if (B) joy_collision_gjk3df_collider_destroy(B);
         if (hit) {
                 if (out_nx) *out_nx = contact.normal.x;
                 if (out_ny) *out_ny = contact.normal.y;
@@ -62,15 +62,21 @@ static bool w_gjk_mesh_box(
                 vbuf[i].z = src[i * 3 + 2];
         }
 
-        joy_gjk3df_collider_t A, B;
         joy_gjk3df_contact_t contact;
         joy_vec3f_t pb = { bx, by, bz }, hb = { bhx, bhy, bhz };
         joy_vec3f_t dir = { dirx, diry, dirz };
 
-        joy_collision_gjk3df_init_mesh(&A, vbuf, vert_count);
-        joy_collision_gjk3df_init_box(&B, pb, hb);
+        joy_gjk3df_collider_p A = joy_collision_gjk3df_init_mesh(vbuf, vert_count);
+        joy_gjk3df_collider_p B = joy_collision_gjk3df_init_box(pb, hb);
+        if (!A || !B) {
+                joy_collision_gjk3df_collider_destroy(A);
+                joy_collision_gjk3df_collider_destroy(B);
+                return false;
+        }
 
-        bool hit = joy_collision_gjk3df_collide(&A, &B, dir, &contact);
+        bool hit = joy_collision_gjk3df_collide(A, B, dir, &contact);
+        joy_collision_gjk3df_collider_destroy(A);
+        joy_collision_gjk3df_collider_destroy(B);
         if (hit) {
                 if (out_nx) *out_nx = contact.normal.x;
                 if (out_ny) *out_ny = contact.normal.y;

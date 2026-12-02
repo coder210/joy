@@ -43,9 +43,15 @@ const SCALARS = new Set([
 /* 原始字段表：Map<name, [{name, ctype}] | null>。ctype 可以还是结构体名。 */
 function parseRawStructs() {
   const raw = new Map();
-  for (const file of [path.join(JOY_DIR, 'include/joy/jdefs.h'),
-                      path.join(JOY_DIR, 'include/joy/jtypes.h'),
-                      path.join(JOY_DIR, 'include/joy/jmath.h')]) {
+  /* 契约头里的值结构体也要能展开：jr2d/jr3d/jscene/jcollision 里定义了
+   * joy_ui_theme_t / joy_fov_rect / joy_ray2d_t 等，按字段展开后
+   * 才能作为「只读结构体入参 / 结构体数组元素」进入绑定。 */
+  const files = [
+    'include/joy/jdefs.h', 'include/joy/jtypes.h', 'include/joy/jmath.h',
+    'src/jr2d.h', 'src/jr3d.h', 'src/jscene.h', 'src/jcollision.h', 'src/jnet.h',
+  ];
+  for (const rel of files) {
+    const file = path.join(JOY_DIR, rel);
     if (!fs.existsSync(file)) continue;
     const src = stripComments(fs.readFileSync(file, 'utf8'));
     /* 不能要求 `}` 后紧跟 `NAME;`：有一批声明写成 `} NAME_t, *NAME_p;`，
@@ -54,7 +60,7 @@ function parseRawStructs() {
     const re = /typedef\s+struct\s*\w*\s*\{([^}]*)\}\s*([A-Za-z_]\w*)/g;
     let m;
     while ((m = re.exec(src)) !== null) {
-      if (!m[2].endsWith('_t')) continue;
+      if (!/^joy_\w+$/.test(m[2])) continue;
       const fields = [];
       let ok = true;
       for (const part of m[1].split(';')) {
@@ -132,22 +138,132 @@ function canExpand(e, layouts) {
   return found;
 }
 
+/* 出参 / 入参指针后面如果跟着 count/len/capacity 之类的参数，说明它是数组而不是单值。
+ * 结构体指针同理：`const joy_vec2_t* points, int count` 是点数组，按单结构体展开
+ * 只会得到一个元素，API 却会读 count 个 → 越界。 */
+const COUNT_NAME = /(^|_)(count|num|len|size|capacity|max|n)$/i;
+function hasCountAfter(after) {
+  return (after || []).some(p => COUNT_NAME.test(p.name));
+}
+
 /* 结构体参数 → 若干字段标量；其它参数原样保留（保持 L0/L1 生成物不变）。
- * path 记录嵌套路径，thunk 生成 t.field.sub = value 时用。 */
+ * path 记录嵌套路径，thunk 生成 t.field.sub = value 时用。
+ * 只读的 const T* 也按同样方式展开：thunk 在栈上拼一个 T，再把 &tmp 传给 API。
+ * 非 const 的 T* 有「写回 / 只读 / 内部句柄」三种语义，必须靠 IDL 标注，不在此展开。
+ * after 是该参数之后的参数表：出现 count/len 说明这是数组，不能按单值展开。 */
+function structLayoutOf(p, layouts, after) {
+  if (!p || !p.ctype) return null;
+  /* 裸数组入参整体按「一个数组实参」处理，不能退化成单个结构体展开。 */
+  if (p.rawArray) return null;
+  if (layouts.has(p.ctype)) {
+    const f = layouts.get(p.ctype);
+    return f && f.length ? { f, byPtr: false, base: p.ctype } : null;
+  }
+  if (p.isConst && p.ctype.endsWith('*') && !hasCountAfter(after)) {
+    const base = p.ctype.slice(0, -1);
+    const f = layouts.get(base);
+    return f && f.length ? { f, byPtr: true, base } : null;
+  }
+  return null;
+}
+
+/* IDL 人工标注 textCodepoints: [codepoints, count] 表示：脚本侧只传一个 UTF-8
+ * 字符串，thunk 调 joy_core_utf8_decode_all 转成码点再调原 API。生成链路里
+ * 把它当成「const char* + 其它参数」，两级 API 的 IDL 签名保持不变。
+ * 用返回「虚拟条目」的方式统一转换，避免每个生成器各自解析标注。 */
+function effectiveEntry(e) {
+  if (!e) return e;
+  /* 二进制入参：ABI 仍是 (const char*, size_t)，但 C# 侧收 byte[]：
+   * 长度不单独暴露给脚本，由数组长度 / null 推导。 */
+  if (Array.isArray(e.byteArrayIn) && e.byteArrayIn.length === 2) {
+    const [arr, cnt] = e.byteArrayIn;
+    let found = false;
+    const bp = (e.params || []).map(p => {
+      if (p.name === arr) { found = true; return { ...p, byteBlob: true }; }
+      if (p.name === cnt) return { ...p, byteBlobLen: true };
+      return p;
+    });
+    if (found) return { ...e, params: bp };
+  }
+  /* 裸数组入参：ABI 仍是 (T*, count) / (T*)，但 C# 侧收 T[]：
+   * - arrayIn:[ptr,count] 长度由数组长度 / 每元素标量数推导，count 隐藏；
+   * - fixedArrayIn:[ptr,N] 定长数组，没有长度参数。
+   * 指针本身仍按 JOY_V_STR 载体传裸地址，thunk 再 cast 回 T*。 */
+  const marked = markArrayIn(e, e.arrayIn, 'dynamic') || markArrayIn(e, e.fixedArrayIn, 'fixed');
+  if (marked) return marked;
+  if (!Array.isArray(e.textCodepoints) || e.textCodepoints.length !== 2) return e;
+  const [arr, cnt] = e.textCodepoints;
+  const params = [];
+  let found = false;
+  for (const p of e.params || []) {
+    if (p.name === arr) {
+      /* 不能叫 text：joy_r2d_text_update 已有一个 Jtext 形参叫 text。 */
+      params.push({ name: 'text_utf8', ctype: 'char*', isConst: true, cpText: true });
+      found = true;
+    } else if (p.name !== cnt) {
+      params.push(p);
+    }
+  }
+  return found ? { ...e, params } : e;
+}
+
+/* arrayIn / fixedArrayIn 可以一条（[ptr,count]）或若干条（[[ptr,count],...]），
+ * 后者用于「两个同型数组入参」的签名，如多边形对多边形检测。 */
+function markArrayIn(e, spec, kind) {
+  if (!Array.isArray(spec)) return null;
+  const specs = (Array.isArray(spec[0]) ? spec : [spec])
+    .filter(s => Array.isArray(s) && s.length >= 2);
+  if (!specs.length) return null;
+  const arrs = new Set(specs.map(s => s[0]));
+  const lens = new Map(kind === 'dynamic' ? specs.map(s => [s[1], s[0]]) : []);
+  let found = false;
+  const params = (e.params || []).map(p => {
+    if (arrs.has(p.name)) {
+      found = true;
+      const m = { ...p, rawArray: kind };
+      if (kind === 'fixed') m.rawArrayFixed = specs.find(s => s[0] === p.name)[1];
+      return m;
+    }
+    if (kind === 'dynamic' && lens.has(p.name)) {
+      return { ...p, rawArrayLen: true, rawArrayOf: lens.get(p.name) };
+    }
+    return p;
+  });
+  return found ? { ...e, params } : null;
+}
+
+/* 裸数组入参的元素信息：base 元素类型、每元素展开成几个标量、统一标量类型。
+ * 只有「标量元素」或「叶子全同型的 POD 结构体」可以直接按裸内存传递；
+ * 混型结构体（int+float）无法用单一一维数组在脚本层表达，判为不支持。 */
+function arrayElemInfo(p, layouts) {
+  if (!p || !p.ctype || !p.ctype.endsWith('*')) return null;
+  const base = p.ctype.slice(0, -1);
+  if (SCALARS.has(base)) return { base, elemCtype: base, n: 1, leaves: null };
+  const f = layouts.get(base);
+  if (!f || !f.length) return null;
+  const t0 = f[0].ctype;
+  if (!f.every(x => x.ctype === t0)) return null;
+  return { base, elemCtype: t0, n: f.length, leaves: f };
+}
+
 function expandParams(e, layouts) {
   const out = [];
-  for (const p of e.params || []) {
-    const f = layouts.has(p.ctype) ? layouts.get(p.ctype) : null;
-    if (f) {
-      for (const fld of f) {
+  const params = e.params || [];
+  for (let i = 0; i < params.length; ++i) {
+    const p = params[i];
+    const sl = structLayoutOf(p, layouts, params.slice(i + 1));
+    if (sl) {
+      for (const fld of sl.f) {
         out.push({ name: p.name + '_' + fld.name, ctype: fld.ctype, isConst: false,
-          field: fld.name, base: p.name, path: fld.path });
+          field: fld.name, base: p.name, path: fld.path, byPtr: sl.byPtr });
       }
     } else {
-      out.push({ name: p.name, ctype: p.ctype, isConst: p.isConst });
+      /* 保留 cpText / byteBlob / byteBlobLen 等人工签名标记，
+       * 否则 effectiveEntry 合成的参数在多后端展开时会退化成普通指针。 */
+      out.push({ ...p, name: p.name, ctype: p.ctype, isConst: p.isConst });
     }
   }
   return out;
 }
 
-module.exports = { collectStructs, canExpand, expandParams, SCALARS };
+module.exports = { collectStructs, canExpand, expandParams, structLayoutOf, effectiveEntry, arrayElemInfo, SCALARS };

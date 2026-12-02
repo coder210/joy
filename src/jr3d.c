@@ -8,6 +8,7 @@
  ******************************************************************************/
 
 #include "jr3d.h"
+#include "joy_internal.h"
 #include "external/klib/kvec.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -3724,19 +3725,20 @@ float joy_r3d_fov_ray_dist(const joy_fov_rect* blocks, int n,
 	return best;
 }
 
-bool joy_r3d_fov_compute_radii(const joy_fov_rect* blocks, int n,
+int joy_r3d_fov_compute_radii(const joy_fov_rect* blocks, int n,
                            float px, float pz, float vis_radius,
                            float angle_start, float angle_step, int seg,
                            float* out)
 {
-	if (out == NULL || seg <= 0) return false;
+	/* 返回实际写入的半径个数（0 = 参数无效）；旧调用方按 bool 用也仍然成立。 */
+	if (out == NULL || seg <= 0) return 0;
 	for (int i = 0; i < seg; i++) {
 		float a = (angle_start + angle_step * i) * JOY_FOV_DEG2RAD;
 		float dx = sinf(a), dz = cosf(a);
 		float rd = joy_r3d_fov_ray_dist(blocks, n, px, pz, dx, dz);
 		out[i] = (rd < vis_radius) ? rd : vis_radius;
 	}
-	return true;
+	return seg;
 }
 
 /* 渐变纹理: v=0 透明 → v=1 全浓, 每帧复用采样以实现软边。

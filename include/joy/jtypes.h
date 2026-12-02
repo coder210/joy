@@ -545,13 +545,21 @@ extern "C" {
         typedef int (*joy_msgpack_write_fn)(void* data, const char* buf, size_t len);
 
         /* ===== 类型别名 ===== */
+        /* ABI 不变（纯 typedef），只是让 *_p 命名进入 IDL 的强句柄通道，
+         * 脚本侧不再需要传调用方分配的裸结构体指针。 */
         typedef struct joy_msgpack_packer {
                 void* data;
                 joy_msgpack_write_fn callback;
-        } joy_msgpack_packer_t;
+                /* 库自建 packer 的内部输出缓冲；自建回调路径以外保持 NULL。 */
+                void* buffer;
+                size_t size;
+                size_t capacity;
+        } joy_msgpack_packer_t, *joy_msgpack_packer_p;
 
         typedef struct joy_msgpack_zone joy_msgpack_zone_t;
         typedef struct joy_msgpack_object joy_msgpack_object_t;
+        typedef struct joy_msgpack_object* joy_msgpack_object_p;
+        typedef const struct joy_msgpack_object* joy_msgpack_const_object_p;
 
         typedef enum {
                 JMSGPACK_OBJECT_NIL = 0x00,
@@ -571,10 +579,10 @@ extern "C" {
          * 历史的 bug：联盟体缺 ext 成员导致 wasm32 下 jmsgpack_object 比 msgpack_object 小 8 字节，
          * ptr[1] 按错误步进读取 → 嵌套解包失败（仅在 wasm 上暴露）。改成不透明后此类问题不可能再现。 */
 
-        typedef struct {
+        typedef struct joy_msgpack_unpacked {
                 joy_msgpack_zone_t* zone;
                 const joy_msgpack_object_t* data;   /* 指向 zone 内的根对象（不透明） */
-        } joy_msgpack_unpacked_t;
+        } joy_msgpack_unpacked_t, *joy_msgpack_unpacked_p;
 
 #ifdef __cplusplus
 }

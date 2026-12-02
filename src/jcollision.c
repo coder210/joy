@@ -13,6 +13,7 @@
  ******************************************************************************/
 
 #include "jcollision.h"
+#include "joy_internal.h"
 #include "external/klib/kvec.h"
 #include "external/klib/khash.h"
 #include "external/klib/klist.h"
@@ -292,9 +293,10 @@ joy_collision_2df_get_ray_rectanglex(joy_ray2df_t ray, joy_rectanglef_t rect, jo
 }
 
 joy_ray2d_collisionf_t
-joy_collision_2df_get_ray_polygon(joy_ray2df_t ray, joy_polygonf_t polygon)
+joy_collision_2df_get_ray_polygon(joy_ray2df_t ray, joy_vec2f_t* vertices, int num_vertices)
 {
-        joy_ray2d_collisionf_t result = {0};
+	joy_polygonf_t polygon = { vertices, num_vertices };
+	joy_ray2d_collisionf_t result = {0};
         joy_vec2f_t edge_start, edge_end, edge_vec, diff;
         joy_fp_t denom, t, u;
         joy_fp_t closest_t = fp_max_value();
@@ -474,24 +476,35 @@ joy_collision_tilemap_floor_to_int(joy_fp_t x)
         return (int)(x >> JOY_FP_FRACTIONAL_PLACES);
 }
 
+/* 越界格一律视为墙；solid 为空时整张图都不可通行。 */
 static bool
-joy_collision_tilemap_row_blocked(int r, int c0, int c1, joy_tilemap_solid_fn solid)
+joy_collision_tilemap_solid_at(const bool* solid, int solid_elems, int cols, int c, int r)
 {
-        for (int c = c0; c <= c1; c++)
-                if (solid(c, r)) return true;
-        return false;
+	if (!solid || cols <= 0 || c < 0 || r < 0) return true;
+	const int idx = r * cols + c;
+	if (idx >= solid_elems) return true;
+	return solid[idx];
 }
 
 static bool
-joy_collision_tilemap_col_blocked(int c, int r0, int r1, joy_tilemap_solid_fn solid)
+joy_collision_tilemap_row_blocked(int r, int c0, int c1, const bool* solid, int solid_elems, int cols)
 {
-        for (int r = r0; r <= r1; r++)
-                if (solid(c, r)) return true;
-        return false;
+	for (int c = c0; c <= c1; c++)
+		if (joy_collision_tilemap_solid_at(solid, solid_elems, cols, c, r)) return true;
+	return false;
+}
+
+static bool
+joy_collision_tilemap_col_blocked(int c, int r0, int r1, const bool* solid, int solid_elems, int cols)
+{
+	for (int r = r0; r <= r1; r++)
+		if (joy_collision_tilemap_solid_at(solid, solid_elems, cols, c, r)) return true;
+	return false;
 }
 
 bool
-joy_collision_tilemap_sweep_x(joy_fp_t* px, joy_fp_t* py, joy_fp_t dx, joy_fp_t w, joy_fp_t h, joy_tilemap_solid_fn solid)
+joy_collision_tilemap_sweep_x(joy_fp_t* px, joy_fp_t* py, joy_fp_t dx, joy_fp_t w, joy_fp_t h,
+	const bool* solid, int solid_elems, int cols)
 {
         if (dx == fp_zero()) return false;
         const joy_fp_t EPS = fp_from_float(0.001f);
@@ -505,7 +518,7 @@ joy_collision_tilemap_sweep_x(joy_fp_t* px, joy_fp_t* py, joy_fp_t dx, joy_fp_t 
                 const int c0 = joy_collision_tilemap_floor_to_int(fp_sub(r_old, EPS)) + 1;
                 const int c1 = joy_collision_tilemap_floor_to_int(fp_sub(fp_add(r_old, dx), EPS));
                 for (int c = c0; c <= c1; c++) {                /* 由近及远，首个阻挡即最先接触 */
-                        if (joy_collision_tilemap_col_blocked(c, ry0, ry1, solid)) {
+                        if (joy_collision_tilemap_col_blocked(c, ry0, ry1, solid, solid_elems, cols)) {
                                 *px = fp_sub(fp_from_int(c), w); /* 贴到该列左边界 */
                                 return true;
                         }
@@ -514,7 +527,7 @@ joy_collision_tilemap_sweep_x(joy_fp_t* px, joy_fp_t* py, joy_fp_t dx, joy_fp_t 
                 const int c0 = joy_collision_tilemap_floor_to_int(*px) - 1;
                 const int c1 = joy_collision_tilemap_floor_to_int(fp_add(*px, dx));
                 for (int c = c0; c >= c1; c--) {
-                        if (joy_collision_tilemap_col_blocked(c, ry0, ry1, solid)) {
+                        if (joy_collision_tilemap_col_blocked(c, ry0, ry1, solid, solid_elems, cols)) {
                                 *px = fp_from_int(c + 1);        /* 贴到该列右边界 */
                                 return true;
                         }
@@ -525,7 +538,8 @@ joy_collision_tilemap_sweep_x(joy_fp_t* px, joy_fp_t* py, joy_fp_t dx, joy_fp_t 
 }
 
 bool
-joy_collision_tilemap_sweep_y(joy_fp_t* px, joy_fp_t* py, joy_fp_t* vy, joy_fp_t tick, joy_fp_t w, joy_fp_t h, joy_tilemap_solid_fn solid)
+joy_collision_tilemap_sweep_y(joy_fp_t* px, joy_fp_t* py, joy_fp_t* vy, joy_fp_t tick, joy_fp_t w, joy_fp_t h,
+	const bool* solid, int solid_elems, int cols)
 {
         const joy_fp_t dy = fp_mul(*vy, tick);
         if (dy == fp_zero()) return false;
@@ -540,7 +554,7 @@ joy_collision_tilemap_sweep_y(joy_fp_t* px, joy_fp_t* py, joy_fp_t* vy, joy_fp_t
                 const int r0 = joy_collision_tilemap_floor_to_int(fp_sub(b_old, EPS)) + 1;
                 const int r1 = joy_collision_tilemap_floor_to_int(fp_sub(fp_add(b_old, dy), EPS));
                 for (int r = r0; r <= r1; r++) {                /* 自上而下，首个阻挡即最先接触 */
-                        if (joy_collision_tilemap_row_blocked(r, cx0, cx1, solid)) {
+                        if (joy_collision_tilemap_row_blocked(r, cx0, cx1, solid, solid_elems, cols)) {
                                 *py = fp_sub(fp_from_int(r), h); /* 贴到该行顶边（落地） */
                                 *vy = fp_zero();
                                 return true;
@@ -550,7 +564,7 @@ joy_collision_tilemap_sweep_y(joy_fp_t* px, joy_fp_t* py, joy_fp_t* vy, joy_fp_t
                 const int r0 = joy_collision_tilemap_floor_to_int(*py) - 1;
                 const int r1 = joy_collision_tilemap_floor_to_int(fp_add(*py, dy));
                 for (int r = r0; r >= r1; r--) {
-                        if (joy_collision_tilemap_row_blocked(r, cx0, cx1, solid)) {
+                        if (joy_collision_tilemap_row_blocked(r, cx0, cx1, solid, solid_elems, cols)) {
                                 *py = fp_from_int(r + 1);        /* 贴到该行底边（撞顶） */
                                 *vy = fp_zero();
                                 return true;
@@ -563,13 +577,15 @@ joy_collision_tilemap_sweep_y(joy_fp_t* px, joy_fp_t* py, joy_fp_t* vy, joy_fp_t
 
 /* SAT-based polygon-polygon overlap test */
 bool
-joy_collision_2df_check_polygons(joy_polygonf_t a, joy_polygonf_t b)
+joy_collision_2df_check_polygons(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num)
 {
-        joy_vec2f_t axis, point;
-        joy_fp_t ab_sep = joy_collision_find_min_separation(a, b, &axis, &point);
+	joy_polygonf_t a = { a_vertices, a_num };
+	joy_polygonf_t b = { b_vertices, b_num };
+	joy_vec2f_t axis, point;
+        joy_fp_t ab_sep = joy_collision_find_min_separation(a.vertices, a.num_vertices, b.vertices, b.num_vertices, &axis, &point);
         if (ab_sep >= fp_zero())
                 return false;
-        joy_fp_t ba_sep = joy_collision_find_min_separation(b, a, &axis, &point);
+        joy_fp_t ba_sep = joy_collision_find_min_separation(b.vertices, b.num_vertices, a.vertices, a.num_vertices, &axis, &point);
         if (ba_sep >= fp_zero())
                 return false;
         return true;
@@ -577,13 +593,12 @@ joy_collision_2df_check_polygons(joy_polygonf_t a, joy_polygonf_t b)
 
 /* OBB 沿 (dx,dy) 平移的扫掠凸包（Andrew monotone chain，8 点）。
  * 语义/绕序约定见 joy.h 中 joy_collision_2df_swept_obb 的注释。 */
-void
+int
 joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
-        joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy,
-        joy_vec2f_t* out, int* out_count)
+	joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy,
+	joy_fp_t* out_xy, int cap)
 {
-        if (!out || !out_count) return;
-        *out_count = 0;
+	if (!out_xy) return 0;
 
         const joy_fp_t one = fp_one();
         const joy_fp_t neg = fp_sub(fp_zero(), one);
@@ -661,8 +676,13 @@ joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
                 }
         }
 
-        for (int i = 0; i < n; i++) out[i] = h[i];
-        *out_count = n;
+	if (cap < 0) cap = 0;
+	if (n * 2 > cap) n = cap / 2;
+	for (int i = 0; i < n; i++) {
+		out_xy[i * 2] = h[i].x;
+		out_xy[i * 2 + 1] = h[i].y;
+	}
+	return n * 2;
 }
 
 /* Circle vs AABB: find closest point on rect to circle center */
@@ -679,9 +699,10 @@ joy_collision_2df_check_circle_rectangle(joy_circlef_t a, joy_rectanglef_t b)
 
 /* Circle vs convex polygon */
 bool
-joy_collision_2df_check_circle_polygon(joy_circlef_t a, joy_polygonf_t b)
+joy_collision_2df_check_circle_polygon(joy_circlef_t a, joy_vec2f_t* b_vertices, int b_num)
 {
-        if (b.num_vertices < 3)
+	joy_polygonf_t b = { b_vertices, b_num };
+	if (b.num_vertices < 3)
                 return false;
 
         /* 1. Check distance from center to each edge */
@@ -885,9 +906,11 @@ static joy_vec2f_t edge_at(joy_polygonf_t poly, int index)
 }
 
 joy_fp_t
-joy_collision_find_min_separation(joy_polygonf_t a, joy_polygonf_t b, joy_vec2f_t *axis, joy_vec2f_t *point)
+joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num, joy_vec2f_t *axis, joy_vec2f_t *point)
 {
-        joy_fp_t separation, min_sep, proj;
+	joy_polygonf_t a = { a_vertices, a_num };
+	joy_polygonf_t b = { b_vertices, b_num };
+	joy_fp_t separation, min_sep, proj;
         joy_vec2f_t va, vb, normal, min_vertex;
         separation = fp_min_value();
         for (int i = 0; i < a.num_vertices; i++) {
@@ -912,15 +935,17 @@ joy_collision_find_min_separation(joy_polygonf_t a, joy_polygonf_t b, joy_vec2f_
 }
 
 int
-joy_collision_2df_get_polygons(joy_polygonf_t a, joy_polygonf_t b, joy_contact2df_t *contact)
+joy_collision_2df_get_polygons(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num, joy_contact2df_t *contact)
 {
-        joy_vec2f_t a_axis, b_axis, a_point, b_point;
+	joy_polygonf_t a = { a_vertices, a_num };
+	joy_polygonf_t b = { b_vertices, b_num };
+	joy_vec2f_t a_axis, b_axis, a_point, b_point;
         joy_vec2f_t distance;
         joy_fp_t ab_sep, ba_sep;
-        ab_sep = joy_collision_find_min_separation(a, b, &a_axis, &a_point);
+        ab_sep = joy_collision_find_min_separation(a.vertices, a.num_vertices, b.vertices, b.num_vertices, &a_axis, &a_point);
         if (ab_sep >= 0)
                 return 0;
-        ba_sep = joy_collision_find_min_separation(b, a, &b_axis, &b_point);
+        ba_sep = joy_collision_find_min_separation(b.vertices, b.num_vertices, a.vertices, a.num_vertices, &b_axis, &b_point);
         if (ba_sep >= 0)
                 return 0;
         if (ab_sep > ba_sep) {
@@ -1469,9 +1494,10 @@ joy_collision_2d_get_ray_rectanglex(joy_ray2d_t ray, joy_rectangle_t rect, joy_f
 }
 
 joy_ray2d_collision_t
-joy_collision_2d_get_ray_polygon(joy_ray2d_t ray, joy_polygon_t polygon)
+joy_collision_2d_get_ray_polygon(joy_ray2d_t ray, joy_vec2_t* vertices, int num_vertices)
 {
-        joy_ray2d_collision_t result = {0};
+	joy_polygon_t polygon = { vertices, num_vertices };
+	joy_ray2d_collision_t result = {0};
         joy_vec2_t edge_start, edge_end, edge_vec, diff;
         joy_ft_t denom, t, u;
         joy_ft_t closest_t = FLT_MAX;
@@ -1628,9 +1654,11 @@ static joy_ft_t poly_min_sep(joy_polygon_t a, joy_polygon_t b, joy_vec2_t* axis,
         return separation;
 }
 
-bool joy_collision_2d_check_polygons(joy_polygon_t a, joy_polygon_t b)
+bool joy_collision_2d_check_polygons(joy_vec2_t* a_vertices, int a_num, joy_vec2_t* b_vertices, int b_num)
 {
-        joy_vec2_t axis, point;
+	joy_polygon_t a = { a_vertices, a_num };
+	joy_polygon_t b = { b_vertices, b_num };
+	joy_vec2_t axis, point;
         joy_ft_t ab_sep = poly_min_sep(a, b, &axis, &point);
         if (ab_sep >= 0) return false;
         joy_ft_t ba_sep = poly_min_sep(b, a, &axis, &point);
@@ -1638,9 +1666,10 @@ bool joy_collision_2d_check_polygons(joy_polygon_t a, joy_polygon_t b)
         return true;
 }
 
-bool joy_collision_2d_check_circle_polygon(joy_circle_t a, joy_polygon_t b)
+bool joy_collision_2d_check_circle_polygon(joy_circle_t a, joy_vec2_t* b_vertices, int b_num)
 {
-        if (b.num_vertices < 3) return false;
+	joy_polygon_t b = { b_vertices, b_num };
+	if (b.num_vertices < 3) return false;
         for (int i = 0; i < b.num_vertices; i++) {
                 joy_vec2_t e1 = b.vertices[i];
                 joy_vec2_t e2 = b.vertices[(i + 1) % b.num_vertices];
@@ -1737,9 +1766,11 @@ int joy_collision_2d_get_rectangles(joy_rectangle_t a, joy_ft_t a_angle,
         return 1;
 }
 
-int joy_collision_2d_get_polygons(joy_polygon_t a, joy_polygon_t b, joy_contact2d_t* contact)
+int joy_collision_2d_get_polygons(joy_vec2_t* a_vertices, int a_num, joy_vec2_t* b_vertices, int b_num, joy_contact2d_t* contact)
 {
-        joy_vec2_t a_axis, b_axis, a_point, b_point, distance;
+	joy_polygon_t a = { a_vertices, a_num };
+	joy_polygon_t b = { b_vertices, b_num };
+	joy_vec2_t a_axis, b_axis, a_point, b_point, distance;
         joy_ft_t ab_sep = poly_min_sep(a, b, &a_axis, &a_point);
         if (ab_sep >= 0) return 0;
         joy_ft_t ba_sep = poly_min_sep(b, a, &b_axis, &b_point);
@@ -2490,58 +2521,83 @@ bool joy_collision_gjk3df_collide(joy_gjk3df_collider_p c1, joy_gjk3df_collider_
 
 /* ============ 碰撞体初始化函数 ============ */
 
-void joy_collision_gjk3df_init_sphere(joy_gjk3df_collider_t *c, joy_vec3f_t pos, joy_fp_t radius) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3df_collider_p joy_collision_gjk3df_init_sphere(joy_vec3f_t pos, joy_fp_t radius)
+{
+	joy_gjk3df_collider_t* c = (joy_gjk3df_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3DF_CTYPE_SPHERE;
 	c->position = pos;
 	c->radius = radius;
+	return c;
 }
 
-void joy_collision_gjk3df_init_box(joy_gjk3df_collider_t *c, joy_vec3f_t pos, joy_vec3f_t half_size) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3df_collider_p joy_collision_gjk3df_init_box(joy_vec3f_t pos, joy_vec3f_t half_size)
+{
+	joy_gjk3df_collider_t* c = (joy_gjk3df_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3DF_CTYPE_BOX;
 	c->position = pos;
 	c->half_size = half_size;
+	return c;
 }
 
-void joy_collision_gjk3df_init_obb(joy_gjk3df_collider_t *c, joy_vec3f_t pos, joy_vec3f_t half_size, joy_vec3f_t rotation) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3df_collider_p joy_collision_gjk3df_init_obb(joy_vec3f_t pos, joy_vec3f_t half_size, joy_vec3f_t rotation)
+{
+	joy_gjk3df_collider_t* c = (joy_gjk3df_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3DF_CTYPE_OBB;
 	c->position = pos;
 	c->half_size = half_size;
 	c->rotation = rotation;
+	return c;
 }
 
-void joy_collision_gjk3df_init_capsule(joy_gjk3df_collider_t *c, joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height, joy_vec3f_t axis) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3df_collider_p joy_collision_gjk3df_init_capsule(joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height, joy_vec3f_t axis)
+{
+	joy_gjk3df_collider_t* c = (joy_gjk3df_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3DF_CTYPE_CAPSULE;
 	c->position = pos;
 	c->radius = radius;
 	c->height = height;
 	c->axis = vec3f_normalize(axis);
+	return c;
 }
 
-void joy_collision_gjk3df_init_cylinder(joy_gjk3df_collider_t *c, joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3df_collider_p joy_collision_gjk3df_init_cylinder(joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height)
+{
+	joy_gjk3df_collider_t* c = (joy_gjk3df_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3DF_CTYPE_CYLINDER;
 	c->position = pos;
 	c->radius = radius;
 	c->height = height;
+	return c;
 }
 
-void joy_collision_gjk3df_init_cone(joy_gjk3df_collider_t *c, joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3df_collider_p joy_collision_gjk3df_init_cone(joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height)
+{
+	joy_gjk3df_collider_t* c = (joy_gjk3df_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3DF_CTYPE_CONE;
 	c->position = pos;
 	c->radius = radius;
 	c->height = height;
+	return c;
 }
 
-void joy_collision_gjk3df_init_mesh(joy_gjk3df_collider_t *c, joy_vec3f_t *vertices, int num) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3df_collider_p joy_collision_gjk3df_init_mesh(joy_vec3f_t *vertices, int num)
+{
+	joy_gjk3df_collider_t* c = (joy_gjk3df_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3DF_CTYPE_MESH;
-	c->vertices = vertices;
+	if (num > 0) {
+		c->vertices = (joy_vec3f_t*)malloc((size_t)num * sizeof *c->vertices);
+		if (!c->vertices) { free(c); return NULL; }
+		memcpy(c->vertices, vertices, (size_t)num * sizeof *c->vertices);
+	}
 	c->vertices_num = num;
+	return c;
 }
 
 /* ======================================================================== */
@@ -3087,50 +3143,72 @@ bool joy_collision_gjk3d_collide(joy_gjk3d_collider_p c1, joy_gjk3d_collider_p c
 
 /* ============ 碰撞体初始化函数 ============ */
 
-void joy_collision_gjk3d_init_sphere(joy_gjk3d_collider_t *c, joy_vec3_t pos, joy_ft_t radius) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3d_collider_p joy_collision_gjk3d_init_sphere(joy_vec3_t pos, joy_ft_t radius)
+{
+	joy_gjk3d_collider_t* c = (joy_gjk3d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3D_CTYPE_SPHERE;
 	c->position = pos;
 	c->radius = radius;
+	return c;
 }
 
-void joy_collision_gjk3d_init_box(joy_gjk3d_collider_t *c, joy_vec3_t pos, joy_vec3_t half_size) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3d_collider_p joy_collision_gjk3d_init_box(joy_vec3_t pos, joy_vec3_t half_size)
+{
+	joy_gjk3d_collider_t* c = (joy_gjk3d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3D_CTYPE_BOX;
 	c->position = pos;
 	c->half_size = half_size;
+	return c;
 }
 
-void joy_collision_gjk3d_init_capsule(joy_gjk3d_collider_t *c, joy_vec3_t pos, joy_ft_t radius, joy_ft_t height, joy_vec3_t axis) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3d_collider_p joy_collision_gjk3d_init_capsule(joy_vec3_t pos, joy_ft_t radius, joy_ft_t height, joy_vec3_t axis)
+{
+	joy_gjk3d_collider_t* c = (joy_gjk3d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3D_CTYPE_CAPSULE;
 	c->position = pos;
 	c->radius = radius;
 	c->height = height;
 	c->axis = vec3_normalize(axis);
+	return c;
 }
 
-void joy_collision_gjk3d_init_cylinder(joy_gjk3d_collider_t *c, joy_vec3_t pos, joy_ft_t radius, joy_ft_t height) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3d_collider_p joy_collision_gjk3d_init_cylinder(joy_vec3_t pos, joy_ft_t radius, joy_ft_t height)
+{
+	joy_gjk3d_collider_t* c = (joy_gjk3d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3D_CTYPE_CYLINDER;
 	c->position = pos;
 	c->radius = radius;
 	c->height = height;
+	return c;
 }
 
-void joy_collision_gjk3d_init_cone(joy_gjk3d_collider_t *c, joy_vec3_t pos, joy_ft_t radius, joy_ft_t height) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3d_collider_p joy_collision_gjk3d_init_cone(joy_vec3_t pos, joy_ft_t radius, joy_ft_t height)
+{
+	joy_gjk3d_collider_t* c = (joy_gjk3d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3D_CTYPE_CONE;
 	c->position = pos;
 	c->radius = radius;
 	c->height = height;
+	return c;
 }
 
-void joy_collision_gjk3d_init_mesh(joy_gjk3d_collider_t *c, joy_vec3_t *vertices, int num) {
-	memset(c, 0, sizeof(*c));
+joy_gjk3d_collider_p joy_collision_gjk3d_init_mesh(joy_vec3_t *vertices, int num)
+{
+	joy_gjk3d_collider_t* c = (joy_gjk3d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK3D_CTYPE_MESH;
-	c->vertices = vertices;
+	if (num > 0) {
+		c->vertices = (joy_vec3_t*)malloc((size_t)num * sizeof *c->vertices);
+		if (!c->vertices) { free(c); return NULL; }
+		memcpy(c->vertices, vertices, (size_t)num * sizeof *c->vertices);
+	}
 	c->vertices_num = num;
+	return c;
 }
 
 /* ======================================================================== */
@@ -3480,42 +3558,61 @@ bool joy_collision_gjk2d_collide(joy_gjk2d_collider_p c1, joy_gjk2d_collider_p c
 	return false;
 }
 
-void joy_collision_gjk2d_init_circle(joy_gjk2d_collider_t *c, joy_vec2f_t pos, joy_fp_t radius) {
-	memset(c, 0, sizeof(*c));
+joy_gjk2d_collider_p joy_collision_gjk2d_init_circle(joy_vec2f_t pos, joy_fp_t radius)
+{
+	joy_gjk2d_collider_t* c = (joy_gjk2d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK2D_CTYPE_CIRCLE;
 	c->position = pos;
 	c->radius = radius;
+	return c;
 }
 
-void joy_collision_gjk2d_init_box(joy_gjk2d_collider_t *c, joy_vec2f_t pos, joy_vec2f_t half_size) {
-	memset(c, 0, sizeof(*c));
+joy_gjk2d_collider_p joy_collision_gjk2d_init_box(joy_vec2f_t pos, joy_vec2f_t half_size)
+{
+	joy_gjk2d_collider_t* c = (joy_gjk2d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK2D_CTYPE_BOX;
 	c->position = pos;
 	c->half_size = half_size;
+	return c;
 }
 
-void joy_collision_gjk2d_init_capsule(joy_gjk2d_collider_t *c, joy_vec2f_t pos, joy_vec2f_t axis, joy_fp_t height, joy_fp_t radius) {
-	memset(c, 0, sizeof(*c));
+joy_gjk2d_collider_p joy_collision_gjk2d_init_capsule(joy_vec2f_t pos, joy_vec2f_t axis, joy_fp_t height, joy_fp_t radius)
+{
+	joy_gjk2d_collider_t* c = (joy_gjk2d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK2D_CTYPE_CAPSULE;
 	c->position = pos;
 	c->axis = vec2f_normalize(axis);
 	c->height = height;
 	c->radius = radius;
+	return c;
 }
 
-void joy_collision_gjk2d_init_polygon(joy_gjk2d_collider_t *c, joy_vec2f_t *vertices, int num) {
-	memset(c, 0, sizeof(*c));
+joy_gjk2d_collider_p joy_collision_gjk2d_init_polygon(joy_vec2f_t *vertices, int num)
+{
+	joy_gjk2d_collider_t* c = (joy_gjk2d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK2D_CTYPE_POLYGON;
-	c->vertices = vertices;
+	if (num > 0) {
+		c->vertices = (joy_vec2f_t*)malloc((size_t)num * sizeof *c->vertices);
+		if (!c->vertices) { free(c); return NULL; }
+		memcpy(c->vertices, vertices, (size_t)num * sizeof *c->vertices);
+	}
 	c->vertices_num = num;
+	return c;
 }
 
-void joy_collision_gjk2d_init_pie(joy_gjk2d_collider_t *c, joy_vec2f_t pos, joy_fp_t radius, joy_fp_t sweep) {
-	memset(c, 0, sizeof(*c));
+joy_gjk2d_collider_p joy_collision_gjk2d_init_pie(joy_vec2f_t pos, joy_fp_t radius, joy_fp_t sweep)
+{
+	joy_gjk2d_collider_t* c = (joy_gjk2d_collider_t*)calloc(1, sizeof *c);
+	if (!c) return NULL;
 	c->type = GJK2D_CTYPE_PIE;
 	c->position = pos;
 	c->radius = radius;
 	c->sweep = sweep;
+	return c;
 }
 
 /* ==================== 结束 src/jgjk.c ==================== */
@@ -4543,3 +4640,8 @@ joy_collision_box2d_foreach_arbiters(joy_box2d_world_t* world, void (*iterator)(
 #undef fp_gequal
 
 /* ==================== 结束 src/jbox2d.c ==================== */
+
+/* GJK 碰撞体句柄析构：顶点数组由 init_polygon / init_mesh 复制，这里一并释放。 */
+void joy_collision_gjk2d_collider_destroy(joy_gjk2d_collider_p c) { if (!c) return; free(c->vertices); free(c); }
+void joy_collision_gjk3df_collider_destroy(joy_gjk3df_collider_p c) { if (!c) return; free(c->vertices); free(c); }
+void joy_collision_gjk3d_collider_destroy(joy_gjk3d_collider_p c) { if (!c) return; free(c->vertices); free(c); }

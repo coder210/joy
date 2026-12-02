@@ -15,6 +15,7 @@
 #ifdef ENABLED_CS_SCRIPT
 #include "joy_csharp.h"
 #include <joy/joy.h>
+#include "../../src/joy_internal.h"
 #include <SDL3/SDL_stdinc.h>   /* SDL_free：joy_core_utils_read_file 的返回缓冲归 SDL 分配器 */
 #include <stdlib.h>
 #include <string.h>

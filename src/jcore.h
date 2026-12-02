@@ -72,20 +72,19 @@ extern "C" {
          */
         JOY_API size_t joy_core_utf8_decode_all(const char* s, size_t len,
                 int32_t* out_codes, size_t out_capacity);
-        JOY_API int joy_core_pack_int8(char* buf, int8_t value, int offset);
-        JOY_API int joy_core_pack_int16(char* buf, int16_t value, int offset);
-        JOY_API int joy_core_pack_int32(char* buf, int32_t value, int offset);
-        JOY_API int joy_core_pack_uint32(char* buf, uint32_t value, int offset);
-        JOY_API int joy_core_pack_int64(char* buf, int64_t value, int offset);
+        JOY_API int joy_core_pack_int8(char* buf, size_t cap, int8_t value, int offset);
+        JOY_API int joy_core_pack_int16(char* buf, size_t cap, int16_t value, int offset);
+        JOY_API int joy_core_pack_int32(char* buf, size_t cap, int32_t value, int offset);
+        JOY_API int joy_core_pack_uint32(char* buf, size_t cap, uint32_t value, int offset);
+        JOY_API int joy_core_pack_int64(char* buf, size_t cap, int64_t value, int offset);
         JOY_API int joy_core_unpack_int8(const char* buf, int8_t* value, int offset);
         JOY_API int joy_core_unpack_int16(const char* buf, int16_t* value, int offset);
         JOY_API int joy_core_unpack_int32(const char* buf, int32_t* value, int offset);
         JOY_API int joy_core_unpack_uint32(const char* buf, uint32_t* value, int offset);
         JOY_API int joy_core_unpack_int64(const char* buf, int64_t* value, int offset);
-        JOY_API int joy_core_pack_string(char* buf, const char* value, int type_size, int offset);
+        JOY_API int joy_core_pack_string(char* buf, size_t cap, const char* value, int type_size, int offset);
         JOY_API int joy_core_unpack_string(const char* buf, char* value, int type_size, int offset);
 
-        JOY_API joy_timer_p joy_core_timer_create(int interval, joy_timer_callback cb, joy_raw_p userdata);
         JOY_API void joy_core_timer_destroy(joy_timer_p timer);
         JOY_API void joy_core_timer_trigger(joy_timer_p timer);
         JOY_API void joy_core_timer_set_interval(joy_timer_p timer, int interval);
@@ -124,18 +123,16 @@ extern "C" {
         JOY_API joy_raw_p joy_core_lib_symbol(joy_lib_p lib, const char* name);
         JOY_API void joy_core_lib_unload(joy_lib_p lib);
 
-        JOY_API void joy_core_dispatch_event(joy_event_callbacks_t cbs,
-                joy_const_raw_p event, joy_raw_p arg);
         JOY_API int  joy_core_get_event_type(joy_const_raw_p event);
         JOY_API int  joy_core_get_event_code(joy_const_raw_p event);
         JOY_API bool joy_core_is_user_event(joy_const_raw_p event, int type);
         JOY_API bool joy_core_push_user_event(int type, int code);
         JOY_API bool joy_core_push_quit_event(void);
         JOY_API bool joy_core_should_close(joy_raw_p ev);
-
-        JOY_API int joy_core_log_info(const char* format, ...);
-        JOY_API int joy_core_log_debug(const char* format, ...);
-        JOY_API int joy_core_log_error(const char* format, ...);
+        /* 脚本侧只传一整条消息，避免可变参数；C 侧的 printf 风格入口在 joy_internal.h。 */
+        JOY_API int joy_core_log_info_text(const char* msg);
+        JOY_API int joy_core_log_debug_text(const char* msg);
+        JOY_API int joy_core_log_error_text(const char* msg);
         JOY_API void joy_core_log_title(int type);
 
         JOY_API joy_env_p joy_core_env_create(void);
@@ -158,7 +155,7 @@ extern "C" {
         JOY_API int joy_core_game_timer_get_target_fps(const joy_game_timer_p clock);
 
         /** 获取剪贴板文本（调用者负责释放返回的字符串） */
-        JOY_API char* joy_core_get_clipboard_text(void);
+        JOY_API char* joy_core_get_clipboard_text(size_t* out_len);
         /** 设置剪贴板文本 */
         JOY_API void joy_core_set_clipboard_text(const char* text);
 
