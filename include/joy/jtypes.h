@@ -9,6 +9,14 @@
 extern "C" {
 #endif
 
+        /* ---------- 无类型指针 → 具名句柄（IDL 生成链专用） ----------
+         * 与 void* 完全等价：ABI 不变、调用点无需改动，只是把类型名收敛成
+         * `_p` 后缀，让 IDL 生成器按句柄处理（naming.js:isOpaque 只认名字）。
+         * 用于 SDL 事件、GPU 对象、回调透传的 userdata 等"库不解释内容"的指针。
+         * 注意 const 语义：joy_const_raw_p 是"指向 const"，不是"指针本身 const"。 */
+        typedef void*       joy_raw_p;
+        typedef const void* joy_const_raw_p;
+
         /* ---------- MVP 结构（无 SDL 依赖） ---------- */
         typedef struct joy_render_mvp {
                 float viewProj[16];
@@ -410,21 +418,6 @@ extern "C" {
         typedef struct joy_light_sys joy_light_sys_t, * joy_light_sys_p;
 
 
-        typedef int joy_ecs_id_t;
-        typedef struct joy_ecs_world joy_ecs_world_t, * joy_ecs_world_p;
-        //VECTOR_INIT(kecs, joy_ecs_id_t);
-
-        typedef struct joy_ecs_id_array {
-                joy_ecs_id_t ids[512];
-                int num;
-        }joy_ecs_id_array_t, * joy_ecs_id_array_p;
-
-        typedef struct joy_ecs_system {
-                void* arg;
-                void (*cb)(joy_ecs_world_p, void*, float);
-        } joy_ecs_system_t, * joy_ecs_system_p;
-
-
         /* ===== 行为树状态 ===== */
         typedef enum {
                 BT_SUCCESS,
@@ -501,7 +494,7 @@ extern "C" {
                 joy_fp_t friction;
                 joy_fp_t mass, inv_mass;
                 joy_fp_t I, invI;
-        } joy_box2d_body_t;
+        } joy_box2d_body_t, *joy_box2d_body_p;
 
 
         typedef struct joy_box2d_joint_t {
@@ -513,7 +506,7 @@ extern "C" {
                 int id1, id2;
                 joy_fp_t biasfactor;
                 joy_fp_t softness;
-        } joy_box2d_joint_t;
+        } joy_box2d_joint_t, *joy_box2d_joint_p;
 
 
         typedef struct joy_box2d_manifold_t {
@@ -552,13 +545,21 @@ extern "C" {
         typedef int (*joy_msgpack_write_fn)(void* data, const char* buf, size_t len);
 
         /* ===== 类型别名 ===== */
+        /* ABI 不变（纯 typedef），只是让 *_p 命名进入 IDL 的强句柄通道，
+         * 脚本侧不再需要传调用方分配的裸结构体指针。 */
         typedef struct joy_msgpack_packer {
                 void* data;
                 joy_msgpack_write_fn callback;
-        } joy_msgpack_packer_t;
+                /* 库自建 packer 的内部输出缓冲；自建回调路径以外保持 NULL。 */
+                void* buffer;
+                size_t size;
+                size_t capacity;
+        } joy_msgpack_packer_t, *joy_msgpack_packer_p;
 
         typedef struct joy_msgpack_zone joy_msgpack_zone_t;
         typedef struct joy_msgpack_object joy_msgpack_object_t;
+        typedef struct joy_msgpack_object* joy_msgpack_object_p;
+        typedef const struct joy_msgpack_object* joy_msgpack_const_object_p;
 
         typedef enum {
                 JMSGPACK_OBJECT_NIL = 0x00,
@@ -578,10 +579,10 @@ extern "C" {
          * 历史的 bug：联盟体缺 ext 成员导致 wasm32 下 jmsgpack_object 比 msgpack_object 小 8 字节，
          * ptr[1] 按错误步进读取 → 嵌套解包失败（仅在 wasm 上暴露）。改成不透明后此类问题不可能再现。 */
 
-        typedef struct {
+        typedef struct joy_msgpack_unpacked {
                 joy_msgpack_zone_t* zone;
                 const joy_msgpack_object_t* data;   /* 指向 zone 内的根对象（不透明） */
-        } joy_msgpack_unpacked_t;
+        } joy_msgpack_unpacked_t, *joy_msgpack_unpacked_p;
 
 #ifdef __cplusplus
 }

@@ -18,16 +18,16 @@ extern "C" {
         ////////////////////////////  j3rd ///////////////////////////////////
         ///////////////////////////////////////////////////////////////////////
 
-        JOY_API void* joy_r3d_load_shader(void* device, const char* filename,
+        JOY_API joy_raw_p joy_r3d_load_shader(joy_raw_p device, const char* filename,
                 int stage, int sampler_num, int uniform_buffer_num);
-        JOY_API void* joy_r3d_create_pipeline(void* device,
-                void* vertex_shader, void* fragment_shader,
+        JOY_API joy_raw_p joy_r3d_create_pipeline(joy_raw_p device,
+                joy_raw_p vertex_shader, joy_raw_p fragment_shader,
                 int swapchain_format, int depth_format);
-        JOY_API void* joy_r3d_upload_buffer(void* device, const void* data, size_t size);
-        JOY_API void* joy_r3d_create_solid_texture(void* device,
+        JOY_API joy_raw_p joy_r3d_upload_buffer(joy_raw_p device, joy_const_raw_p data, size_t size);
+        JOY_API joy_raw_p joy_r3d_create_solid_texture(joy_raw_p device,
                 unsigned char r, unsigned char g, unsigned char b, unsigned char a);
-        JOY_API void* joy_r3d_create_depth_texture(void* device, int width, int height);
-        JOY_API void* joy_r3d_create_sampler(void* device);
+        JOY_API joy_raw_p joy_r3d_create_depth_texture(joy_raw_p device, int width, int height);
+        JOY_API joy_raw_p joy_r3d_create_sampler(joy_raw_p device);
         JOY_API void  joy_r3d_mat44_to_float16(const joy_mat44_t* m, float out[16]);
 
         /* ================================================================
@@ -38,7 +38,7 @@ extern "C" {
         JOY_API joy_r3d_p joy_r3d_create(joy_window_p win, const char* shader_dir);
         JOY_API void   joy_r3d_destroy(joy_r3d_p r);
         /* 返回内部 SDL_GPUDevice*, 供调用方用 SDL3 API 自传纹理(如字体图集) */
-        JOY_API void*  joy_r3d_get_device(joy_r3d_p r);
+        JOY_API joy_raw_p joy_r3d_get_device(joy_r3d_p r);
 
         /* ---------- 帧管理 ---------- */
         JOY_API bool joy_r3d_begin(joy_r3d_p r);
@@ -57,7 +57,7 @@ extern "C" {
         JOY_API joy_render_mesh_p joy_r3d_mesh_sphere(joy_r3d_p r, float radius, int slices, int stacks);
         JOY_API joy_render_mesh_p joy_r3d_mesh_plane(joy_r3d_p r, float w, float d, int segs);
         JOY_API joy_render_mesh_p joy_r3d_mesh_ramp(joy_r3d_p r, float w, float l, float h);
-        JOY_API joy_render_mesh_p joy_r3d_mesh_custom(joy_r3d_p r, const void* verts, int vertex_count);
+        JOY_API joy_render_mesh_p joy_r3d_mesh_custom(joy_r3d_p r, joy_const_raw_p verts, int vertex_count);
         /* 单位平面 quad: 4 顶点(FLOAT3 pos + FLOAT2 uv) + 6 索引(0,1,2,0,3,2), 范围 x/y ∈ [-0.5,0.5] */
         JOY_API joy_render_mesh_p joy_r3d_mesh_quad(joy_r3d_p r);
         /* 线框网格 (pos FLOAT3 + uv FLOAT2, 5 float/顶点, LINELIST 基元, 无索引)
@@ -70,11 +70,11 @@ extern "C" {
 
         /* ---------- 纹理 ---------- */
         /* 通用 RGBA32 纹理创建(自动处理 upload 行对齐, flip=true 时上下翻转, 与 stbi_set_flip_vertically_on_load 对应) */
-        JOY_API void* joy_r3d_create_texture(joy_r3d_p r, int w, int h, const void* rgba32, int flip);
+        JOY_API joy_raw_p joy_r3d_create_texture(joy_r3d_p r, int w, int h, joy_const_raw_p rgba32, int flip);
         /* 从 PNG 文件加载并创建 GPU 纹理(SDL_LoadPNG -> RGBA32 -> joy_r3d_create_texture, flip=1)
            成功返回 SDL_GPUTexture*(void*), 失败返回 NULL 并通过 SDL_Log 暴露原因 */
-        JOY_API void* joy_r3d_load_texture_png(joy_r3d_p r, const char* path, int* outW, int* outH);
-        JOY_API void* joy_r3d_gen_checkerboard(joy_r3d_p r, int tile_size, int tile_count);
+        JOY_API joy_raw_p joy_r3d_load_texture_png(joy_r3d_p r, const char* path, int* outW, int* outH);
+        JOY_API joy_raw_p joy_r3d_gen_checkerboard(joy_r3d_p r, int tile_size, int tile_count);
 
         /* ---------- 字体渲染 (stb_truetype) ---------- */
         /* 初始化字体(读取 TTF, 由引擎持有缓冲, 程序退出前不释放) */
@@ -177,7 +177,6 @@ extern "C" {
         /* 按下测试: 鼠标在按钮内且 mouse_down 为 true 时返回 true(并置为 pressed 状态) */
         JOY_API bool joy_r3d_button_is_pressed(joy_r3d_p r, joy_r3d_button_p btn, bool mouse_down, float mx, float my);
         /* 设置点击回调(按下并松开均在按钮内时触发) */
-        JOY_API void joy_r3d_button_set_onclick(joy_r3d_button_p btn, void (*cb)(joy_r3d_button_p));
         /* 释放按钮: 更新状态为 hover/normal */
         JOY_API void joy_r3d_button_release(joy_r3d_p r, joy_r3d_button_p btn, float mx, float my);
         /* 销毁按钮 */
@@ -199,7 +198,7 @@ extern "C" {
            tex 为 joy_r3d_load_texture_png 返回的 SDL_GPUTexture*。 */
         JOY_API void joy_r3d_draw_tex_2d(joy_r3d_p r, joy_render_mesh_p m,
                                      float x, float y, float w, float h,
-                                     void* tex, float winW, float winH);
+                                     joy_raw_p tex, float winW, float winH);
 
         /* 2D UI 贴图快捷绘制：按资源根相对路径惰性加载/缓存纹理并画 quad。
            供脚本层绘制摇杆底纹/摇杆头/圆按钮，避免暴露 GPU 纹理句柄。 */
@@ -274,9 +273,8 @@ extern "C" {
         /* 统一事件处理(对齐 2D 输入框的事件处理): 内部处理
            鼠标聚焦/定位、文本输入、键盘(退格/删除/方向/Home/End/回车)。
            返回 true 表示事件已被输入框消费(调用方应停止后续处理, 如相机旋转)。 */
-        JOY_API bool   joy_r3d_input_handle_event(joy_r3d_p r, joy_r3d_input_p inp, const void* event);
+        JOY_API bool   joy_r3d_input_handle_event(joy_r3d_p r, joy_r3d_input_p inp, joy_const_raw_p event);
         /* 设置回车提交回调 */
-        JOY_API void   joy_r3d_input_set_onsubmit(joy_r3d_input_p inp, void (*cb)(joy_r3d_input_p));
         /* 触发提交(调用 on_submit); 供回车事件调用 */
         JOY_API void   joy_r3d_input_submit(joy_r3d_input_p inp);
         /* 绘制输入框(需先 joy_r3d_font_init; m 为单位 quad) */
@@ -316,7 +314,7 @@ extern "C" {
         /* 命中测试: 返回点击的下拉列表项索引, 未展开或未命中返回 -1 */
         JOY_API int joy_r3d_combobox_input_hit_item(joy_r3d_combobox_input_p ci, float x, float y);
         /* 统一事件处理: 鼠标(箭头切换/列表选中/外部关闭) + 键盘(上下导航/回车选中) + 文本输入 */
-        JOY_API bool joy_r3d_combobox_input_handle_event(joy_r3d_p r, joy_r3d_combobox_input_p ci, const void* event);
+        JOY_API bool joy_r3d_combobox_input_handle_event(joy_r3d_p r, joy_r3d_combobox_input_p ci, joy_const_raw_p event);
         /* 绘制(输入框 + 箭头 + 展开的下拉列表) */
         JOY_API void joy_r3d_combobox_input_draw(joy_r3d_p r, joy_render_mesh_p m, joy_r3d_combobox_input_p ci, float winW, float winH);
         /* 仅绘制展开的下拉列表(供场景在最后调用, 保证列表在最上层不被其他控件遮挡) */
@@ -403,10 +401,10 @@ extern "C" {
 
         /* ---------- 绘制 ---------- */
         JOY_API void joy_r3d_draw_mesh(joy_r3d_p r, joy_render_mesh_p m, joy_vec3_t pos, joy_vec3_t scale, joy_color_t color);
-        JOY_API void joy_r3d_draw_mesh_tex(joy_r3d_p r, joy_render_mesh_p m, joy_vec3_t pos, joy_vec3_t scale, void* tex);
+        JOY_API void joy_r3d_draw_mesh_tex(joy_r3d_p r, joy_render_mesh_p m, joy_vec3_t pos, joy_vec3_t scale, joy_raw_p tex);
         /* billboard 绘制: 用 center + right + up 基向量(无需归一化, 内部按 size 缩放) 把单位 quad 朝向相机 */
         JOY_API void joy_r3d_draw_mesh_tex_basis(joy_r3d_p r, joy_render_mesh_p m,
-                joy_vec3_t center, joy_vec3_t right, joy_vec3_t up, float size, void* tex);
+                joy_vec3_t center, joy_vec3_t right, joy_vec3_t up, float size, joy_raw_p tex);
         JOY_API void joy_r3d_draw_grid(joy_r3d_p r, int slices, float spacing, float line_width);
 
         /* ---------- 实体填充渲染（纯色填充 + 深度写入, 用于"填充+描边"画风） ---------- */
@@ -420,26 +418,26 @@ extern "C" {
         /* 用 mat44 模型矩阵绘制线框, 适合 ECS 系统中直接传入 transform */
         JOY_API void joy_r3d_draw_wire_basis(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* model, joy_color_t color);
         /* 线框 pipeline 创建（与非 lit pipeline 共用 shader, 仅 primitive type 为 LINELIST） */
-        JOY_API void* joy_r3d_create_line_pipeline(void* device,
-                void* vertex_shader, void* fragment_shader,
+        JOY_API joy_raw_p joy_r3d_create_line_pipeline(joy_raw_p device,
+                joy_raw_p vertex_shader, joy_raw_p fragment_shader,
                 int swapchain_format, int depth_format);
 
         /* ---------- 光照渲染（顶点格式 pos+normal+uv, pitch=32） ---------- */
         /* 创建光照管线: 顶点 uniform slot0 = joy_render_mvp_t(MVP),
            片元 uniform slot0 = joy_r3d_light_block_t, 片元采样器 slot0 = 纹理 */
-        JOY_API void* joy_r3d_create_lighting_pipeline(void* device,
-                void* vertex_shader, void* fragment_shader,
+        JOY_API joy_raw_p joy_r3d_create_lighting_pipeline(joy_raw_p device,
+                joy_raw_p vertex_shader, joy_raw_p fragment_shader,
                 int swapchain_format, int depth_format);
         /* 带法线的网格生成（pos+normal+uv, 8 float/顶点） */
         JOY_API joy_render_mesh_p joy_r3d_mesh_cube_lit(joy_r3d_p r, float w, float h, float d);
         JOY_API joy_render_mesh_p joy_r3d_mesh_sphere_lit(joy_r3d_p r, float radius, int slices, int stacks);
         JOY_API joy_render_mesh_p joy_r3d_mesh_plane_lit(joy_r3d_p r, float w, float d, int segs);
         JOY_API joy_render_mesh_p joy_r3d_mesh_ramp_lit(joy_r3d_p r, float w, float l, float h);
-        JOY_API joy_render_mesh_p joy_r3d_mesh_custom_lit(joy_r3d_p r, const void* verts, int vertex_count);
+        JOY_API joy_render_mesh_p joy_r3d_mesh_custom_lit(joy_r3d_p r, joy_const_raw_p verts, int vertex_count);
         /* 设置光照数据; 相机更新时 viewPos 会自动覆盖为当前相机位置 */
         JOY_API void joy_r3d_set_light_block(joy_r3d_p r, const joy_r3d_light_block_t* block);
         /* 用光照管线绘制网格（需在 joy_r3d_begin/joy_r3d_end 之间调用） */
-        JOY_API void joy_r3d_draw_mesh_lit(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* model, void* tex);
+        JOY_API void joy_r3d_draw_mesh_lit(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* model, joy_raw_p tex);
         JOY_API void joy_r3d_draw_mesh_lit_color(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* model, joy_color_t color);
 
         ///////////////////////////////////////////////////////////////////////
@@ -457,7 +455,7 @@ extern "C" {
                 float px, float pz, float dx, float dz);
         /* 计算观察点周围 seg 个方向的可见半径(每方向=min(视距,遮挡距离), 逐角精确射线)。
            angle_start/angle_step 单位度；out 长度 seg。返回 false 仅当入参非法。 */
-        JOY_API bool joy_r3d_fov_compute_radii(const joy_fov_rect* blockers, int n,
+        JOY_API int joy_r3d_fov_compute_radii(const joy_fov_rect* blockers, int n,
                 float px, float pz, float vis_radius,
                 float angle_start, float angle_step, int seg, float* out);
         /* 绘制羽化视野网格: 观察点(py 为雾面高度), radii[seg] 每方向可见半径,
@@ -485,6 +483,18 @@ extern "C" {
          * 约束：mesh 句柄不得比创建它的 r3d 上下文活得久，否则 owner 悬空。
          * 声明放在文件末尾，避免打乱 joy.idl 既有条目的 source 行号。 */
         JOY_API void joy_r3d_mesh_destroy_one(joy_render_mesh_p m);
+
+        /* 生成链路专用：SDL GPU 对象的手动释放。load_shader / create_pipeline /
+         * create_*_texture / create_sampler / upload_buffer 返回的对象由调用方拥有，
+         * 但释放必须带创建时的 device，凑不出 ownsIssue() 要求的单参数 dtor，
+         * 因此 IDL 里这些条目标 borrowed（不注册析构），脚本侧取到句柄后必须
+         * 显式调用对应的 release。device 可用 joy_r3d_get_device(r) 取得。
+         * 声明同样放在文件末尾，避免打乱 joy.idl 既有条目的 source 行号。 */
+        JOY_API void joy_r3d_release_shader(joy_raw_p device, joy_raw_p shader);
+        JOY_API void joy_r3d_release_pipeline(joy_raw_p device, joy_raw_p pipeline);
+        JOY_API void joy_r3d_release_texture(joy_raw_p device, joy_raw_p texture);
+        JOY_API void joy_r3d_release_sampler(joy_raw_p device, joy_raw_p sampler);
+        JOY_API void joy_r3d_release_buffer(joy_raw_p device, joy_raw_p buffer);
 
 #ifdef __cplusplus
 }

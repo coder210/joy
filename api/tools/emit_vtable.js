@@ -73,7 +73,6 @@ function paramsOf(e) {
 function canVtable(e) {
   if (e.status !== 'on' || e.orphan || !e.params) return false;
   if (e.level !== 'L0' && e.level !== 'L1' && !isExpandableL2(e)) return false;
-  if (isExpandableL2(e) && okHandle(e.ret)) return false; // 与 thunk 的 L2 限制一致
   if (!isRetType(e.ret)) return false;
   return paramsOf(e).every(isParamType);
 }
@@ -82,6 +81,14 @@ function canVtable(e) {
 function cType(t, isConst) {
   if (okHandle(t)) return handleClass(t);
   if (t === 'char*') return isConst ? 'const char*' : 'char*';
+  /* joy_api_vtable.h 只 include stdint/stdbool/stddef，看不到 jmath.h 的宏别名，
+   * 必须在这里归一化成标准 C 类型。 */
+  if (t === 'joy_ft_t') return 'float';
+  if (t === 'joy_fp_t') return 'int64_t';
+  /* 枚举：vtable 头不 include joy.h，看不到枚举类型；退化成 int32_t（ABI 相同）。
+   * 由 emit_thunks.SCALAR 的 vtable 字段统一声明，避免这里再维护一份名单。 */
+  const ti = SCALAR[t];
+  if (ti && ti.vtable) return ti.vtable;
   return t;
 }
 
@@ -96,7 +103,9 @@ function fnPtr(e) {
 }
 function sampleExpr(p) {
   if (p.ctype === 'char*') return '(const char*)' + SAMPLE['char*'];
-  return '(' + cType(p.ctype, p.isConst) + ')' + SAMPLE[p.ctype];
+  const ti = SCALAR[p.ctype];
+  const sample = SAMPLE[p.ctype] !== undefined ? SAMPLE[p.ctype] : (ti && ti.sample);
+  return '(' + cType(p.ctype, p.isConst) + ')' + sample;
 }
 function handleTypes(open) {
   const set = new Set();

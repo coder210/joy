@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define JSAPI_MAX_ARGS 16
+#define JSAPI_MAX_ARGS 32
 #define JSAPI_IDX_KEY  "\xFF" "joyi"
 /* 句柄拆成两个 32 位整数放在普通对象上：plain buffer 不是 object，
  * duk_set_finalizer 不接受，而且也不该让脚本读到二进制内容。 */

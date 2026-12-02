@@ -8,6 +8,7 @@
  ******************************************************************************/
 
 #include "jcore.h"
+#include "joy_internal.h"
 #include "joy.h"
 #include <SDL3/SDL.h>
 #include <time.h>
@@ -503,6 +504,11 @@ int joy_core_log_error(const char* format, ...)
 	return len;
 }
 
+/* 脚本侧入口：整条消息直接走 "%s"，不解析格式串。 */
+int joy_core_log_info_text(const char* msg) { return joy_core_log_info("%s", msg ? msg : ""); }
+int joy_core_log_debug_text(const char* msg) { return joy_core_log_debug("%s", msg ? msg : ""); }
+int joy_core_log_error_text(const char* msg) { return joy_core_log_error("%s", msg ? msg : ""); }
+
 void joy_core_log_title(int type)
 {
 	if (type == 1) {
@@ -702,13 +708,15 @@ int joy_core_game_timer_get_target_fps(const joy_game_timer_p timer)
 }
 
 /* ---- 剪贴板 ---- */
-char* joy_core_get_clipboard_text(void)
+char* joy_core_get_clipboard_text(size_t* out_len)
 {
 	const char* sdl_text = SDL_GetClipboardText();
+	if (out_len) *out_len = 0;
 	if (!sdl_text) return NULL;
 	size_t len = strlen(sdl_text);
 	char* copy = (char*)malloc(len + 1);
 	if (copy) { memcpy(copy, sdl_text, len); copy[len] = '\0'; }
+	if (out_len) *out_len = len;
 	return copy;
 }
 
@@ -1394,33 +1402,40 @@ size_t joy_core_utf8_decode_all(const char* s, size_t len, int32_t* out_codes, s
 }
 
 
-int joy_core_pack_int8(char* buf, int8_t value, int offset)
+/* 写入调用方缓冲：新增 cap 参数并做越界检查，越界返回 -1。
+ * 旧签名没有容量信息，绑定层无法安全地分配缓冲；这是唯一改动点。 */
+int joy_core_pack_int8(char* buf, size_t cap, int8_t value, int offset)
 {
 	int type_size = sizeof(int8_t);
+	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int16(char* buf, int16_t value, int offset)
+int joy_core_pack_int16(char* buf, size_t cap, int16_t value, int offset)
 {
 	int type_size = sizeof(int16_t);
+	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int32(char* buf, int32_t value, int offset)
+int joy_core_pack_int32(char* buf, size_t cap, int32_t value, int offset)
 {
 	int type_size = sizeof(int32_t);
+	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_uint32(char* buf, uint32_t value, int offset)
+int joy_core_pack_uint32(char* buf, size_t cap, uint32_t value, int offset)
 {
 	int type_size = sizeof(uint32_t);
+	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int64(char* buf, int64_t value, int offset)
+int joy_core_pack_int64(char* buf, size_t cap, int64_t value, int offset)
 {
 	int type_size = sizeof(int64_t);
+	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
@@ -1455,8 +1470,10 @@ int joy_core_unpack_int64(const char* buf, int64_t* value, int offset)
 	*value = *((int64_t*)(buf + offset));
 	return offset + type_size;
 }
-int joy_core_pack_string(char* buf, const char* value, int type_size, int offset)
+int joy_core_pack_string(char* buf, size_t cap, const char* value, int type_size, int offset)
 {
+	if (!buf || !value || type_size < 0 || offset < 0
+		|| (size_t)offset + (size_t)type_size > cap) return -1;
 	memcpy(buf + offset, value, type_size);
 	return offset + type_size;
 }

@@ -10,6 +10,7 @@
  ******************************************************************************/
 
 #include "jr2d.h"
+#include "joy_internal.h"
 #include <float.h>
 #include <stdlib.h>
 #include <string.h>
@@ -179,6 +180,50 @@ void joy_r2d_get_size(joy_r2d_p r2d, int* w, int* h)
 {
         SDL_GetRenderOutputSize(r2d->sdl, w, h);
 }
+
+int joy_r2d_get_size_w(joy_r2d_p r2d)
+{
+        int w = 0, h = 0;
+        if (r2d) SDL_GetRenderOutputSize(r2d->sdl, &w, &h);
+        return w;
+}
+
+int joy_r2d_get_size_h(joy_r2d_p r2d)
+{
+        int w = 0, h = 0;
+        if (r2d) SDL_GetRenderOutputSize(r2d->sdl, &w, &h);
+        return h;
+}
+
+int joy_r2d_get_logical_w(joy_r2d_p r2d)
+{
+        int w = 0, h = 0;
+        if (r2d) joy_r2d_get_logical_presentation(r2d, &w, &h, NULL);
+        return w;
+}
+
+int joy_r2d_get_logical_h(joy_r2d_p r2d)
+{
+        int w = 0, h = 0;
+        if (r2d) joy_r2d_get_logical_presentation(r2d, &w, &h, NULL);
+        return h;
+}
+
+float joy_r2d_window_to_logical_x(joy_r2d_p r2d, float x, float y)
+{
+        if (!r2d) return x;
+        joy_vec2_t logic = joy_r2d_coordinates_from_window(r2d, x, y);
+        return logic.x;
+}
+
+float joy_r2d_window_to_logical_y(joy_r2d_p r2d, float x, float y)
+{
+        if (!r2d) return y;
+        joy_vec2_t logic = joy_r2d_coordinates_from_window(r2d, x, y);
+        return logic.y;
+}
+
+
 
 bool joy_r2d_set_vsync(joy_r2d_p r2d, int vsync)
 {
@@ -1429,7 +1474,7 @@ void joy_r2d_animation_update(joy_animation_p animation, float dt)
         }
 }
 
-void joy_r2d_animation_draw(joy_animation_p animation, joy_rect_t* camera)
+void joy_r2d_animation_draw(joy_animation_p animation)
 {
         joy_animation_clip_p animation_clip;
         float r_x, r_y;
@@ -2766,6 +2811,7 @@ struct joy_slider {
 
 
 
+
 struct joy_popup {
         joy_r2d_p r2d;
         float x, y, w, h;
@@ -3834,7 +3880,7 @@ int joy_r2d_combobox_input_hit_item(joy_combobox_input_p ci, float x, float y)
 
 
 joy_datagrid_p
-joy_r2d_datagrid_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, void* font)
+joy_r2d_datagrid_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, joy_font_p font)
 {
         joy_rect_t rect = jui_frect(r2d, fx, fy, fw, fh);
         joy_datagrid_p grid;
@@ -4365,7 +4411,7 @@ static void checkbox_update_layout(joy_checkbox_p cb)
         cb->hit_area.h = cb->size;
 }
 
-void joy_r2d_checkbox_draw(joy_checkbox_p checkbox, joy_r2d_p r2d, void* font)
+void joy_r2d_checkbox_draw(joy_checkbox_p checkbox, joy_r2d_p r2d, joy_font_p font)
 {
         if (!checkbox) return;
 
@@ -5080,7 +5126,7 @@ void joy_r2d_inputbox_delete(joy_inputbox_p ti)
 void joy_r2d_inputbox_paste(joy_inputbox_p ti)
 {
         if (!ti) return;
-        const char* clip = joy_core_get_clipboard_text();
+        const char* clip = joy_core_get_clipboard_text(NULL);
         if (clip) joy_r2d_inputbox_insert(ti, clip, (int)strlen(clip));
 }
 
@@ -6846,3 +6892,83 @@ bool joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track, float* value, fl
 #undef SCROLLVIEW_BAR_MIN
 #undef SCROLLVIEW_DRAG_EPS
 #undef SCROLLVIEW_WHEEL_STEP
+
+int joy_r2d_inputbox_get_text_len(joy_inputbox_p ti)
+{
+        return ti ? ti->text_len : 0;
+}
+
+int joy_r2d_inputbox_get_text_at(joy_inputbox_p ti, int index)
+{
+        if (!ti || index < 0 || index >= ti->text_len) return 0;
+        return (int)(unsigned char)ti->buffer[index];
+}
+
+int joy_r2d_combobox_input_get_text_len(joy_combobox_input_p ci)
+{
+        return ci ? ci->text_len : 0;
+}
+
+int joy_r2d_combobox_input_get_text_at(joy_combobox_input_p ci, int index)
+{
+        if (!ci || index < 0 || index >= ci->text_len) return 0;
+        return (int)(unsigned char)ci->buffer[index];
+}
+
+int joy_r2d_checkbox_get_state_int(joy_checkbox_p checkbox)
+{
+        return checkbox ? (int)checkbox->state : 0;
+}
+
+void joy_r2d_checkbox_set_state_int(joy_checkbox_p checkbox, int state)
+{
+        if (checkbox) checkbox->state = (joy_checkbox_state_t)state;
+}
+
+void joy_r2d_checkbox_draw_font(joy_checkbox_p cb, joy_r2d_p r2d, joy_font_p font)
+{
+        joy_r2d_checkbox_draw(cb, r2d, (void*)font);
+}
+
+int joy_r2d_text_measure_w(joy_r2d_p r2d, joy_font_p font, const char* str, int len)
+{
+        int w = 0, h = 0;
+        joy_color_t c = { 255, 255, 255, 255 };
+        if (r2d && font && str) joy_r2d_text_measurex(r2d, font, str, len, c, &w, &h);
+        return w;
+}
+
+int joy_r2d_text_measure_h(joy_r2d_p r2d, joy_font_p font, const char* str, int len)
+{
+        int w = 0, h = 0;
+        joy_color_t c = { 255, 255, 255, 255 };
+        if (r2d && font && str) joy_r2d_text_measurex(r2d, font, str, len, c, &w, &h);
+        return h;
+}
+
+float joy_r2d_get_image_size_w(joy_image_p image)
+{
+        float w = 0.0f, h = 0.0f;
+        if (image) joy_r2d_image_get_size(image, &w, &h);
+        return w;
+}
+
+float joy_r2d_get_image_size_h(joy_image_p image)
+{
+        float w = 0.0f, h = 0.0f;
+        if (image) joy_r2d_image_get_size(image, &w, &h);
+        return h;
+}
+
+void joy_r2d_image_draw_ex_scalar(joy_image_p image,
+        float sx, float sy, float sw, float sh,
+        float px, float py, float rotation,
+        float scale_x, float scale_y, float ox, float oy)
+{
+        if (!image) return;
+        joy_rect_t src = { sx, sy, sw, sh };
+        joy_vec2_t pos = { px, py };
+        joy_vec2_t scl = { scale_x, scale_y };
+        joy_vec2_t org = { ox, oy };
+        joy_r2d_image_draw_ex(image, &src, pos, rotation, scl, org);
+}
