@@ -31,13 +31,15 @@ const JMATH_WRAPPERS_H = path.join(JOY_API, 'generated', 'jmath_wrappers.h');
 const IDL = path.join(JOY_API, 'idl', 'joy.idl');
 const REPORT = path.join(JOY_API, 'generated', 'coverage.md');
 const THUNKS = path.join(JOY_API, 'generated', 'thunks_generated.c');
+/* 出参 API 的 bundle 结构：thunks 与 cs 适配共用，避免各自重复定义。 */
+const OUT_TYPES = path.join(JOY_API, 'generated', 'joy_out_types.h');
 /* C++ 后端强签名 vtable（当前纵向切片试点），同样是入库生成物。 */
 const VTABLE_H = path.join(JOY_API, 'generated', 'joy_api_vtable.h');
 const VTABLE_C = path.join(JOY_API, 'generated', 'joy_api_vtable.c');
 /* cs 后端薄适配也是入库生成物：由 joy.idl 的 status:on 条目驱动。 */
 const CS_C = path.join(JOY_REPO, 'modules/cs/bindings/api/api_generated.c');
 const CS_CS = path.join(JOY_REPO, 'modules/cs/scripts/Api.generated.cs');
-const { buildThunks, canThunk, ownsIssue, THUNK_MAX_ARGS } = require('./emit_thunks');
+const { buildThunks, buildOutTypes, canThunk, ownsIssue, THUNK_MAX_ARGS } = require('./emit_thunks');
 const { buildVtable, canVtable } = require('./emit_vtable');
 const { buildCsGlue, canEmitCs } = require('./emit_cs');
 const { isOpaque, namespacedDomain, isNamespaced } = require('./naming');
@@ -51,14 +53,9 @@ const LEGACY_NAMES = path.join(JOY_API, 'idl', 'legacy_names.txt');
  * 且旧名不再变成 orphan，否则已开放的绑定会被静默关掉。每批填一次。 */
 const RENAME_MAP = path.join(JOY_API, 'idl', 'rename_map.json');
 
-/* 有意排除：返回缓冲约定依赖 SDL、spine 手写绑定未做、测试符号。
- * SKIP_PREFIXES 管存量名字，SKIP_DOMAINS 管三段式新名字。 */
-/* jspine 仍是有意排除（19 条 X 级、无手写绑定）；2026-11-16 起 spine 分片
- * 无条件编译，但排除依据变成「未开放」而不是条件编译。 */
-const SKIP_PREFIXES = ['joy_core_utils_', 'joy_r2d_spine_'];
-/* 旧名 jecs_test 已随 P1 迁成 joy_scene_ecs_test，源码里不再存在，无需保留防护。 */
-const SKIP_NAMES = new Set(['joy_scene_ecs_test']);
-const SKIP_DOMAINS = new Set(['codec']);
+/* 不再有任何「有意排除」：codec / core utils / spine / 测试符号一律按真实签名
+ * 分级，能自动生成的就进生成链，不能生成的按 L3 列出待手写清单。
+ * （历史 SKIP_PREFIXES / SKIP_DOMAINS / SKIP_NAMES 已删除。） */
 const DESTROY_SUFFIXES = ['destroy', 'free', 'release', 'delete'];
 
 const SCALARS = new Set([
@@ -66,9 +63,14 @@ const SCALARS = new Set([
   'int', 'unsigned', 'unsigned int', 'long', 'unsigned long',
   'short', 'unsigned short',
   'int8_t', 'uint8_t', 'int16_t', 'uint16_t',
-  'int32_t', 'uint32_t', 'int64_t', 'uint64_t',
+  'int32_t', 'uint32_t', 'int64_t', 'uint64_t', 'unsigned char',
   'size_t', 'ssize_t', 'intptr_t', 'uintptr_t',
   'joy_fp_t', 'joy_ft_t',
+  /* 枚举：C 侧底层类型是 int，按标量处理。四张表（本表 / emit_thunks.SCALAR /
+   * emit_cs.MAP / emit_vtable.cType）必须同时收录，否则出现「判成 L0/L1、
+   * 生成时又报未知类型」的自相矛盾。 */
+  'joy_checkbox_state_t', 'joy_r3d_checkbox_state_t',
+  'joy_net_client_type', 'joy_net_server_type',
 ]);
 
 /* ------------------------------------------------------------------ parse */
@@ -138,8 +140,16 @@ function parseParams(raw) {
 }
 
 function parseDecl(raw, line) {
-  const m = raw.match(/^(.+?)\s+([A-Za-z_]\w*)\s*\((.*)\)$/);
-  if (!m) return null;
+  let m = raw.match(/^(.+?)\s+([A-Za-z_]\w*)\s*\((.*)\)$/);
+  if (!m) {
+    /* `char *name(...)` / `spSkeletonData *name(...)`：星号紧贴函数名，
+     * 上面的模式要求返回类型与名字之间是空白，会静默漏掉这些声明
+     * （jr2d.h 的 3 条 spine API 因此一直没进 IDL / 生成链）。
+     * 补一次带星号的匹配，返回值类型仍走 normType 归一化。 */
+    const m2 = raw.match(/^(.+?)\s*\*\s*([A-Za-z_]\w*)\s*\((.*)\)$/);
+    if (!m2) return null;
+    m = [m2[0], m2[1] + ' *', m2[2], m2[3]];
+  }
   const parsed = parseParams(m[3]);
   return { name: m[2], ret: normType(m[1]), params: parsed.params, reason: parsed.reason, line };
 }
@@ -188,13 +198,8 @@ function inferOwns(name, ret, declByName) {
   return null;
 }
 
-/* 分级按风险排序：X(有意排除) L3(手写) L2(需静态断言) L1(句柄) L0(直接)。 */
+/* 分级按风险排序：L3(手写) L2(需静态断言) L1(句柄) L0(直接)。 */
 function classify(name, ret, params, reason, structs) {
-  const ns = namespacedDomain(name);
-  if (SKIP_NAMES.has(name) || SKIP_PREFIXES.some(p => name.startsWith(p))
-      || (ns && SKIP_DOMAINS.has(ns))) {
-    return { level: 'X', reason: '有意排除（条件编译 / 插件系统 / 测试符号）' };
-  }
   if (params === null) return { level: 'L3', reason };
   if (structs.has(ret)) return { level: 'L3', reason: '结构体按值返回' };
 
@@ -316,6 +321,12 @@ function mergeIdl(fresh) {
       /* borrowed 是人工字段：--scan 不许覆盖，随改名继承（未标记时为 undefined，
        * JSON.stringify 会省略，不产生整文件 diff）。 */
       borrowed: o.borrowed !== undefined ? o.borrowed : f.borrowed,
+      /* inout 同样是人工字段：入/出双语义参数名，--scan 不许覆盖。 */
+      inout: o.inout !== undefined ? o.inout : f.inout,
+      /* outArray / outStruct 是人工安全标注：定长数组出参不能按单值槽打包；
+       * 结构体指针出参必须人工确认是「写回结果」而不是只读视图 / 内部句柄。 */
+      outArray: o.outArray !== undefined ? o.outArray : f.outArray,
+      outStruct: o.outStruct !== undefined ? o.outStruct : f.outStruct,
       status: o.status || 'off',
       note: o.note || '',
     };
@@ -349,7 +360,7 @@ const LEVEL_DESC = {
   L1: '不透明指针 → 句柄，需所有权测试',
   L2: '结构体按值 → P2-A 试点按字段展开成标量序列',
   L3: '复杂签名 → 必须手写 thunk，不自动生成',
-  X: '有意排除，不进绑定层',
+  X: '历史级别：早期有意排除，现已取消（不再产生）',
 };
 
 function buildReport(entries, meta) {
@@ -456,12 +467,14 @@ function buildReport(entries, meta) {
   L.push('|---|---|---|');
   for (const e of l3) L.push('| `' + e.name + '` | ' + e.reason + ' | ' + e.source + ' |');
   L.push('');
-  L.push('## 有意排除（X）');
-  L.push('');
-  L.push('| 函数 | 位置 |');
-  L.push('|---|---|');
-  for (const e of excluded) L.push('| `' + e.name + '` | ' + e.source + ' |');
-  L.push('');
+  if (excluded.length) {
+    L.push('## 有意排除（X）');
+    L.push('');
+    L.push('| 函数 | 位置 |');
+    L.push('|---|---|');
+    for (const e of excluded) L.push('| `' + e.name + '` | ' + e.source + ' |');
+    L.push('');
+  }
   if (orphan.length) {
     L.push('## orphan（joy.h 中已消失，人工标注保留）');
     L.push('');
@@ -503,17 +516,58 @@ function check(entries) {
   const errors = [];
   const names = new Set();
   const meta = scanJoyHeader();
+  const byNameCheck = new Map(entries.map(e => [e.name, e]));
   for (const e of entries) {
     if (names.has(e.name)) errors.push('重复 name: ' + e.name);
     names.add(e.name);
     if (!e.level || !LEVEL_DESC[e.level]) errors.push('缺 level: ' + e.name);
     if (e.borrowed) {
-      if (!isOpaque(e.ret)) errors.push('borrowed 只能用于返回句柄: ' + e.name);
+      if (!isOpaque(e.ret) && e.ret !== 'char*') {
+        errors.push('borrowed 只能用于返回句柄或 char*: ' + e.name);
+      }
       if (e.owns) errors.push('borrowed 与 owns 互斥: ' + e.name);
     }
-    if (e.status === 'on' && e.level !== 'L0' && e.level !== 'L1'
-        && !(e.level === 'L2' && canExpand(e, meta.structs))) {
-      errors.push('只支持 L0/L1 及可展开的 L2 自动 thunk，不能 status:on: '
+    /* inout 是「入/出双语义」的人工标注：必须指向一个非 const 标量指针参数，
+     * 否则 thunk 无法把输入写进 bundle。 */
+    for (const nm of e.inout || []) {
+      const p = (e.params || []).find(x => x.name === nm);
+      if (!p) { errors.push('inout 指向不存在的参数: ' + e.name + ' -> ' + nm); continue; }
+      if (!p.ctype.endsWith('*') || p.isConst || p.ctype === 'char*' || isOpaque(p.ctype.slice(0, -1))) {
+        errors.push('inout 必须是可写的标量出参指针: ' + e.name + ' -> ' + nm + '(' + p.ctype + ')');
+        continue;
+      }
+      if (meta.structs.has(p.ctype.slice(0, -1))) {
+        errors.push('inout 暂只支持标量，结构体请用 outStruct: ' + e.name + ' -> ' + nm);
+      }
+    }
+    /* outStruct 必须指向可展开的结构体写回参数。 */
+    for (const nm of e.outStruct || []) {
+      const p = (e.params || []).find(x => x.name === nm);
+      if (!p) { errors.push('outStruct 指向不存在的参数: ' + e.name + ' -> ' + nm); continue; }
+      if (!p.ctype.endsWith('*') || p.isConst) {
+        errors.push('outStruct 必须是可写指针参数: ' + e.name + ' -> ' + nm + '(' + p.ctype + ')');
+        continue;
+      }
+      const lay = meta.structs.get(p.ctype.slice(0, -1));
+      if (!lay || !lay.length) {
+        errors.push('outStruct 必须指向可展开结构体: ' + e.name + ' -> ' + nm + '(' + p.ctype + ')');
+      }
+    }
+    /* outArray 必须指向真实的可写指针参数；标了之后 outSlots 会拒绝打包，
+     * 条目要么按普通参数生成，要么保持 off。 */
+    for (const nm of e.outArray || []) {
+      const p = (e.params || []).find(x => x.name === nm);
+      if (!p) { errors.push('outArray 指向不存在的参数: ' + e.name + ' -> ' + nm); continue; }
+      if (!p.ctype.endsWith('*') || p.isConst) {
+        errors.push('outArray 必须是可写指针参数: ' + e.name + ' -> ' + nm + '(' + p.ctype + ')');
+      }
+    }
+    /* L3 里「非 const 指针出参」和句柄/字符串返回可以自动打包，其余仍必须手写。 */
+    const onOk = e.level === 'L0' || e.level === 'L1'
+      || (e.level === 'L2' && canExpand(e, meta.structs))
+      || (e.level === 'L3' && !canThunk(e, byNameCheck));
+    if (e.status === 'on' && !onOk) {
+      errors.push('只支持可生成的 L0/L1、可展开的 L2、可打包出参的 L3，不能 status:on: '
         + e.name + '(' + e.level + ')');
     }
     /* lapi.c 的 LUAX_MAX_ARGS 是运行期硬上限；手工把 IDL 改成 status:on
@@ -578,6 +632,11 @@ function check(entries) {
       errors.push('thunks_generated.c 已过期，请跑 node api/tools/gen_bindings.js --emit');
     }
   }
+  const expectedOutTypes = buildOutTypes(entries, meta.structs);
+  const outTypesOnDisk = fs.existsSync(OUT_TYPES) ? fs.readFileSync(OUT_TYPES, 'utf8') : '';
+  if (normEol(outTypesOnDisk) !== normEol(expectedOutTypes)) {
+    errors.push('joy_out_types.h 已过期，请跑 node api/tools/gen_bindings.js --emit');
+  }
   let expectedCs = null;
   try {
     expectedCs = buildCsGlue(entries);
@@ -623,11 +682,11 @@ function check(entries) {
 /* ------------------------------------------------ 批量开放 / 关闭（P2） */
 
 function matches(e, spec) {
-  if (spec === 'all') return e.level === 'L0' || e.level === 'L1';
-  if (spec === 'L0' || spec === 'L1') return e.level === spec;
+  if (spec === 'all') return e.level === 'L0' || e.level === 'L1' || e.level === 'L2';
+  if (spec === 'L0' || spec === 'L1' || spec === 'L2') return e.level === spec;
   if (spec.startsWith('domain:')) return e.domain === spec.slice(7);
   if (spec.startsWith('name:')) return e.name === spec.slice(5);
-  throw new Error('未知选择子：' + spec + '（可用 L0 / L1 / all / domain:<名> / name:<API>）');
+  throw new Error('未知选择子：' + spec + '（可用 L0 / L1 / L2 / all / domain:<名> / name:<API>）');
 }
 
 /* 批量开放只放行生成器确定能安全处理的条目。
@@ -709,6 +768,7 @@ function main() {
     const vtable = buildVtable(entries);
     fs.writeFileSync(REPORT, buildReport(entries, meta), 'utf8');
     fs.writeFileSync(THUNKS, buildThunks(entries), 'utf8');
+    fs.writeFileSync(OUT_TYPES, buildOutTypes(entries, meta.structs), 'utf8');
     fs.writeFileSync(VTABLE_H, vtable.h, 'utf8');
     fs.writeFileSync(VTABLE_C, vtable.c, 'utf8');
     fs.writeFileSync(CS_C, glue.c, 'utf8');

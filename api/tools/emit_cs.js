@@ -13,8 +13,13 @@
 const MAP = {
   'bool':          { cs: 'bool',   c: 'int32_t',  kind: 'JOY_V_BOOL', acc: 'as.b',    wrap: 'joy_v_bool', cast: '(int32_t)' },
   'int':           { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
+  'int8_t':        { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
+  'int16_t':       { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
+  'short':         { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
+  'unsigned short':{ cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
   'int32_t':       { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
   'uint8_t':       { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
+  'unsigned char': { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
   'uint16_t':      { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
   'uint32_t':      { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
   'unsigned int':  { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
@@ -24,6 +29,14 @@ const MAP = {
   'unsigned long': { cs: 'ulong',  c: 'uint64_t', kind: 'JOY_V_U64',  acc: 'as.u64',  wrap: 'joy_v_u64',  cast: '(uint64_t)' },
   'float':         { cs: 'float',  c: 'float',    kind: 'JOY_V_F64',  acc: 'as.f64',  wrap: 'joy_v_f64',  cast: '(double)' },
   'double':        { cs: 'double', c: 'double',   kind: 'JOY_V_F64',  acc: 'as.f64',  wrap: 'joy_v_f64',  cast: '(double)' },
+  /* jmath.h 的宏别名：与 emit_thunks.SCALAR 保持同源，否则分级与生成结论不一致。 */
+  'joy_ft_t':      { cs: 'float',  c: 'float',    kind: 'JOY_V_F64',  acc: 'as.f64',  wrap: 'joy_v_f64',  cast: '(double)' },
+  'joy_fp_t':      { cs: 'long',   c: 'int64_t',  kind: 'JOY_V_I64',  acc: 'as.i64',  wrap: 'joy_v_i64',  cast: '(int64_t)' },
+  /* 枚举：C 侧底层 int，C# 侧用 int 承载（生成器不知道枚举成员，不伪造 enum 类型）。 */
+  'joy_checkbox_state_t':     { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
+  'joy_r3d_checkbox_state_t': { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
+  'joy_net_client_type':      { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
+  'joy_net_server_type':      { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
   /* const char* 入参：C# 侧已转 UTF-8 → const char* → joy_v_str。
    * CoreCLR 函数指针表绑定下不再有 MonoString*；C# 负责 Utf8/FreeUtf8。
    * 返回 char* 的 API 不走这里：所有权（谁 free）必须人工标注。 */
@@ -33,9 +46,23 @@ const MAP = {
 
 const { isOpaque, methodName, handleClass } = require('./naming');
 const { collectStructs, canExpand, expandParams } = require('./structs');
+const { outSlots, inputParams, outBundleName, structRetOf, hasOutBundle } = require('./emit_thunks');
 const LAYOUTS = collectStructs();
 function paramsOf(e) { return expandParams(e, LAYOUTS); }
 function q(s) { return '"' + s + '"'; }
+
+/* C# 关键字不能直接做形参名：joy 的 `event` 参数会生成 `JoyConstRaw event`，
+ * 编译期报 CS1055。统一加 @ 前缀转义（@event 是合法标识符，nameof(@event) 也成立）。 */
+const CS_KEYWORDS = new Set(('abstract as base bool break byte case catch char checked class const '
+  + 'continue decimal default delegate do double else enum event explicit extern false finally fixed '
+  + 'float for foreach goto if implicit in int interface internal is lock long namespace new null '
+  + 'object operator out override params private protected public readonly ref return sbyte sealed '
+  + 'short sizeof stackalloc static string struct switch this throw true try typeof uint ulong '
+  + 'unchecked unsafe ushort using virtual void volatile while').split(' '));
+function csIdent(p, i) {
+  const n = p.name || ('arg' + i);
+  return CS_KEYWORDS.has(n) ? '@' + n : n;
+}
 
 function infoOf(t) {
   if (isOpaque(t)) {
@@ -75,16 +102,28 @@ function nativeParamType(t) {
  * e.params 必须是已展开（paramsOf）的参数列表。 */
 function fnPtrType(e) {
   const ps = e.params.map(p => nativeParamType(p.ctype));
-  const ret = e.ret === 'void' ? 'void' : nativeParamType(e.ret);
+  const ret = e.out ? 'ulong' : (e.ret === 'void' ? 'void' : nativeParamType(e.ret));
   return 'delegate* unmanaged[Cdecl]<' + ps.concat([ret]).join(', ') + '>';
 }
 
 /* --enable 用：cs 后端能否为这条 API 生成包装。 */
 function canEmitCs(e) {
+  if (hasOutBundle(e)) {
+    if (e.ret === 'char*') return '字符串返回 + 出参暂不支持';
+    if (e.ret !== 'void' && !isOpaque(e.ret) && !MAP[e.ret] && !structRetOf(e)) {
+      return '不支持返回类型：' + e.ret;
+    }
+    for (const p of inputParams(e, LAYOUTS)) {
+      if (!isOpaque(p.ctype) && !MAP[p.ctype]) return '不支持参数类型：' + p.ctype;
+    }
+    return null;
+  }
   const l2 = e.level === 'L2' && canExpand(e, LAYOUTS);
   if (e.level !== 'L0' && e.level !== 'L1' && !l2) return '仅 L0/L1';
   if (!e.params) return '复杂签名需手写适配';
-  if (e.ret === 'char*') return '字符串返回需人工标注所有权';
+  /* 返回 char* 的 API 只有标了 borrowed 的才放行：指针归引擎所有，C# 侧
+   * 立刻拷成托管字符串，不接管释放；未标注的仍拒绝（所有权未知）。 */
+  if (e.ret === 'char*' && !e.borrowed) return '字符串返回需标注 borrowed（所有权归库方）';
   /* 与 emit_vtable.js 的 okHandle 一致：void* 没有强句柄薄包装，
    * 生成 C# 类名会得到非法的 `Void*`，且所有 void* 共用 tag 失去类型安全。 */
   if (e.ret === 'void*') return 'void* 返回无强句柄类型，需手写适配';
@@ -96,6 +135,110 @@ function canEmitCs(e) {
 }
 
 /* ------------------------------------------------------------------- C 侧 */
+
+/* 出参字段：ret 在前，随后按参数顺序展开（结构体出参按叶子展开）。
+ * key 用于 accessor 方法名，name 用作脚本层 out 参数名。 */
+function outFields(e) {
+  const fields = [];
+  if (e.ret !== 'void') {
+    const lf = structRetOf(e);
+    if (lf) {
+      /* 结构体按值返回：bundle 里是一个结构体字段，这里按叶子摊成多个出参。 */
+      for (const f of lf) {
+        fields.push({ key: 'ret_' + f.name, ctype: f.ctype,
+          expr: 'b->ret.' + f.path.join('.'), name: 'ret_' + f.name, isRet: false });
+      }
+    } else {
+      fields.push(isOpaque(e.ret)
+        ? { key: 'ret', ctype: 'uint64_t', expr: 'b->ret_handle', name: null, isRet: true, handle: true }
+        : { key: 'ret', ctype: e.ret, expr: 'b->ret', name: null, isRet: true });
+    }
+  }
+  for (const s of outSlots(e, LAYOUTS) || []) {
+    if (s.kind === 'scalar') {
+      fields.push({ key: s.key, ctype: s.ctype, expr: 'b->' + s.key, name: s.param.name, isRet: false });
+    } else {
+      for (const f of s.leaf) {
+        fields.push({ key: s.key + '_' + f.name, ctype: f.ctype,
+          expr: 'b->' + s.key + '.' + f.path.join('.'), name: s.param.name + '_' + f.name, isRet: false });
+      }
+    }
+  }
+  return fields;
+}
+
+/* C 侧 accessor 的返回类型：bool 归一到 int32_t，窄整型归一到 32 位，
+ * 让 C# 的 delegate* 签名只有 int/uint/long/ulong/float/double 六种。 */
+function accCType(ctype) {
+  switch (ctype) {
+    case 'bool': case 'int': case 'int8_t': case 'int16_t': case 'short': case 'int32_t':
+      return 'int32_t';
+    case 'uint8_t': case 'uint16_t': case 'uint32_t': case 'unsigned int':
+    case 'unsigned char': case 'unsigned short':
+      return 'uint32_t';
+    case 'int64_t': case 'joy_fp_t': return 'int64_t';
+    case 'uint64_t': case 'size_t': case 'unsigned long': return 'uint64_t';
+    case 'float': case 'joy_ft_t': return 'float';
+    case 'double': return 'double';
+    default: return null;
+  }
+}
+
+function accCsType(ctype) {
+  if (ctype === 'bool') return 'int';           // C 侧返回 int32_t
+  if (ctype === 'joy_fp_t') return 'long';
+  if (ctype === 'joy_ft_t') return 'float';
+  return infoOf(ctype).cs;
+}
+
+function emitOutIcall(e) {
+  const flat = inputParams(e, LAYOUTS);
+  const n = flat.length;
+  const mn = methodName(e.name);
+  const decl = flat.map((p, i) => infoOf(p.ctype).c + ' p' + i).join(', ');
+  const L = [];
+  L.push('static uint64_t icall_' + mn + '(' + (decl || 'void') + ')');
+  L.push('{');
+  L.push('        joy_status_t st = JOY_OK;');
+  L.push('        joy_value_t r;');
+  if (n) L.push('        joy_value_t args[' + n + '];');
+  flat.forEach((p, i) => {
+    const ti = infoOf(p.ctype);
+    L.push('        args[' + i + '] = ' + ti.wrap + '(' + ti.cast + 'p' + i + ');');
+  });
+  L.push('        r = joy_api_call(' + q(e.name) + ', ' + (n ? 'args' : 'NULL') + ', ' + n + ', &st);');
+  L.push('        if (st != JOY_OK) {');
+  L.push('                fprintf(stderr, "[joy.api] %s failed: %s at %s\\n", '
+    + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+  L.push('                return 0;');
+  L.push('        }');
+  L.push('        return (uint64_t)r.as.handle;');
+  L.push('}');
+  L.push('');
+  return L.join('\n');
+}
+
+function emitOutAccessors(e) {
+  const L = [];
+  const mn = methodName(e.name);
+  const bundle = outBundleName(e);
+  for (const f of outFields(e)) {
+    const ct = accCType(f.ctype);
+    L.push('static ' + ct + ' icall_out_' + mn + '_' + f.key + '(uint64_t h)');
+    L.push('{');
+    L.push('        joy_status_t st = JOY_OK;');
+    L.push('        ' + bundle + '* b = (' + bundle + '*)joy_obj_deref(h, ' + q(bundle) + ', &st);');
+    L.push('        if (!b) {');
+    L.push('                fprintf(stderr, "[joy.api] out %s failed: %s at %s\\n", '
+      + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+    L.push('                return (' + ct + ')0;');
+    L.push('        }');
+    L.push('        return (' + ct + ')(' + f.expr + ');');
+    L.push('}');
+    L.push('');
+  }
+  return L.join('\n');
+}
 
 function emitIcall(e) {
   const L = [];
@@ -145,9 +288,16 @@ function buildC(open) {
   L.push('#include <joy/api/runtime/joy_value.h>');
   L.push('#include <joy/api/runtime/joy_obj.h>');
   L.push('#include <joy/api/runtime/joy_thunk.h>');
+  L.push('#include "generated/joy_out_types.h"');
   L.push('#include "joy_csharp.h"');
   L.push('');
-  for (const e of open) L.push(emitIcall(e));
+  for (const e of open) {
+    L.push(hasOutBundle(e) ? emitOutIcall(e) : emitIcall(e));
+  }
+  /* 出参 accessor：C# 侧拿到 bundle 句柄后逐个字段读取。 */
+  for (const e of open) {
+    if (hasOutBundle(e)) L.push(emitOutAccessors(e));
+  }
   L.push('/* 句柄对象被 GC 时由 C# finalizer 调这里；计数仅供自检。 */');
   L.push('static void icall_release(uint64_t h) { joy_obj_release((uint64_t)h); }');
   L.push('static uint32_t icall_live_count(void) { return joy_obj_live_count(); }');
@@ -159,6 +309,15 @@ function buildC(open) {
     L.push('        csx_register_internal_call(' + q('Joy.Api.Native::' + methodName(e.name))
       + ', (const void*)icall_' + methodName(e.name) + ');');
   }
+  for (const e of open) {
+    if (!hasOutBundle(e)) continue;
+    const mn = methodName(e.name);
+    for (const f of outFields(e)) {
+      L.push('        csx_register_internal_call('
+        + q('Joy.Api.Native::Out_' + mn + '_' + f.key)
+        + ', (const void*)icall_out_' + mn + '_' + f.key + ');');
+    }
+  }
   L.push('        csx_register_internal_call("Joy.Api.Native::Release", (const void*)icall_release);');
   L.push('        csx_register_internal_call("Joy.Api.Native::DebugLiveCount", (const void*)icall_live_count);');
   L.push('        csx_register_internal_call("Joy.Api.Native::DebugDestroyCount", (const void*)icall_destroy_count);');
@@ -168,6 +327,60 @@ function buildC(open) {
 }
 
 /* ----------------------------------------------------------------- C# 侧 */
+
+/* 出参 API 的 C# 包装：返回 bundle 句柄 → 逐字段读出 → 立刻 Release。
+ * 出参在 public 签名里表现为标准 out 参数（结构体按叶子展开）。 */
+function emitOutBinding(e, mn) {
+  const L = [];
+  const ins = inputParams(e, LAYOUTS);
+  const fields = outFields(e);
+  const outs = fields.filter(f => !f.isRet);
+  const ret = fields.find(f => f.isRet);
+
+  const inDecl = ins.map((p, i) => {
+    const ti = infoOf(p.ctype);
+    return (ti.handle ? ti.cls : ti.cs) + ' ' + csIdent(p, i);
+  });
+  const outDecl = outs.map(f => {
+    const t = f.ctype === 'bool' ? 'bool' : infoOf(f.ctype).cs;
+    return 'out ' + t + ' ' + csIdent({ name: f.name }, 0);
+  });
+  const pubRet = !ret ? 'void'
+    : ret.handle ? handleClass(e.ret)
+      : (ret.ctype === 'bool' ? 'bool' : infoOf(ret.ctype).cs);
+
+  L.push('        public static ' + pubRet + ' ' + mn + '(' + inDecl.concat(outDecl).join(', ') + ')');
+  L.push('        {');
+  ins.forEach((p, i) => {
+    if (isOpaque(p.ctype)) {
+      const nm = csIdent(p, i);
+      L.push('            if (' + nm + ' == null) throw new ArgumentNullException(nameof(' + nm + '));');
+    }
+  });
+  const args = ins.map((p, i) => isOpaque(p.ctype) ? csIdent(p, i) + '.Handle' : csIdent(p, i)).join(', ');
+  L.push('            ulong __b = Native.' + mn + '(' + args + ');');
+  for (const f of outs) {
+    const nm = csIdent({ name: f.name }, 0);
+    const call = 'Native.Out_' + mn + '_' + f.key + '(__b)';
+    L.push('            ' + nm + ' = ' + (f.ctype === 'bool' ? call + ' != 0' : call) + ';');
+  }
+  if (!ret) {
+    L.push('            Native.Release(__b);');
+  } else if (ret.handle) {
+    L.push('            ulong __h = Native.Out_' + mn + '_ret(__b);');
+    L.push('            Native.Release(__b);');
+    L.push('            if (__h == 0) throw new InvalidOperationException(' + q(e.name + ' failed') + ');');
+    L.push('            return new ' + handleClass(e.ret) + '(__h);');
+  } else {
+    const t = ret.ctype === 'bool' ? 'bool' : infoOf(ret.ctype).cs;
+    const call = 'Native.Out_' + mn + '_ret(__b)';
+    L.push('            ' + t + ' __r = ' + (ret.ctype === 'bool' ? call + ' != 0' : call) + ';');
+    L.push('            Native.Release(__b);');
+    L.push('            return __r;');
+  }
+  L.push('        }');
+  return L.join('\n');
+}
 
 function buildCs(open) {
   const handles = new Set();
@@ -181,19 +394,36 @@ function buildCs(open) {
   L.push('// 强类型包装：脚本层只见对象，不见 IntPtr / 裸句柄。');
   L.push('using System;');
   L.push('using System.Runtime.CompilerServices;');
+  /* borrowed char* 返回需要 Marshal.PtrToStringUTF8 拷成托管字符串。 */
+  if (open.some(e => e.ret === 'char*')) L.push('using System.Runtime.InteropServices;');
   L.push('');
   /* 汇总所有 internal call：生成 API + 3 个辅助（Release / Debug*）。
    * 每项保留展开后的参数列表，供函数指针签名与包装体共用。 */
-  const calls = open.map(e => ({
-    reg: 'Joy.Api.Native::' + methodName(e.name),
-    mn: methodName(e.name),
-    ret: e.ret,
-    params: paramsOf(e),
-  }));
+  const calls = open.map(e => {
+    const bundle = hasOutBundle(e);
+    return {
+      reg: 'Joy.Api.Native::' + methodName(e.name),
+      mn: methodName(e.name),
+      ret: e.ret,
+      out: bundle,
+      params: bundle ? inputParams(e, LAYOUTS) : paramsOf(e),
+      entry: e,
+    };
+  });
   calls.push({ reg: 'Joy.Api.Native::Release', mn: 'Release', ret: 'void',
     params: [{ ctype: 'uint64_t', name: 'handle' }] });
   calls.push({ reg: 'Joy.Api.Native::DebugLiveCount', mn: 'DebugLiveCount', ret: 'uint32_t', params: [] });
   calls.push({ reg: 'Joy.Api.Native::DebugDestroyCount', mn: 'DebugDestroyCount', ret: 'uint32_t', params: [] });
+
+  /* 出参 accessor：bundle 句柄 → 单个字段。 */
+  const accs = [];
+  for (const c of calls) {
+    if (!c.out) continue;
+    for (const f of outFields(c.entry)) {
+      accs.push({ reg: 'Joy.Api.Native::Out_' + c.mn + '_' + f.key,
+        mn: 'Out_' + c.mn + '_' + f.key, ctype: f.ctype });
+    }
+  }
 
   L.push('namespace Joy.Api');
   L.push('{');
@@ -201,6 +431,10 @@ function buildCs(open) {
   L.push('    {');
   /* 1) 每条调用一个 delegate* 字段 */
   for (const c of calls) L.push('        private static ' + fnPtrType(c) + ' s_' + c.mn + ';');
+  for (const a of accs) {
+    L.push('        private static delegate* unmanaged[Cdecl]<ulong, '
+      + accCsType(a.ctype) + '> s_' + a.mn + ';');
+  }
   L.push('');
   /* 2) Init()：按注册名查表（由 NativeFuncs.Initialize 统一触发） */
   L.push('        internal static void Init()');
@@ -208,12 +442,20 @@ function buildCs(open) {
   for (const c of calls) {
     L.push('            s_' + c.mn + ' = (' + fnPtrType(c) + ')NativeFuncs.Lookup(' + q(c.reg) + ');');
   }
+  for (const a of accs) {
+    L.push('            s_' + a.mn + ' = (delegate* unmanaged[Cdecl]<ulong, '
+      + accCsType(a.ctype) + '>)NativeFuncs.Lookup(' + q(a.reg) + ');');
+  }
   L.push('        }');
   L.push('');
   /* 3) 包装方法：保持原签名，内部经 delegate* 调用；string 做 Utf8/FreeUtf8，bool 做 byte 转换 */
   for (const c of calls) {
-    const ret = c.ret === 'void' ? 'void' : infoOf(c.ret).cs;
-    const ps = c.params.map((p, i) => infoOf(p.ctype).cs + ' ' + (p.name || ('arg' + i))).join(', ');
+    /* char* 返回在 Native 层就地拷成 string：Bindings 类不带 unsafe，
+     * 裸指针只能在 Native（已标记 unsafe）里出现。出参调用的返回值是 bundle 句柄。 */
+    const ret = c.out ? 'ulong'
+      : c.ret === 'void' ? 'void'
+        : (c.ret === 'char*' ? 'string' : infoOf(c.ret).cs);
+    const ps = c.params.map((p, i) => infoOf(p.ctype).cs + ' ' + csIdent(p, i)).join(', ');
     L.push('        internal static ' + ret + ' ' + c.mn + '(' + ps + ')');
     L.push('        {');
     const strVars = [];
@@ -222,19 +464,23 @@ function buildCs(open) {
       if (t.str) {
         const vn = '__p' + i;
         strVars.push(vn);
-        L.push('            byte* ' + vn + ' = NativeFuncs.Utf8(' + (p.name || ('arg' + i)) + ');');
+        L.push('            byte* ' + vn + ' = NativeFuncs.Utf8(' + csIdent(p, i) + ');');
       }
     });
     const args = c.params.map((p, i) => {
-      const nm = p.name || ('arg' + i);
+      const nm = csIdent(p, i);
       if (infoOf(p.ctype).str) return '__p' + i;
       if (p.ctype === 'bool') return '(byte)(' + nm + ' ? 1 : 0)';
       return nm;
     }).join(', ');
     const call = 's_' + c.mn + '(' + args + ')';
     let body;
-    if (c.ret === 'void') body = call + ';';
+    if (c.out) body = 'return ' + call + ';';
+    else if (c.ret === 'void') body = call + ';';
     else if (c.ret === 'bool') body = 'return ' + call + ' != 0;';
+    else if (c.ret === 'char*') {
+      body = '{ byte* __s = ' + call + '; return __s == null ? null : Marshal.PtrToStringUTF8((IntPtr)__s); }';
+    }
     else body = 'return ' + call + ';';
     if (strVars.length) {
       L.push('            try { ' + body + ' }');
@@ -242,6 +488,13 @@ function buildCs(open) {
     } else {
       L.push('            ' + body);
     }
+    L.push('        }');
+    L.push('');
+  }
+  for (const a of accs) {
+    L.push('        internal static ' + accCsType(a.ctype) + ' ' + a.mn + '(ulong h)');
+    L.push('        {');
+    L.push('            return s_' + a.mn + '(h);');
     L.push('        }');
     L.push('');
   }
@@ -272,24 +525,28 @@ function buildCs(open) {
   L.push('    {');
   for (const e of open) {
     const mn = methodName(e.name);
+    if (hasOutBundle(e)) {
+      L.push(emitOutBinding(e, mn));
+      continue;
+    }
     const retHandle = isOpaque(e.ret);
     const pubRet = retHandle ? handleClass(e.ret) : (e.ret === 'void' ? 'void' : infoOf(e.ret).cs);
     const pubParams = paramsOf(e).map((p, i) => {
       const ti = infoOf(p.ctype);
-      const nm = p.name || ('arg' + i);
+      const nm = csIdent(p, i);
       return (ti.handle ? ti.cls : ti.cs) + ' ' + nm;
     }).join(', ');
     L.push('        public static ' + pubRet + ' ' + mn + '(' + pubParams + ')');
     L.push('        {');
     paramsOf(e).forEach((p, i) => {
       if (isOpaque(p.ctype)) {
-        const nm = p.name || ('arg' + i);
+        const nm = csIdent(p, i);
         L.push('            if (' + nm + ' == null)'
           + ' throw new ArgumentNullException(nameof(' + nm + '));');
       }
     });
     const callArgs = paramsOf(e).map((p, i) => {
-      const nm = p.name || ('arg' + i);
+      const nm = csIdent(p, i);
       return isOpaque(p.ctype) ? nm + '.Handle' : nm;
     }).join(', ');
     const call = 'Native.' + mn + '(' + callArgs + ')';

@@ -320,16 +320,6 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
         typedef struct joy_r3d   joy_r3d_t, * joy_r3d_p;          /* 3D 渲染上下文 */
         typedef struct joy_render_mesh joy_render_mesh_t, * joy_render_mesh_p;  /* 网格 */
 
-        /* jr2d 内部几何绘制原语，供 jlight.c 复用（替代原先的跨文件 extern 前向声明）。
-         * 非 joy_ 公开 API，不进入 IDL / 生成链。 */
-        bool joy_r2d_render_geometry(joy_r2d_p r2d, void* texture,
-                                 const float* vert_data, int vertex_count,
-                                 const int* indices, int index_count);
-
-        /* jr2d 内部按字体清理文字缓存, 供 jfont.c 销毁字体时调用;
-         * 非 joy_ 公开 API, 不进入 IDL / 生成链。 */
-        void joy_r2d_text_cache_clear_for_font(joy_font_p font);
-
 #ifdef __cplusplus
 }
 #endif

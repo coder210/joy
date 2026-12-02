@@ -23,7 +23,7 @@
 #include <string.h>
 
 #define LUAX_HANDLE_MT "joy.handle"
-#define LUAX_MAX_ARGS  16
+#define LUAX_MAX_ARGS  32
 
 typedef struct joy_luax_handle {
         uint64_t h;

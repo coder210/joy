@@ -23,6 +23,12 @@
    此处仅包含头文件以使用其声明, 避免多重定义 */
 #include "external/stb_truetype.h"
 
+/* jr2d 内部几何绘制原语（非 joy_ 公开 API，声明已移出 include/joy/jdefs.h）。
+ * 仅 3D 光照分片复用，实现见 src/jr2d.c。 */
+extern bool joy_r2d_render_geometry(joy_r2d_p r2d, void* texture,
+                                    const float* vert_data, int vertex_count,
+                                    const int* indices, int index_count);
+
 /* ================================================================
  * 内部结构 — 完整 SDL3 GPU 类型
  * ================================================================ */
@@ -562,6 +568,38 @@ void* joy_r3d_create_sampler(void* device)
 	ci.max_lod = 10.0f; ci.min_lod = 0.0f; ci.mip_lod_bias = 0.0f;
 	ci.mipmap_mode = SDL_GPU_SAMPLERMIPMAPMODE_LINEAR;
 	return (void*)SDL_CreateGPUSampler(dev, &ci);
+}
+
+/* 生成链路专用：SDL GPU 对象的手动释放（见 jr3d.h 末尾注释）。
+ * IDL 侧这些创建函数标 borrowed，析构不自动注册，由调用方显式配对释放。 */
+void joy_r3d_release_shader(joy_raw_p device, joy_raw_p shader)
+{
+	if (!device || !shader) return;
+	SDL_ReleaseGPUShader((SDL_GPUDevice*)device, (SDL_GPUShader*)shader);
+}
+
+void joy_r3d_release_pipeline(joy_raw_p device, joy_raw_p pipeline)
+{
+	if (!device || !pipeline) return;
+	SDL_ReleaseGPUGraphicsPipeline((SDL_GPUDevice*)device, (SDL_GPUGraphicsPipeline*)pipeline);
+}
+
+void joy_r3d_release_texture(joy_raw_p device, joy_raw_p texture)
+{
+	if (!device || !texture) return;
+	SDL_ReleaseGPUTexture((SDL_GPUDevice*)device, (SDL_GPUTexture*)texture);
+}
+
+void joy_r3d_release_sampler(joy_raw_p device, joy_raw_p sampler)
+{
+	if (!device || !sampler) return;
+	SDL_ReleaseGPUSampler((SDL_GPUDevice*)device, (SDL_GPUSampler*)sampler);
+}
+
+void joy_r3d_release_buffer(joy_raw_p device, joy_raw_p buffer)
+{
+	if (!device || !buffer) return;
+	SDL_ReleaseGPUBuffer((SDL_GPUDevice*)device, (SDL_GPUBuffer*)buffer);
 }
 
 void joy_r3d_mat44_to_float16(const joy_mat44_t* m, float out[16])

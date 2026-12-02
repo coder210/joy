@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-        JOY_API void joy_codec_msgpack_packer_init(joy_msgpack_packer_t* pk, void* data, joy_msgpack_write_fn cb);
+        JOY_API void joy_codec_msgpack_packer_init(joy_msgpack_packer_t* pk, joy_raw_p data, joy_msgpack_write_fn cb);
         JOY_API int  joy_codec_msgpack_pack_int(joy_msgpack_packer_t* pk, int d);
         JOY_API int  joy_codec_msgpack_pack_int64(joy_msgpack_packer_t* pk, int64_t d);
         JOY_API int  joy_codec_msgpack_pack_uint(joy_msgpack_packer_t* pk, unsigned int d);
@@ -22,7 +22,7 @@ extern "C" {
         JOY_API int  joy_codec_msgpack_pack_nil(joy_msgpack_packer_t* pk);
         JOY_API int  joy_codec_msgpack_pack_array(joy_msgpack_packer_t* pk, size_t n);
         JOY_API int  joy_codec_msgpack_pack_str(joy_msgpack_packer_t* pk, size_t l);
-        JOY_API int  joy_codec_msgpack_pack_str_body(joy_msgpack_packer_t* pk, const void* b, size_t l);
+        JOY_API int  joy_codec_msgpack_pack_str_body(joy_msgpack_packer_t* pk, joy_const_raw_p b, size_t l);
         JOY_API void joy_codec_msgpack_unpacked_init(joy_msgpack_unpacked_t* result);
         JOY_API void joy_codec_msgpack_unpacked_destroy(joy_msgpack_unpacked_t* result);
         /* 返回值: >0 成功, 0 需要更多数据, <0 错误 */

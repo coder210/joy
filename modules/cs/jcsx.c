@@ -125,7 +125,10 @@ typedef void (*csx_mono_free_fn)(void* ptr);
 typedef void (*csx_mono_jit_cleanup_fn)(void* domain);
 
 /* ---- internal call 函数指针表（name -> fn）---- */
-#define CSX_MAX_ICALLS 1024
+/* 每条 status:on 的 IDL 条目注册一项；IDL 已开放 955 条，加上各模块自注册
+ * （msgpack 等），1024 已不够用（2026-12 出现 "table full" 导致 msgpack 注册失败）。
+ * 表只在初始化时写入，查询也只在 Init 阶段做一次，放大到 4096 无运行期成本。 */
+#define CSX_MAX_ICALLS 4096
 typedef struct { const char* name; const void* fn; } csx_icall_t;
 static csx_icall_t s_icalls[CSX_MAX_ICALLS];
 static int s_icall_count = 0;
@@ -432,6 +435,7 @@ csx_p csx_create(void)
         csopen_crypto();
         csopen_collision();
         csopen_net();
+        csopen_sys();
 
 #if defined(__ANDROID__)
         bool ok = csx_init_android(csx);

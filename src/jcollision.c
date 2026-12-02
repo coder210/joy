@@ -4399,7 +4399,7 @@ joy_collision_box2d_step(joy_box2d_world_t* world, joy_fp_t dt) {
 	_integrate_velocities(world, dt);
 }
 
-joy_box2d_body_t*
+joy_box2d_body_p
 joy_collision_box2d_create_body(joy_box2d_world_t* world, joy_fp_t mass, joy_fp_t bx, joy_fp_t by) {
 	joy_box2d_body_t* body = (joy_box2d_body_t*)malloc(sizeof(joy_box2d_body_t));
 	assert(body != NULL);
@@ -4443,7 +4443,7 @@ joy_collision_box2d_destroy_body(joy_box2d_world_t* world, int id) {
 	}
 }
 
-joy_box2d_joint_t*
+joy_box2d_joint_p
 joy_collision_box2d_create_joint(joy_box2d_world_t* world, int id1, int id2, joy_vec2f_t anchor) {
 	khint_t kk;
 

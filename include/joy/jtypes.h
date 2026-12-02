@@ -9,6 +9,14 @@
 extern "C" {
 #endif
 
+        /* ---------- 无类型指针 → 具名句柄（IDL 生成链专用） ----------
+         * 与 void* 完全等价：ABI 不变、调用点无需改动，只是把类型名收敛成
+         * `_p` 后缀，让 IDL 生成器按句柄处理（naming.js:isOpaque 只认名字）。
+         * 用于 SDL 事件、GPU 对象、回调透传的 userdata 等"库不解释内容"的指针。
+         * 注意 const 语义：joy_const_raw_p 是"指向 const"，不是"指针本身 const"。 */
+        typedef void*       joy_raw_p;
+        typedef const void* joy_const_raw_p;
+
         /* ---------- MVP 结构（无 SDL 依赖） ---------- */
         typedef struct joy_render_mvp {
                 float viewProj[16];
@@ -410,21 +418,6 @@ extern "C" {
         typedef struct joy_light_sys joy_light_sys_t, * joy_light_sys_p;
 
 
-        typedef int joy_ecs_id_t;
-        typedef struct joy_ecs_world joy_ecs_world_t, * joy_ecs_world_p;
-        //VECTOR_INIT(kecs, joy_ecs_id_t);
-
-        typedef struct joy_ecs_id_array {
-                joy_ecs_id_t ids[512];
-                int num;
-        }joy_ecs_id_array_t, * joy_ecs_id_array_p;
-
-        typedef struct joy_ecs_system {
-                void* arg;
-                void (*cb)(joy_ecs_world_p, void*, float);
-        } joy_ecs_system_t, * joy_ecs_system_p;
-
-
         /* ===== 行为树状态 ===== */
         typedef enum {
                 BT_SUCCESS,
@@ -501,7 +494,7 @@ extern "C" {
                 joy_fp_t friction;
                 joy_fp_t mass, inv_mass;
                 joy_fp_t I, invI;
-        } joy_box2d_body_t;
+        } joy_box2d_body_t, *joy_box2d_body_p;
 
 
         typedef struct joy_box2d_joint_t {
@@ -513,7 +506,7 @@ extern "C" {
                 int id1, id2;
                 joy_fp_t biasfactor;
                 joy_fp_t softness;
-        } joy_box2d_joint_t;
+        } joy_box2d_joint_t, *joy_box2d_joint_p;
 
 
         typedef struct joy_box2d_manifold_t {

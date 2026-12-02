@@ -168,9 +168,9 @@ extern "C" {
         JOY_API void joy_collision_box2d_clear_world(joy_box2d_world_p world);
         JOY_API void joy_collision_box2d_destroy_world(joy_box2d_world_p world);
         JOY_API void joy_collision_box2d_step(joy_box2d_world_p world, joy_fp_t dt);
-        JOY_API joy_box2d_body_t* joy_collision_box2d_create_body(joy_box2d_world_p world, joy_fp_t mass, joy_fp_t bx, joy_fp_t by);
+        JOY_API joy_box2d_body_p joy_collision_box2d_create_body(joy_box2d_world_p world, joy_fp_t mass, joy_fp_t bx, joy_fp_t by);
         JOY_API void joy_collision_box2d_destroy_body(joy_box2d_world_p world, int id);
-        JOY_API joy_box2d_joint_t* joy_collision_box2d_create_joint(joy_box2d_world_p world, int id1, int id2, joy_vec2f_t anchor);
+        JOY_API joy_box2d_joint_p joy_collision_box2d_create_joint(joy_box2d_world_p world, int id1, int id2, joy_vec2f_t anchor);
         JOY_API void joy_collision_box2d_destroy_joint(joy_box2d_world_p world, joy_box2d_joint_t* joint);
         JOY_API void joy_collision_box2d_foreach_bodies(joy_box2d_world_p world, void (*iterator)(joy_box2d_body_t*));
         JOY_API void joy_collision_box2d_foreach_joints(joy_box2d_world_p world, void (*iterator)(joy_box2d_joint_t*, joy_box2d_body_t*, joy_box2d_body_t*));

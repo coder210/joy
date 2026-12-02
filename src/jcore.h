@@ -85,7 +85,7 @@ extern "C" {
         JOY_API int joy_core_pack_string(char* buf, const char* value, int type_size, int offset);
         JOY_API int joy_core_unpack_string(const char* buf, char* value, int type_size, int offset);
 
-        JOY_API joy_timer_p joy_core_timer_create(int interval, joy_timer_callback cb, void* userdata);
+        JOY_API joy_timer_p joy_core_timer_create(int interval, joy_timer_callback cb, joy_raw_p userdata);
         JOY_API void joy_core_timer_destroy(joy_timer_p timer);
         JOY_API void joy_core_timer_trigger(joy_timer_p timer);
         JOY_API void joy_core_timer_set_interval(joy_timer_p timer, int interval);
@@ -103,13 +103,13 @@ extern "C" {
         JOY_API uint64_t joy_core_get_ticks(void);
 
         /** 从鼠标事件中提取坐标 */
-        JOY_API void joy_core_get_mouse_pos(const void* event, float* out_x, float* out_y);
+        JOY_API void joy_core_get_mouse_pos(joy_const_raw_p event, float* out_x, float* out_y);
         /** 从鼠标事件中提取按钮（1=左, 2=中, 3=右） */
-        JOY_API int  joy_core_get_mouse_button(const void* event);
+        JOY_API int  joy_core_get_mouse_button(joy_const_raw_p event);
 
         JOY_API joy_window_p joy_core_create_window(const char* title, int w, int h);
         JOY_API void joy_core_destroy_window(joy_window_p win);
-        JOY_API void* joy_core_get_raw_window(joy_window_p win);
+        JOY_API joy_raw_p joy_core_get_raw_window(joy_window_p win);
         JOY_API void joy_core_window_set_fullscreen(joy_window_p win, bool fullscreen);
         JOY_API bool joy_core_window_get_fullscreen(joy_window_p win);
         JOY_API void joy_core_window_set_icon(joy_window_p win, const char* png_path);
@@ -121,17 +121,17 @@ extern "C" {
          * 宿主只用这组 API 做加载，不要拿 exe 里那份去创建/操作游戏对象
          * （joy_obj 句柄表按实例分开，跨副本传句柄无效）。 */
         JOY_API joy_lib_p joy_core_lib_load(const char* path);
-        JOY_API void* joy_core_lib_symbol(joy_lib_p lib, const char* name);
+        JOY_API joy_raw_p joy_core_lib_symbol(joy_lib_p lib, const char* name);
         JOY_API void joy_core_lib_unload(joy_lib_p lib);
 
         JOY_API void joy_core_dispatch_event(joy_event_callbacks_t cbs,
-                const void* event, void* arg);
-        JOY_API int  joy_core_get_event_type(const void* event);
-        JOY_API int  joy_core_get_event_code(const void* event);
-        JOY_API bool joy_core_is_user_event(const void* event, int type);
+                joy_const_raw_p event, joy_raw_p arg);
+        JOY_API int  joy_core_get_event_type(joy_const_raw_p event);
+        JOY_API int  joy_core_get_event_code(joy_const_raw_p event);
+        JOY_API bool joy_core_is_user_event(joy_const_raw_p event, int type);
         JOY_API bool joy_core_push_user_event(int type, int code);
         JOY_API bool joy_core_push_quit_event(void);
-        JOY_API bool joy_core_should_close(void* ev);
+        JOY_API bool joy_core_should_close(joy_raw_p ev);
 
         JOY_API int joy_core_log_info(const char* format, ...);
         JOY_API int joy_core_log_debug(const char* format, ...);

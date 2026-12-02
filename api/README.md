@@ -5,7 +5,7 @@
 
 > **边界**：本目录只产出契约、报告，以及可被三后端共用的 C 运行层 / 薄适配生成物。
 > 旧的 `modules/*/bindings/` 手写胶水一行未删，新旧链路并行；哪些 API 真正开放由
-> `joy.idl` 的 `status: on` 决定（当前 739 / 1159，含 L2 试点、jmath 包装 220 条）。**开放 ≠ 业务已调用**。
+> `joy.idl` 的 `status: on` 决定（当前 955 / 1193，含 L2 试点、jmath 包装 232 条）。**开放 ≠ 业务已调用**。
 > 所有生成物都提交进仓，`git diff` 随时能看清改了什么。
 
 ## 文件
@@ -17,15 +17,15 @@
 | `emit_thunks.js` | 人工 | 共享 thunk / 注册表生成器（纯字符串函数） |
 | `emit_cs.js` | 人工 | cs 后端薄适配生成器，产出 C icall 与 C# 强类型包装 |
 | `emit_vtable.js` | 人工 | C++ 后端强签名 vtable 生成器：覆盖 `status:on` 的 L0/L1 与可展开的 L2，支持标量 / `const char*` / 强句柄类型 |
-| `structs.js` | 人工 | 值类型结构体布局解析（含 `joy_ft_t` → `float` 别名归一化）+ L2 参数按字段展开，四个生成器共用 |
+| `structs.js` | 人工 | 值类型结构体布局解析（`} X_t, *X_p;` 与 `} X_t;` 两种写法都识别；`joy_ft_t`→`float`、`joy_fp_t`→`int64_t` 别名归一化）+ L2 参数按字段展开，四个生成器共用 |
 | `jmath_wrap.js` | 人工 | 解析 `jmath.h`，生成 `generated/jmath_wrappers.{h,c}`；作为模块被 `--check` 直接调用 |
 | `generated/jmath_wrappers.h` | 工具生成，勿手改 | 220 条全标量 `JOY_API` 声明，11 个契约源里的生成物；`joy.h` 只留一行 include |
 | `generated/jmath_wrappers.c` | 工具生成，勿手改 | jmath 数学函数的外部链接包装实现，由 `cmake/JoySources.cmake` 显式收编 |
 | `joy.idl` | 工具初始化 + 人工补充 | 唯一真相源。JSON 数组、**每条 API 占一行**，便于 diff |
 | `coverage.md` | 工具生成，勿手改 | 分级统计、按域分布、`owns` 待裁决、L3 手写清单 |
 | `thunks_generated.c` | 工具生成，勿手改 | `status: on` 的 L0/L1 及可展开的 L2 会生成 thunk、注册表与自检 |
-| `generated/joy_api_vtable.h` | 工具生成，勿手改 | 739 个强签名函数指针 + 句柄薄包装 typedef（`joy_r2d_p`→`Jr2d`，编译期不可混传）+ `abi_version` / `size` |
-| `generated/joy_api_vtable.c` | 工具生成，勿手改 | 739 个 shim（强签名 ↔ `joy_value`）、宿主侧填表 `joy_api_vtable_init()`、自检 `joy_api_vtable_selftest()` |
+| `generated/joy_api_vtable.h` | 工具生成，勿手改 | 941 个强签名函数指针 + 句柄薄包装 typedef（`joy_r2d_p`→`Jr2d`，编译期不可混传）+ `abi_version` / `size`（`char*` 返回不进 vtable） |
+| `generated/joy_api_vtable.c` | 工具生成，勿手改 | 941 个 shim（强签名 ↔ `joy_value`）、宿主侧填表 `joy_api_vtable_init()`、自检 `joy_api_vtable_selftest()` |
 | `modules/cs/bindings/api/api_generated.c` | 工具生成，勿手改 | Mono 值 → `joy_value[]` → `joy_api_call()`，注册 `Joy.Api.Native::*` |
 | `modules/cs/scripts/Api.generated.cs` | 工具生成，勿手改 | `Joy.Api.Bindings` / `Diagnostics` / 强类型句柄类，public API 无 `IntPtr` |
 | `modules/lua/bindings/lapi.c` | 人工 | Lua 薄适配：遍历注册表、`joy_value` ↔ Lua 值、句柄 userdata `__gc` |
@@ -61,7 +61,7 @@ C 层保持小写下划线：既避开 Win32 的 PascalCase 全局符号（`Wind
 | `collision` | collision* / gjk* / box2d / tilemap 扫掠（原 `math` 域的手写部分，2026-11-15 拆出） | 87 |
 | `r2d` | r2d / font / jtext / jspine / jparticle / **image / text / animation / shape / fov(2D)** / **ui(218，2D 控件与即时模式 UI)** | 332 |
 | `r3d` | r3d / jlight / jgltf / fov(3D) / 3D HUD 控件（含在这 150 条里） | 150 |
-| `scene` | scene / game / jecs / jtilemap / janimator / jpm / **bt** | 135 |
+| `scene` | scene / game / jtilemap / janimator / jpm / **bt**（原 jecs 已于 2026-12 移除） | 122 |
 | `net` | 网络协议与服务器：net* / tcp* / kcp* / ws* / iocp / netmessage（IOCP 三条留在本域） | 64 |
 | `sys` | 跨平台 OS 原语：socket 封装 / 时间 / 崩溃处理 / 网卡枚举（原 `net` 域 `jsys` 分片，2026-11-15 拆出） | 23 |
 | `audio` | audio | 20 |
@@ -151,7 +151,7 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
   `joy_<白名单域>_`，否则报错。存量 1156 条豁免，删掉该文件即变成全量强制。
 - `domainOf()` 对三段式名字取第二段；存量名字仍走 `GENERIC_FIRST` 旧分词，
   **P0 期间 IDL 的 domain 列一字不变**。全量迁移后 `GENERIC_FIRST` 退休。
-- `SKIP_PREFIXES` 管旧前缀、`SKIP_DOMAINS` 管新域，两者并存到迁移结束。
+- 不再有排除清单：历史 `SKIP_PREFIXES` / `SKIP_DOMAINS` / `SKIP_NAMES` 已删除，每个声明都按真实签名分级。
 - 迁移改名时在 `naming.js` 的 `ALIASES` 登记 `新C名 → 旧PascalCase名`，使
   三端方法名与 `api->R2dCreate` 保持冻结；不能用「剥掉 `joy_<域>`」自动推导
   （历史名如 `JanimatorCreate` 会坏）。
@@ -199,9 +199,8 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
   `jparticle` 10 条（→ `joy_r2d_particle_*`）并入 `r2d`，`r2d` 域累计 55 条。
   `jlight`(11) 与 `jgltf` 按域表归 `r3d`，留到下一批。
 - 第十批 **30 条**：`jspine`(19，→ `joy_r2d_spine_*`) 并入 `r2d`，`jlight`(11,
-  → `joy_r3d_light_*`) 并入 `r3d`。`jspine` 是 `JOY_USE_SPINE` 条件编译的
-  有意排除项（19 条全是 X 级），迁名后必须在 `SKIP_PREFIXES` 里补
-  `joy_r2d_spine_`，否则会从 X 掉回 L0/L1 混进 thunk 生成。`jgltf` 在 IDL
+  → `joy_r3d_light_*`) 并入 `r3d`。`jspine` 当时是 `JOY_USE_SPINE` 条件编译的
+  有意排除项（19 条 X 级）；2026-12 取消排除后按真实签名重新分级。`jgltf` 在 IDL
   里 0 条（构建默认关），无需处理。`r2d` 域 74 条、`r3d` 146 条。
 - 第十一批 **`r3d` 本体 135 条**：`r3d_*` → `joy_r3d_<动作>`（去掉重复的
   `r3d_`）。这批声明散在 `api.h` 的 334–750 共约 25 个区块，改用项目自带的
@@ -209,7 +208,7 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
   成退格符），改完用 `git diff` 逐项核对。`r3d` 域 146 条，`Api.generated.cs`
   零变化说明 on 条目的方法名全部冻结成功。
 - 第十二批 **`scene` 域旧 domain 收敛 145 条**：`scene_*` → `joy_scene_*`，
-  `jecs_*` → `joy_scene_ecs_*`，`jtilemap_*` → `joy_scene_tilemap_*`，
+  `jecs_*` → `joy_scene_ecs_*`（该组 API 已于 2026-12 整体删除），`jtilemap_*` → `joy_scene_tilemap_*`，
   `janimator_*` → `joy_scene_animator_*`，`animation_*` →
   `joy_scene_animation_*`，`jpm_*`（程序化地图）→ `joy_scene_procmap_*`。
   `jpm_*` 的声明在 `defs.h` 而不是 `api.h`，批量脚本必须同时扫两个文件。
@@ -242,9 +241,9 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
   手写源零旧名残留，且**不再需要兼容宏**即可编译通过；`compat.h` 当时清空宏块
   留作占位，2026-11-11 已连同 include 一并删除。
 - **`script`（33 条）与 `utils`（20 条）收尾**：二者都曾因带函数指针参数 / 属于有意排除项
-  而留在 `SKIP_DOMAINS` 里（X 级，不进 thunk/vtable/C# 绑定）。按同样方式把它们的
+  而留在跳过清单里（当时 X 级，不进 thunk/vtable/C# 绑定）。按同样方式把它们的
   定义与调用点真正改名——`script` → `joy_script_*`（仍归 `script` 域、X 级），
-  `utils` → `joy_core_utils_*`（归 `core` 域、靠 `SKIP_PREFIXES` 维持 X 级）；
+  `utils` → `joy_core_utils_*`（归 `core` 域，当时靠跳过清单维持 X 级）；
   旧 `utils`/`jspine`/`modules`/`module` 等死域从跳过清单里清掉。
 
 映射见 `idl/rename_map.json`（累加式）。
@@ -277,12 +276,13 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
 
 `status:on` 的 L2（`joy_r2d_text_printx` / `joy_r2d_shape_draw_rectangle` /
 `joy_r2d_text_printf` 等 30 条）已按 `structs.js` 的字段布局展开成标量进表，
-与 thunk 表 argc 一致；`structs.js` 会把 `jmath.h` 的 `#define ft_t float`
-归一化，否则 `vec2_t` / `mat22_t` 之类会被判成不可展开。L3（结构体指针 /
-输出参数）仍是 `status:off`，不在表内；图片绘制改由全标量 L1
-`joy_r2d_image_draw_rect` 绕开 `jrect_t*`，四份示例已恢复真实贴图。剩下的
-退化只有文字宽度按字号估算（`joy_r2d_text_measurex` 是 `int*` 出参，暂无
-对应标量包装）。
+与 thunk 表 argc 一致；`structs.js` 会把 `jmath.h` 的 `#define joy_ft_t float` /
+`#define joy_fp_t int64_t` 归一化，否则 `vec2_t` / `mat22_t` / `vec2f_t` 之类会被判成
+不可展开。L3 里「出参可打包 / 结构体按值返回」的条目已开放并生成 thunk，但不进
+vtable（强签名表只收 L0/L1 与可展开 L2）；图片绘制改由全标量 L1
+`joy_r2d_image_draw_rect` 绕开 `jrect_t*`，四份示例已恢复真实贴图。文字测量
+`joy_r2d_text_measurex` 的 `int*` 出参已打包成 `out int out_w, out int out_h`，
+可以拿真实度量而不是按字号估算。
 
 ## 命令
 
@@ -293,7 +293,7 @@ node third_party/joy/api/tools/gen_bindings.js            # 重生成报告 + th
 node third_party/joy/api/tools/gen_bindings.js --emit     # 同上（显式写法）
 node third_party/joy/api/tools/gen_bindings.js --scan     # 从 DECL_SOURCES 十一个契约头更新 joy.idl + 重生成全部产物
 node third_party/joy/api/tools/jmath_wrap.js              # 改过 jmath.h 后先跑：重生成 jmath_wrappers.{h,c}
-node third_party/joy/api/tools/gen_bindings.js --enable L0|L1|all|domain:<名>|name:<API>
+node third_party/joy/api/tools/gen_bindings.js --enable L0|L1|L2|all|domain:<名>|name:<API>
 node third_party/joy/api/tools/gen_bindings.js --disable <同样的选择子>
 node third_party/joy/api/tools/gen_bindings.js --check    # 只校验不写文件，CI 门禁用
 ```
@@ -319,7 +319,7 @@ node third_party/joy/api/tools/gen_bindings.js --check    # 只校验不写文�
 `DECL_SOURCES` 共 11 个来源：`include/joy/jdefs.h` + 9 个手写域头
 （`src/j<域>.h`，域名为 `core collision r2d r3d scene net sys codec audio`）+
 `api/generated/jmath_wrappers.h`（生成物域 `math` 的声明，由 `joy.h` 聚合）。
-`--scan` 从它们解析出全部 1159 条声明。
+`--scan` 从它们解析出全部 1201 条声明。
 
 `mergeIdl()` 让已有条目沿用旧 IDL 顺序、全新条目追加末尾，因此声明在文件之间
 搬迁只会刷新 `source` 等自动字段，不会重排 `joy.idl` 及下游生成物。
@@ -328,7 +328,7 @@ node third_party/joy/api/tools/gen_bindings.js --check    # 只校验不写文�
 
 `--enable` 不是「把选择到的全改成 on」，而是**逐条过闸**：
 
-1. `all` / `L0` / `L1` 只考虑 L0 / L1 且不是 `orphan`；可展开的 L2 试点条目只能 `name:` 点名
+1. `all` 覆盖 L0/L1/L2（`L2` 也是独立选择子），跳过 `orphan`
 2. 参数 / 返回类型必须能被 thunk 与 cs 适配生成（`fp_t`、枚举、结构体一律跳过）
 3. 返回句柄的条目，`owns` 目标的唯一参数类型必须与返回类型**严格相同**；
    `inferOwns()` 初次生成时也按同一硬校验过滤候选，`--scan` 不会覆盖人工修正后的 `owns`
@@ -353,7 +353,7 @@ node third_party/joy/api/tools/gen_bindings.js --check    # 只校验不写文�
 | `name` / `domain` / `level` / `reason` / `ret` / `params` / `source` | **自动** | 每次 `--scan` 从 12 个 `DECL_SOURCES` 契约头重新解析并覆盖，不要手改 |
 | `status` | **人工** | `off` / `on`。可手改，也可用 `--enable` / `--disable` 批量改 |
 | `owns` | **人工** | 配对析构函数名。`--scan` 首次会推断填充，之后永不覆盖；推断错的会进「所有权待裁决」清单 |
-| `borrowed` | **人工** | `true` = 返回借用句柄，thunk 用 `dtor=NULL` 注册；`joy_obj_release` 只减引用、不释放底层对象。与 `owns` 互斥，`--scan` 不覆盖 |
+| `borrowed` | **人工** | `true` = 返回值是借用：句柄时 thunk 用 `dtor=NULL` 注册，`joy_obj_release` 只减引用、不释放底层对象；`char*` 时表示字符串归库方所有，C# 侧立即拷贝。与 `owns` 互斥，`--scan` 不覆盖 |
 | `note` | **人工** | 备注，永不覆盖 |
 
 `--scan` 按 `name` 合并：自动字段刷新，`status` / `owns` / `borrowed` / `note` 原样保留。
@@ -366,11 +366,53 @@ unwrap 等）。`emit_thunks.js` 的 `ownsIssue()` 会放行这类条目而不�
 释放指针。`api/runtime/joy_obj.c` 的 `joy_obj_release()` 只在 `dtor != NULL` 时
 调用析构，所以脚本层 GC 不会 double free。
 
-`--check` 校验 `borrowed` 必须配句柄返回、且不能与 `owns` 同时存在。返回
-`void*` 的条目即使标了 `borrowed` 也不能开放：C# 强句柄（`emit_cs.js` 的
-`canEmitCs`）与 C++ vtable（`emit_vtable.js` 的 `okHandle`）都排除 `void*`，
-否则会生成非法的 `Void*` 类名，且所有 `void*` 共用 tag 失去类型安全。当前
-12 条借用句柄里 7 条已开放，5 条 `void*` 保持 `status:off`。
+`--check` 校验 `borrowed` 必须配句柄或 `char*` 返回、且不能与 `owns` 同时存在。返回**字面量**
+`void*` 的条目仍然不能开放：C# 强句柄（`emit_cs.js` 的 `canEmitCs`）与 C++ vtable
+（`emit_vtable.js` 的 `okHandle`）都排除 `void*`，否则会生成非法的 `Void*` 类名，
+且所有 `void*` 共用 tag 失去类型安全。需要借用语义的裸指针请先按下一节改成
+`joy_raw_p` 再标 `borrowed`。当前 43 条借用条目全部已开放。
+
+**借用字符串（`borrowed` + `char*` 返回）**：`joy_scene_node_get_name`、`joy_core_get_error`
+这类 getter 返回库内缓冲，所有权不转移。thunk 把指针原样封进 `JOY_V_STR`；C# 的
+`Native.*` 在返回前用 `Marshal.PtrToStringUTF8` 拷成托管 `string`，`Bindings` 的
+public 签名只有 `string`，不出现 `byte*` / `IntPtr`。vtable 不收录 `char*` 返回
+（`isRetType` 排除），与 `const char*` 入参的处理一致。两条暂未开放：
+`joy_core_get_clipboard_text`（返回 `malloc` 内存但没有配套 free，绑定层无法表达
+所有权）、`joy_r2d_spine_asset_data`（返回 spine-c 的 `spSkeletonData*`，没有
+任何 joy API 消费它）。
+
+### 无类型指针（`joy_raw_p` / `joy_const_raw_p`）
+
+SDL 事件、GPU 对象、回调透传的 `userdata` 在语义上是"库不解释内容的指针"，写
+字面量 `void*` 会被 `canEmitCs` / `okHandle` 挡在门外（非法返回类型，或被当成
+无法表达的缓冲参数）。`include/joy/jtypes.h` 因此提供两个与 `void*` **完全等价**的
+具名句柄：
+
+```c
+typedef void*       joy_raw_p;        /* 可写裸指针 */
+typedef const void* joy_const_raw_p;  /* 只读裸指针 */
+```
+
+ABI 不变、现有调用点无需修改；`naming.js` 的 `isOpaque()` 只按名字判 `_p` 后缀，
+于是它们按强句柄进 thunk / vtable / C#（类名 `JoyRaw` / `JoyConstRaw`）。
+新写或改声明时用别名替代字面量 `void*`，`--scan` 就会把类型带进 IDL。
+
+`void**`（例如 `joy_r2d_process_widget_event` 的 `widgets`）是 out 参数，不在覆盖范围。
+SDL GPU 对象的创建函数也返回 `joy_raw_p`：释放要带创建时的 `device`，凑不出
+`owns` 要求的单参数 dtor，因此这些条目在 IDL 里标 `borrowed`（不注册析构），
+由调用方显式配对 `joy_r3d_release_{shader,pipeline,texture,sampler,buffer}(device, obj)`；
+`device` 用 `joy_r3d_get_device(r)` 取得。`joy_r3d_load_texture_png` 另有两个
+`int*` 输出宽高，已随出参打包一起开放（`out int w, out int h`）。
+
+### 枚举类型
+
+`joy_checkbox_state_t` / `joy_r3d_checkbox_state_t` / `joy_net_client_type` /
+`joy_net_server_type` 的底层类型都是 `int`，四张类型表各登记一次：
+`gen_bindings.js` 的 `SCALARS`、`emit_thunks.js` 的 `SCALAR`、`emit_cs.js` 的
+`MAP`、`emit_vtable.js` 的 `cType`（vtable 字段 `vtable: 'int32_t'`）。thunk 按
+`JOY_V_I32` 传递，C# 侧暴露为 `int`；vtable 头只 include stdint，看不到枚举类型，
+签名里退化成 `int32_t`（ABI 相同）。新增枚举必须同时补这四处，否则会出现
+「分级判成 L0/L1、生成时又报未知类型」的自相矛盾。
 
 ### 单参数 dtor 包装（`owns` 的另一条出路）
 
@@ -384,9 +426,10 @@ unwrap 等）。`emit_thunks.js` 的 `ownsIssue()` 会放行这类条目而不�
 **生命周期约束**：mesh 句柄不得比创建它的 r3d 上下文活得久，否则 `owner`
 悬空；脚本层需保证先销毁 mesh 再销毁 r3d。
 
-返回 `void*` 的 SDL GPU 对象（`load_shader` / `create_pipeline` /
-`create_*_texture` 等）以及含 `void*` 缓冲参数的 `mesh_custom*` 仍保持 `off`：
-前者没有强句柄类型，后者脚本层传不了裸缓冲。
+SDL GPU 对象（`load_shader` / `create_pipeline` / `create_*_texture` / `create_sampler` /
+`upload_buffer`）走的是另一条路：返回 `joy_raw_p` + `borrowed`，释放交给
+`joy_r3d_release_*` 手动配对（双参数，`owns` 表达不了）。`mesh_custom*` 的顶点缓冲
+改成 `joy_const_raw_p` 后已开放，语义是"调用期借用，函数返回即可失效"。
 `include/joy/{defs,api}.h` 里删掉的条目不会丢，会保留并标 `orphan: true`，在报告里单列。
 
 ## P1 / P2：共享运行层与 thunk
@@ -401,8 +444,8 @@ unwrap 等）。`emit_thunks.js` 的 `ownsIssue()` 会放行这类条目而不�
                     joy_obj（句柄 / refcount / dtor）→ 真正的 joy C API
 ```
 
-**当前开放 739 条**（`--scan` 输出的 `open`）：由 `joy.idl` 的 1159 条里
-`status: on` 的条目逐条过闸生成；L3 / X 与被闸门跳过的条目仍留在表外。
+**当前开放 955 条**（`--scan` 输出的 `open`）：由 `joy.idl` 的 1193 条里
+`status: on` 的条目逐条过闸生成；L3 与被闸门跳过的条目仍留在表外。
 分级明细以 `api/generated/coverage.md` 为准，本段不再列举逐批累计数。
 
 `joy_thunk_entry` 除 `name` / `domain` / `argc` / `fn` 外，还带
@@ -448,13 +491,16 @@ Lua / JS 的适配层遍历 `joy_thunks_table()` 直接注册，**不需要为�
 `[smoke] PASS` 断言。三端自检都验证：调用、句柄创建、传错句柄被拒、
 GC 后 live 归零且 destroyed +1。
 
-**当前边界**：`--check` 放行「字段全是已知标量」的可展开 L2 试点，仍拒绝 L3 / X 与
-返回句柄的 L2；生成 thunk 覆盖标量、`const char*`、不透明句柄，以及按字段展开的
-POD 结构体。记录对象、数组、回调、其余 72 条 L2 仍留待后续阶段。
+**当前边界**：`--check` 放行「字段全是已知标量」的可展开 L2，以及「出参能打包 /
+结构体按值返回」的 L3；数组（含定长数组）、`char*` 输出缓冲、结构体指针、回调、
+varargs 仍拒绝。生成 thunk 覆盖标量、`const char*`、不透明句柄、按字段展开的
+POD 结构体、单值出参包（bundle 句柄 + 字段 accessor）、入/出双语义参数（`inout`）、
+结构体按值返回（`decltype` 的 `_t` 拆成多个 `out` 参数）。
 `jmath.h` 的 134 个数学函数里 114 个经 `jmath_wrap.js` 生成 220 条全标量包装
 （结构体入参展开、结构体返回拆分量），声明与实现都在 `generated/`，主头
 `joy.h` 只留一行 include；20 个 mat44 函数因 16 分量超限未接。
-三端都能调用这 739 条，但业务代码尚未迁移到 `Joy.Api.Bindings.*`。
+三端都能调用这 1042 条（`joy.idl` 共 1193 条，剩 151 条受上述形态限制），
+但业务代码尚未迁移到 `Joy.Api.Bindings.*`。
 
 ## 分级
 
@@ -462,9 +508,9 @@ POD 结构体。记录对象、数组、回调、其余 72 条 L2 仍留待后�
 |---|---|---|
 | L0 | 纯标量 + `const char*` | 可直接生成 |
 | L1 | 不透明指针 `*_p` / `void*` | 转句柄，需所有权测试 |
-| L2 | 结构体按值 | P2-A 试点：全标量 POD 按字段展开成标量序列；其余不自动生成 |
-| L3 | 回调 / varargs / 数组 / 输出缓冲 / 结构体指针 / 结构体返回 | **不自动生成**，必须手写 thunk |
-| X | 条件编译符号、插件系统、测试符号 | 有意排除 |
+| L2 | 结构体按值 | 全标量 POD 按字段展开成标量序列（入参）或 `out` 参数（返回值） |
+| L3 | 出参 / 结构体指针 / 数组 / 输出缓冲 / 回调 / varargs | 出参可打包、结构体按值返回可拆字段；其余**不自动生成**，必须手写 thunk |
+| X | 历史级别 | 2026-12 起取消全部排除规则，不再产生 X 级；spine / codec / utils / 测试符号按真实签名归入 L0-L3 |
 
 ## 三种常见操作
 
@@ -503,7 +549,8 @@ node third_party/joy/api/tools/gen_bindings.js --check
 ```
 
 `--check` 不写文件，会校验：IDL 字段完整、无重复 `name`、`owns` 指向存在、
-**开放条目的 `owns` 类型严格匹配**、只有 L0/L1 及可展开的 L2 被开放、11 个契约头
+**开放条目的 `owns` 类型严格匹配**、只有 L0/L1、可展开的 L2 及可打包出参 / 结构体
+按值返回的 L3 被开放、`inout` / `outArray` / `outStruct` 标注指向真实可写指针参数、11 个契约头
 （`include/joy/jdefs.h` + 9 个 `src/j<域>.h` + `generated/jmath_wrappers.h`）与 IDL 同步，且 `coverage.md`、
 `thunks_generated.c`、`modules/cs/bindings/api/api_generated.c`、
 `modules/cs/scripts/Api.generated.cs` 四个生成物，以及
@@ -523,9 +570,21 @@ node third_party/joy/api/tools/gen_bindings.js --check
 - 38 条「所有权待裁决」已逐条人工核对实现并裁决（借用指针 / dtor 双参数 / 无合规 dtor），
   结论写在 `joy.idl` 的 `note`，并由 `coverage.md` 的两张待办表展示。它们没有可通过硬校验的
   `owns`，`--check` 仍会拦住 `status: on`；后续要开放得先手写 thunk 或引入显式 `borrowed` 标记。
-- L2 试点（`checkbox` 域 2 条）用「结构体按字段展开成标量序列」：脚本侧传展开后的
-  多个标量而不是单个对象，参数个数与 `joy.h` 不一致；三端仍同名、同顺序、同类型。
-  展开后参数个数受 `LUAX_MAX_ARGS` / `JSAPI_MAX_ARGS`（16）限制。要恢复「脚本传一个
+- L2 及结构体返回值都按「字段展开成标量序列」处理：脚本侧传/收展开后的多个标量
+  而不是单个对象，参数个数与 `joy.h` 不一致；三端仍同名、同顺序、同类型。
+  展开后参数个数受 `LUAX_MAX_ARGS` / `JSAPI_MAX_ARGS`（32）限制。要恢复「脚本传一个
   对象」需引入 `JOY_V_RECORD` 与字段 schema，见主仓 `HANDOFF.md` 第 8 节。
-- 其余 72 条 L2 的结构体按值展开、L3 的输出参数 / 回调 / 数组，是下一阶段的主要工作；
-  之后才是把旧 `Joy.*` 业务调用点迁到 `Joy.Api.Bindings.*` 并删除旧胶水。
+- 出参用「bundle 句柄」：thunk 堆上分配 `joy_out_<api>_t` 并注册为 joy 句柄，
+  cs 适配层逐字段读 accessor 后立刻 `Release`；脚本侧只看到普通 `out` 参数。
+  标量出参（`int*` / `float*` / `uint8_t*` …）自动识别；**结构体指针出参必须用 IDL 的
+  `outStruct` 人工点名**——`T*` 同样可能是只读视图（`joy_r2d_animation_draw` 的
+  `camera`）或库内部句柄（`joy_collision_box2d_destroy_joint` 的 `joint`），一律当出参
+  打包会把零值结构体当输入传进去，语义静默出错。入/出双语义用 `inout` 标注
+  （当前只有 `joy_core_utf8_next` 的 `pos`）。
+  定长数组出参（如 `random_get_state` 的 `mt[624]`）无法用长度参数识别，靠 IDL 的
+  `outArray` 人工标注拦住，避免只分配 1 个元素导致越界。
+- 仍受限制的形态：`const T*` 数组入参（文本码点数组、`col_fracs`、`radii` 等）、
+  `char*` 输出缓冲（`current_datetime` / `md5x` / `pack_*` / socket recv）、
+  结构体指针入参（msgpack packer、GJK collider、`joy_pm_config_t`）、回调与
+  varargs。这些需要「字节缓冲 / 记录对象」一类新的 `joy_value` 形态或库侧
+  create/free 入口，是下一阶段的主要工作。

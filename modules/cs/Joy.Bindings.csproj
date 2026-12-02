@@ -39,5 +39,7 @@
     <Compile Include="scripts/CollisionExt.cs" />
     <!-- 网络字节流桥（msgpack 载荷 byte[] 收发；字符串绑定不适用） -->
     <Compile Include="scripts/NetExt.cs" />
+    <!-- sys L3 手写适配（recv / recvfrom / accept / 本机 IP：输出缓冲无法走 thunk） -->
+    <Compile Include="scripts/SysExt.cs" />
   </ItemGroup>
 </Project>

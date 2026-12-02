@@ -3879,7 +3879,7 @@ int joy_r2d_combobox_input_hit_item(joy_combobox_input_p ci, float x, float y)
 
 
 joy_datagrid_p
-joy_r2d_datagrid_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, void* font)
+joy_r2d_datagrid_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, joy_font_p font)
 {
         joy_rect_t rect = jui_frect(r2d, fx, fy, fw, fh);
         joy_datagrid_p grid;
@@ -4410,7 +4410,7 @@ static void checkbox_update_layout(joy_checkbox_p cb)
         cb->hit_area.h = cb->size;
 }
 
-void joy_r2d_checkbox_draw(joy_checkbox_p checkbox, joy_r2d_p r2d, void* font)
+void joy_r2d_checkbox_draw(joy_checkbox_p checkbox, joy_r2d_p r2d, joy_font_p font)
 {
         if (!checkbox) return;
 
