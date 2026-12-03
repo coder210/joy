@@ -102,23 +102,20 @@ static int luax_handle_index(lua_State* L)
         return 1;
 }
 
-/* upvalue 1：C API 名（snake_case） */
+/* upvalue 1：thunks 表下标（与注册时的遍历顺序一致），直接定位，不再按名扫描。 */
 static int luax_api_dispatch(lua_State* L)
 {
-        const char* name = lua_tostring(L, lua_upvalueindex(1));
+        lua_Integer idx = (lua_Integer)lua_tointeger(L, lua_upvalueindex(1));
         int count = 0;
         int i;
         int n;
         const joy_thunk_entry* tab = joy_thunks_table(&count);
-        const joy_thunk_entry* e = NULL;
+        const joy_thunk_entry* e = (idx >= 0 && idx < (lua_Integer)count) ? &tab[idx] : NULL;
         joy_value_t args[LUAX_MAX_ARGS];
         joy_value_t r;
         joy_status_t st;
 
-        for (i = 0; i < count; i++) {
-                if (strcmp(tab[i].name, name) == 0) { e = &tab[i]; break; }
-        }
-        if (!e) return luaL_error(L, "Joy.Api.Bindings: '%s' not registered", name);
+        if (!e) return luaL_error(L, "Joy.Api.Bindings: binding #%d not registered", (int)idx);
 
         n = lua_gettop(L);
         if (n != e->argc) {
@@ -191,7 +188,7 @@ void luax_open_api(void* Lv)
         lua_newtable(L);  /* Joy.Api */
         lua_newtable(L);  /* Joy.Api.Bindings */
         for (i = 0; i < count; i++) {
-                lua_pushstring(L, tab[i].name);
+                lua_pushinteger(L, (lua_Integer)i);
                 lua_pushcclosure(L, luax_api_dispatch, 1);
                 lua_setfield(L, -2, tab[i].script_name);
         }
