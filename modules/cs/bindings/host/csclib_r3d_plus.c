@@ -53,8 +53,10 @@ static intptr_t w_load_texture_png(uint64_t r_h, const char* path, int* out_w, i
 {
         joy_r3d_p r = deref_r3d(r_h);
         if (!r) { if (out_w) *out_w = 0; if (out_h) *out_h = 0; return 0; }
-        void* tex = joy_r3d_load_texture_png(r, path ? path : "", out_w, out_h);
-        return (intptr_t)tex;
+        joy_r3d_load_texture_png_result_t loaded = joy_r3d_load_texture_png(r, path ? path : "");
+        if (out_w) *out_w = loaded.w;
+        if (out_h) *out_h = loaded.h;
+        return (intptr_t)(uintptr_t)loaded.ptr;
 }
 
 /* ---- logical presentation ---- */
@@ -62,19 +64,25 @@ static void w_get_logical_presentation(uint64_t r_h, int* w, int* h)
 {
         joy_r3d_p r = deref_r3d(r_h);
         if (!r) { if (w) *w = 0; if (h) *h = 0; return; }
-        joy_r3d_get_logical_presentation(r, w, h);
+        joy_r3d_get_logical_presentation_result_t pres = joy_r3d_get_logical_presentation(r);
+        if (w) *w = pres.w;
+        if (h) *h = pres.h;
 }
 static void w_window_to_logical(uint64_t r_h, float wx, float wy, float* lx, float* ly)
 {
         joy_r3d_p r = deref_r3d(r_h);
         if (!r) { if (lx) *lx = 0; if (ly) *ly = 0; return; }
-        joy_r3d_window_to_logical(r, wx, wy, lx, ly);
+        joy_r3d_window_to_logical_result_t res = joy_r3d_window_to_logical(r, wx, wy);
+        if (lx) *lx = res.lx;
+        if (ly) *ly = res.ly;
 }
 static void w_logical_to_window(uint64_t r_h, float lx, float ly, float* wx, float* wy)
 {
         joy_r3d_p r = deref_r3d(r_h);
         if (!r) { if (wx) *wx = 0; if (wy) *wy = 0; return; }
-        joy_r3d_logical_to_window(r, lx, ly, wx, wy);
+        joy_r3d_logical_to_window_result_t res = joy_r3d_logical_to_window(r, lx, ly);
+        if (wx) *wx = res.wx;
+        if (wy) *wy = res.wy;
 }
 
 /* ---- by-value draws ---- */

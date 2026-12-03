@@ -200,13 +200,15 @@ function emitCpConvert(L, e) {
   if (j < 0) return;
   L.push('        {');
   L.push('                size_t clen = strlen(p' + j + ');');
-  L.push('                size_t need = joy_core_utf8_decode_all(p' + j + ', clen, NULL, 0);');
+  L.push('                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p' + j + ', clen);');
+  L.push('                size_t need = (size_t)_dec.count;');
   L.push('                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, '
     + q(e.name + '.text') + ');');
   L.push('                if (need) {');
   L.push('                        cps = (int32_t*)malloc(need * sizeof *cps);');
   L.push('                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, ' + q(e.name) + ');');
-  L.push('                        n_cps = (int)joy_core_utf8_decode_all(p' + j + ', clen, cps, need);');
+  L.push('                        memcpy(cps, _dec.codes, need * sizeof *cps);');
+  L.push('                        n_cps = (int)need;');
   L.push('                }');
   L.push('        }');
 }

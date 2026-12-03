@@ -17,23 +17,23 @@ extern "C" {
         ///////////////////////////////////////////////////////////////////////
         ////////////////////////////  utils  //////////////////////////////////
         ///////////////////////////////////////////////////////////////////////
-        JOY_API char* joy_core_utils_strdup(const char* str, size_t* out_sz);
-        JOY_API bool joy_core_utils_get_current_time(uint64_t* ms_ticks);
-        JOY_API void joy_core_utils_current_datetime(const char* fmt, char* buf, size_t len);
-        JOY_API char* joy_core_utils_read_file(const char* filename, size_t* sz);
+        JOY_API joy_core_utils_strdup_result_t joy_core_utils_strdup(const char* str);
+        JOY_API joy_core_utils_get_current_time_result_t joy_core_utils_get_current_time(void);
+        JOY_API joy_core_utils_current_datetime_result_t joy_core_utils_current_datetime(const char* fmt, size_t len);
+        JOY_API joy_core_utils_read_file_result_t joy_core_utils_read_file(const char* filename);
         JOY_API bool joy_core_utils_check_file(const char* filename);
         JOY_API void joy_core_utils_append_file(const char* filename, const char* data);
-        JOY_API char* joy_core_utils_read_script(const char* file, size_t* data_size);
+        JOY_API joy_core_utils_read_script_result_t joy_core_utils_read_script(const char* file);
         JOY_API short joy_core_utils_bit2short(uint8_t* buf);
-        JOY_API void  joy_core_utils_short2bit(uint8_t* buf, short value);
+        JOY_API joy_core_utils_short2bit_result_t joy_core_utils_short2bit(short value);
         /* c# = BitConverter.FromUInt32 */
         JOY_API int joy_core_utils_bit2int(uint8_t* buf);
         /* c# = BitConverter.ToUInt32 */
-        JOY_API void joy_core_utils_int2bit(uint8_t* buf, int value);
-        JOY_API bool joy_core_utils_wait_delay(uint64_t* time, uint64_t timeout, uint64_t current_time);
-        JOY_API short joy_core_utils_md5x(const char* input, size_t len, char* output);
-        JOY_API char* joy_core_utils_des_crypt(const char* key, const char* text, size_t textsz, size_t* out_len);
-        JOY_API char* joy_core_utils_des_decrypt(const char* key, const char* text, size_t textsz, size_t* out_len);
+        JOY_API joy_core_utils_int2bit_result_t joy_core_utils_int2bit(int value);
+        JOY_API joy_core_utils_wait_delay_result_t joy_core_utils_wait_delay(uint64_t time, uint64_t timeout, uint64_t current_time);
+        JOY_API joy_core_utils_md5x_result_t joy_core_utils_md5x(const char* input, size_t len);
+        JOY_API joy_core_utils_des_crypt_result_t joy_core_utils_des_crypt(const char* key, const char* text, size_t textsz);
+        JOY_API joy_core_utils_des_decrypt_result_t joy_core_utils_des_decrypt(const char* key, const char* text, size_t textsz);
 
         JOY_API unsigned long joy_core_sdbm_hash(const char* str, int size);
         JOY_API unsigned long joy_core_fnv1a_hash(const char* str, int size);
@@ -45,45 +45,39 @@ extern "C" {
          * 解码 UTF-8 字符串的第一个字符
          * @param s    输入字符串
          * @param len  字符串长度（字节数）
-         * @param code 输出参数，存储解码后的 Unicode 码点 (int32_t)
-         * @return     成功时返回消耗的字节数（1~4），失败返回 0
+         * @return     结果结构体：consumed 为成功消耗的字节数（失败 0），code 为 Unicode 码点
          */
-        JOY_API size_t joy_core_utf8_decode(const char* s, size_t len, int32_t* code);
+        JOY_API joy_core_utf8_decode_result_t joy_core_utf8_decode(const char* s, size_t len);
 
         /**
          * 迭代遍历 UTF-8 字符串
          * @param s    输入字符串
          * @param len  字符串长度
-         * @param pos  当前位置指针（输入/输出）
-         * @param code 输出码点 (int32_t)
-         * @return     成功返回 1，结束或错误返回 0
+         * @param pos  当前位置（输入；更新值随结果结构体返回）
+         * @return     结果结构体：result 为 1/0，pos 为更新后位置，code 为输出码点
          */
-        JOY_API int joy_core_utf8_next(const char* s, size_t len,
-                size_t* pos, int32_t* code);
+        JOY_API joy_core_utf8_next_result_t joy_core_utf8_next(const char* s, size_t len, size_t pos);
 
         /**
-         * 将整个 UTF-8 字符串解码为码点数组（调用者提供缓冲区）
-         * @param s            输入字符串
-         * @param len          字符串长度（字节数）
-         * @param out_codes    输出缓冲区（接收码点数组），可为 NULL 以查询所需长度
-         * @param out_capacity 输出缓冲区的容量（最多能存放的码点个数）
-         * @return             成功时返回实际写入的码点个数（若 out_codes==NULL，则返回所需个数）；
-         *                     若字符串无效或缓冲区容量不足，返回 0
+         * 将整个 UTF-8 字符串解码为码点数组
+         * @param s    输入字符串
+         * @param len  字符串长度（字节数）
+         * @return     结果结构体：codes 为定长码点数组（JOY_CORE_UTF8_MAX_CODES），
+         *             count 为实际写入个数，truncated 表示超出上限
          */
-        JOY_API size_t joy_core_utf8_decode_all(const char* s, size_t len,
-                int32_t* out_codes, size_t out_capacity);
-        JOY_API int joy_core_pack_int8(char* buf, size_t cap, int8_t value, int offset);
-        JOY_API int joy_core_pack_int16(char* buf, size_t cap, int16_t value, int offset);
-        JOY_API int joy_core_pack_int32(char* buf, size_t cap, int32_t value, int offset);
-        JOY_API int joy_core_pack_uint32(char* buf, size_t cap, uint32_t value, int offset);
-        JOY_API int joy_core_pack_int64(char* buf, size_t cap, int64_t value, int offset);
-        JOY_API int joy_core_unpack_int8(const char* buf, int8_t* value, int offset);
-        JOY_API int joy_core_unpack_int16(const char* buf, int16_t* value, int offset);
-        JOY_API int joy_core_unpack_int32(const char* buf, int32_t* value, int offset);
-        JOY_API int joy_core_unpack_uint32(const char* buf, uint32_t* value, int offset);
-        JOY_API int joy_core_unpack_int64(const char* buf, int64_t* value, int offset);
-        JOY_API int joy_core_pack_string(char* buf, size_t cap, const char* value, int type_size, int offset);
-        JOY_API int joy_core_unpack_string(const char* buf, char* value, int type_size, int offset);
+        JOY_API joy_core_utf8_decode_all_result_t joy_core_utf8_decode_all(const char* s, size_t len);
+        JOY_API joy_core_pack_int8_result_t joy_core_pack_int8(size_t cap, int8_t value, int offset);
+        JOY_API joy_core_pack_int16_result_t joy_core_pack_int16(size_t cap, int16_t value, int offset);
+        JOY_API joy_core_pack_int32_result_t joy_core_pack_int32(size_t cap, int32_t value, int offset);
+        JOY_API joy_core_pack_uint32_result_t joy_core_pack_uint32(size_t cap, uint32_t value, int offset);
+        JOY_API joy_core_pack_int64_result_t joy_core_pack_int64(size_t cap, int64_t value, int offset);
+        JOY_API joy_core_unpack_int8_result_t joy_core_unpack_int8(const char* buf, int offset);
+        JOY_API joy_core_unpack_int16_result_t joy_core_unpack_int16(const char* buf, int offset);
+        JOY_API joy_core_unpack_int32_result_t joy_core_unpack_int32(const char* buf, int offset);
+        JOY_API joy_core_unpack_uint32_result_t joy_core_unpack_uint32(const char* buf, int offset);
+        JOY_API joy_core_unpack_int64_result_t joy_core_unpack_int64(const char* buf, int offset);
+        JOY_API joy_core_pack_string_result_t joy_core_pack_string(size_t cap, const char* value, int type_size, int offset);
+        JOY_API joy_core_unpack_string_result_t joy_core_unpack_string(const char* buf, int type_size, int offset);
 
         JOY_API void joy_core_timer_destroy(joy_timer_p timer);
         JOY_API void joy_core_timer_trigger(joy_timer_p timer);
@@ -101,8 +95,8 @@ extern "C" {
         JOY_API const char* joy_core_get_error(void);
         JOY_API uint64_t joy_core_get_ticks(void);
 
-        /** 从鼠标事件中提取坐标 */
-        JOY_API void joy_core_get_mouse_pos(joy_const_raw_p event, float* out_x, float* out_y);
+        /** 从鼠标事件中提取坐标（x/y 随结果结构体返回） */
+        JOY_API joy_core_get_mouse_pos_result_t joy_core_get_mouse_pos(joy_const_raw_p event);
         /** 从鼠标事件中提取按钮（1=左, 2=中, 3=右） */
         JOY_API int  joy_core_get_mouse_button(joy_const_raw_p event);
 
@@ -154,8 +148,8 @@ extern "C" {
         JOY_API void joy_core_game_timer_set_target_fps(joy_game_timer_p clock, int fps);
         JOY_API int joy_core_game_timer_get_target_fps(const joy_game_timer_p clock);
 
-        /** 获取剪贴板文本（调用者负责释放返回的字符串） */
-        JOY_API char* joy_core_get_clipboard_text(size_t* out_len);
+        /** 获取剪贴板文本（结果结构体的 ptr 为 malloc 字符串，调用者负责释放） */
+        JOY_API joy_core_get_clipboard_text_result_t joy_core_get_clipboard_text(void);
         /** 设置剪贴板文本 */
         JOY_API void joy_core_set_clipboard_text(const char* text);
 

@@ -14,6 +14,55 @@
 extern "C" {
 #endif
 
+        /* scene 域多值 API 的结果结构体。字段只用生成器可展开的标量/定长标量数组。
+         * 数组长度写数字字面量（生成器按 [i] 展开），宏名只用于说明容量语义。 */
+#define JOY_SCENE_FIND_NODES_MAX 64
+
+        typedef struct joy_scene_tilemap_resolve_gid_result_t {
+                uint64_t tileset;   /* 借用 tileset 句柄（uintptr_t 值），0=未命中 */
+                int local_id;
+                bool has_anim;
+                int anim_idx;
+        } joy_scene_tilemap_resolve_gid_result_t;
+
+        typedef struct joy_scene_tilemap_get_tile_def_size_result_t {
+                bool found;
+                int w;
+                int h;
+        } joy_scene_tilemap_get_tile_def_size_result_t;
+
+        typedef struct joy_scene_tilemap_get_tile_uv_result_t {
+                float uv[4];        /* (x, y, w, h)，未命中时全 0 */
+                int count;          /* 4=有效，0=未命中 */
+        } joy_scene_tilemap_get_tile_uv_result_t;
+
+        typedef struct joy_scene_node_get_position_result_t {
+                float x;
+                float y;
+        } joy_scene_node_get_position_result_t;
+
+        typedef struct joy_scene_node_get_world_position_result_t {
+                float x;
+                float y;
+        } joy_scene_node_get_world_position_result_t;
+
+        typedef struct joy_scene_node_get_scale_result_t {
+                float x;
+                float y;
+        } joy_scene_node_get_scale_result_t;
+
+        /* out 元素为节点借用句柄的 uintptr_t 值；count 为实际写入个数。
+         * 数组长度 64 == JOY_SCENE_FIND_NODES_MAX，生成器只识别字面量。 */
+        typedef struct joy_scene_find_nodes_by_tag_result_t {
+                uint64_t out[64];
+                int count;
+        } joy_scene_find_nodes_by_tag_result_t;
+
+        typedef struct joy_scene_find_nodes_by_tag_deep_result_t {
+                uint64_t out[64];
+                int count;
+        } joy_scene_find_nodes_by_tag_deep_result_t;
+
         JOY_API joy_animator_p joy_scene_animator_create(joy_r2d_p r2d);
         JOY_API void joy_scene_animator_destroy(joy_animator_p anim);
         JOY_API void joy_scene_animator_set_float(joy_animator_p anim, const char* name, float v);
@@ -49,14 +98,15 @@ extern "C" {
         JOY_API int joy_scene_tilemap_get_height(const joy_tilemap_p tm);
         JOY_API int joy_scene_tilemap_get_tilewidth(const joy_tilemap_p tm);
         JOY_API int joy_scene_tilemap_get_tileheight(const joy_tilemap_p tm);
-        /* 返回命中的 tileset（借用句柄），其余字段通过出参返回。 */
-        JOY_API joy_tilemap_tileset_p joy_scene_tilemap_resolve_gid(const joy_tilemap_p tm, int gid,
-                int* local_id_out, bool* has_anim_out, int* anim_idx_out);
+        /* 返回命中的 tileset（借用句柄）与解析结果；未命中时 tileset=0。 */
+        JOY_API joy_scene_tilemap_resolve_gid_result_t joy_scene_tilemap_resolve_gid(
+                const joy_tilemap_p tm, int gid);
         JOY_API const char* joy_scene_tilemap_get_tile_image(const joy_tilemap_tileset_p ts, int local_id);
-        JOY_API bool joy_scene_tilemap_get_tile_def_size(const joy_tilemap_tileset_p ts, int local_id, int* out_w, int* out_h);
-        /* out_rect 按容量写入 (x,y,w,h)，返回实际写入的 float 数（4 或 0）。 */
-        JOY_API int joy_scene_tilemap_get_tile_uv(const joy_tilemap_p tm, int gid,
-                uint32_t time_ms, float* out_rect, int capacity);
+        JOY_API joy_scene_tilemap_get_tile_def_size_result_t joy_scene_tilemap_get_tile_def_size(
+                const joy_tilemap_tileset_p ts, int local_id);
+        /* uv 为 (x,y,w,h)；count=4 有效，count=0 未命中（uv 全 0）。 */
+        JOY_API joy_scene_tilemap_get_tile_uv_result_t joy_scene_tilemap_get_tile_uv(
+                const joy_tilemap_p tm, int gid, uint32_t time_ms);
         JOY_API int joy_scene_tilemap_get_anim_tileid(const joy_tilemap_p tm, int gid,
                 uint32_t time_ms);
         JOY_API joy_tilemap_tile_layer_p joy_scene_tilemap_find_tile_layer(const joy_tilemap_p tm,
@@ -95,13 +145,13 @@ extern "C" {
         JOY_API joy_scene_node_p joy_scene_node_get_next_sibling(joy_scene_node_p node);
         JOY_API int joy_scene_node_get_child_count(joy_scene_node_p node);
         JOY_API void joy_scene_node_set_position(joy_scene_node_p node, float x, float y);
-        JOY_API void joy_scene_node_get_position(joy_scene_node_p node, float* out_x, float* out_y);
+        JOY_API joy_scene_node_get_position_result_t joy_scene_node_get_position(joy_scene_node_p node);
         JOY_API void joy_scene_node_set_world_position(joy_scene_node_p node, float x, float y);
-        JOY_API void joy_scene_node_get_world_position(joy_scene_node_p node, float* out_x, float* out_y);
+        JOY_API joy_scene_node_get_world_position_result_t joy_scene_node_get_world_position(joy_scene_node_p node);
         JOY_API void joy_scene_node_set_rotation(joy_scene_node_p node, float radians);
         JOY_API float joy_scene_node_get_rotation(joy_scene_node_p node);
         JOY_API void joy_scene_node_set_scale(joy_scene_node_p node, float scale_x, float scale_y);
-        JOY_API void joy_scene_node_get_scale(joy_scene_node_p node, float* out_scale_x, float* out_scale_y);
+        JOY_API joy_scene_node_get_scale_result_t joy_scene_node_get_scale(joy_scene_node_p node);
         JOY_API void joy_scene_node_set_zorder(joy_scene_node_p node, int zorder);
         JOY_API int joy_scene_node_get_zorder(joy_scene_node_p node);
         JOY_API void joy_scene_node_set_userdata(joy_scene_node_p node, joy_raw_p userdata);
@@ -112,8 +162,10 @@ extern "C" {
         JOY_API const char* joy_scene_node_get_tag(joy_scene_node_p node);
         JOY_API joy_scene_node_p joy_scene_find_node_by_name(joy_scene_node_p root, const char* name);
         JOY_API joy_scene_node_p joy_scene_find_node_by_name_deep(joy_scene_p scene, const char* name);
-        JOY_API int  joy_scene_find_nodes_by_tag(joy_scene_node_p root, const char* tag, joy_scene_node_p* out, int max);
-        JOY_API int  joy_scene_find_nodes_by_tag_deep(joy_scene_p scene, const char* tag, joy_scene_node_p* out, int max);
+        JOY_API joy_scene_find_nodes_by_tag_result_t joy_scene_find_nodes_by_tag(
+                joy_scene_node_p root, const char* tag);
+        JOY_API joy_scene_find_nodes_by_tag_deep_result_t joy_scene_find_nodes_by_tag_deep(
+                joy_scene_p scene, const char* tag);
         JOY_API void joy_scene_node_handle_event(joy_scene_node_p node, joy_const_raw_p e);
         JOY_API void joy_scene_node_update(joy_scene_node_p node, float delta_time);
         JOY_API void joy_scene_node_render(joy_scene_node_p node, joy_const_raw_p arg);

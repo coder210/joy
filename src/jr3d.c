@@ -644,14 +644,17 @@ void joy_r3d_release_buffer(joy_raw_p device, joy_raw_p buffer)
 	SDL_ReleaseGPUBuffer((SDL_GPUDevice*)device, (SDL_GPUBuffer*)buffer);
 }
 
-int joy_r3d_mat44_to_float16(const joy_mat44_t* m, float* out, int capacity)
+joy_r3d_mat44_to_float16_result_t joy_r3d_mat44_to_float16(const joy_mat44_t* m, int capacity)
 {
-	if (!m || !out || capacity < 16) return 0;
-	out[0] = m->m0;  out[1] = m->m1;  out[2] = m->m2;  out[3] = m->m3;
-	out[4] = m->m4;  out[5] = m->m5;  out[6] = m->m6;  out[7] = m->m7;
-	out[8] = m->m8;  out[9] = m->m9;  out[10] = m->m10; out[11] = m->m11;
-	out[12] = m->m12; out[13] = m->m13; out[14] = m->m14; out[15] = m->m15;
-	return 16;
+	joy_r3d_mat44_to_float16_result_t r;
+	memset(&r, 0, sizeof(r));
+	if (!m || capacity < 16) return r;
+	r.out[0]  = m->m0;  r.out[1]  = m->m1;  r.out[2]  = m->m2;  r.out[3]  = m->m3;
+	r.out[4]  = m->m4;  r.out[5]  = m->m5;  r.out[6]  = m->m6;  r.out[7]  = m->m7;
+	r.out[8]  = m->m8;  r.out[9]  = m->m9;  r.out[10] = m->m10; r.out[11] = m->m11;
+	r.out[12] = m->m12; r.out[13] = m->m13; r.out[14] = m->m14; r.out[15] = m->m15;
+	r.count = 16;
+	return r;
 }
 
 /* ================================================================
@@ -1224,7 +1227,7 @@ void* joy_r3d_create_texture(joy_r3d_p r, int w, int h, const void* rgba32, int 
 }
 
 /* 从 PNG 文件加载并创建 GPU 纹理: SDL_LoadPNG -> RGBA32 -> joy_r3d_create_texture(flip=1)
-   返回 SDL_GPUTexture* (void*)。失败返回 NULL 并通过 SDL_GetError 暴露原因。
+   结果的 ptr 为 SDL_GPUTexture*（失败为 0），w/h 为宽高；失败原因由 SDL_Log 暴露。
    统一封装了图片文件加载, 供各 app 复用, 避免重复手写 SDL_LoadPNG 流程。 */
 /* 纹理缺失兜底：按路径哈希生成稳定的纯色（不同缺失资源得到不同但确定的颜色，便于定位缺哪些贴图） */
 static void r3d_missing_tex_color(const char* path, unsigned char* out)
@@ -1236,9 +1239,11 @@ static void r3d_missing_tex_color(const char* path, unsigned char* out)
 	out[2] = (unsigned char)(48 + ((h >> 16) & 0xBF));
 }
 
-void* joy_r3d_load_texture_png(joy_r3d_p r, const char* path, int* outW, int* outH)
+joy_r3d_load_texture_png_result_t joy_r3d_load_texture_png(joy_r3d_p r, const char* path)
 {
-	if (!r || !path) return NULL;
+	joy_r3d_load_texture_png_result_t res;
+	memset(&res, 0, sizeof(res));
+	if (!r || !path) return res;
 	SDL_Surface* surf = SDL_LoadPNG(path);
 	if (!surf) {
 		/* 兜底：运行时 CWD 未必是资源根目录（直接双击 exe / 从其它目录启动），
@@ -1257,9 +1262,10 @@ void* joy_r3d_load_texture_png(joy_r3d_p r, const char* path, int* outW, int* ou
 		unsigned char c[3];
 		r3d_missing_tex_color(path, c);
 		SDL_Log("joy_r3d_load_texture_png: %s 缺失, 回退为纯色色块(%d,%d,%d)", path, c[0], c[1], c[2]);
-		if (outW) *outW = 1;
-		if (outH) *outH = 1;
-		return joy_r3d_create_solid_texture(r, c[0], c[1], c[2], 255);
+		res.w = 1;
+		res.h = 1;
+		res.ptr = (uint64_t)(uintptr_t)joy_r3d_create_solid_texture(r, c[0], c[1], c[2], 255);
+		return res;
 	}
 	SDL_Surface* rgba = SDL_ConvertSurface(surf, SDL_PIXELFORMAT_RGBA32);
 	int w = surf->w, h = surf->h;
@@ -1268,16 +1274,18 @@ void* joy_r3d_load_texture_png(joy_r3d_p r, const char* path, int* outW, int* ou
 		unsigned char c[3];
 		r3d_missing_tex_color(path, c);
 		SDL_Log("joy_r3d_load_texture_png: convert %s failed, 回退为纯色色块(%d,%d,%d)", path, c[0], c[1], c[2]);
-		if (outW) *outW = 1;
-		if (outH) *outH = 1;
-		return joy_r3d_create_solid_texture(r, c[0], c[1], c[2], 255);
+		res.w = 1;
+		res.h = 1;
+		res.ptr = (uint64_t)(uintptr_t)joy_r3d_create_solid_texture(r, c[0], c[1], c[2], 255);
+		return res;
 	}
 	void* tex = joy_r3d_create_texture(r, rgba->w, rgba->h, rgba->pixels, 1);
 	SDL_DestroySurface(rgba);
-	if (outW) *outW = w;
-	if (outH) *outH = h;
+	res.ptr = (uint64_t)(uintptr_t)tex;
+	res.w = w;
+	res.h = h;
 	SDL_Log("joy_r3d_load_texture_png: OK %s %dx%d tex=%p", path, w, h, tex);
-	return tex;
+	return res;
 }
 
 /* 前向声明: 用自定义投影矩阵绘制(供字体 2D/3D 函数使用, 定义在下方) */
@@ -1374,7 +1382,9 @@ static bool r3d_font_bake(joy_r3d_p r, const char* str)
 	size_t pos = 0;
 	int32_t code;
 	while (pos < (size_t)n) {
-		size_t consumed = joy_core_utf8_decode(str + pos, (size_t)n - pos, &code);
+		joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(str + pos, (size_t)n - pos);
+		size_t consumed = dec.consumed;
+		code = dec.code;
 		if (consumed == 0) { code = '?'; consumed = 1; }   // 非法字节: 用 '?' 占位
 		int c = (int)code;
 		int advance_width = 0, left_side_bearing = 0;
@@ -1666,11 +1676,14 @@ bool joy_r3d_font_draw_2d_outline(joy_r3d_p r, joy_render_mesh_p m, const char* 
 	return r3d_font_draw_2d_impl(r, m, text, pixelX, pixelY, fontSize, winW, winH);
 }
 
-void joy_r3d_get_window_size(joy_r3d_p r, int* outW, int* outH)
+joy_r3d_get_window_size_result_t joy_r3d_get_window_size(joy_r3d_p r)
 {
-	if (!r) return;
-	if (outW) *outW = r->last_ww;
-	if (outH) *outH = r->last_wh;
+	joy_r3d_get_window_size_result_t res = { 0, 0 };
+	if (r) {
+		res.w = r->last_ww;
+		res.h = r->last_wh;
+	}
+	return res;
 }
 
 /* 设置文字烘焙缓存上限(最小 4, 最大 64, 超出物理数组容量会被截断) */
@@ -1749,24 +1762,26 @@ void joy_r3d_font_cache_sweep(joy_r3d_p r, int max_idle_frames)
 
 /* 世界坐标投影到屏幕像素坐标(原点左上, Y 向下)。
    用 viewProj 矩阵变换后做透视除法, 再映射到窗口像素。
-   返回 false 表示点在相机后面(clip.w <= 0), 调用方应跳过绘制。 */
-bool joy_r3d_world_to_screen(joy_r3d_p r, joy_vec3_t world, float* screenX, float* screenY)
+   ok=false 表示点在相机后面(clip.w <= 0), 调用方应跳过绘制。 */
+joy_r3d_world_to_screen_result_t joy_r3d_world_to_screen(joy_r3d_p r, joy_vec3_t world)
 {
-	if (!r || !screenX || !screenY) return false;
+	joy_r3d_world_to_screen_result_t res = { false, 0.0f, 0.0f };
+	if (!r) return res;
 
 	/* clip = viewProj * vec4(world, 1)  (列主序) */
 	float cx = r->viewProj.m0 * world.x + r->viewProj.m4 * world.y + r->viewProj.m8  * world.z + r->viewProj.m12;
 	float cy = r->viewProj.m1 * world.x + r->viewProj.m5 * world.y + r->viewProj.m9  * world.z + r->viewProj.m13;
 	float cw = r->viewProj.m3 * world.x + r->viewProj.m7 * world.y + r->viewProj.m11 * world.z + r->viewProj.m15;
 
-	if (cw <= 0.0f) return false;
+	if (cw <= 0.0f) return res;
 
 	float ndcX = cx / cw;
 	float ndcY = cy / cw;
 
-	*screenX = (ndcX + 1.0f) * 0.5f * (float)r->last_ww;
-	*screenY = (1.0f - ndcY) * 0.5f * (float)r->last_wh;
-	return true;
+	res.screenX = (ndcX + 1.0f) * 0.5f * (float)r->last_ww;
+	res.screenY = (1.0f - ndcY) * 0.5f * (float)r->last_wh;
+	res.ok = true;
+	return res;
 }
 
 /* ================================================================
@@ -1791,25 +1806,32 @@ void joy_r3d_set_logical_presentation_mode(joy_r3d_p r, int w, int h, int mode)
 	r->logical_mode = mode;
 }
 
-void joy_r3d_get_logical_presentation(joy_r3d_p r, int* w, int* h)
+joy_r3d_get_logical_presentation_result_t joy_r3d_get_logical_presentation(joy_r3d_p r)
 {
-	if (!r) return;
-	if (w) *w = r->logical_w;
-	if (h) *h = r->logical_h;
+	joy_r3d_get_logical_presentation_result_t res = { 0, 0 };
+	if (r) {
+		res.w = r->logical_w;
+		res.h = r->logical_h;
+	}
+	return res;
 }
 
-void joy_r3d_window_to_logical(joy_r3d_p r, float wx, float wy, float* lx, float* ly)
+joy_r3d_window_to_logical_result_t joy_r3d_window_to_logical(joy_r3d_p r, float wx, float wy)
 {
-	if (!r) return;
-	if (lx) *lx = (r->ui_sx > 0) ? (wx - r->ui_offx) / r->ui_sx : wx;
-	if (ly) *ly = (r->ui_sy > 0) ? (wy - r->ui_offy) / r->ui_sy : wy;
+	joy_r3d_window_to_logical_result_t res = { 0.0f, 0.0f };
+	if (!r) return res;
+	res.lx = (r->ui_sx > 0) ? (wx - r->ui_offx) / r->ui_sx : wx;
+	res.ly = (r->ui_sy > 0) ? (wy - r->ui_offy) / r->ui_sy : wy;
+	return res;
 }
 
-void joy_r3d_logical_to_window(joy_r3d_p r, float lx, float ly, float* wx, float* wy)
+joy_r3d_logical_to_window_result_t joy_r3d_logical_to_window(joy_r3d_p r, float lx, float ly)
 {
-	if (!r) return;
-	if (wx) *wx = lx * r->ui_sx + r->ui_offx;
-	if (wy) *wy = ly * r->ui_sy + r->ui_offy;
+	joy_r3d_logical_to_window_result_t res = { 0.0f, 0.0f };
+	if (!r) return res;
+	res.wx = lx * r->ui_sx + r->ui_offx;
+	res.wy = ly * r->ui_sy + r->ui_offy;
+	return res;
 }
 
 /* 内部: 窗口像素坐标 -> 逻辑坐标(供各 2D UI 命中测试函数使用, 含 letterbox 居中偏移) */
@@ -1966,8 +1988,8 @@ void joy_r3d_draw_ui_texture(joy_r3d_p r, joy_render_mesh_p m, const char* path,
 		}
 	}
 	if (!tex) {
-		int iw = 0, ih = 0;
-		tex = (SDL_GPUTexture*)joy_r3d_load_texture_png(r, path, &iw, &ih);
+		joy_r3d_load_texture_png_result_t loaded = joy_r3d_load_texture_png(r, path);
+		tex = (SDL_GPUTexture*)(uintptr_t)loaded.ptr;
 		if (!tex) return;
 		if (r->ui_tex_count < JOY_R3D_UI_TEX_CACHE) {
 			SDL_strlcpy(r->ui_tex_cache[r->ui_tex_count].path, path,
@@ -2171,7 +2193,9 @@ static float r3d_font_measure(joy_r3d_p r, const char* str, int byte_len)
 	int pos = 0;
 	int32_t code;
 	while (pos < byte_len) {
-		size_t consumed = joy_core_utf8_decode(str + pos, (size_t)(byte_len - pos), &code);
+		joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(str + pos, (size_t)(byte_len - pos));
+		size_t consumed = dec.consumed;
+		code = dec.code;
 		if (consumed == 0) break;
 		int advance = 0, lsb = 0;
 		stbtt_GetCodepointHMetrics(&r->font_info, (int)code, &advance, &lsb);
@@ -2196,7 +2220,8 @@ static int r3d_input_next_char(const char* s, int pos, int len)
 {
 	int p = pos;
 	if (p >= len) return len;
-	size_t consumed = joy_core_utf8_decode(s + p, (size_t)(len - p), &(int32_t){0});
+	joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(s + p, (size_t)(len - p));
+	size_t consumed = dec.consumed;
 	if (consumed == 0) return len;
 	return p + (int)consumed;
 }
@@ -3148,7 +3173,7 @@ joy_r3d_checkbox_p joy_r3d_checkbox_create(float x, float y, float size, const c
 	cb->state = JOY_R3D_CHECKBOX_UNCHECKED;
 	cb->hovered = false;
 	cb->enabled = true;
-	cb->label = label ? joy_core_utils_strdup(label, NULL) : NULL;
+	cb->label = label ? (char*)(uintptr_t)joy_core_utils_strdup(label).ptr : NULL;
 	cb->label_w = label ? (float)strlen(label) * 8.0f : 0.0f;
 	cb->box_color = (joy_color_t){ 0, 0, 0, 255 };
 	cb->check_color = (joy_color_t){ 0, 120, 0, 255 };
@@ -3665,8 +3690,12 @@ static void draw_mesh_internal_proj(joy_r3d_p r, joy_render_mesh_p m, joy_mat44_
 	if (!r->rp || !m || !m->buffer) return;
 
 	memset(&mvp, 0, sizeof(mvp));
-	joy_r3d_mat44_to_float16(proj, mvp.viewProj, 16);
-	joy_r3d_mat44_to_float16(model, mvp.model, 16);
+	{
+		joy_r3d_mat44_to_float16_result_t vp = joy_r3d_mat44_to_float16(proj, 16);
+		joy_r3d_mat44_to_float16_result_t md = joy_r3d_mat44_to_float16(model, 16);
+		if (vp.count == 16) memcpy(mvp.viewProj, vp.out, sizeof(mvp.viewProj));
+		if (md.count == 16) memcpy(mvp.model, md.out, sizeof(mvp.model));
+	}
 	SDL_PushGPUVertexUniformData(r->cmd, 0, &mvp, sizeof(mvp));
 
 	if (tex) {
@@ -3837,20 +3866,25 @@ float joy_r3d_fov_ray_dist(const joy_fov_rect* blocks, int n,
 	return best;
 }
 
-int joy_r3d_fov_compute_radii(const joy_fov_rect* blocks, int n,
+joy_r3d_fov_compute_radii_result_t joy_r3d_fov_compute_radii(const joy_fov_rect* blocks, int n,
                            float px, float pz, float vis_radius,
-                           float angle_start, float angle_step, int seg,
-                           float* out)
+                           float angle_start, float angle_step, int seg)
 {
-	/* 返回实际写入的半径个数（0 = 参数无效）；旧调用方按 bool 用也仍然成立。 */
-	if (out == NULL || seg <= 0) return 0;
-	for (int i = 0; i < seg; i++) {
+	joy_r3d_fov_compute_radii_result_t res;
+	memset(&res, 0, sizeof(res));
+	/* count 为实际写入的半径个数（0 = 参数无效）；超过定长数组容量时截断。 */
+	if (seg <= 0) return res;
+	int count = seg;
+	const int cap = (int)(sizeof(res.radii) / sizeof(res.radii[0]));
+	if (count > cap) count = cap;
+	for (int i = 0; i < count; i++) {
 		float a = (angle_start + angle_step * i) * JOY_FOV_DEG2RAD;
 		float dx = sinf(a), dz = cosf(a);
 		float rd = joy_r3d_fov_ray_dist(blocks, n, px, pz, dx, dz);
-		out[i] = (rd < vis_radius) ? rd : vis_radius;
+		res.radii[i] = (rd < vis_radius) ? rd : vis_radius;
 	}
-	return seg;
+	res.count = count;
+	return res;
 }
 
 /* 渐变纹理: v=0 透明 → v=1 全浓, 每帧复用采样以实现软边。
@@ -3955,8 +3989,12 @@ void joy_r3d_draw_mesh_lit(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* 
 	}
 
 	memset(&mvp, 0, sizeof(mvp));
-	joy_r3d_mat44_to_float16(&r->viewProj, mvp.viewProj, 16);
-	joy_r3d_mat44_to_float16(model, mvp.model, 16);
+	{
+		joy_r3d_mat44_to_float16_result_t vp = joy_r3d_mat44_to_float16(&r->viewProj, 16);
+		joy_r3d_mat44_to_float16_result_t md = joy_r3d_mat44_to_float16(model, 16);
+		if (vp.count == 16) memcpy(mvp.viewProj, vp.out, sizeof(mvp.viewProj));
+		if (md.count == 16) memcpy(mvp.model, md.out, sizeof(mvp.model));
+	}
 	SDL_PushGPUVertexUniformData(r->cmd, 0, &mvp, sizeof(mvp));
 	SDL_PushGPUFragmentUniformData(r->cmd, 0, &r->light_block, sizeof(r->light_block));
 

@@ -69,13 +69,18 @@ function parseRawStructs() {
         /* 一行多变量声明：joy_fp_t x, y, z; —— 逗号分隔的各段共享同一 ctype。
          * 数组 / 指针 / 函数指针字段整条结构体判为不可展开。 */
         const parts = line.split(',').map(s => s.trim()).filter(Boolean);
-        const fm = parts[0].match(/^(.*?)([A-Za-z_]\w*)\s*$/);
-        if (!fm || /[\[\]*()]/.test(fm[1])) { ok = false; break; }
+        const fm = parts[0].match(/^(.*?)([A-Za-z_]\w*)(?:\s*\[\s*(\d+)\s*\])?\s*$/);
+        if (!fm || /[\[\]*()]/.test(fm[1]) || (fm[3] !== undefined && +fm[3] <= 0)) {
+          ok = false; break;
+        }
         const ctype = normType(fm[1]);
-        fields.push({ name: fm[2], ctype });
+        const arrayLen = fm[3] !== undefined ? +fm[3] : undefined;
+        fields.push(arrayLen ? { name: fm[2], ctype, arrayLen } : { name: fm[2], ctype });
         for (let i = 1; i < parts.length; ++i) {
-          if (!/^[A-Za-z_]\w*$/.test(parts[i])) { ok = false; break; }
-          fields.push({ name: parts[i], ctype });
+          const am = parts[i].match(/^([A-Za-z_]\w*)(?:\s*\[\s*(\d+)\s*\])?$/);
+          if (!am || (am[2] !== undefined && +am[2] <= 0)) { ok = false; break; }
+          const al = am[2] !== undefined ? +am[2] : undefined;
+          fields.push(al ? { name: am[1], ctype, arrayLen: al } : { name: am[1], ctype });
         }
         if (!ok) break;
       }
@@ -100,6 +105,25 @@ function flattenStructs(raw) {
     const out = [];
     let ok = true;
     for (const f of fields) {
+      /* 定长数组字段展开成 [i] 叶子；path 里直接带下标，emit 端 join('.')
+         会得到 b->ret.buf[0] / b->o1.verts[0].x，不需要生成器再认识数组。 */
+      if (f.arrayLen) {
+        for (let i = 0; i < f.arrayLen; ++i) {
+          const elemPath = [f.name + '[' + i + ']'];
+          if (SCALARS.has(f.ctype)) {
+            out.push({ name: f.name + '_' + i, ctype: f.ctype, path: elemPath });
+            continue;
+          }
+          const subElem = raw.has(f.ctype) ? resolve(f.ctype) : null;
+          if (!subElem) { ok = false; break; }
+          for (const s of subElem) {
+            out.push({ name: f.name + '_' + i + '_' + s.name, ctype: s.ctype,
+              path: elemPath.concat(s.path) });
+          }
+        }
+        if (!ok) break;
+        continue;
+      }
       if (SCALARS.has(f.ctype)) {
         out.push({ name: f.name, ctype: f.ctype, path: [f.name] });
         continue;
@@ -123,6 +147,55 @@ function flattenStructs(raw) {
 /* Map<name, fields|null>。null = 布局不可展开，但名字仍参与分级判定。 */
 function collectStructs() {
   return flattenStructs(parseRawStructs());
+}
+
+let _tables = null;
+function structTables() {
+  if (!_tables) {
+    const raw = parseRawStructs();
+    _tables = { raw, flat: flattenStructs(raw) };
+  }
+  return _tables;
+}
+
+/* 结果结构体的「顶层布局」：定长数组保持为一个数组字段（带 arrayLen / elemCtype），
+ * 其余字段沿用叶子展开。生成器据此为数组生成一次批量拷贝访问器，
+ * 而不是把 int[16384] 摊成 16384 个逐元素 internal call。 */
+function structTopLayout(name) {
+  const { raw, flat } = structTables();
+  const fields = raw.get(name);
+  if (!fields || !fields.length) return null;
+  const out = [];
+  for (const f of fields) {
+    if (f.arrayLen) {
+      if (!SCALARS.has(f.ctype)) return null;   /* 结构体数组暂不批量展开 */
+      out.push({ name: f.name, ctype: f.ctype, arrayLen: f.arrayLen, path: [f.name] });
+      continue;
+    }
+    if (SCALARS.has(f.ctype)) {
+      out.push({ name: f.name, ctype: f.ctype, path: [f.name] });
+      continue;
+    }
+    const sub = flat.get(f.ctype);
+    if (!sub || !sub.length) return null;
+    for (const s of sub) {
+      out.push({ name: f.name + '_' + s.name, ctype: s.ctype, path: [f.name].concat(s.path) });
+    }
+  }
+  return out.length ? out : null;
+}
+
+/* 数组字段的长度来源：同结构体里的 count / len / size / n 字段。 */
+function arrayCountFieldOf(fields, arrName) {
+  const cands = [
+    arrName + '_count', arrName + '_len', arrName + '_size',
+    'count', 'len', 'size', 'n',
+  ];
+  for (const c of cands) {
+    const hit = (fields || []).find(f => f.name === c && !f.arrayLen);
+    if (hit) return hit.name;
+  }
+  return null;
 }
 
 /* 只有 L2 且每个结构体参数都可展开时才走试点路径。 */
@@ -266,4 +339,5 @@ function expandParams(e, layouts) {
   return out;
 }
 
-module.exports = { collectStructs, canExpand, expandParams, structLayoutOf, effectiveEntry, arrayElemInfo, SCALARS };
+module.exports = { collectStructs, canExpand, expandParams, structLayoutOf, effectiveEntry, arrayElemInfo,
+  structTopLayout, arrayCountFieldOf, SCALARS };

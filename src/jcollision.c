@@ -393,15 +393,16 @@ joy_collision_2df_check_point_triangle(joy_vec2f_t point, joy_vec2f_t p1, joy_ve
              && fp_add(u, v) <= fp_one());
 }
 
-bool
-joy_collision_2df_check_lines(joy_vec2f_t a1, joy_vec2f_t b1, joy_vec2f_t a2, joy_vec2f_t b2, joy_vec2f_t*cp)
+joy_collision_2df_check_lines_result_t
+joy_collision_2df_check_lines(joy_vec2f_t a1, joy_vec2f_t b1, joy_vec2f_t a2, joy_vec2f_t b2)
 {
+        joy_collision_2df_check_lines_result_t result = {0};
         joy_vec2f_t r = vec2f_sub(b1, a1);
         joy_vec2f_t s = vec2f_sub(b2, a2);
         joy_fp_t denom = vec2f_cross(r, s);
 
         if (denom == fp_zero())
-                return false; /* parallel */
+                return result; /* parallel */
 
         joy_vec2f_t diff = vec2f_sub(a2, a1);
         joy_fp_t t = fp_div(vec2f_cross(diff, s), denom);
@@ -409,13 +410,12 @@ joy_collision_2df_check_lines(joy_vec2f_t a1, joy_vec2f_t b1, joy_vec2f_t a2, jo
 
         if (t >= fp_zero() && t <= fp_one()
          && u >= fp_zero() && u <= fp_one()) {
-                if (cp) {
-                        cp->x = fp_add(a1.x, fp_mul(r.x, t));
-                        cp->y = fp_add(a1.y, fp_mul(r.y, t));
-                }
-                return true;
+                result.hit = true;
+                result.cp_x = fp_add(a1.x, fp_mul(r.x, t));
+                result.cp_y = fp_add(a1.y, fp_mul(r.y, t));
+                return result;
         }
-        return false;
+        return result;
 }
 
 bool
@@ -502,77 +502,88 @@ joy_collision_tilemap_col_blocked(int c, int r0, int r1, const bool* solid, int 
 	return false;
 }
 
-bool
-joy_collision_tilemap_sweep_x(joy_fp_t* px, joy_fp_t* py, joy_fp_t dx, joy_fp_t w, joy_fp_t h,
+joy_collision_tilemap_sweep_x_result_t
+joy_collision_tilemap_sweep_x(joy_fp_t px, joy_fp_t py, joy_fp_t dx, joy_fp_t w, joy_fp_t h,
 	const bool* solid, int solid_elems, int cols)
 {
-        if (dx == fp_zero()) return false;
+        joy_collision_tilemap_sweep_x_result_t result = {0};
+        result.px = px;
+        result.py = py;
+        if (dx == fp_zero()) return result;
         const joy_fp_t EPS = fp_from_float(0.001f);
 
         /* X 扫掠期间行跨度保持不变 */
-        const int ry0 = joy_collision_tilemap_floor_to_int(*py);
-        const int ry1 = joy_collision_tilemap_floor_to_int(fp_sub(fp_add(*py, h), EPS));
+        const int ry0 = joy_collision_tilemap_floor_to_int(py);
+        const int ry1 = joy_collision_tilemap_floor_to_int(fp_sub(fp_add(py, h), EPS));
 
         if (dx > fp_zero()) {                                   /* 向右：右缘向右跨列 */
-                const joy_fp_t r_old = fp_add(*px, w);
+                const joy_fp_t r_old = fp_add(px, w);
                 const int c0 = joy_collision_tilemap_floor_to_int(fp_sub(r_old, EPS)) + 1;
                 const int c1 = joy_collision_tilemap_floor_to_int(fp_sub(fp_add(r_old, dx), EPS));
                 for (int c = c0; c <= c1; c++) {                /* 由近及远，首个阻挡即最先接触 */
                         if (joy_collision_tilemap_col_blocked(c, ry0, ry1, solid, solid_elems, cols)) {
-                                *px = fp_sub(fp_from_int(c), w); /* 贴到该列左边界 */
-                                return true;
+                                result.px = fp_sub(fp_from_int(c), w); /* 贴到该列左边界 */
+                                result.hit = true;
+                                return result;
                         }
                 }
         } else {                                                /* 向左：左缘向左跨列 */
-                const int c0 = joy_collision_tilemap_floor_to_int(*px) - 1;
-                const int c1 = joy_collision_tilemap_floor_to_int(fp_add(*px, dx));
+                const int c0 = joy_collision_tilemap_floor_to_int(px) - 1;
+                const int c1 = joy_collision_tilemap_floor_to_int(fp_add(px, dx));
                 for (int c = c0; c >= c1; c--) {
                         if (joy_collision_tilemap_col_blocked(c, ry0, ry1, solid, solid_elems, cols)) {
-                                *px = fp_from_int(c + 1);        /* 贴到该列右边界 */
-                                return true;
+                                result.px = fp_from_int(c + 1);        /* 贴到该列右边界 */
+                                result.hit = true;
+                                return result;
                         }
                 }
         }
-        *px = fp_add(*px, dx);                                  /* 无阻挡，完整推进 */
-        return false;
+        result.px = fp_add(px, dx);                             /* 无阻挡，完整推进 */
+        return result;
 }
 
-bool
-joy_collision_tilemap_sweep_y(joy_fp_t* px, joy_fp_t* py, joy_fp_t* vy, joy_fp_t tick, joy_fp_t w, joy_fp_t h,
+joy_collision_tilemap_sweep_y_result_t
+joy_collision_tilemap_sweep_y(joy_fp_t px, joy_fp_t py, joy_fp_t vy, joy_fp_t tick, joy_fp_t w, joy_fp_t h,
 	const bool* solid, int solid_elems, int cols)
 {
-        const joy_fp_t dy = fp_mul(*vy, tick);
-        if (dy == fp_zero()) return false;
+        joy_collision_tilemap_sweep_y_result_t result = {0};
+        result.px = px;
+        result.py = py;
+        result.vy = vy;
+        const joy_fp_t dy = fp_mul(vy, tick);
+        if (dy == fp_zero()) return result;
         const joy_fp_t EPS = fp_from_float(0.001f);
 
         /* Y 扫掠期间列跨度保持不变 */
-        const int cx0 = joy_collision_tilemap_floor_to_int(*px);
-        const int cx1 = joy_collision_tilemap_floor_to_int(fp_sub(fp_add(*px, w), EPS));
+        const int cx0 = joy_collision_tilemap_floor_to_int(px);
+        const int cx1 = joy_collision_tilemap_floor_to_int(fp_sub(fp_add(px, w), EPS));
 
         if (dy > fp_zero()) {                                   /* 下落：底边向下跨行 */
-                const joy_fp_t b_old = fp_add(*py, h);
+                const joy_fp_t b_old = fp_add(py, h);
                 const int r0 = joy_collision_tilemap_floor_to_int(fp_sub(b_old, EPS)) + 1;
                 const int r1 = joy_collision_tilemap_floor_to_int(fp_sub(fp_add(b_old, dy), EPS));
                 for (int r = r0; r <= r1; r++) {                /* 自上而下，首个阻挡即最先接触 */
                         if (joy_collision_tilemap_row_blocked(r, cx0, cx1, solid, solid_elems, cols)) {
-                                *py = fp_sub(fp_from_int(r), h); /* 贴到该行顶边（落地） */
-                                *vy = fp_zero();
-                                return true;
+                                result.py = fp_sub(fp_from_int(r), h); /* 贴到该行顶边（落地） */
+                                result.vy = fp_zero();
+                                result.hit = true;
+                                return result;
                         }
                 }
         } else {                                                /* 上升：顶边向上跨行 */
-                const int r0 = joy_collision_tilemap_floor_to_int(*py) - 1;
-                const int r1 = joy_collision_tilemap_floor_to_int(fp_add(*py, dy));
+                const int r0 = joy_collision_tilemap_floor_to_int(py) - 1;
+                const int r1 = joy_collision_tilemap_floor_to_int(fp_add(py, dy));
                 for (int r = r0; r >= r1; r--) {
                         if (joy_collision_tilemap_row_blocked(r, cx0, cx1, solid, solid_elems, cols)) {
-                                *py = fp_from_int(r + 1);        /* 贴到该行底边（撞顶） */
-                                *vy = fp_zero();
-                                return true;
+                                result.py = fp_from_int(r + 1);        /* 贴到该行底边（撞顶） */
+                                result.vy = fp_zero();
+                                result.hit = true;
+                                return result;
                         }
                 }
         }
-        *py = fp_add(*py, dy);                                  /* 无阻挡，完整推进 */
-        return false;
+        result.py = fp_add(py, dy);                             /* 无阻挡，完整推进 */
+        return result;
 }
 
 /* SAT-based polygon-polygon overlap test */
@@ -581,25 +592,22 @@ joy_collision_2df_check_polygons(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t
 {
 	joy_polygonf_t a = { a_vertices, a_num };
 	joy_polygonf_t b = { b_vertices, b_num };
-	joy_vec2f_t axis, point;
-        joy_fp_t ab_sep = joy_collision_find_min_separation(a.vertices, a.num_vertices, b.vertices, b.num_vertices, &axis, &point);
-        if (ab_sep >= fp_zero())
+        joy_collision_find_min_separation_result_t ab = joy_collision_find_min_separation(a.vertices, a.num_vertices, b.vertices, b.num_vertices);
+        if (ab.separation >= fp_zero())
                 return false;
-        joy_fp_t ba_sep = joy_collision_find_min_separation(b.vertices, b.num_vertices, a.vertices, a.num_vertices, &axis, &point);
-        if (ba_sep >= fp_zero())
+        joy_collision_find_min_separation_result_t ba = joy_collision_find_min_separation(b.vertices, b.num_vertices, a.vertices, a.num_vertices);
+        if (ba.separation >= fp_zero())
                 return false;
         return true;
 }
 
 /* OBB 沿 (dx,dy) 平移的扫掠凸包（Andrew monotone chain，8 点）。
  * 语义/绕序约定见 joy.h 中 joy_collision_2df_swept_obb 的注释。 */
-int
+joy_collision_2df_swept_obb_result_t
 joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
-	joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy,
-	joy_fp_t* out_xy, int cap)
+	joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy)
 {
-	if (!out_xy) return 0;
-
+        joy_collision_2df_swept_obb_result_t result = {0};
         const joy_fp_t one = fp_one();
         const joy_fp_t neg = fp_sub(fp_zero(), one);
 
@@ -676,13 +684,12 @@ joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
                 }
         }
 
-	if (cap < 0) cap = 0;
-	if (n * 2 > cap) n = cap / 2;
+	result.count = n * 2;
 	for (int i = 0; i < n; i++) {
-		out_xy[i * 2] = h[i].x;
-		out_xy[i * 2 + 1] = h[i].y;
+		result.out_xy[i * 2] = h[i].x;
+		result.out_xy[i * 2 + 1] = h[i].y;
 	}
-	return n * 2;
+	return result;
 }
 
 /* Circle vs AABB: find closest point on rect to circle center */
@@ -747,9 +754,10 @@ joy_collision_2df_check_circle_polygon(joy_circlef_t a, joy_vec2f_t* b_vertices,
         return false;
 }
 
-int
-joy_collision_2df_get_circles(joy_circlef_t a, joy_circlef_t b, joy_contact2df_t *contact)
+joy_collision_2df_get_circles_result_t
+joy_collision_2df_get_circles(joy_circlef_t a, joy_circlef_t b)
 {
+        joy_collision_2df_get_circles_result_t result = {0};
         joy_vec2f_t distance;
         joy_fp_t distance_squared, radius_sum;
 
@@ -757,21 +765,28 @@ joy_collision_2df_get_circles(joy_circlef_t a, joy_circlef_t b, joy_contact2df_t
         distance_squared = vec2f_length_squared(distance);
         radius_sum = fp_add(b.radius, a.radius);
         if (distance_squared > fp_pow2(radius_sum))
-                return 0;
+                return result;
 
-        contact->normal = vec2f_normalize(distance);
-        contact->sp = vec2f_sub(b.center, vec2f_scale(contact->normal, b.radius));
-        contact->ep = vec2f_add(a.center, vec2f_scale(contact->normal, a.radius));
-        contact->depth = vec2f_length(vec2f_sub(contact->ep, contact->sp));
+        joy_vec2f_t normal = vec2f_normalize(distance);
+        joy_vec2f_t sp = vec2f_sub(b.center, vec2f_scale(normal, b.radius));
+        joy_vec2f_t ep = vec2f_add(a.center, vec2f_scale(normal, a.radius));
+        result.normal_x = normal.x;
+        result.normal_y = normal.y;
+        result.sp_x = sp.x;
+        result.sp_y = sp.y;
+        result.ep_x = ep.x;
+        result.ep_y = ep.y;
+        result.depth = vec2f_length(vec2f_sub(ep, sp));
+        result.count = 1;
 
-        return 1;
+        return result;
 }
 
-int
+joy_collision_2df_get_rectangles_result_t
 joy_collision_2df_get_rectangles(joy_rectanglef_t a, joy_fp_t a_angle,
-        joy_rectanglef_t b, joy_fp_t b_angle,
-	joy_contact2df_t *contact)
+        joy_rectanglef_t b, joy_fp_t b_angle)
 {
+        joy_collision_2df_get_rectangles_result_t result = {0};
         /*
         Setup
 	取 A B 的半径: bounds 中存储的是边长(宽高)
@@ -856,13 +871,13 @@ joy_collision_2df_get_rectangles(joy_rectanglef_t a, joy_fp_t a_angle,
         abs_a_d = vec2f_abs(a_d);
 	a_face = vec2f_sub(vec2f_sub(abs_a_d, a_h), mat22f_mul_vec2f(abs_c, b_h));
 	if (a_face.x > fp_zero() || a_face.y > fp_zero())
-		return 0;
+		return result;
 
 	/*Box B faces*/
 	abs_b_d = vec2f_abs(b_d);
 	b_face = vec2f_sub(vec2f_sub(abs_b_d, mat22f_mul_vec2f(abs_ct, a_h)), b_h);
 	if (b_face.x > fp_zero() || b_face.y > fp_zero())
-		return 0;
+		return result;
 
 	/*
         Find best axis
@@ -890,10 +905,12 @@ joy_collision_2df_get_rectangles(joy_rectanglef_t a, joy_fp_t a_angle,
 		normal = b_d.y > fp_zero() ? b_rot.col2 : vec2f_negate(b_rot.col2);
 	}
 
-        contact->depth = separation;
-        contact->normal = normal;
+        result.depth = separation;
+        result.normal_x = normal.x;
+        result.normal_y = normal.y;
+        result.count = 1;
 
-        return 1;
+        return result;
 }
 
 
@@ -905,9 +922,10 @@ static joy_vec2f_t edge_at(joy_polygonf_t poly, int index)
         return vec2f_sub(next_vertex, curr_vertex);
 }
 
-joy_fp_t
-joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num, joy_vec2f_t *axis, joy_vec2f_t *point)
+joy_collision_find_min_separation_result_t
+joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num)
 {
+        joy_collision_find_min_separation_result_t result = {0};
 	joy_polygonf_t a = { a_vertices, a_num };
 	joy_polygonf_t b = { b_vertices, b_num };
 	joy_fp_t separation, min_sep, proj;
@@ -927,42 +945,60 @@ joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_
                 }
                 if (min_sep > separation) {
                         separation = min_sep;
-                        *axis = edge_at(a, i);
-                        *point = min_vertex;
+                        joy_vec2f_t axis = edge_at(a, i);
+                        result.axis_x = axis.x;
+                        result.axis_y = axis.y;
+                        result.point_x = min_vertex.x;
+                        result.point_y = min_vertex.y;
                 }
         }
-        return separation;
+        result.separation = separation;
+        return result;
 }
 
-int
-joy_collision_2df_get_polygons(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num, joy_contact2df_t *contact)
+joy_collision_2df_get_polygons_result_t
+joy_collision_2df_get_polygons(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num)
 {
+        joy_collision_2df_get_polygons_result_t result = {0};
 	joy_polygonf_t a = { a_vertices, a_num };
 	joy_polygonf_t b = { b_vertices, b_num };
-	joy_vec2f_t a_axis, b_axis, a_point, b_point;
         joy_vec2f_t distance;
-        joy_fp_t ab_sep, ba_sep;
-        ab_sep = joy_collision_find_min_separation(a.vertices, a.num_vertices, b.vertices, b.num_vertices, &a_axis, &a_point);
-        if (ab_sep >= 0)
-                return 0;
-        ba_sep = joy_collision_find_min_separation(b.vertices, b.num_vertices, a.vertices, a.num_vertices, &b_axis, &b_point);
-        if (ba_sep >= 0)
-                return 0;
-        if (ab_sep > ba_sep) {
-                contact->depth = -ab_sep;
-                contact->normal = vec2f_normal(a_axis);
-                contact->sp = a_point;
-                distance = vec2f_scale(contact->normal, contact->depth);
-                contact->ep = vec2f_add(a_point, distance);
+        joy_collision_find_min_separation_result_t ab = joy_collision_find_min_separation(a.vertices, a.num_vertices, b.vertices, b.num_vertices);
+        if (ab.separation >= 0)
+                return result;
+        joy_collision_find_min_separation_result_t ba = joy_collision_find_min_separation(b.vertices, b.num_vertices, a.vertices, a.num_vertices);
+        if (ba.separation >= 0)
+                return result;
+        if (ab.separation > ba.separation) {
+                joy_vec2f_t a_axis = { ab.axis_x, ab.axis_y };
+                joy_vec2f_t a_point = { ab.point_x, ab.point_y };
+                joy_vec2f_t normal = vec2f_normal(a_axis);
+                result.depth = -ab.separation;
+                result.normal_x = normal.x;
+                result.normal_y = normal.y;
+                result.sp_x = a_point.x;
+                result.sp_y = a_point.y;
+                distance = vec2f_scale(normal, result.depth);
+                joy_vec2f_t ep = vec2f_add(a_point, distance);
+                result.ep_x = ep.x;
+                result.ep_y = ep.y;
         }
         else {
-                contact->depth = -ba_sep;
-                contact->normal = vec2f_negate(vec2f_normal(b_axis));
-                distance = vec2f_scale(contact->normal, contact->depth);
-                contact->sp = vec2f_sub(b_point, distance);
-                contact->ep = b_point;
+                joy_vec2f_t b_axis = { ba.axis_x, ba.axis_y };
+                joy_vec2f_t b_point = { ba.point_x, ba.point_y };
+                joy_vec2f_t normal = vec2f_negate(vec2f_normal(b_axis));
+                result.depth = -ba.separation;
+                result.normal_x = normal.x;
+                result.normal_y = normal.y;
+                distance = vec2f_scale(normal, result.depth);
+                joy_vec2f_t sp = vec2f_sub(b_point, distance);
+                result.sp_x = sp.x;
+                result.sp_y = sp.y;
+                result.ep_x = b_point.x;
+                result.ep_y = b_point.y;
         }
-        return 1;
+        result.count = 1;
+        return result;
 }
 
 
@@ -1567,20 +1603,24 @@ bool joy_collision_2d_check_point_triangle(joy_vec2_t point, joy_vec2_t p1, joy_
         return u >= 0 && v >= 0 && u + v <= 1.0f;
 }
 
-bool joy_collision_2d_check_lines(joy_vec2_t a1, joy_vec2_t b1, joy_vec2_t a2, joy_vec2_t b2, joy_vec2_t* cp)
+joy_collision_2d_check_lines_result_t
+joy_collision_2d_check_lines(joy_vec2_t a1, joy_vec2_t b1, joy_vec2_t a2, joy_vec2_t b2)
 {
+        joy_collision_2d_check_lines_result_t result = {0};
         joy_vec2_t r = vec2_sub(b1, a1);
         joy_vec2_t s = vec2_sub(b2, a2);
         joy_ft_t denom = vec2_cross(r, s);
-        if (denom == 0.0f) return false;
+        if (denom == 0.0f) return result;
         joy_vec2_t diff = vec2_sub(a2, a1);
         joy_ft_t t = vec2_cross(diff, s) / denom;
         joy_ft_t u = vec2_cross(diff, r) / denom;
         if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
-                if (cp) { cp->x = a1.x + r.x * t; cp->y = a1.y + r.y * t; }
-                return true;
+                result.hit = true;
+                result.cp_x = a1.x + r.x * t;
+                result.cp_y = a1.y + r.y * t;
+                return result;
         }
-        return false;
+        return result;
 }
 
 bool joy_collision_2d_check_point_line(joy_vec2_t point, joy_vec2_t p1, joy_vec2_t p2, joy_ft_t threshold)
@@ -1698,22 +1738,33 @@ bool joy_collision_2d_check_circle_polygon(joy_circle_t a, joy_vec2_t* b_vertice
         return false;
 }
 
-int joy_collision_2d_get_circles(joy_circle_t a, joy_circle_t b, joy_contact2d_t* contact)
+joy_collision_2d_get_circles_result_t
+joy_collision_2d_get_circles(joy_circle_t a, joy_circle_t b)
 {
+        joy_collision_2d_get_circles_result_t result = {0};
         joy_vec2_t distance = vec2_sub(b.center, a.center);
         joy_ft_t dist_sq = vec2_length_squared(distance);
         joy_ft_t radius_sum = a.radius + b.radius;
-        if (dist_sq > radius_sum * radius_sum) return 0;
-        contact->normal = vec2_normalize(distance);
-        contact->sp = vec2_sub(b.center, vec2_scale(contact->normal, b.radius));
-        contact->ep = vec2_add(a.center, vec2_scale(contact->normal, a.radius));
-        contact->depth = vec2_length(vec2_sub(contact->ep, contact->sp));
-        return 1;
+        if (dist_sq > radius_sum * radius_sum) return result;
+        joy_vec2_t normal = vec2_normalize(distance);
+        joy_vec2_t sp = vec2_sub(b.center, vec2_scale(normal, b.radius));
+        joy_vec2_t ep = vec2_add(a.center, vec2_scale(normal, a.radius));
+        result.normal_x = normal.x;
+        result.normal_y = normal.y;
+        result.sp_x = sp.x;
+        result.sp_y = sp.y;
+        result.ep_x = ep.x;
+        result.ep_y = ep.y;
+        result.depth = vec2_length(vec2_sub(ep, sp));
+        result.count = 1;
+        return result;
 }
 
-int joy_collision_2d_get_rectangles(joy_rectangle_t a, joy_ft_t a_angle,
-        joy_rectangle_t b, joy_ft_t b_angle, joy_contact2d_t* contact)
+joy_collision_2d_get_rectangles_result_t
+joy_collision_2d_get_rectangles(joy_rectangle_t a, joy_ft_t a_angle,
+        joy_rectangle_t b, joy_ft_t b_angle)
 {
+        joy_collision_2d_get_rectangles_result_t result = {0};
         joy_vec2_t a_bounds, b_bounds, a_h, b_h, a_pos, b_pos;
         joy_mat22_t a_rot, b_rot, a_rotT, b_rotT, c, abs_c, abs_ct;
         joy_vec2_t dp, a_d, b_d, abs_a_d, abs_b_d, a_face, b_face;
@@ -1741,10 +1792,10 @@ int joy_collision_2d_get_rectangles(joy_rectangle_t a, joy_ft_t a_angle,
         abs_ct = mat22_transpose(abs_c);
         abs_a_d = vec2_abs(a_d);
         a_face = vec2_sub(vec2_sub(abs_a_d, a_h), mat22_mul_vec2(abs_c, b_h));
-        if (a_face.x > 0 || a_face.y > 0) return 0;
+        if (a_face.x > 0 || a_face.y > 0) return result;
         abs_b_d = vec2_abs(b_d);
         b_face = vec2_sub(vec2_sub(abs_b_d, mat22_mul_vec2(abs_ct, a_h)), b_h);
-        if (b_face.x > 0 || b_face.y > 0) return 0;
+        if (b_face.x > 0 || b_face.y > 0) return result;
 
         separation = a_face.x;
         r_separation = 0.95f * separation;
@@ -1761,34 +1812,49 @@ int joy_collision_2d_get_rectangles(joy_rectangle_t a, joy_ft_t a_angle,
                 separation = b_face.y;
                 normal = b_d.y > 0 ? b_rot.col2 : vec2_negate(b_rot.col2);
         }
-        contact->depth = separation;
-        contact->normal = normal;
-        return 1;
+        result.depth = separation;
+        result.normal_x = normal.x;
+        result.normal_y = normal.y;
+        result.count = 1;
+        return result;
 }
 
-int joy_collision_2d_get_polygons(joy_vec2_t* a_vertices, int a_num, joy_vec2_t* b_vertices, int b_num, joy_contact2d_t* contact)
+joy_collision_2d_get_polygons_result_t
+joy_collision_2d_get_polygons(joy_vec2_t* a_vertices, int a_num, joy_vec2_t* b_vertices, int b_num)
 {
+        joy_collision_2d_get_polygons_result_t result = {0};
 	joy_polygon_t a = { a_vertices, a_num };
 	joy_polygon_t b = { b_vertices, b_num };
 	joy_vec2_t a_axis, b_axis, a_point, b_point, distance;
         joy_ft_t ab_sep = poly_min_sep(a, b, &a_axis, &a_point);
-        if (ab_sep >= 0) return 0;
+        if (ab_sep >= 0) return result;
         joy_ft_t ba_sep = poly_min_sep(b, a, &b_axis, &b_point);
-        if (ba_sep >= 0) return 0;
+        if (ba_sep >= 0) return result;
         if (ab_sep > ba_sep) {
-                contact->depth = -ab_sep;
-                contact->normal = vec2_normal(a_axis);
-                contact->sp = a_point;
-                distance = vec2_scale(contact->normal, contact->depth);
-                contact->ep = vec2_add(a_point, distance);
+                joy_vec2_t normal = vec2_normal(a_axis);
+                result.depth = -ab_sep;
+                result.normal_x = normal.x;
+                result.normal_y = normal.y;
+                result.sp_x = a_point.x;
+                result.sp_y = a_point.y;
+                distance = vec2_scale(normal, result.depth);
+                joy_vec2_t ep = vec2_add(a_point, distance);
+                result.ep_x = ep.x;
+                result.ep_y = ep.y;
         } else {
-                contact->depth = -ba_sep;
-                contact->normal = vec2_negate(vec2_normal(b_axis));
-                distance = vec2_scale(contact->normal, contact->depth);
-                contact->sp = vec2_sub(b_point, distance);
-                contact->ep = b_point;
+                joy_vec2_t normal = vec2_negate(vec2_normal(b_axis));
+                result.depth = -ba_sep;
+                result.normal_x = normal.x;
+                result.normal_y = normal.y;
+                distance = vec2_scale(normal, result.depth);
+                joy_vec2_t sp = vec2_sub(b_point, distance);
+                result.sp_x = sp.x;
+                result.sp_y = sp.y;
+                result.ep_x = b_point.x;
+                result.ep_y = b_point.y;
         }
-        return 1;
+        result.count = 1;
+        return result;
 }
 
 joy_ray3d_collision_t

@@ -163,9 +163,11 @@ void joy_r2d_destroy(joy_r2d_p r2d)
         SDL_free(r2d);
 }
 
-bool joy_r2d_get_color(joy_r2d_p r2d, uint8_t* r, uint8_t* g, uint8_t* b, uint8_t* a)
+joy_r2d_get_color_result_t joy_r2d_get_color(joy_r2d_p r2d)
 {
-        return SDL_GetRenderDrawColor(r2d->sdl, r, g, b, a);
+        joy_r2d_get_color_result_t result = { 0 };
+        result.ok = SDL_GetRenderDrawColor(r2d->sdl, &result.r, &result.g, &result.b, &result.a);
+        return result;
 }
 
 bool joy_r2d_set_color(joy_r2d_p r2d, uint8_t r, uint8_t g, uint8_t b, uint8_t a)
@@ -187,17 +189,28 @@ bool joy_r2d_set_logical_presentation_mode(joy_r2d_p r2d, int w, int h, int mode
         return SDL_SetRenderLogicalPresentation(r2d->sdl, w, h, (SDL_RendererLogicalPresentation)mode);
 }
 
-bool joy_r2d_get_logical_presentation(joy_r2d_p r2d, int* w, int* h, int* mode)
+joy_r2d_get_logical_presentation_result_t joy_r2d_get_logical_presentation(joy_r2d_p r2d)
 {
-        SDL_RendererLogicalPresentation m;
-        bool r = SDL_GetRenderLogicalPresentation(r2d->sdl, w, h, &m);
-        if (mode) *mode = (int)m;
-        return r;
+        joy_r2d_get_logical_presentation_result_t result = { 0 };
+        SDL_RendererLogicalPresentation m = SDL_LOGICAL_PRESENTATION_DISABLED;
+        result.ok = SDL_GetRenderLogicalPresentation(r2d->sdl, &result.w, &result.h, &m);
+        result.mode = (int)m;
+        return result;
 }
 
-void joy_r2d_get_size(joy_r2d_p r2d, int* w, int* h)
+/* 内部只需要逻辑宽高的调用点沿用这个薄封装，避免重复解包结果结构体。 */
+static void r2d_logical_size(joy_r2d_p r2d, int* w, int* h)
 {
-        SDL_GetRenderOutputSize(r2d->sdl, w, h);
+        joy_r2d_get_logical_presentation_result_t result = joy_r2d_get_logical_presentation(r2d);
+        if (w) *w = result.w;
+        if (h) *h = result.h;
+}
+
+joy_r2d_get_size_result_t joy_r2d_get_size(joy_r2d_p r2d)
+{
+        joy_r2d_get_size_result_t result = { 0 };
+        SDL_GetRenderOutputSize(r2d->sdl, &result.w, &result.h);
+        return result;
 }
 
 int joy_r2d_get_size_w(joy_r2d_p r2d)
@@ -217,14 +230,14 @@ int joy_r2d_get_size_h(joy_r2d_p r2d)
 int joy_r2d_get_logical_w(joy_r2d_p r2d)
 {
         int w = 0, h = 0;
-        if (r2d) joy_r2d_get_logical_presentation(r2d, &w, &h, NULL);
+        if (r2d) r2d_logical_size(r2d, &w, &h);
         return w;
 }
 
 int joy_r2d_get_logical_h(joy_r2d_p r2d)
 {
         int w = 0, h = 0;
-        if (r2d) joy_r2d_get_logical_presentation(r2d, &w, &h, NULL);
+        if (r2d) r2d_logical_size(r2d, &w, &h);
         return h;
 }
 
@@ -260,26 +273,31 @@ bool joy_r2d_set_scale(joy_r2d_p r2d, float sx, float sy)
  *   x / w → 逻辑分辨率的宽；y / h → 逻辑分辨率的高。
  * 未启用逻辑分辨率时回退到渲染输出尺寸，保证任何配置下都有效。
  */
-void joy_r2d_fpx(joy_r2d_p r2d, float fx, float fy, float fw, float fh,
-             float* x, float* y, float* w, float* h)
+joy_r2d_fpx_result_t joy_r2d_fpx(joy_r2d_p r2d, float fx, float fy, float fw, float fh)
 {
+        joy_r2d_fpx_result_t result = { 0 };
         int bw = 0, bh = 0;
         if (!r2d) { bw = bh = 0; }
         else {
-                joy_r2d_get_logical_presentation(r2d, &bw, &bh, NULL);
-                if (bw <= 0 || bh <= 0) joy_r2d_get_size(r2d, &bw, &bh);   /* 回退：输出尺寸 */
+                r2d_logical_size(r2d, &bw, &bh);
+                if (bw <= 0 || bh <= 0) {
+                        joy_r2d_get_size_result_t size = joy_r2d_get_size(r2d);
+                        bw = size.w;
+                        bh = size.h;
+                }
         }
         const float W = (float)bw, H = (float)bh;
-        if (x) *x = fx * W;
-        if (y) *y = fy * H;
-        if (w) *w = fw * W;
-        if (h) *h = fh * H;
+        result.x = fx * W;
+        result.y = fy * H;
+        result.w = fw * W;
+        result.h = fh * H;
+        return result;
 }
 
 joy_rect_t joy_r2d_frect(joy_r2d_p r2d, float fx, float fy, float fw, float fh)
 {
-        joy_rect_t r = { 0.0f, 0.0f, 0.0f, 0.0f };
-        joy_r2d_fpx(r2d, fx, fy, fw, fh, &r.x, &r.y, &r.w, &r.h);
+        joy_r2d_fpx_result_t p = joy_r2d_fpx(r2d, fx, fy, fw, fh);
+        joy_rect_t r = { p.x, p.y, p.w, p.h };
         return r;
 }
 
@@ -288,9 +306,11 @@ void joy_r2d_set_colorf(joy_r2d_p r2d, float r, float g, float b, float a)
         SDL_SetRenderDrawColorFloat(r2d->sdl, r, g, b, a);
 }
 
-void joy_r2d_get_colorf(joy_r2d_p r2d, float* r, float* g, float* b, float* a)
+joy_r2d_get_colorf_result_t joy_r2d_get_colorf(joy_r2d_p r2d)
 {
-        SDL_GetRenderDrawColorFloat(r2d->sdl, r, g, b, a);
+        joy_r2d_get_colorf_result_t result = { 0 };
+        SDL_GetRenderDrawColorFloat(r2d->sdl, &result.r, &result.g, &result.b, &result.a);
+        return result;
 }
 
 bool joy_r2d_draw_point(joy_r2d_p r2d, float x, float y)
@@ -809,13 +829,13 @@ void joy_r2d_image_set_blend_mode(joy_image_p image, int mode)
     SDL_SetTextureBlendMode(image->texture, m);
 }
 
-bool joy_r2d_image_get_size(joy_image_p image, float* w, float* h)
+joy_r2d_image_get_size_result_t joy_r2d_image_get_size(joy_image_p image)
 {
-    if (!image || !image->texture) return false;
-    float fw, fh;
-    SDL_GetTextureSize(image->texture, &fw, &fh);
-    if (w) *w = fw; if (h) *h = fh;
-    return true;
+    joy_r2d_image_get_size_result_t result = { 0 };
+    if (!image || !image->texture) return result;
+    SDL_GetTextureSize(image->texture, &result.w, &result.h);
+    result.ok = true;
+    return result;
 }
 
 joy_text_p joy_r2d_text_createx(joy_r2d_p r2d, joy_font_p font,
@@ -823,7 +843,10 @@ joy_text_p joy_r2d_text_createx(joy_r2d_p r2d, joy_font_p font,
         joy_text_p texture;
         int capacity_codepoints = len * 4;
         int* codepoints = (int*)SDL_malloc(sizeof(int) * capacity_codepoints);
-        int num_codepoints = joy_core_utf8_decode_all(str, len, codepoints, capacity_codepoints);
+        joy_core_utf8_decode_all_result_t decoded = joy_core_utf8_decode_all(str, len);
+        int num_codepoints = (int)decoded.count;
+        if (num_codepoints > capacity_codepoints) num_codepoints = capacity_codepoints;
+        if (num_codepoints > 0) memcpy(codepoints, decoded.codes, (size_t)num_codepoints * sizeof(int));
         texture = joy_r2d_text_create(r2d, font, codepoints, num_codepoints, color);
         SDL_free(codepoints);
         return texture;
@@ -945,7 +968,10 @@ void joy_r2d_text_updatex(joy_text_p text, joy_font_p font,
         joy_text_p texture;
         int capacity_codepoints = len * 4;
         int* codepoints = (int*)SDL_malloc(sizeof(int) * capacity_codepoints);
-        int num_codepoints = joy_core_utf8_decode_all(str, len, codepoints, capacity_codepoints);
+        joy_core_utf8_decode_all_result_t decoded = joy_core_utf8_decode_all(str, len);
+        int num_codepoints = (int)decoded.count;
+        if (num_codepoints > capacity_codepoints) num_codepoints = capacity_codepoints;
+        if (num_codepoints > 0) memcpy(codepoints, decoded.codes, (size_t)num_codepoints * sizeof(int));
         joy_r2d_text_update(text, font, codepoints, num_codepoints, color);
         SDL_free(codepoints);
 }
@@ -1092,9 +1118,8 @@ void joy_r2d_text_print(joy_r2d_p r2d,
  */
 bool joy_r2d_draw_point_f(joy_r2d_p r2d, float fx, float fy)
 {
-        float x = 0.0f, y = 0.0f;
-        joy_r2d_fpx(r2d, fx, fy, 0.0f, 0.0f, &x, &y, NULL, NULL);
-        return joy_r2d_draw_point(r2d, x, y);
+        joy_r2d_fpx_result_t p = joy_r2d_fpx(r2d, fx, fy, 0.0f, 0.0f);
+        return joy_r2d_draw_point(r2d, p.x, p.y);
 }
 
 bool joy_r2d_shape_draw_rectangle_f(joy_r2d_p r2d, const char* mode, float fx, float fy, float fw, float fh)
@@ -1104,10 +1129,9 @@ bool joy_r2d_shape_draw_rectangle_f(joy_r2d_p r2d, const char* mode, float fx, f
 
 bool joy_r2d_shape_draw_line_f(joy_r2d_p r2d, float fx1, float fy1, float fx2, float fy2)
 {
-        float x1 = 0.0f, y1 = 0.0f, x2 = 0.0f, y2 = 0.0f;
-        joy_r2d_fpx(r2d, fx1, fy1, 0.0f, 0.0f, &x1, &y1, NULL, NULL);
-        joy_r2d_fpx(r2d, fx2, fy2, 0.0f, 0.0f, &x2, &y2, NULL, NULL);
-        return joy_r2d_shape_draw_line(r2d, x1, y1, x2, y2);
+        joy_r2d_fpx_result_t p1 = joy_r2d_fpx(r2d, fx1, fy1, 0.0f, 0.0f);
+        joy_r2d_fpx_result_t p2 = joy_r2d_fpx(r2d, fx2, fy2, 0.0f, 0.0f);
+        return joy_r2d_shape_draw_line(r2d, p1.x, p1.y, p2.x, p2.y);
 }
 
 void joy_r2d_image_draw1_f(joy_r2d_p r2d, joy_image_p image, const joy_rect_t* srcrect,
@@ -1131,9 +1155,8 @@ void joy_r2d_image_draw_rect(joy_r2d_p r2d, joy_image_p image, float x, float y,
 void joy_r2d_text_printf(joy_r2d_p r2d, joy_font_p font, const char* str, int len, joy_color_t color,
         float fx, float fy)
 {
-        float x = 0.0f, y = 0.0f;
-        joy_r2d_fpx(r2d, fx, fy, 0.0f, 0.0f, &x, &y, NULL, NULL);
-        joy_r2d_text_printx(r2d, font, str, len, color, x, y);
+        joy_r2d_fpx_result_t p = joy_r2d_fpx(r2d, fx, fy, 0.0f, 0.0f);
+        joy_r2d_text_printx(r2d, font, str, len, color, p.x, p.y);
 }
 
 /* 位置为比例，且绘制尺寸 = 字号 × scale（用于需要按屏幕比例缩放字号的场合）。
@@ -1143,9 +1166,8 @@ void joy_r2d_text_printf_scaled(joy_r2d_p r2d, joy_font_p font, const char* str,
 {
         joy_text_p tex = joy_r2d_text_createx(r2d, font, str, len, color);
         if (!tex) return;
-        float x = 0.0f, y = 0.0f;
-        joy_r2d_fpx(r2d, fx, fy, 0.0f, 0.0f, &x, &y, NULL, NULL);
-        SDL_FRect dest = { x, y, (float)tex->real_width * scale, (float)tex->real_height * scale };
+        joy_r2d_fpx_result_t p = joy_r2d_fpx(r2d, fx, fy, 0.0f, 0.0f);
+        SDL_FRect dest = { p.x, p.y, (float)tex->real_width * scale, (float)tex->real_height * scale };
         SDL_RenderTexture(r2d->sdl, tex->texture, NULL, &dest);
         joy_r2d_text_destroy(tex);
 }
@@ -1370,21 +1392,31 @@ void joy_r2d_text_printx(joy_r2d_p r2d, joy_font_p font,
         }
 }
 
-bool joy_r2d_text_measurex(joy_r2d_p r2d, joy_font_p font, const char* str, int len,
-        joy_color_t color, int* out_w, int* out_h)
+joy_r2d_text_measurex_result_t joy_r2d_text_measurex(joy_r2d_p r2d, joy_font_p font,
+        const char* str, int len, joy_color_t color)
 {
+        joy_r2d_text_measurex_result_t result = { 0 };
         joy_text_p t;
-        if (out_w) *out_w = 0;
-        if (out_h) *out_h = 0;
-        if (!r2d || !font || !str || len <= 0) return false;
+        if (!r2d || !font || !str || len <= 0) return result;
 
         /* 走同一套缓存：命中时不产生任何纹理创建开销 */
         t = jtext_cache_get(r2d, font, str, len, color);
-        if (!t) return false;
+        if (!t) return result;
 
-        if (out_w) *out_w = joy_r2d_text_get_width(t);
-        if (out_h) *out_h = joy_r2d_text_get_height(t);
-        return true;
+        result.w = joy_r2d_text_get_width(t);
+        result.h = joy_r2d_text_get_height(t);
+        result.ok = true;
+        return result;
+}
+
+/* 内部调用点保留原来的出参写法，避免在多处重复解包结果结构体。 */
+static bool r2d_text_measurex(joy_r2d_p r2d, joy_font_p font, const char* str, int len,
+        joy_color_t color, int* out_w, int* out_h)
+{
+        joy_r2d_text_measurex_result_t result = joy_r2d_text_measurex(r2d, font, str, len, color);
+        if (out_w) *out_w = result.w;
+        if (out_h) *out_h = result.h;
+        return result.ok;
 }
 
 int joy_r2d_text_get_width(joy_text_p jtext_tex)
@@ -1421,14 +1453,11 @@ void joy_r2d_animation_destroy(joy_animation_p animation)
 
 void joy_r2d_animation_reset(joy_animation_p animation)
 {
-        uint64_t ticks;
         animation->idx_frame = 0;
         animation->total_time = 0;
-        if (joy_core_utils_get_current_time(&ticks)) {
-                animation->last_time = ticks;
-        }
-        else {
-                animation->last_time = 0;
+        {
+                joy_core_utils_get_current_time_result_t now = joy_core_utils_get_current_time();
+                animation->last_time = now.ok ? now.ms_ticks : 0;
         }
 }
 
@@ -1542,11 +1571,17 @@ bool joy_r2d_set_clip_rect(joy_r2d_p r2d, joy_rect_t rect)
         return true;
 }
 
-bool joy_r2d_get_clip_rect(joy_r2d_p r2d, joy_rect_t* out_rect)
+joy_r2d_get_clip_rect_result_t joy_r2d_get_clip_rect(joy_r2d_p r2d)
 {
-        if (!r2d) return false;
-        if (out_rect && r2d->clip_enabled) *out_rect = r2d->clip_rect;
-        return r2d->clip_enabled;
+        joy_r2d_get_clip_rect_result_t result = { 0 };
+        if (!r2d) return result;
+        if (!r2d->clip_enabled) return result;
+        result.ok = true;
+        result.x = r2d->clip_rect.x;
+        result.y = r2d->clip_rect.y;
+        result.w = r2d->clip_rect.w;
+        result.h = r2d->clip_rect.h;
+        return result;
 }
 
 void joy_r2d_clear_clip(joy_r2d_p r2d)
@@ -2607,17 +2642,17 @@ const char *joy_r2d_spine_instance_animation(joy_spine_instance_p inst) {
         return (inst && inst->animation[0]) ? inst->animation : NULL;
 }
 
-bool joy_r2d_spine_instance_bounds(joy_spine_instance_p inst, float *out_x, float *out_y, float *out_w,
-                            float *out_h) {
+joy_r2d_spine_instance_bounds_result_t joy_r2d_spine_instance_bounds(joy_spine_instance_p inst) {
+        joy_r2d_spine_instance_bounds_result_t result = { 0 };
         spSkeleton *skeleton;
         joy_spine_draw_cache_t *cache;
         float min_x = FLT_MAX, min_y = FLT_MAX, max_x = -FLT_MAX, max_y = -FLT_MAX;
         int i, found = 0;
 
-        if (!inst || !inst->skeleton) return false;
+        if (!inst || !inst->skeleton) return result;
         skeleton = inst->skeleton;
         cache = (joy_spine_draw_cache_t *) inst->draw_cache;
-        if (!cache) return false;
+        if (!cache) return result;
 
         for (i = 0; i < skeleton->slotsCount; i++) {
                 spSlot *slot = skeleton->drawOrder[i];
@@ -2641,12 +2676,13 @@ bool joy_r2d_spine_instance_bounds(joy_spine_instance_p inst, float *out_x, floa
                 }
                 found = 1;
         }
-        if (!found) return false;
-        if (out_x) *out_x = min_x;
-        if (out_y) *out_y = min_y;
-        if (out_w) *out_w = max_x - min_x;
-        if (out_h) *out_h = max_y - min_y;
-        return true;
+        if (!found) return result;
+        result.ok = true;
+        result.x = min_x;
+        result.y = min_y;
+        result.w = max_x - min_x;
+        result.h = max_y - min_y;
+        return result;
 }
 
 /* ==================== 结束 src/jspine.c ==================== */
@@ -2663,14 +2699,14 @@ bool joy_r2d_spine_instance_bounds(joy_spine_instance_p inst, float *out_x, floa
 static joy_rect_t jui_frect(joy_r2d_p r2d, float fx, float fy, float fw, float fh)
 {
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         joy_rect_t r = { fx * (float)lw, fy * (float)lh, fw * (float)lw, fh * (float)lh };
         return r;
 }
 static void jui_fpx(joy_r2d_p r2d, float fx, float fy, float fw, float fh, float* x, float* y, float* w, float* h)
 {
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         *x = fx * (float)lw; *y = fy * (float)lh;
         *w = fw * (float)lw; *h = fh * (float)lh;
 }
@@ -2953,7 +2989,7 @@ joy_r2d_button_create(joy_r2d_p r2d, float cx, float cy, float wf, float hf)
         joy_button_p btn = (joy_button_p)malloc(sizeof(joy_button_t));
         if (!btn) return NULL;
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         float w = wf * (float)lw, h = hf * (float)lh;
         float x = (cx - wf * 0.5f) * (float)lw, y = (cy - hf * 0.5f) * (float)lh;
         btn->r2d = r2d;
@@ -3178,7 +3214,7 @@ joy_combobox_p joy_r2d_combobox_create(joy_r2d_p r2d, float fx, float fy, float 
         // item_height 原为 480x320 设计稿下的固定 30px，不随逻辑分辨率换算 ——
         // 高分辨率下会出现"文字比列表项还高、溢出到列表背景外"，这里按分辨率缩放。
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         const float s = (lw > 0) ? ((float)lw / 480.0f) : 1.0f;
         combobox->ui_scale = s;
         combobox->item_count = 0;
@@ -3214,7 +3250,10 @@ void joy_r2d_combobox_add_item(joy_combobox_p combobox, joy_font_p font, const c
 {
         int capacity_codepoints = len * 4;
         int* codepoints = (int*)SDL_malloc(sizeof(int) * capacity_codepoints);
-        int num_codepoints = joy_core_utf8_decode_all(str, len, codepoints, capacity_codepoints);
+        joy_core_utf8_decode_all_result_t decoded = joy_core_utf8_decode_all(str, len);
+        int num_codepoints = (int)decoded.count;
+        if (num_codepoints > capacity_codepoints) num_codepoints = capacity_codepoints;
+        if (num_codepoints > 0) memcpy(codepoints, decoded.codes, (size_t)num_codepoints * sizeof(int));
         joy_r2d_combobox_add_itemx(combobox, font, codepoints, num_codepoints, color);
         SDL_free(codepoints);
 }
@@ -3446,7 +3485,7 @@ joy_combobox_input_p joy_r2d_combobox_input_create(joy_r2d_p r2d, float fx, floa
          * 逻辑分辨率提高后不跟着放大 —— 表现为"字号比列表项还高"、文字溢出到
          * 列表背景外面（与下方控件重叠看不清）。这里按逻辑分辨率换算。 */
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         const float s = (lw > 0) ? ((float)lw / 480.0f) : 1.0f;
 
         ci->item_height = (int)(24.0f * s);
@@ -3618,7 +3657,7 @@ void joy_r2d_combobox_input_draw(joy_combobox_input_p ci)
         // 设计稿像素（文字左边距 4、光标边界、分隔线等）按逻辑分辨率换算，
         // 理由同 item_height：不换算在 960x640 下会偏小/偏移。
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r, &lw, &lh, NULL);
+        r2d_logical_size(r, &lw, &lh);
         const float s = (lw > 0) ? ((float)lw / 480.0f) : 1.0f;
 
         // 背景
@@ -3714,7 +3753,7 @@ void joy_r2d_combobox_input_draw_dropdown(joy_combobox_input_p ci)
         joy_rect_t rect = ci->rect;
         /* 设计稿像素（文字左边距等）按逻辑分辨率换算，理由同 create 中的 item_height */
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r, &lw, &lh, NULL);
+        r2d_logical_size(r, &lw, &lh);
         const float s = (lw > 0) ? ((float)lw / 480.0f) : 1.0f;
         joy_rect_t drop_rect = {
             rect.x, rect.y + rect.h,
@@ -3985,7 +4024,7 @@ void joy_r2d_datagrid_setcell(joy_datagrid_p grid, int row_index, int col_index,
         if (row_index < (int)kv_size(grid->data) && col_index < grid->col_count) {
                 joy_dg_row_t* row = &kv_A(grid->data, row_index);
                 if (kv_A(*row, col_index)) free(kv_A(*row, col_index));
-                kv_A(*row, col_index) = data ? joy_core_utils_strdup(data, NULL) : NULL;
+                kv_A(*row, col_index) = data ? (char*)(uintptr_t)joy_core_utils_strdup(data).ptr : NULL;
         }
 }
 
@@ -4145,7 +4184,7 @@ joy_radio_p joy_r2d_radio_create(float fx, float fy, float size_frac, const char
 
         // 复制标签文本
         if (label) {
-                radio->label = joy_core_utils_strdup(label, NULL);
+                radio->label = (char*)(uintptr_t)joy_core_utils_strdup(label).ptr;
         }
         else {
                 radio->label = NULL;
@@ -4180,7 +4219,7 @@ static void radio_update_layout(joy_radio_p rb)
         if (!rb || !rb->r2d) return;
 
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(rb->r2d, &lw, &lh, NULL);
+        r2d_logical_size(rb->r2d, &lw, &lh);
         if (lw <= 0 || lh <= 0) return;
 
         const float scale = (float)lw / 480.0f;      // 相对设计稿 480x320 的缩放
@@ -4204,7 +4243,7 @@ void joy_r2d_radio_render(joy_radio_p radio, joy_r2d_p r2d)
         radio_update_layout(radio);
 
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         const float scale = (lw > 0) ? ((float)lw / 480.0f) : 1.0f;
 
         float center_x = radio->x + radio->size / 2;
@@ -4293,7 +4332,7 @@ joy_checkbox_p joy_r2d_checkbox_create(float fx, float fy, float size_frac, cons
         cb->size_frac = size_frac;
         cb->r2d = NULL;
         cb->state = JOY_CHECKBOX_UNCHECKED;
-        cb->label = label ? joy_core_utils_strdup(label, NULL) : NULL;
+        cb->label = label ? (char*)(uintptr_t)joy_core_utils_strdup(label).ptr : NULL;
         cb->hover = false;
         cb->enabled = true;
 
@@ -4417,7 +4456,7 @@ static void checkbox_update_layout(joy_checkbox_p cb)
         if (!cb || !cb->r2d) return;
 
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(cb->r2d, &lw, &lh, NULL);
+        r2d_logical_size(cb->r2d, &lw, &lh);
         if (lw <= 0 || lh <= 0) return;
 
         const float scale = (float)lw / 480.0f;      // 相对设计稿 480x320 的缩放
@@ -4509,7 +4548,7 @@ void joy_r2d_checkbox_draw(joy_checkbox_p checkbox, joy_r2d_p r2d, joy_font_p fo
                 joy_color_t tc = checkbox->enabled ? checkbox->text_color : (joy_color_t){ 160, 160, 160, 255 };
                 // 标签与框的间距 8 是设计稿像素，按分辨率换算
                 int lw = 0, lh = 0;
-                joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+                r2d_logical_size(r2d, &lw, &lh);
                 const float scale = (lw > 0) ? ((float)lw / 480.0f) : 1.0f;
                 joy_r2d_text_printx(r2d, f, checkbox->label, (int)strlen(checkbox->label), tc,
                         cx + sz + 8.0f * scale,
@@ -4524,7 +4563,7 @@ void joy_r2d_checkbox_draw(joy_checkbox_p checkbox, joy_r2d_p r2d, joy_font_p fo
 joy_joystick_p joy_r2d_joystick_create(joy_r2d_p r2d, float cx, float cy, float radius_frac)
 {
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         float x = cx * (float)lw, y = cy * (float)lh, radius = radius_frac * (float)lw;
         joy_joystick_p joystick;
         joystick = (joy_joystick_p)malloc(sizeof(joy_joystick_t));
@@ -5148,8 +5187,9 @@ void joy_r2d_inputbox_delete(joy_inputbox_p ti)
 void joy_r2d_inputbox_paste(joy_inputbox_p ti)
 {
         if (!ti) return;
-        const char* clip = joy_core_get_clipboard_text(NULL);
-        if (clip) joy_r2d_inputbox_insert(ti, clip, (int)strlen(clip));
+        joy_core_get_clipboard_text_result_t clip_res = joy_core_get_clipboard_text();
+        const char* clip = (const char*)(uintptr_t)clip_res.ptr;
+        if (clip) joy_r2d_inputbox_insert(ti, clip, (int)clip_res.len);
 }
 
 void joy_r2d_inputbox_copy(joy_inputbox_p ti)
@@ -5613,7 +5653,7 @@ void joy_r2d_slider_set_hovered(joy_slider_p s, bool v)
 joy_popup_p joy_r2d_popup_create(joy_r2d_p r2d, float fw, float fh)
 {
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         float w = fw * (float)lw, h = fh * (float)lh;
         joy_popup_p p = (joy_popup_p)calloc(1, sizeof(joy_popup_t));
         if (!p) return NULL;
@@ -5975,7 +6015,12 @@ bool joy_r2d_scrollview_hit(joy_scrollview_p v, float win_x, float win_y)
 void joy_r2d_scrollview_begin(joy_scrollview_p v)
 {
         if (!v) return;
-        v->saved_had_clip = joy_r2d_get_clip_rect(v->r2d, &v->saved_clip);
+        joy_r2d_get_clip_rect_result_t clip = joy_r2d_get_clip_rect(v->r2d);
+        v->saved_had_clip = clip.ok;
+        v->saved_clip.x = clip.x;
+        v->saved_clip.y = clip.y;
+        v->saved_clip.w = clip.w;
+        v->saved_clip.h = clip.h;
         joy_r2d_set_clip_rect(v->r2d, v->view);
 }
 
@@ -6288,72 +6333,76 @@ void joy_r2d_layout_grid_set_row(joy_layout_grid_t* g, int row)
         if (g) g->row = row;
 }
 
-void joy_r2d_layout_grid_cell(joy_layout_grid_t* g, int col, float* x, float* y, float* w, float* h)
+joy_r2d_layout_grid_cell_result_t joy_r2d_layout_grid_cell(joy_layout_grid_t* g, int col)
 {
-        if (!g || col < 0 || col >= g->ncols) {
-                if (x) *x = 0.0f; if (y) *y = 0.0f; if (w) *w = 0.0f; if (h) *h = 0.0f;
-                return;
-        }
+        joy_r2d_layout_grid_cell_result_t result = { 0 };
+        if (!g || col < 0 || col >= g->ncols) return result;
         float colx = g->ox;
         for (int i = 0; i < col; i++) colx += g->col_fracs[i] * g->width;
         float colw = g->col_fracs[col] * g->width;
-        if (x) *x = colx + g->pad;
-        if (y) *y = g->oy + (float)g->row * g->row_h + g->pad;
-        if (w) *w = colw - 2.0f * g->pad;
-        if (h) *h = g->row_h - 2.0f * g->pad;
-        if (w && *w < 0.0f) *w = 0.0f;
-        if (h && *h < 0.0f) *h = 0.0f;
+        result.x = colx + g->pad;
+        result.y = g->oy + (float)g->row * g->row_h + g->pad;
+        result.w = colw - 2.0f * g->pad;
+        result.h = g->row_h - 2.0f * g->pad;
+        if (result.w < 0.0f) result.w = 0.0f;
+        if (result.h < 0.0f) result.h = 0.0f;
+        return result;
 }
 
-void joy_r2d_layout_grid_label(joy_layout_grid_t* g, joy_r2d_p r2d, joy_font_p font,
-                        const char* text, int n, joy_color_t c, int col,
-                        float* cx, float* cy, float* cw, float* ch)
+joy_r2d_layout_grid_label_result_t joy_r2d_layout_grid_label(joy_layout_grid_t* g, joy_r2d_p r2d,
+                        joy_font_p font, const char* text, int n, joy_color_t c, int col)
 {
-        float lx, ly, lw, lh;
-        joy_r2d_layout_grid_cell(g, col, &lx, &ly, &lw, &lh);
-        int tw = 0, th = 0;
-        joy_r2d_text_measurex(r2d, font, text, n, c, &tw, &th);
+        joy_r2d_layout_grid_label_result_t result = { 0 };
+        joy_r2d_layout_grid_cell_result_t cell = joy_r2d_layout_grid_cell(g, col);
+        joy_r2d_text_measurex_result_t measured = joy_r2d_text_measurex(r2d, font, text, n, c);
         int wl = 0, hl = 0;
-        joy_r2d_get_logical_presentation(r2d, &wl, &hl, NULL);
-        float text_x = lx;                                   // 左对齐
-        float text_y = ly + ((lh - (float)th) * 0.5f);       // 垂直居中
+        r2d_logical_size(r2d, &wl, &hl);
+        float text_x = cell.x;                                          // 左对齐
+        float text_y = cell.y + ((cell.h - (float)measured.h) * 0.5f);  // 垂直居中
         joy_r2d_text_printf(r2d, font, text, n, c,
                      (wl > 0 ? text_x / (float)wl : 0.0f),
                      (hl > 0 ? text_y / (float)hl : 0.0f));
-        if (cx) *cx = lx; if (cy) *cy = ly; if (cw) *cw = lw; if (ch) *ch = lh;
+        result.cx = cell.x;
+        result.cy = cell.y;
+        result.cw = cell.w;
+        result.ch = cell.h;
+        return result;
 }
 
 /* 在当前行创建等宽按钮（横向按钮条/菜单），各占一列。
  * labels 用 '\n' 分隔；按钮尺寸取单元格的 0.86×0.7 居中，避免贴边；
- * 指针写入 out[]（调用方分配 capacity 个）。列数受栅格 ncols 限制。
- * 创建后自动换到下一行，返回实际创建数。 */
-int joy_r2d_layout_grid_button_row(joy_layout_grid_t* g, joy_r2d_p r2d, joy_font_p font,
-                             const char* labels, joy_button_p* out, int capacity)
+ * 返回实际创建数与按钮句柄数组。列数受栅格 ncols、capacity 和
+ * JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX 共同限制。创建后自动换到下一行。 */
+joy_r2d_layout_grid_button_row_result_t joy_r2d_layout_grid_button_row(joy_layout_grid_t* g,
+                             joy_r2d_p r2d, joy_font_p font, const char* labels, int capacity)
 {
-        if (!g || !r2d || capacity <= 0 || !out) return 0;
+        joy_r2d_layout_grid_button_row_result_t result = { 0 };
+        if (!g || !r2d || capacity <= 0) return result;
         int lw = 0, lh = 0;
-        joy_r2d_get_logical_presentation(r2d, &lw, &lh, NULL);
+        r2d_logical_size(r2d, &lw, &lh);
         const float LW = (lw > 0) ? (float)lw : 960.0f;
         const float LH = (lh > 0) ? (float)lh : 640.0f;
         const int cnt = (capacity < g->ncols) ? capacity : g->ncols;
+        const int limit = (cnt < JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX)
+                ? cnt : JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX;
         const char* cursor = labels ? labels : "";
         int created = 0;
-        for (int i = 0; i < cnt; i++) {
+        for (int i = 0; i < limit; i++) {
                 char* label = joy_split_line(&cursor);
                 if (!label) break;
-                float cx, cy, cw, ch;
-                joy_r2d_layout_grid_cell(g, i, &cx, &cy, &cw, &ch);
-                float bw = cw * 0.86f, bh = ch * 0.7f;
-                float bx = cx + (cw - bw) * 0.5f, by = cy + (ch - bh) * 0.5f;
+                joy_r2d_layout_grid_cell_result_t cell = joy_r2d_layout_grid_cell(g, i);
+                float bw = cell.w * 0.86f, bh = cell.h * 0.7f;
+                float bx = cell.x + (cell.w - bw) * 0.5f, by = cell.y + (cell.h - bh) * 0.5f;
                 joy_button_p b = joy_r2d_button_create(r2d, bx / LW, by / LH, bw / LW, bh / LH);
                 if (b && *label)
                         joy_r2d_button_set_textx(b, font, label, (int)strlen(label), (joy_color_t){ 0, 0, 0, 255 });
-                out[i] = b;
+                result.handles[created] = (uint64_t)(uintptr_t)b;
                 created++;
                 free(label);
         }
+        result.count = created;
         joy_r2d_layout_grid_next_row(g);
-        return created;
+        return result;
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */
@@ -6598,10 +6647,12 @@ void joy_r2d_input_key(joy_ui_ctx_p ctx, bool shift, bool ctrl)
         ctx->ctrl  = ctrl;
 }
 
-void joy_r2d_get_mouse(joy_ui_ctx_p ctx, float* out_x, float* out_y)
+joy_r2d_get_mouse_result_t joy_r2d_get_mouse(joy_ui_ctx_p ctx)
 {
-        if (out_x) *out_x = ctx ? ctx->mx : 0.0f;
-        if (out_y) *out_y = ctx ? ctx->my : 0.0f;
+        joy_r2d_get_mouse_result_t result = { 0 };
+        result.x = ctx ? ctx->mx : 0.0f;
+        result.y = ctx ? ctx->my : 0.0f;
+        return result;
 }
 
 bool joy_r2d_is_down(joy_ui_ctx_p ctx)    { return ctx && ctx->ldown; }
@@ -6682,22 +6733,25 @@ int joy_r2d_text(joy_ui_ctx_p ctx, float x, float y, const char* s, joy_color_t 
 {
         if (!ctx || !ctx->font || !s) return 0;
         int w, h;
-        if (!joy_r2d_text_measurex(ctx->r2d, ctx->font, s, (int)SDL_strlen(s), c, &w, &h)) return 0;
+        if (!r2d_text_measurex(ctx->r2d, ctx->font, s, (int)SDL_strlen(s), c, &w, &h)) return 0;
         joy_r2d_text_printx(ctx->r2d, ctx->font, s, (int)SDL_strlen(s), c, x, y);
         return w;
 }
 
-bool joy_r2d_text_measure(joy_ui_ctx_p ctx, const char* s, joy_color_t c, int* out_w, int* out_h)
+joy_r2d_text_measure_result_t joy_r2d_text_measure(joy_ui_ctx_p ctx, const char* s, joy_color_t c)
 {
-        if (!ctx || !ctx->font || !s) return false;
-        return joy_r2d_text_measurex(ctx->r2d, ctx->font, s, (int)SDL_strlen(s), c, out_w, out_h);
+        joy_r2d_text_measure_result_t result = { 0 };
+        if (!ctx || !ctx->font || !s) return result;
+        result.ok = r2d_text_measurex(ctx->r2d, ctx->font, s, (int)SDL_strlen(s), c,
+                &result.w, &result.h);
+        return result;
 }
 
 int joy_r2d_text_centered(joy_ui_ctx_p ctx, joy_rect_t r, const char* s, joy_color_t c)
 {
         if (!ctx || !ctx->font || !s) return 0;
         int w = 0, h = 0;
-        if (!joy_r2d_text_measurex(ctx->r2d, ctx->font, s, (int)SDL_strlen(s), c, &w, &h)) return 0;
+        if (!r2d_text_measurex(ctx->r2d, ctx->font, s, (int)SDL_strlen(s), c, &w, &h)) return 0;
         joy_r2d_text_printx(ctx->r2d, ctx->font, s, (int)SDL_strlen(s), c,
                      r.x + (r.w - w) * 0.5f, r.y + (r.h - h) * 0.5f);
         return w;
@@ -6828,16 +6882,19 @@ bool joy_r2d_button(joy_ui_ctx_p ctx, int id, joy_rect_t r, const char* text)
         return clicked;
 }
 
-bool joy_r2d_checkbox(joy_ui_ctx_p ctx, int id, joy_rect_t r, bool* value, const char* label)
+joy_r2d_checkbox_result_t joy_r2d_checkbox(joy_ui_ctx_p ctx, int id, joy_rect_t r,
+                                          bool value, const char* label)
 {
-        if (!ctx || !ctx->font) return false;
+        joy_r2d_checkbox_result_t result = { 0 };
+        result.value = value;
+        if (!ctx || !ctx->font) return result;
         joy_ui_slot_t* s = jui_get_slot(ctx, id);
-        if (!s) return false;
+        if (!s) return result;
 
         /* 复用 checkbox：label 只在创建时定，之后位置由 set_position 移动 */
         if (!s->cb) {
                 s->cb = joy_r2d_checkbox_create(r.x / 480.0f, r.y / 320.0f, 14.0f / 480.0f, label);
-                if (!s->cb) return false;
+                if (!s->cb) return result;
         }
         joy_checkbox_p cb = s->cb;
         joy_r2d_checkbox_set_r2d(cb, ctx->r2d);
@@ -6845,33 +6902,39 @@ bool joy_r2d_checkbox(joy_ui_ctx_p ctx, int id, joy_rect_t r, bool* value, const
         joy_r2d_checkbox_set_colors(cb, ctx->theme.cb_box, ctx->theme.cb_check, ctx->theme.cb_hover);
         joy_r2d_checkbox_set_text_color(cb, ctx->theme.cb_text);
 
-        joy_checkbox_state_t cur = *value ? JOY_CHECKBOX_CHECKED : JOY_CHECKBOX_UNCHECKED;
+        joy_checkbox_state_t cur = value ? JOY_CHECKBOX_CHECKED : JOY_CHECKBOX_UNCHECKED;
         if (joy_r2d_checkbox_get_state(cb) != cur) joy_r2d_checkbox_set_state(cb, cur);
 
         bool hovered = joy_r2d_hit(ctx, r);
         joy_r2d_checkbox_set_hovered(cb, hovered);
 
-        bool changed = false;
         if (hovered && ctx->lpressed) ctx->active = id;
         if (ctx->active == id && ctx->lreleased) {
-                if (hovered) { *value = !*value; changed = true; }
+                if (hovered) {
+                        value = !value;
+                        result.value = value;
+                        result.changed = true;
+                }
                 ctx->active = 0;
         }
 
         joy_r2d_checkbox_draw(cb, ctx->r2d, ctx->font);
-        return changed;
+        return result;
 }
 
-bool joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track, float* value, float minv, float maxv)
+joy_r2d_slider_result_t joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track,
+                                      float value, float minv, float maxv)
 {
-        if (!ctx) return false;
+        joy_r2d_slider_result_t result = { 0 };
+        result.value = value;
+        if (!ctx) return result;
         joy_ui_slot_t* s = jui_get_slot(ctx, id);
-        if (!s) return false;
+        if (!s) return result;
 
         if (!s->sl) {
                 s->sl = joy_r2d_slider_create(ctx->r2d, track.x / 480.0f, track.y / 320.0f, track.w / 480.0f, track.h / 320.0f,
-                                      minv, maxv, *value);
-                if (!s->sl) return false;
+                                      minv, maxv, value);
+                if (!s->sl) return result;
         }
         joy_slider_p sl = s->sl;
         joy_r2d_slider_set_rect(sl, track.x, track.y, track.w, track.h);
@@ -6880,12 +6943,11 @@ bool joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track, float* value, fl
                           ctx->theme.sl_thumb, ctx->theme.sl_thumb_hover);
 
         /* 反向同步：外部可能改了 value */
-        if (joy_r2d_slider_get_value(sl) != *value) joy_r2d_slider_set_value(sl, *value);
+        if (joy_r2d_slider_get_value(sl) != value) joy_r2d_slider_set_value(sl, value);
 
         bool hovered = joy_r2d_hit(ctx, track);
         joy_r2d_slider_set_hovered(sl, hovered);
 
-        bool changed = false;
         if (hovered && ctx->lpressed) { ctx->active = id; }
         if (ctx->active == id) {
                 /* 拖拽：从滑块中心到鼠标横坐标 */
@@ -6893,12 +6955,16 @@ bool joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track, float* value, fl
                 if (ratio < 0) ratio = 0;
                 if (ratio > 1) ratio = 1;
                 float nv = minv + ratio * (maxv - minv);
-                if (nv != *value) { *value = nv; changed = true; }
+                if (nv != value) {
+                        value = nv;
+                        result.value = nv;
+                        result.changed = true;
+                }
                 if (ctx->lreleased) ctx->active = 0;
         }
 
         joy_r2d_slider_draw(sl);
-        return changed;
+        return result;
 }
 
 /* ==================== 结束 src/jui_im.c ==================== */
@@ -6958,7 +7024,7 @@ int joy_r2d_text_measure_w(joy_r2d_p r2d, joy_font_p font, const char* str, int 
 {
         int w = 0, h = 0;
         joy_color_t c = { 255, 255, 255, 255 };
-        if (r2d && font && str) joy_r2d_text_measurex(r2d, font, str, len, c, &w, &h);
+        if (r2d && font && str) r2d_text_measurex(r2d, font, str, len, c, &w, &h);
         return w;
 }
 
@@ -6966,21 +7032,29 @@ int joy_r2d_text_measure_h(joy_r2d_p r2d, joy_font_p font, const char* str, int 
 {
         int w = 0, h = 0;
         joy_color_t c = { 255, 255, 255, 255 };
-        if (r2d && font && str) joy_r2d_text_measurex(r2d, font, str, len, c, &w, &h);
+        if (r2d && font && str) r2d_text_measurex(r2d, font, str, len, c, &w, &h);
         return h;
 }
 
 float joy_r2d_get_image_size_w(joy_image_p image)
 {
         float w = 0.0f, h = 0.0f;
-        if (image) joy_r2d_image_get_size(image, &w, &h);
+        if (image) {
+                joy_r2d_image_get_size_result_t size = joy_r2d_image_get_size(image);
+                w = size.w;
+                h = size.h;
+        }
         return w;
 }
 
 float joy_r2d_get_image_size_h(joy_image_p image)
 {
         float w = 0.0f, h = 0.0f;
-        if (image) joy_r2d_image_get_size(image, &w, &h);
+        if (image) {
+                joy_r2d_image_get_size_result_t size = joy_r2d_image_get_size(image);
+                w = size.w;
+                h = size.h;
+        }
         return h;
 }
 

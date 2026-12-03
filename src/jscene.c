@@ -134,11 +134,13 @@ void joy_scene_node_set_position(joy_scene_node_p node, float x, float y)
     node->local_y = y;
 }
 
-void joy_scene_node_get_position(joy_scene_node_p node, float* out_x, float* out_y)
+joy_scene_node_get_position_result_t joy_scene_node_get_position(joy_scene_node_p node)
 {
-    if (!node) return;
-    if (out_x) *out_x = node->local_x;
-    if (out_y) *out_y = node->local_y;
+    joy_scene_node_get_position_result_t r = { 0.0f, 0.0f };
+    if (!node) return r;
+    r.x = node->local_x;
+    r.y = node->local_y;
+    return r;
 }
 
 void joy_scene_node_set_world_position(joy_scene_node_p node, float x, float y)
@@ -148,9 +150,10 @@ void joy_scene_node_set_world_position(joy_scene_node_p node, float x, float y)
     node->world_y = y;
 }
 
-void joy_scene_node_get_world_position(joy_scene_node_p node, float* out_x, float* out_y)
+joy_scene_node_get_world_position_result_t joy_scene_node_get_world_position(joy_scene_node_p node)
 {
-    if (!node) return;
+    joy_scene_node_get_world_position_result_t r = { 0.0f, 0.0f };
+    if (!node) return r;
     float wx = node->local_x;
     float wy = node->local_y;
     joy_scene_node_p p = node->parent;
@@ -159,8 +162,9 @@ void joy_scene_node_get_world_position(joy_scene_node_p node, float* out_x, floa
         wy += p->local_y;
         p = p->parent;
     }
-    if (out_x) *out_x = wx;
-    if (out_y) *out_y = wy;
+    r.x = wx;
+    r.y = wy;
+    return r;
 }
 
 void joy_scene_node_set_rotation(joy_scene_node_p node, float radians) { if (node) node->rotation = radians; }
@@ -173,11 +177,13 @@ void joy_scene_node_set_scale(joy_scene_node_p node, float scale_x, float scale_
     node->scale_y = scale_y;
 }
 
-void joy_scene_node_get_scale(joy_scene_node_p node, float* out_x, float* out_y)
+joy_scene_node_get_scale_result_t joy_scene_node_get_scale(joy_scene_node_p node)
 {
-    if (!node) return;
-    if (out_x) *out_x = node->scale_x;
-    if (out_y) *out_y = node->scale_y;
+    joy_scene_node_get_scale_result_t r = { 0.0f, 0.0f };
+    if (!node) return r;
+    r.x = node->scale_x;
+    r.y = node->scale_y;
+    return r;
 }
 
 void joy_scene_node_set_zorder(joy_scene_node_p node, int zorder) { if (node) node->zorder = zorder; }
@@ -217,11 +223,11 @@ joy_scene_node_p joy_scene_find_node_by_name(joy_scene_node_p root, const char* 
     return find_name_r(root, name);
 }
 
-/* 从 root 开始 DFS，收集所有 tag 匹配的节点到 out 数组 */
-static int find_tag_r(joy_scene_node_p root, const char* tag, joy_scene_node_p* out, int max, int count) {
+/* 从 root 开始 DFS，收集所有 tag 匹配的节点句柄到 out 数组 */
+static int find_tag_r(joy_scene_node_p root, const char* tag, uint64_t* out, int max, int count) {
     if (!root || !tag) return count;
     if (SDL_strcmp(root->tag, tag) == 0 && count < max) {
-        out[count++] = root;
+        out[count++] = (uint64_t)(uintptr_t)root;
     }
     joy_scene_node_p child = root->first_child;
     while (child) {
@@ -231,9 +237,12 @@ static int find_tag_r(joy_scene_node_p root, const char* tag, joy_scene_node_p* 
     return count;
 }
 
-int joy_scene_find_nodes_by_tag(joy_scene_node_p root, const char* tag, joy_scene_node_p* out, int max) {
-    if (!root || !tag) return 0;
-    return find_tag_r(root, tag, out, max, 0);
+joy_scene_find_nodes_by_tag_result_t joy_scene_find_nodes_by_tag(joy_scene_node_p root, const char* tag) {
+    joy_scene_find_nodes_by_tag_result_t r;
+    memset(&r, 0, sizeof(r));
+    if (!root || !tag) return r;
+    r.count = find_tag_r(root, tag, r.out, JOY_SCENE_FIND_NODES_MAX, 0);
+    return r;
 }
 
 void joy_scene_node_set_update_callback(joy_scene_node_p node, joy_scene_node_update_fn cb) { if (node) node->on_update = cb; }
@@ -382,13 +391,14 @@ joy_scene_node_p joy_scene_find_node_by_name_deep(joy_scene_p scene, const char*
     return NULL;
 }
 
-int joy_scene_find_nodes_by_tag_deep(joy_scene_p scene, const char* tag, joy_scene_node_p* out, int max) {
-    if (!scene || !tag || !out || max <= 0) return 0;
-    int count = 0;
-    for (int i = 0; i < scene->root_count && count < max; i++) {
-        count = find_tag_r(scene->root_nodes[i], tag, out, max, count);
+joy_scene_find_nodes_by_tag_deep_result_t joy_scene_find_nodes_by_tag_deep(joy_scene_p scene, const char* tag) {
+    joy_scene_find_nodes_by_tag_deep_result_t r;
+    memset(&r, 0, sizeof(r));
+    if (!scene || !tag) return r;
+    for (int i = 0; i < scene->root_count && r.count < JOY_SCENE_FIND_NODES_MAX; i++) {
+        r.count = find_tag_r(scene->root_nodes[i], tag, r.out, JOY_SCENE_FIND_NODES_MAX, r.count);
     }
-    return count;
+    return r;
 }
 
 void joy_scene_update(joy_scene_p scene, float delta_time)
@@ -1387,7 +1397,7 @@ static char* cj_get_string(cJSON* obj, const char* key)
 {
     cJSON* it = cJSON_GetObjectItem(obj, key);
     if (it && it->type == cJSON_String && it->valuestring)
-        return joy_core_utils_strdup(it->valuestring, NULL);
+        return (char*)(uintptr_t)joy_core_utils_strdup(it->valuestring).ptr;
     return NULL;
 }
 /* 当字段可能是字符串或数字时，统一返回字符串（renderorder 等） */
@@ -1395,11 +1405,11 @@ static char* cj_get_string_or_number(cJSON* obj, const char* key)
 {
     cJSON* it = cJSON_GetObjectItem(obj, key);
     if (!it) return NULL;
-    if (it->type == cJSON_String && it->valuestring) return joy_core_utils_strdup(it->valuestring, NULL);
+    if (it->type == cJSON_String && it->valuestring) return (char*)(uintptr_t)joy_core_utils_strdup(it->valuestring).ptr;
     if (it->type == cJSON_Number) {
         char buf[64];
         snprintf(buf, sizeof(buf), "%lld", (long long)(int)it->valuedouble);
-        return joy_core_utils_strdup(buf, NULL);
+        return (char*)(uintptr_t)joy_core_utils_strdup(buf).ptr;
     }
     return NULL;
 }
@@ -1460,7 +1470,7 @@ static bool parse_tileset_cjson(cJSON* j, joy_tilemap_tileset_t* ts)
             if (img && img->type == cJSON_String && img->valuestring) {
                 joy_tilemap_tile_def_t def;
                 def.id = tile_id;
-                def.image = joy_core_utils_strdup(img->valuestring, NULL);
+                def.image = (char*)(uintptr_t)joy_core_utils_strdup(img->valuestring).ptr;
                 def.width  = cj_get_integer(t, "width", 64);
                 def.height = cj_get_integer(t, "height", 64);
                 kv_push(joy_tilemap_tile_def_t, ts->tile_defs, def);
@@ -1706,18 +1716,21 @@ const char* joy_scene_tilemap_get_tile_image(const joy_tilemap_tileset_p ts, int
     return NULL;
 }
 
-bool joy_scene_tilemap_get_tile_def_size(const joy_tilemap_tileset_p ts, int local_id,
-                                          int* out_w, int* out_h)
+joy_scene_tilemap_get_tile_def_size_result_t joy_scene_tilemap_get_tile_def_size(
+        const joy_tilemap_tileset_p ts, int local_id)
 {
-    if (!ts) return false;
+    joy_scene_tilemap_get_tile_def_size_result_t r;
+    memset(&r, 0, sizeof(r));
+    if (!ts) return r;
     for (size_t i = 0; i < kv_size(ts->tile_defs); i++) {
         if (kv_A(ts->tile_defs, i).id == local_id) {
-            if (out_w) *out_w = kv_A(ts->tile_defs, i).width;
-            if (out_h) *out_h = kv_A(ts->tile_defs, i).height;
-            return true;
+            r.found = true;
+            r.w = kv_A(ts->tile_defs, i).width;
+            r.h = kv_A(ts->tile_defs, i).height;
+            return r;
         }
     }
-    return false;
+    return r;
 }
 
 /* ==================== 释放 ==================== */
@@ -1815,15 +1828,14 @@ void joy_scene_tilemap_destroy(joy_tilemap_p tm)
 
 /* ==================== GID 解析 ==================== */
 
-joy_tilemap_tileset_p joy_scene_tilemap_resolve_gid(const joy_tilemap_p tm, int gid,
-                                                   int* local_id_out, bool* has_anim_out,
-                                                   int* anim_idx_out)
+joy_scene_tilemap_resolve_gid_result_t joy_scene_tilemap_resolve_gid(
+        const joy_tilemap_p tm, int gid)
 {
-    if (local_id_out) *local_id_out = 0;
-    if (has_anim_out) *has_anim_out = false;
-    if (anim_idx_out) *anim_idx_out = -1;
+    joy_scene_tilemap_resolve_gid_result_t r;
+    memset(&r, 0, sizeof(r));
+    r.anim_idx = -1;
 
-    if (!tm || gid <= 0) return NULL;
+    if (!tm || gid <= 0) return r;
 
     /* 找到 firstgid ≤ gid 且最大的 tileset */
     joy_tilemap_tileset_p best_ts = NULL;
@@ -1837,35 +1849,35 @@ joy_tilemap_tileset_p joy_scene_tilemap_resolve_gid(const joy_tilemap_p tm, int 
         }
     }
 
-    if (!best_ts) return NULL;
+    if (!best_ts) return r;
 
+    r.tileset = (uint64_t)(uintptr_t)best_ts;
     int local_id = gid - best_ts->firstgid;
-    if (local_id_out) *local_id_out = local_id;
+    r.local_id = local_id;
 
     /* 查询动画 */
     if (best_ts->tile_anim_map &&
         local_id >= 0 && local_id < best_ts->tile_anim_map_alloced) {
         int anim_idx = best_ts->tile_anim_map[local_id];
         if (anim_idx >= 0) {
-            if (has_anim_out) *has_anim_out = true;
-            if (anim_idx_out) *anim_idx_out = anim_idx;
+            r.has_anim = true;
+            r.anim_idx = anim_idx;
         }
     }
 
-    return best_ts;
+    return r;
 }
 
 /* ==================== 动画帧计算 ==================== */
 
 int joy_scene_tilemap_get_anim_tileid(const joy_tilemap_p tm, int gid, uint32_t time_ms)
 {
-    int local_id = 0, anim_idx = -1;
-    bool has_anim = false;
-    joy_tilemap_tileset_p ts = joy_scene_tilemap_resolve_gid(tm, gid, &local_id, &has_anim, &anim_idx);
-    if (!ts || !has_anim) return local_id;
+    joy_scene_tilemap_resolve_gid_result_t resolved = joy_scene_tilemap_resolve_gid(tm, gid);
+    if (!resolved.tileset || !resolved.has_anim) return resolved.local_id;
 
-    joy_tilemap_anim_t* anim = &kv_A(ts->anims, (size_t)anim_idx);
-    if (kv_size(anim->frames) == 0) return local_id;
+    joy_tilemap_tileset_p ts = (joy_tilemap_tileset_p)(uintptr_t)resolved.tileset;
+    joy_tilemap_anim_t* anim = &kv_A(ts->anims, (size_t)resolved.anim_idx);
+    if (kv_size(anim->frames) == 0) return resolved.local_id;
 
     /* 计算当前帧 */
     int total = anim->total_duration;
@@ -1887,40 +1899,40 @@ int joy_scene_tilemap_get_anim_tileid(const joy_tilemap_p tm, int gid, uint32_t 
 
 /* ==================== 纹理坐标计算 ==================== */
 
-int joy_scene_tilemap_get_tile_uv(const joy_tilemap_p tm, int gid,
-                                  uint32_t time_ms, float* out_rect, int capacity)
+joy_scene_tilemap_get_tile_uv_result_t joy_scene_tilemap_get_tile_uv(
+        const joy_tilemap_p tm, int gid, uint32_t time_ms)
 {
-    if (!tm || !out_rect || capacity < 4) return 0;
+    joy_scene_tilemap_get_tile_uv_result_t r;
+    memset(&r, 0, sizeof(r));
+    if (!tm || gid <= 0) return r;
 
-    memset(out_rect, 0, 4 * sizeof(float));
-    if (gid <= 0) return 0;
-
-    int local_id = 0, anim_idx = -1;
-    bool has_anim = false;
-    joy_tilemap_tileset_p ts = joy_scene_tilemap_resolve_gid(tm, gid, &local_id, &has_anim, &anim_idx);
-    if (!ts) return 0;
+    joy_scene_tilemap_resolve_gid_result_t resolved = joy_scene_tilemap_resolve_gid(tm, gid);
+    if (!resolved.tileset) return r;
+    joy_tilemap_tileset_p ts = (joy_tilemap_tileset_p)(uintptr_t)resolved.tileset;
 
     /* 确定当前显示的局部瓦片 ID（考虑动画） */
-    if (has_anim) {
+    int local_id = resolved.local_id;
+    if (resolved.has_anim) {
         local_id = joy_scene_tilemap_get_anim_tileid(tm, gid, time_ms);
     }
 
     /* 处理无列信息的 tileset（仅 deco 类型，每个瓦片独立图片） */
     if (ts->columns <= 0) {
         /* 这种 tileset 没有固定网格，无法用 columns 计算 UV，返回零矩形 */
-        return 0;
+        return r;
     }
 
     /* 计算行/列 */
     int col = local_id % ts->columns;
     int row = local_id / ts->columns;
 
-    out_rect[0] = (float)(ts->margin + col * (ts->tilewidth  + ts->spacing));
-    out_rect[1] = (float)(ts->margin + row * (ts->tileheight + ts->spacing));
-    out_rect[2] = (float)ts->tilewidth;
-    out_rect[3] = (float)ts->tileheight;
+    r.uv[0] = (float)(ts->margin + col * (ts->tilewidth  + ts->spacing));
+    r.uv[1] = (float)(ts->margin + row * (ts->tileheight + ts->spacing));
+    r.uv[2] = (float)ts->tilewidth;
+    r.uv[3] = (float)ts->tileheight;
+    r.count = 4;
 
-    return 4;
+    return r;
 }
 
 /* ==================== 图层查询 ==================== */
@@ -2012,7 +2024,7 @@ static const char* remap_path(joy_tilemap_render_p r, const char* path)
  * 失败条目(value=NULL)也入表, 避免每帧重复尝试加载同一缺失资源。 */
 static void tex_cache_store(joy_tilemap_render_p r, const char* path, joy_image_p img)
 {
-        char* key = joy_core_utils_strdup(path, NULL);
+        char* key = (char*)(uintptr_t)joy_core_utils_strdup(path).ptr;
         if (!key) return;
         int ret;
         khiter_t ki = kh_put(tex_cache, r->tex_cache, key, &ret);
@@ -2095,10 +2107,10 @@ static void render_tile_layer_internal(joy_tilemap_render_p r, joy_tilemap_p tm,
                         if (raw_gid == 0) continue;
                         int gid = jtilemap_clean_gid(raw_gid);
                         int flags = jtilemap_gid_flags(raw_gid);
-                        int local_id = 0, anim_idx = -1;
-                        bool has_anim = false;
-                        joy_tilemap_tileset_p ts = joy_scene_tilemap_resolve_gid(tm, gid, &local_id, &has_anim, &anim_idx);
-                        if (!ts) continue;
+                        joy_scene_tilemap_resolve_gid_result_t resolved = joy_scene_tilemap_resolve_gid(tm, gid);
+                        if (!resolved.tileset) continue;
+                        joy_tilemap_tileset_p ts = (joy_tilemap_tileset_p)(uintptr_t)resolved.tileset;
+                        int local_id = resolved.local_id;
 
                         /* 瓦片网格步长取 map 的 tilewidth/tileheight（这是 Tiled 里
                          * 相邻格子的画布间距），而不是 tileset 的。Tiled 允许二者不同
@@ -2127,13 +2139,16 @@ static void render_tile_layer_internal(joy_tilemap_render_p r, joy_tilemap_p tm,
                                 if (!timg) continue;
                                 joy_r2d_image_set_alpha(timg, alpha);
                                 int dw = dst_iw, dh = dst_ih;
-                                joy_scene_tilemap_get_tile_def_size(ts, local_id, &dw, &dh);
+                                joy_scene_tilemap_get_tile_def_size_result_t dsz =
+                                        joy_scene_tilemap_get_tile_def_size(ts, local_id);
+                                if (dsz.found) { dw = dsz.w; dh = dsz.h; }
                                 joy_r2d_image_draw1(timg, NULL, &(joy_rect_t){ (float)dst_ix, (float)dst_iy, (float)dw, (float)dh });
                                 continue;
                         }
 
-                        float uv[4];
-                        if (!joy_scene_tilemap_get_tile_uv(tm, gid, time_ms, uv, 4)) continue;
+                        joy_scene_tilemap_get_tile_uv_result_t uvr =
+                                joy_scene_tilemap_get_tile_uv(tm, gid, time_ms);
+                        if (!uvr.count) continue;
 
                         joy_image_p timg = load_tileset_tex(r, ts);
                         if (!timg) {
@@ -2143,7 +2158,7 @@ static void render_tile_layer_internal(joy_tilemap_render_p r, joy_tilemap_p tm,
                         }
 
                         joy_r2d_image_set_alpha(timg, alpha);
-                        joy_rect_t src = { uv[0], uv[1], uv[2], uv[3] };
+                        joy_rect_t src = { uvr.uv[0], uvr.uv[1], uvr.uv[2], uvr.uv[3] };
 
                         /* Tiled 翻转标志（bit D/H/V）→ SDL 旋转角 + 水平/垂直翻转。
                          * 官方语义（正交地图）：先对角镜像（transpose，x/y 互换），
@@ -2209,7 +2224,10 @@ static void render_image_layer_internal(joy_tilemap_render_p r,
         if (!timg) return;
 
         float tex_w = 0, tex_h = 0;
-        joy_r2d_image_get_size(timg, &tex_w, &tex_h);
+        {
+                joy_r2d_image_get_size_result_t tsize = joy_r2d_image_get_size(timg);
+                if (tsize.ok) { tex_w = tsize.w; tex_h = tsize.h; }
+        }
 
         float vp_w = r->view_w, vp_h = r->view_h;
         float start_x = (layer->repeatx ? fmodf(-cam_x, tex_w) : -cam_x);
@@ -2232,9 +2250,9 @@ joy_tilemap_render_p joy_scene_tilemap_render_create(joy_r2d_p renderer,
         joy_tilemap_render_p r = (joy_tilemap_render_p)calloc(1, sizeof(joy_tilemap_render_t));
         if (!r) return NULL;
         r->r2d = renderer;
-        r->remap_from = (remap_from && *remap_from) ? joy_core_utils_strdup(remap_from, NULL) : NULL;
-        r->remap_to = (r->remap_from && remap_to) ? joy_core_utils_strdup(remap_to, NULL) : NULL;
-        r->asset_base = asset_base_path ? joy_core_utils_strdup(asset_base_path, NULL) : NULL;
+        r->remap_from = (remap_from && *remap_from) ? (char*)(uintptr_t)joy_core_utils_strdup(remap_from).ptr : NULL;
+        r->remap_to = (r->remap_from && remap_to) ? (char*)(uintptr_t)joy_core_utils_strdup(remap_to).ptr : NULL;
+        r->asset_base = asset_base_path ? (char*)(uintptr_t)joy_core_utils_strdup(asset_base_path).ptr : NULL;
         r->view_w = 1024.0f;
         r->view_h = 760.0f;
         r->tile_px = 0.0f;   /* 默认 0：用 map.tilewidth 做每格像素 */
@@ -2254,10 +2272,13 @@ void joy_scene_tilemap_render_all(joy_tilemap_render_p r, joy_tilemap_p tm,
         if (!r || !tm || !r->r2d) return;
 
         {
-                int vp_w = 0, vp_h = 0, mode;
-                joy_r2d_get_logical_presentation(r->r2d, &vp_w, &vp_h, &mode);
-                if (vp_w <= 0 || vp_h <= 0)
-                        joy_r2d_get_size(r->r2d, &vp_w, &vp_h);
+                joy_r2d_get_logical_presentation_result_t pres =
+                        joy_r2d_get_logical_presentation(r->r2d);
+                int vp_w = pres.w, vp_h = pres.h;
+                if (vp_w <= 0 || vp_h <= 0) {
+                        joy_r2d_get_size_result_t sz = joy_r2d_get_size(r->r2d);
+                        vp_w = sz.w; vp_h = sz.h;
+                }
                 r->view_w = (float)vp_w;
                 r->view_h = (float)vp_h;
         }
@@ -2287,10 +2308,13 @@ void joy_scene_tilemap_render_tiles(joy_tilemap_render_p r, joy_tilemap_p tm,
         if (!r || !tm || !r->r2d) return;
 
         {
-                int vp_w = 0, vp_h = 0, mode;
-                joy_r2d_get_logical_presentation(r->r2d, &vp_w, &vp_h, &mode);
-                if (vp_w <= 0 || vp_h <= 0)
-                        joy_r2d_get_size(r->r2d, &vp_w, &vp_h);
+                joy_r2d_get_logical_presentation_result_t pres =
+                        joy_r2d_get_logical_presentation(r->r2d);
+                int vp_w = pres.w, vp_h = pres.h;
+                if (vp_w <= 0 || vp_h <= 0) {
+                        joy_r2d_get_size_result_t sz = joy_r2d_get_size(r->r2d);
+                        vp_w = sz.w; vp_h = sz.h;
+                }
                 r->view_w = (float)vp_w;
                 r->view_h = (float)vp_h;
         }
@@ -2636,16 +2660,19 @@ uint32_t joy_scene_procmap_wave_seed(uint32_t base_seed, int wave)
         return base_seed + (uint32_t)wave * 1000003u;
 }
 
-int joy_scene_procmap_rasterize(joy_pm_config_p cfg, int* walkable, int walkable_capacity,
-                   const joy_pm_obstacle_t* obs, int n)
+joy_scene_procmap_rasterize_result_t joy_scene_procmap_rasterize(
+        joy_pm_config_p cfg, int walkable_capacity, const joy_pm_obstacle_t* obs, int n)
 {
-        if (!cfg || !walkable) return 0;
+        joy_scene_procmap_rasterize_result_t r;
+        memset(&r, 0, sizeof(r));
+        if (!cfg) return r;
         int cells = cfg->grid_n * cfg->grid_n;
-        if (cells > JPM_MAX_CELLS || walkable_capacity < cells) return 0;
+        if (cells > JPM_MAX_CELLS || walkable_capacity < cells) return r;
         bool tmp[JPM_MAX_CELLS];
         jpm_rasterize_impl(cfg, tmp, obs, n);
-        for (int i = 0; i < cells; ++i) walkable[i] = tmp[i] ? 1 : 0;
-        return cells;
+        for (int i = 0; i < cells; ++i) r.walkable[i] = tmp[i] ? 1 : 0;
+        r.count = cells;
+        return r;
 }
 
 int joy_scene_procmap_bfs(const int* walkable, int walkable_count, int grid_n, int sx, int sz)
@@ -2743,10 +2770,13 @@ void joy_scene_procmap_generate(joy_pm_config_p cfg, joy_random_num_p rng, joy_p
         joy_scene_procmap_generate_seed(cfg, seed, out);
 }
 
-int joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, joy_pm_config_p cfg,
-                          joy_pm_layout_p L, int count, int min_dist10,
-                          int* out_tiles)
+joy_scene_procmap_sample_open_tiles_result_t joy_scene_procmap_sample_open_tiles(
+        joy_random_num_p rng, joy_pm_config_p cfg, joy_pm_layout_p L,
+        int count, int min_dist10)
 {
+        joy_scene_procmap_sample_open_tiles_result_t r;
+        memset(&r, 0, sizeof(r));
+        if (!rng || !cfg || !L || count <= 0) return r;
         int grid_n = cfg->grid_n;
         /* 以玩家安全区（spawns[0]）圆心作为距离基准，缺省回退到网格中心 */
         int basex = grid_n / 2 * 10;
@@ -2762,7 +2792,7 @@ int joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, joy_pm_config_p cf
                         int z10 = jpm_grid_center10(cfg, gz);
                         int dx = x10 - basex, dz = z10 - basez;
                         if (dx * dx + dz * dz < min_dist10 * min_dist10) continue;   /* 远离玩家 */
-                        open[n++] = i;
+                        if (n < JPM_MAX_CELLS) open[n++] = i;
                 }
         }
         /* Fisher-Yates 洗牌，取前 count 个 */
@@ -2771,8 +2801,10 @@ int joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, joy_pm_config_p cf
                 int t = open[i]; open[i] = open[j]; open[j] = t;
         }
         int take = n < count ? n : count;
-        for (int i = 0; i < take; i++) out_tiles[i] = open[i];
-        return take;
+        if (take > JPM_MAX_CELLS) take = JPM_MAX_CELLS;
+        for (int i = 0; i < take; i++) r.tiles[i] = open[i];
+        r.count = take;
+        return r;
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */

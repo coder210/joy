@@ -30,7 +30,13 @@ extern "C" {
         JOY_API bool joy_collision_2d_check_point_circle(joy_vec2_t point, joy_circle_t circle);
         JOY_API joy_ft_t joy_collision_2d_get_squared_distance_point_circle(joy_vec2_t point, joy_circle_t circle);
         JOY_API bool joy_collision_2d_check_point_triangle(joy_vec2_t point, joy_vec2_t p1, joy_vec2_t p2, joy_vec2_t p3);
-        JOY_API bool joy_collision_2d_check_lines(joy_vec2_t a1, joy_vec2_t b1, joy_vec2_t a2, joy_vec2_t b2, joy_vec2_t* cp);
+        /* 结果结构体：相交标志 + 原 cp 出参摊平为标量；未相交时 cp_* 为 0 */
+        typedef struct joy_collision_2d_check_lines_result {
+                bool hit;
+                joy_ft_t cp_x;
+                joy_ft_t cp_y;
+        } joy_collision_2d_check_lines_result_t;
+        JOY_API joy_collision_2d_check_lines_result_t joy_collision_2d_check_lines(joy_vec2_t a1, joy_vec2_t b1, joy_vec2_t a2, joy_vec2_t b2);
         JOY_API bool joy_collision_2d_check_point_line(joy_vec2_t point, joy_vec2_t p1, joy_vec2_t p2, joy_ft_t threshold);
         JOY_API bool joy_collision_2d_check_circles(joy_circle_t a, joy_circle_t b);
         JOY_API bool joy_collision_2d_check_rectangles(joy_rectangle_t a, joy_rectangle_t b);
@@ -39,10 +45,41 @@ extern "C" {
         JOY_API bool joy_collision_2d_check_circle_rectangle(joy_circle_t a, joy_rectangle_t b);
         JOY_API bool joy_collision_2d_check_circle_polygon(joy_circle_t a,
                 joy_vec2_t* b_vertices, int b_num);
-        JOY_API int joy_collision_2d_get_circles(joy_circle_t a, joy_circle_t b, joy_contact2d_t* contact);
-        JOY_API int joy_collision_2d_get_rectangles(joy_rectangle_t a, joy_ft_t a_angle, joy_rectangle_t b, joy_ft_t b_angle, joy_contact2d_t* contact);
-        JOY_API int joy_collision_2d_get_polygons(joy_vec2_t* a_vertices, int a_num,
-                joy_vec2_t* b_vertices, int b_num, joy_contact2d_t* contact);
+        /* 结果结构体：原 contact 出参摊平为标量；count 为接触点个数（0/1），未接触时其余字段为 0 */
+        typedef struct joy_collision_2d_get_circles_result {
+                int count;
+                joy_ft_t sp_x;
+                joy_ft_t sp_y;
+                joy_ft_t ep_x;
+                joy_ft_t ep_y;
+                joy_ft_t normal_x;
+                joy_ft_t normal_y;
+                joy_ft_t depth;
+        } joy_collision_2d_get_circles_result_t;
+        JOY_API joy_collision_2d_get_circles_result_t joy_collision_2d_get_circles(joy_circle_t a, joy_circle_t b);
+        typedef struct joy_collision_2d_get_rectangles_result {
+                int count;
+                joy_ft_t sp_x;
+                joy_ft_t sp_y;
+                joy_ft_t ep_x;
+                joy_ft_t ep_y;
+                joy_ft_t normal_x;
+                joy_ft_t normal_y;
+                joy_ft_t depth;
+        } joy_collision_2d_get_rectangles_result_t;
+        JOY_API joy_collision_2d_get_rectangles_result_t joy_collision_2d_get_rectangles(joy_rectangle_t a, joy_ft_t a_angle, joy_rectangle_t b, joy_ft_t b_angle);
+        typedef struct joy_collision_2d_get_polygons_result {
+                int count;
+                joy_ft_t sp_x;
+                joy_ft_t sp_y;
+                joy_ft_t ep_x;
+                joy_ft_t ep_y;
+                joy_ft_t normal_x;
+                joy_ft_t normal_y;
+                joy_ft_t depth;
+        } joy_collision_2d_get_polygons_result_t;
+        JOY_API joy_collision_2d_get_polygons_result_t joy_collision_2d_get_polygons(joy_vec2_t* a_vertices, int a_num,
+                joy_vec2_t* b_vertices, int b_num);
         JOY_API joy_ray3d_collision_t joy_collision_3d_get_ray_triangle(joy_ray3d_t ray, joy_vec3_t p1, joy_vec3_t p2, joy_vec3_t p3);
         JOY_API joy_ray3d_collision_t joy_collision_3d_get_ray_quad(joy_ray3d_t ray, joy_vec3_t p1, joy_vec3_t p2, joy_vec3_t p3, joy_vec3_t p4);
         JOY_API joy_ray3d_collision_t joy_collision_3d_get_ray_sphere(joy_ray3d_t ray, joy_sphere_t sphere);
@@ -65,8 +102,14 @@ extern "C" {
         JOY_API joy_fp_t joy_collision_2df_get_squared_distance_point_circle(joy_vec2f_t point, joy_circlef_t circle);
         JOY_API bool joy_collision_2df_check_point_triangle(joy_vec2f_t point,
                 joy_vec2f_t p1, joy_vec2f_t p2, joy_vec2f_t p3);
-        JOY_API bool joy_collision_2df_check_lines(joy_vec2f_t a1, joy_vec2f_t b1,
-                joy_vec2f_t a2, joy_vec2f_t b2, joy_vec2f_t* cp);
+        /* 结果结构体：相交标志 + 原 cp 出参摊平为标量；未相交时 cp_* 为 0 */
+        typedef struct joy_collision_2df_check_lines_result {
+                bool hit;
+                joy_fp_t cp_x;
+                joy_fp_t cp_y;
+        } joy_collision_2df_check_lines_result_t;
+        JOY_API joy_collision_2df_check_lines_result_t joy_collision_2df_check_lines(joy_vec2f_t a1, joy_vec2f_t b1,
+                joy_vec2f_t a2, joy_vec2f_t b2);
         JOY_API bool joy_collision_2df_check_point_line(joy_vec2f_t point,
                 joy_vec2f_t p1, joy_vec2f_t p2, joy_fp_t threshold);
         JOY_API bool joy_collision_2df_check_circles(joy_circlef_t a, joy_circlef_t b);
@@ -76,51 +119,100 @@ extern "C" {
         JOY_API bool joy_collision_2df_check_circle_rectangle(joy_circlef_t a, joy_rectanglef_t b);
         JOY_API bool joy_collision_2df_check_circle_polygon(joy_circlef_t a,
                 joy_vec2f_t* b_vertices, int b_num);
-        JOY_API int joy_collision_2df_get_circles(joy_circlef_t a, joy_circlef_t b,
-                joy_contact2df_t* contact);
-        JOY_API int joy_collision_2df_get_rectangles(joy_rectanglef_t a, joy_fp_t a_angle /* 度 */,
-                joy_rectanglef_t b, joy_fp_t b_angle /* 度 */,
-                joy_contact2df_t* contact);
-        JOY_API joy_fp_t joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num,
-                joy_vec2f_t* b_vertices, int b_num,
-                joy_vec2f_t* axis, joy_vec2f_t* point);
-        JOY_API int joy_collision_2df_get_polygons(joy_vec2f_t* a_vertices, int a_num,
-                joy_vec2f_t* b_vertices, int b_num,
-                joy_contact2df_t* contact);
+        /* 结果结构体：原 contact 出参摊平为标量；count 为接触点个数（0/1），未接触时其余字段为 0 */
+        typedef struct joy_collision_2df_get_circles_result {
+                int count;
+                joy_fp_t sp_x;
+                joy_fp_t sp_y;
+                joy_fp_t ep_x;
+                joy_fp_t ep_y;
+                joy_fp_t normal_x;
+                joy_fp_t normal_y;
+                joy_fp_t depth;
+        } joy_collision_2df_get_circles_result_t;
+        JOY_API joy_collision_2df_get_circles_result_t joy_collision_2df_get_circles(joy_circlef_t a, joy_circlef_t b);
+        typedef struct joy_collision_2df_get_rectangles_result {
+                int count;
+                joy_fp_t sp_x;
+                joy_fp_t sp_y;
+                joy_fp_t ep_x;
+                joy_fp_t ep_y;
+                joy_fp_t normal_x;
+                joy_fp_t normal_y;
+                joy_fp_t depth;
+        } joy_collision_2df_get_rectangles_result_t;
+        JOY_API joy_collision_2df_get_rectangles_result_t joy_collision_2df_get_rectangles(joy_rectanglef_t a, joy_fp_t a_angle /* 度 */,
+                joy_rectanglef_t b, joy_fp_t b_angle /* 度 */);
+        /* 结果结构体：最小分离距离 + 原 axis/point 出参摊平为标量 */
+        typedef struct joy_collision_find_min_separation_result {
+                joy_fp_t separation;
+                joy_fp_t axis_x;
+                joy_fp_t axis_y;
+                joy_fp_t point_x;
+                joy_fp_t point_y;
+        } joy_collision_find_min_separation_result_t;
+        JOY_API joy_collision_find_min_separation_result_t joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num,
+                joy_vec2f_t* b_vertices, int b_num);
+        typedef struct joy_collision_2df_get_polygons_result {
+                int count;
+                joy_fp_t sp_x;
+                joy_fp_t sp_y;
+                joy_fp_t ep_x;
+                joy_fp_t ep_y;
+                joy_fp_t normal_x;
+                joy_fp_t normal_y;
+                joy_fp_t depth;
+        } joy_collision_2df_get_polygons_result_t;
+        JOY_API joy_collision_2df_get_polygons_result_t joy_collision_2df_get_polygons(joy_vec2f_t* a_vertices, int a_num,
+                joy_vec2f_t* b_vertices, int b_num);
 
         /* OBB（旋转矩形）沿 (dx,dy) 平移的「扫掠体」-> 凸包顶点（世界坐标）。
          *
          * 注意输出一般是六边形而不是矩形：矩形斜向平移时，起点盒与终点盒的凸包
          * 有 6 个顶点；只有位移平行于矩形某条边时才退化为矩形（4 顶点）。
-         * 故这里以多边形输出，调用方缓冲区 out 容量至少 8。
          *
          * center     : OBB 中心（起点位置；终点 = center + (dx,dy)）
          * axis       : 长轴单位向量（短轴取其逆时针 90°，无需三角函数）
          * half_long  : 沿长轴的半长
          * half_short : 沿短轴的半宽
          * dx, dy     : 本步位移
-         * out_xy     : 输出顶点（x,y 交错存放），容量以 joy_fp_t 计（>= 16）
-         * cap        : out_xy 的容量（joy_fp_t 个数）
-         * 返回值     : 实际写入的 joy_fp_t 个数（= 顶点数 * 2，4~16）
+         * 结果 count: 实际写入 out_xy 的 joy_fp_t 个数（= 顶点数 * 2，4~16）
          *
          * 绕序：统一输出为「y 向下坐标系下的顺时针」，此时 vec2f_normal 给出外法线，
          * 与 joy_collision_find_min_separation 的约定一致 —— 绕序反了会让分离距离符号反转、
          * 判定结果完全相反。
          *
          * 典型用法：把 out_xy 按 (x,y) 成对读成 joy_polygonf_t，再交给 joy_collision_2df_check_polygons。 */
-        JOY_API int joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
-                joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy,
-                joy_fp_t* out_xy, int cap);
+        /* 原 out_xy 出参 + cap 容量参数改为定长数组：实现内部上限 8 顶点 = 16 个 joy_fp_t。
+         * 数组长度写成字面量，便于 gen_bindings.js 的定长数组字段解析。 */
+        typedef struct joy_collision_2df_swept_obb_result {
+                int count;
+                joy_fp_t out_xy[16];
+        } joy_collision_2df_swept_obb_result_t;
+        JOY_API joy_collision_2df_swept_obb_result_t joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
+                joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy);
 
         /* ---- 瓦片地图扫掠碰撞（定点数，帧同步确定）----
          * solid 是按行主序的布尔网格（solid[row * cols + col] != 0 表示不可通行），
          * solid_elems 是其元素总数；越界格一律视为墙。
-         * joy_collision_tilemap_sweep_x: 沿 X 推进 dx（可负）；撞墙则把 *px 贴到该格边界并返回 true。
-         * joy_collision_tilemap_sweep_y: 沿 Y 推进 vy*tick（vy>0 下落、<0 上升）；撞到则把 *py 贴到格边界、
-         *                      并把 *vy 清零，返回 true。 */
-        JOY_API bool joy_collision_tilemap_sweep_x(joy_fp_t* px, joy_fp_t* py, joy_fp_t dx, joy_fp_t w, joy_fp_t h,
+         * px/py/vy 为 inout：作为值传入，更新值放入结果结构体。
+         * joy_collision_tilemap_sweep_x: 沿 X 推进 dx（可负）；撞墙则把结果 px 贴到该格边界并置 hit=true。
+         * joy_collision_tilemap_sweep_y: 沿 Y 推进 vy*tick（vy>0 下落、<0 上升）；撞到则把结果 py 贴到格边界、
+         *                      并把结果 vy 清零，置 hit=true。 */
+        typedef struct joy_collision_tilemap_sweep_x_result {
+                bool hit;
+                joy_fp_t px;
+                joy_fp_t py;
+        } joy_collision_tilemap_sweep_x_result_t;
+        JOY_API joy_collision_tilemap_sweep_x_result_t joy_collision_tilemap_sweep_x(joy_fp_t px, joy_fp_t py, joy_fp_t dx, joy_fp_t w, joy_fp_t h,
                 const bool* solid, int solid_elems, int cols);
-        JOY_API bool joy_collision_tilemap_sweep_y(joy_fp_t* px, joy_fp_t* py, joy_fp_t* vy, joy_fp_t tick, joy_fp_t w, joy_fp_t h,
+        typedef struct joy_collision_tilemap_sweep_y_result {
+                bool hit;
+                joy_fp_t px;
+                joy_fp_t py;
+                joy_fp_t vy;
+        } joy_collision_tilemap_sweep_y_result_t;
+        JOY_API joy_collision_tilemap_sweep_y_result_t joy_collision_tilemap_sweep_y(joy_fp_t px, joy_fp_t py, joy_fp_t vy, joy_fp_t tick, joy_fp_t w, joy_fp_t h,
                 const bool* solid, int solid_elems, int cols);
 
         JOY_API joy_ray3d_collisionf_t joy_collision_3df_get_ray_triangle(joy_ray3df_t ray,

@@ -27,13 +27,13 @@ static void copy_text(uint8_t* out, int32_t cap, const char* src)
 
 static int32_t w_recv(int64_t sockfd, uint8_t* out, int32_t cap)
 {
-        char buf[JOY_MAX_BUFFER];
-        int n = joy_sys_recv(sockfd, buf);
+        joy_sys_recv_result_t r = joy_sys_recv(sockfd);
+        int32_t n = r.len;
         if (n <= 0) return n;
-        if (n > JOY_MAX_BUFFER) n = JOY_MAX_BUFFER;
+        if (n > (int32_t)sizeof(r.buf)) n = (int32_t)sizeof(r.buf);
         if (out && cap > 0) {
                 int32_t m = n < cap ? n : cap;
-                memcpy(out, buf, (size_t)m);
+                memcpy(out, r.buf, (size_t)m);
         }
         return n;
 }
@@ -41,36 +41,31 @@ static int32_t w_recv(int64_t sockfd, uint8_t* out, int32_t cap)
 static int32_t w_recvfrom(int64_t sockfd, uint8_t* out, int32_t cap,
                           uint8_t* ip, int32_t ipcap, int32_t* port)
 {
-        char buf[JOY_MAX_BUFFER];
-        char peer[JOY_MAX_IP];
-        int peer_port = 0;
-        int n;
+        joy_sys_recvfrom_result_t r = joy_sys_recvfrom(sockfd);
+        int32_t n = r.len;
 
         if (port) *port = 0;
-        n = joy_sys_recvfrom(sockfd, buf, peer, &peer_port);
         if (n < 0) return n;
-        if (n > JOY_MAX_BUFFER) n = JOY_MAX_BUFFER;
+        if (n > (int32_t)sizeof(r.buf)) n = (int32_t)sizeof(r.buf);
         if (out && cap > 0) {
                 int32_t m = n < cap ? n : cap;
-                memcpy(out, buf, (size_t)m);
+                memcpy(out, r.buf, (size_t)m);
         }
-        copy_text(ip, ipcap, peer);
-        if (port) *port = peer_port;
+        copy_text(ip, ipcap, (const char*)r.ip);
+        if (port) *port = r.port;
         return n;
 }
 
 static int64_t w_accept(int64_t sockfd, uint8_t* ip, int32_t ipcap, int32_t* port)
 {
-        char peer[JOY_MAX_IP];
-        int peer_port = 0;
-        int64_t fd;
+        joy_sys_accept_result_t r = joy_sys_accept(sockfd);
+        int64_t fd = (int64_t)r.handle;
 
         if (port) *port = 0;
-        fd = joy_sys_accept(sockfd, peer, &peer_port);
-        /* joy_sys_accept fills peer only when accept() succeeds. */
+        /* joy_sys_accept fills ip only when accept() succeeds. */
         if (fd >= 0) {
-                copy_text(ip, ipcap, peer);
-                if (port) *port = peer_port;
+                copy_text(ip, ipcap, (const char*)r.ip);
+                if (port) *port = r.port;
         }
         return fd;
 }
@@ -85,8 +80,12 @@ static int32_t w_local_ip_count(void)
 /* index is 0-based and must come from local_ip_count(); returns copied length. */
 static int32_t w_copy_local_ip(int32_t index, uint8_t* out, int32_t cap)
 {
+        joy_sys_get_local_ip_result_t r;
         if (index < 0 || !out || cap <= 0) return 0;
-        return (int32_t)joy_sys_get_local_ip(index, (char*)out, cap);
+        r = joy_sys_get_local_ip(index, cap);
+        memcpy(out, r.buf, (size_t)r.len);
+        out[r.len] = 0;
+        return r.len;
 }
 
 void csopen_sys(void)

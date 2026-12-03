@@ -28,7 +28,14 @@ extern "C" {
                 unsigned char r, unsigned char g, unsigned char b, unsigned char a);
         JOY_API joy_raw_p joy_r3d_create_depth_texture(joy_raw_p device, int width, int height);
         JOY_API joy_raw_p joy_r3d_create_sampler(joy_raw_p device);
-        JOY_API int   joy_r3d_mat44_to_float16(const joy_mat44_t* m, float* out, int capacity);
+
+        /* 结果结构体：矩阵按列主序展开成定长 16 个 float；count 为实际写入个数 */
+        typedef struct joy_r3d_mat44_to_float16_result_t {
+                float out[16];
+                int   count;
+        } joy_r3d_mat44_to_float16_result_t;
+        JOY_API joy_r3d_mat44_to_float16_result_t joy_r3d_mat44_to_float16(
+                const joy_mat44_t* m, int capacity);
 
         /* ================================================================
          * 高级 API (v3.0) — 可重入，无 SDL3 类型暴露
@@ -71,9 +78,15 @@ extern "C" {
         /* ---------- 纹理 ---------- */
         /* 通用 RGBA32 纹理创建(自动处理 upload 行对齐, flip=true 时上下翻转, 与 stbi_set_flip_vertically_on_load 对应) */
         JOY_API joy_raw_p joy_r3d_create_texture(joy_r3d_p r, int w, int h, joy_const_raw_p rgba32, int flip);
+        /* 结果结构体：ptr 为 SDL_GPUTexture*（原 joy_raw_p，失败为 0），w/h 为纹理宽高 */
+        typedef struct joy_r3d_load_texture_png_result_t {
+                uint64_t ptr;
+                int      w;
+                int      h;
+        } joy_r3d_load_texture_png_result_t;
         /* 从 PNG 文件加载并创建 GPU 纹理(SDL_LoadPNG -> RGBA32 -> joy_r3d_create_texture, flip=1)
-           成功返回 SDL_GPUTexture*(void*), 失败返回 NULL 并通过 SDL_Log 暴露原因 */
-        JOY_API joy_raw_p joy_r3d_load_texture_png(joy_r3d_p r, const char* path, int* outW, int* outH);
+           ptr 为 0 表示失败并通过 SDL_Log 暴露原因；缺文件时回退为 1x1 纯色纹理 */
+        JOY_API joy_r3d_load_texture_png_result_t joy_r3d_load_texture_png(joy_r3d_p r, const char* path);
         JOY_API joy_raw_p joy_r3d_gen_checkerboard(joy_r3d_p r, int tile_size, int tile_count);
 
         /* ---------- 字体渲染 (stb_truetype) ---------- */
@@ -111,8 +124,12 @@ extern "C" {
                                               uint8_t cr, uint8_t cg, uint8_t cb,
                                               uint8_t or_, uint8_t og, uint8_t ob,
                                               float outline);
-        /* 取当前渲染尺寸(像素, 与视口一致), 用于 2D HUD 投影。可传 NULL 忽略某一项 */
-        JOY_API void joy_r3d_get_window_size(joy_r3d_p r, int* outW, int* outH);
+        /* 结果结构体：当前渲染尺寸(像素, 与视口一致), 用于 2D HUD 投影 */
+        typedef struct joy_r3d_get_window_size_result_t {
+                int w;
+                int h;
+        } joy_r3d_get_window_size_result_t;
+        JOY_API joy_r3d_get_window_size_result_t joy_r3d_get_window_size(joy_r3d_p r);
 
         /* 文字烘焙缓存控制
          * 3D UI 的每句文字会烘焙成一张 GPU 纹理并按 (字符串,颜色) 缓存(LRU)。
@@ -129,8 +146,13 @@ extern "C" {
            一次性文本(如滚动的聊天记录), 避免缓存长期被历史文本占满。 */
         JOY_API void joy_r3d_font_cache_sweep(joy_r3d_p r, int max_idle_frames);
 
-        /* 世界坐标 -> 屏幕像素坐标(原点左上, Y 向下)。返回 false 表示点在相机后面或视锥外 */
-        JOY_API bool joy_r3d_world_to_screen(joy_r3d_p r, joy_vec3_t world, float* screenX, float* screenY);
+        /* 结果结构体：ok=false 表示点在相机后面或视锥外；screenX/screenY 为屏幕像素坐标(原点左上, Y 向下) */
+        typedef struct joy_r3d_world_to_screen_result_t {
+                bool  ok;
+                float screenX;
+                float screenY;
+        } joy_r3d_world_to_screen_result_t;
+        JOY_API joy_r3d_world_to_screen_result_t joy_r3d_world_to_screen(joy_r3d_p r, joy_vec3_t world);
 
         /* ---------- 2D UI 逻辑分辨率(仿 jr2d joy_r2d_set_logical_presentation, 窗口缩放自适应) ---------- */
         /* 设置逻辑分辨率: 所有 2D UI(按钮/输入框/滑块/复选框/文字)以逻辑坐标布局,
@@ -141,12 +163,26 @@ extern "C" {
            mode=JOY_LOGICAL_PRESENTATION_STRETCH:   分别按 x/y 拉伸铺满(默认, 旧行为, 非 3:2 屏圆会变形);
            mode=JOY_LOGICAL_PRESENTATION_LETTERBOX: 等比缩放并居中, 圆/文字在任意屏宽比下都不拉伸(推荐移动端)。 */
         JOY_API void joy_r3d_set_logical_presentation_mode(joy_r3d_p r, int w, int h, int mode);
-        /* 获取逻辑分辨率 */
-        JOY_API void joy_r3d_get_logical_presentation(joy_r3d_p r, int* w, int* h);
-        /* 窗口像素坐标 -> 逻辑坐标 */
-        JOY_API void joy_r3d_window_to_logical(joy_r3d_p r, float wx, float wy, float* lx, float* ly);
-        /* 逻辑坐标 -> 窗口像素坐标 */
-        JOY_API void joy_r3d_logical_to_window(joy_r3d_p r, float lx, float ly, float* wx, float* wy);
+        /* 结果结构体：逻辑分辨率 */
+        typedef struct joy_r3d_get_logical_presentation_result_t {
+                int w;
+                int h;
+        } joy_r3d_get_logical_presentation_result_t;
+        JOY_API joy_r3d_get_logical_presentation_result_t joy_r3d_get_logical_presentation(joy_r3d_p r);
+
+        /* 结果结构体：窗口像素坐标 -> 逻辑坐标 */
+        typedef struct joy_r3d_window_to_logical_result_t {
+                float lx;
+                float ly;
+        } joy_r3d_window_to_logical_result_t;
+        JOY_API joy_r3d_window_to_logical_result_t joy_r3d_window_to_logical(joy_r3d_p r, float wx, float wy);
+
+        /* 结果结构体：逻辑坐标 -> 窗口像素坐标 */
+        typedef struct joy_r3d_logical_to_window_result_t {
+                float wx;
+                float wy;
+        } joy_r3d_logical_to_window_result_t;
+        JOY_API joy_r3d_logical_to_window_result_t joy_r3d_logical_to_window(joy_r3d_p r, float lx, float ly);
 
         /* ---------- 2D UI: button (仿 jr2d, 用屏幕正交投影渲染, 不随相机变化) ---------- */
         /* 按钮状态 */
@@ -454,11 +490,18 @@ extern "C" {
            blockers 为 NULL 或 n==0 时视为无遮挡(返回 1e9)。 */
         JOY_API float joy_r3d_fov_ray_dist(const joy_fov_rect* blockers, int n,
                 float px, float pz, float dx, float dz);
+        /* 结果结构体：radii 定长 360（角度以度为单位，每度一个方向，覆盖 360°）；
+           count 为实际写入方向数，seg 超过 360 时按 360 截断。 */
+        typedef struct joy_r3d_fov_compute_radii_result_t {
+                float radii[360];
+                int   count;
+        } joy_r3d_fov_compute_radii_result_t;
         /* 计算观察点周围 seg 个方向的可见半径(每方向=min(视距,遮挡距离), 逐角精确射线)。
-           angle_start/angle_step 单位度；out 长度 seg。返回 false 仅当入参非法。 */
-        JOY_API int joy_r3d_fov_compute_radii(const joy_fov_rect* blockers, int n,
+           angle_start/angle_step 单位度；count=0 仅当入参非法。 */
+        JOY_API joy_r3d_fov_compute_radii_result_t joy_r3d_fov_compute_radii(
+                const joy_fov_rect* blockers, int n,
                 float px, float pz, float vis_radius,
-                float angle_start, float angle_step, int seg, float* out);
+                float angle_start, float angle_step, int seg);
         /* 绘制羽化视野网格: 观察点(py 为雾面高度), radii[seg] 每方向可见半径,
            feather=可见边界的羽化宽度(alpha 渐变), outer_radius=完全遮蔽的雾外径。
            需在 joy_r3d_begin/joy_r3d_end 之间调用。 */

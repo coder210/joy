@@ -38,14 +38,36 @@ extern "C" {
         JOY_API joy_vec2_t joy_r2d_coordinates_from_window(joy_r2d_p r2d, float x, float y);
 
         /* 颜色/状态 */
-        JOY_API bool joy_r2d_get_color(joy_r2d_p r2d, uint8_t* r, uint8_t* g, uint8_t* b, uint8_t* a);
+        typedef struct joy_r2d_get_color_result {
+                bool ok;
+                uint8_t r;
+                uint8_t g;
+                uint8_t b;
+                uint8_t a;
+        } joy_r2d_get_color_result_t;
+
+        JOY_API joy_r2d_get_color_result_t joy_r2d_get_color(joy_r2d_p r2d);
         JOY_API bool joy_r2d_set_color(joy_r2d_p r2d, uint8_t r, uint8_t g, uint8_t b, uint8_t a);
         JOY_API void joy_r2d_begin(joy_r2d_p r2d);
         JOY_API void joy_r2d_end(joy_r2d_p r2d);
         JOY_API bool joy_r2d_set_logical_presentation(joy_r2d_p r2d, int w, int h);
         JOY_API bool joy_r2d_set_logical_presentation_mode(joy_r2d_p r2d, int w, int h, int mode);
-        JOY_API bool joy_r2d_get_logical_presentation(joy_r2d_p r2d, int* w, int* h, int* mode);
-        JOY_API void joy_r2d_get_size(joy_r2d_p r2d, int* w, int* h);
+
+        typedef struct joy_r2d_get_logical_presentation_result {
+                bool ok;
+                int w;
+                int h;
+                int mode;
+        } joy_r2d_get_logical_presentation_result_t;
+
+        JOY_API joy_r2d_get_logical_presentation_result_t joy_r2d_get_logical_presentation(joy_r2d_p r2d);
+
+        typedef struct joy_r2d_get_size_result {
+                int w;
+                int h;
+        } joy_r2d_get_size_result_t;
+
+        JOY_API joy_r2d_get_size_result_t joy_r2d_get_size(joy_r2d_p r2d);
         /* 标量包装：供 C# 绑定（char* 返回 / void* / 枚举 / 结构体按值无法直接绑定） */
         JOY_API int joy_r2d_inputbox_get_text_len(joy_inputbox_p ti);
         JOY_API int joy_r2d_inputbox_get_text_at(joy_inputbox_p ti, int index);
@@ -66,7 +88,15 @@ extern "C" {
         JOY_API bool joy_r2d_set_vsync(joy_r2d_p r2d, int vsync);
         JOY_API bool joy_r2d_set_scale(joy_r2d_p r2d, float sx, float sy);
         JOY_API void joy_r2d_set_colorf(joy_r2d_p r2d, float r, float g, float b, float a);
-        JOY_API void joy_r2d_get_colorf(joy_r2d_p r2d, float* r, float* g, float* b, float* a);
+
+        typedef struct joy_r2d_get_colorf_result {
+                float r;
+                float g;
+                float b;
+                float a;
+        } joy_r2d_get_colorf_result_t;
+
+        JOY_API joy_r2d_get_colorf_result_t joy_r2d_get_colorf(joy_r2d_p r2d);
         JOY_API bool joy_r2d_set_blend_mode(joy_r2d_p r2d, int mode);
         JOY_API bool joy_r2d_draw_point(joy_r2d_p r2d, float x, float y);
         JOY_API bool joy_r2d_draw_points(joy_r2d_p r2d, const joy_vec2_t* points, int count);
@@ -77,7 +107,16 @@ extern "C" {
          * 否则滚动时内容会绘制到面板外面。
          */
         JOY_API bool joy_r2d_set_clip_rect(joy_r2d_p r2d, joy_rect_t rect);
-        JOY_API bool joy_r2d_get_clip_rect(joy_r2d_p r2d, joy_rect_t* out_rect);
+
+        typedef struct joy_r2d_get_clip_rect_result {
+                bool ok;
+                float x;
+                float y;
+                float w;
+                float h;
+        } joy_r2d_get_clip_rect_result_t;
+
+        JOY_API joy_r2d_get_clip_rect_result_t joy_r2d_get_clip_rect(joy_r2d_p r2d);
         JOY_API void joy_r2d_clear_clip(joy_r2d_p r2d);
         JOY_API bool joy_r2d_push_clip_rect(joy_r2d_p r2d, joy_rect_t rect);
         JOY_API void joy_r2d_pop_clip_rect(joy_r2d_p r2d);
@@ -103,7 +142,13 @@ extern "C" {
         JOY_API void  joy_r2d_image_draw_ex(joy_image_p image, const joy_rect_t* srcrect, joy_vec2_t position, float rotation, joy_vec2_t scale, joy_vec2_t origin);
         JOY_API void  joy_r2d_image_set_alpha(joy_image_p image, uint8_t alpha);
         JOY_API void  joy_r2d_image_set_blend_mode(joy_image_p image, int mode);
-        JOY_API bool  joy_r2d_image_get_size(joy_image_p image, float* w, float* h);
+        typedef struct joy_r2d_image_get_size_result {
+                bool ok;
+                float w;
+                float h;
+        } joy_r2d_image_get_size_result_t;
+
+        JOY_API joy_r2d_image_get_size_result_t joy_r2d_image_get_size(joy_image_p image);
         JOY_API float joy_r2d_get_image_size_w(joy_image_p image);
         JOY_API float joy_r2d_get_image_size_h(joy_image_p image);
         JOY_API void joy_r2d_image_draw_ex_scalar(joy_image_p image,
@@ -133,8 +178,15 @@ extern "C" {
          * 只新增、不改动上面的像素版接口，既有项目不受影响。
          */
         JOY_API joy_rect_t joy_r2d_frect(joy_r2d_p r2d, float fx, float fy, float fw, float fh);
-        JOY_API void    joy_r2d_fpx(joy_r2d_p r2d, float fx, float fy, float fw, float fh,
-                                float* x, float* y, float* w, float* h);
+
+        typedef struct joy_r2d_fpx_result {
+                float x;
+                float y;
+                float w;
+                float h;
+        } joy_r2d_fpx_result_t;
+
+        JOY_API joy_r2d_fpx_result_t joy_r2d_fpx(joy_r2d_p r2d, float fx, float fy, float fw, float fh);
 
         JOY_API bool    joy_r2d_draw_point_f(joy_r2d_p r2d, float fx, float fy);
         JOY_API bool    joy_r2d_shape_draw_rectangle_f(joy_r2d_p r2d, const char* mode,
@@ -167,8 +219,14 @@ extern "C" {
 
         /* 测量文本尺寸，同样走缓存（命中缓存时不产生任何纹理开销）。
          * joy_r2d_text_printx 不返回宽高，而布局（右对齐、居中、换行）必须能测量。 */
-        JOY_API bool joy_r2d_text_measurex(joy_r2d_p r2d, joy_font_p font, const char* str, int len,
-                joy_color_t color, int* out_w, int* out_h);
+        typedef struct joy_r2d_text_measurex_result {
+                bool ok;
+                int w;
+                int h;
+        } joy_r2d_text_measurex_result_t;
+
+        JOY_API joy_r2d_text_measurex_result_t joy_r2d_text_measurex(joy_r2d_p r2d, joy_font_p font,
+                const char* str, int len, joy_color_t color);
 
         /* 简单动画 */
         JOY_API joy_animation_p joy_r2d_animation_create(joy_r2d_p r2d);
@@ -257,8 +315,15 @@ extern "C" {
         JOY_API void joy_r2d_spine_instance_set_tint(joy_spine_instance_p inst, joy_color_t tint);
 
         /* 包围盒（y 向下坐标系）：便于 ECS 做视口剔除/碰撞粗筛 */
-        JOY_API bool joy_r2d_spine_instance_bounds(joy_spine_instance_p inst, float *out_x, float *out_y,
-                                            float *out_w, float *out_h);
+        typedef struct joy_r2d_spine_instance_bounds_result {
+                bool ok;
+                float x;
+                float y;
+                float w;
+                float h;
+        } joy_r2d_spine_instance_bounds_result_t;
+
+        JOY_API joy_r2d_spine_instance_bounds_result_t joy_r2d_spine_instance_bounds(joy_spine_instance_p inst);
         JOY_API const char *joy_r2d_spine_instance_animation(joy_spine_instance_p inst);
 
 
@@ -382,17 +447,41 @@ extern "C" {
         JOY_API void joy_r2d_layout_grid_destroy(joy_layout_grid_p g);
         JOY_API void joy_r2d_layout_grid_next_row(joy_layout_grid_p g);
         JOY_API void joy_r2d_layout_grid_set_row(joy_layout_grid_p g, int row);
-        /* 取第 col 列的像素矩形（已含内边距）。x/y/w/h 可为 NULL。 */
-        JOY_API void joy_r2d_layout_grid_cell(joy_layout_grid_p g, int col, float* x, float* y, float* w, float* h);
-        /* 在第 col 列画左对齐、垂直居中的标签，并返回该列像素矩形（cx/cy/cw/ch 可为 NULL）。 */
-        JOY_API void joy_r2d_layout_grid_label(joy_layout_grid_p g, joy_r2d_p r2d, joy_font_p font,
-                const char* text, int n, joy_color_t c, int col,
-                float* cx, float* cy, float* cw, float* ch);
+        typedef struct joy_r2d_layout_grid_cell_result {
+                float x;
+                float y;
+                float w;
+                float h;
+        } joy_r2d_layout_grid_cell_result_t;
+
+        /* 取第 col 列的像素矩形（已含内边距）。 */
+        JOY_API joy_r2d_layout_grid_cell_result_t joy_r2d_layout_grid_cell(joy_layout_grid_p g, int col);
+
+        typedef struct joy_r2d_layout_grid_label_result {
+                float cx;
+                float cy;
+                float cw;
+                float ch;
+        } joy_r2d_layout_grid_label_result_t;
+
+        /* 在第 col 列画左对齐、垂直居中的标签，并返回该列像素矩形。 */
+        JOY_API joy_r2d_layout_grid_label_result_t joy_r2d_layout_grid_label(joy_layout_grid_p g,
+                joy_r2d_p r2d, joy_font_p font, const char* text, int n, joy_color_t c, int col);
+
+        /* 单次 button_row 最多返回的按钮句柄数；capacity 与栅格列数还会进一步夹紧。 */
+#define JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX 64
+
+        /* 定长数组写成字面量 64 而非宏，生成器按 [N] 展开成 handles_0..handles_63。 */
+        typedef struct joy_r2d_layout_grid_button_row_result {
+                int count;
+                uint64_t handles[64];
+        } joy_r2d_layout_grid_button_row_result_t;
+
         /* 在当前行创建等宽按钮（横向按钮条/菜单），各占一列；
-         * labels 用 '\n' 分隔，out[] 由调用方提供 capacity 个槽位，返回实际创建数。
-         * 创建后自动换到下一行。 */
-        JOY_API int joy_r2d_layout_grid_button_row(joy_layout_grid_p g, joy_r2d_p r2d, joy_font_p font,
-                const char* labels, joy_button_p* out, int capacity);
+         * labels 用 '\n' 分隔，实际创建数受 capacity、栅格列数和
+         * JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX 三者最小值限制。创建后自动换到下一行。 */
+        JOY_API joy_r2d_layout_grid_button_row_result_t joy_r2d_layout_grid_button_row(joy_layout_grid_p g,
+                joy_r2d_p r2d, joy_font_p font, const char* labels, int capacity);
 
         // 可输入下拉列表框
         JOY_API joy_combobox_input_p joy_r2d_combobox_input_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, joy_font_p font, int buf_len);
@@ -576,8 +665,13 @@ extern "C" {
         JOY_API void joy_r2d_input_wheel(joy_ui_ctx_p ctx, float dy);
         JOY_API void joy_r2d_input_key(joy_ui_ctx_p ctx, bool shift, bool ctrl);
 
+        typedef struct joy_r2d_get_mouse_result {
+                float x;
+                float y;
+        } joy_r2d_get_mouse_result_t;
+
         /* 逻辑鼠标坐标（供调用方自行做命中判断，例如视口拾取） */
-        JOY_API void  joy_r2d_get_mouse(joy_ui_ctx_p ctx, float* out_x, float* out_y);
+        JOY_API joy_r2d_get_mouse_result_t joy_r2d_get_mouse(joy_ui_ctx_p ctx);
         JOY_API bool  joy_r2d_is_down(joy_ui_ctx_p ctx);
         JOY_API bool  joy_r2d_is_pressed(joy_ui_ctx_p ctx);
         JOY_API bool  joy_r2d_is_released(joy_ui_ctx_p ctx);
@@ -597,7 +691,14 @@ extern "C" {
         JOY_API void joy_r2d_stroke_rect(joy_ui_ctx_p ctx, joy_rect_t r, joy_color_t c);
         JOY_API void joy_r2d_line(joy_ui_ctx_p ctx, float x1, float y1, float x2, float y2, joy_color_t c);
         JOY_API int  joy_r2d_text(joy_ui_ctx_p ctx, float x, float y, const char* s, joy_color_t c);
-        JOY_API bool joy_r2d_text_measure(joy_ui_ctx_p ctx, const char* s, joy_color_t c, int* out_w, int* out_h);
+
+        typedef struct joy_r2d_text_measure_result {
+                bool ok;
+                int w;
+                int h;
+        } joy_r2d_text_measure_result_t;
+
+        JOY_API joy_r2d_text_measure_result_t joy_r2d_text_measure(joy_ui_ctx_p ctx, const char* s, joy_color_t c);
         JOY_API int  joy_r2d_text_centered(joy_ui_ctx_p ctx, joy_rect_t r, const char* s, joy_color_t c);
 
         /* 面板（标题栏 + 内容裁剪区）*/
@@ -614,9 +715,25 @@ extern "C" {
 
         /* 控件：复用 button / checkbox / slider，按 id 池化 */
         JOY_API bool joy_r2d_button(joy_ui_ctx_p ctx, int id, joy_rect_t r, const char* text);
-        JOY_API bool joy_r2d_checkbox(joy_ui_ctx_p ctx, int id, joy_rect_t r, bool* value, const char* label);
-        /* rect 是滑轨区域；标签与数值文本由调用方自行绘制（格式各异） */
-        JOY_API bool joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track, float* value, float minv, float maxv);
+
+        typedef struct joy_r2d_checkbox_result {
+                bool changed;
+                bool value;
+        } joy_r2d_checkbox_result_t;
+
+        /* value 是入参；勾选状态的新值通过结果结构体返回。 */
+        JOY_API joy_r2d_checkbox_result_t joy_r2d_checkbox(joy_ui_ctx_p ctx, int id, joy_rect_t r,
+                bool value, const char* label);
+
+        typedef struct joy_r2d_slider_result {
+                bool changed;
+                float value;
+        } joy_r2d_slider_result_t;
+
+        /* rect 是滑轨区域；value 是入参，新值通过结果结构体返回。
+         * 标签与数值文本由调用方自行绘制（格式各异）。 */
+        JOY_API joy_r2d_slider_result_t joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track,
+                float value, float minv, float maxv);
 
 #ifdef __cplusplus
 }

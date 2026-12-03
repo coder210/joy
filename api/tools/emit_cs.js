@@ -47,7 +47,8 @@ const MAP = {
 };
 
 const { isOpaque, methodName, handleClass } = require('./naming');
-const { collectStructs, canExpand, expandParams, effectiveEntry, arrayElemInfo } = require('./structs');
+const { collectStructs, canExpand, expandParams, effectiveEntry, arrayElemInfo,
+  structTopLayout, arrayCountFieldOf } = require('./structs');
 const { outSlots, inputParams, outBundleName, structRetOf, hasOutBundle, structSigOk, rawArrayOk } = require('./emit_thunks');
 const LAYOUTS = collectStructs();
 function paramsOf(e) { return expandParams(e, LAYOUTS); }
@@ -153,7 +154,29 @@ function outFields(e) {
   const fields = [];
   if (e.ret !== 'void') {
     const lf = structRetOf(e);
-    if (lf) {
+    const top = lf ? structTopLayout(e.ret) : null;
+    if (lf && top) {
+      /* 结构体按值返回：标量按叶子摊开；定长数组保留为一整块，
+       * 用一次批量拷贝 accessor 取回（否则 int[16384] 会变成 16384 条 internal call）。 */
+      for (const f of top) {
+        if (f.arrayLen) {
+          fields.push({ key: 'ret_' + f.name, ctype: f.ctype, array: true, bulk: true,
+            arrayLen: f.arrayLen, expr: 'b->ret.' + f.name, name: 'ret_' + f.name });
+        } else {
+          fields.push({ key: 'ret_' + f.name, ctype: f.ctype,
+            expr: 'b->ret.' + f.path.join('.'), name: 'ret_' + f.name, isRet: false });
+        }
+      }
+      /* 数组长度取自结构体里的 count/len 字段，找不到就用定长上限。 */
+      for (const f of fields) {
+        if (!f.bulk) continue;
+        const cn = arrayCountFieldOf(top, f.name.slice('ret_'.length));
+        if (cn && fields.some(x => x.key === 'ret_' + cn)) {
+          f.lenKey = 'ret_' + cn;
+          f.lenExpr = 'b->ret.' + cn;
+        }
+      }
+    } else if (lf) {
       /* 结构体按值返回：bundle 里是一个结构体字段，这里按叶子摊成多个出参。 */
       for (const f of lf) {
         fields.push({ key: 'ret_' + f.name, ctype: f.ctype,
@@ -235,6 +258,7 @@ function accCsType(ctype) {
 }
 
 function accFnPtrType(a) {
+  if (a.bulk) return 'delegate* unmanaged[Cdecl]<ulong, void*, int, int>';
   return a.indexed
     ? 'delegate* unmanaged[Cdecl]<ulong, int, ' + accCsType(a.ctype) + '>'
     : 'delegate* unmanaged[Cdecl]<ulong, ' + accCsType(a.ctype) + '>';
@@ -276,6 +300,29 @@ function emitOutAccessors(e) {
   const mn = methodName(e.name);
   const bundle = outBundleName(e);
   for (const f of outFields(e)) {
+    if (f.bulk) {
+      /* 定长数组字段：一次调用把有效元素全部拷进调用方缓冲，返回拷出的元素数。
+       * 元素存储用结构体里的原始 C 类型（uint8_t / int / float ...），C# 侧按同型数组接收。 */
+      const ct = accCType(f.ctype);
+      L.push('static int32_t icall_out_' + mn + '_' + f.key + '(uint64_t h, void* dst, int32_t cap)');
+      L.push('{');
+      L.push('        joy_status_t st = JOY_OK;');
+      L.push('        ' + bundle + '* b = (' + bundle + '*)joy_obj_deref(h, ' + q(bundle) + ', &st);');
+      L.push('        if (!b) {');
+      L.push('                fprintf(stderr, "[joy.api] out %s failed: %s at %s\\n", '
+        + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+      L.push('                return 0;');
+      L.push('        }');
+      L.push('        int32_t n = (int32_t)(' + (f.lenExpr || String(f.arrayLen)) + ');');
+      L.push('        if (n < 0) n = 0;');
+      L.push('        if (n > ' + f.arrayLen + ') n = ' + f.arrayLen + ';');
+      L.push('        if (n > cap) n = cap;');
+      L.push('        if (dst) for (int32_t i = 0; i < n; ++i) ((' + ct + '*)dst)[i] = (' + ct + ')(' + f.expr + '[i]);');
+      L.push('        return n;');
+      L.push('}');
+      L.push('');
+      continue;
+    }
     const ct = accCType(f.ctype);
     L.push('static ' + ct + ' icall_out_' + mn + '_' + f.key + '(uint64_t h'
       + (f.array ? ', int32_t idx' : '') + ')');
@@ -438,7 +485,7 @@ function emitOutBinding(e, mn) {
   const L = [];
   const ins = inputParams(e, LAYOUTS).filter(p => !p.byteBlobLen && !p.rawArrayLen);
   const fields = outFields(e);
-  const arrays = fields.filter(f => f.array && !f.bytes);
+  const arrays = fields.filter(f => f.array && !f.bytes && !f.bulk);
   const ret = fields.find(f => f.isRet);
   if (arrays.length === 1 && (!ret || ret.ctype === 'bool' || !!MAP[ret.ctype])) {
     return emitArrayOutBinding(e, mn, ins, ret, arrays[0]);
@@ -454,6 +501,9 @@ function emitOutBinding(e, mn) {
   const outDecl = outs.map(f => {
     if (f.bytes) {
       return 'out ' + (f.mode === 'text' ? 'string' : 'byte[]') + ' ' + csIdent({ name: f.name }, 0);
+    }
+    if (f.bulk) {
+      return 'out ' + accCsType(f.ctype) + '[] ' + csIdent({ name: f.name }, 0);
     }
     const t = f.ctype === 'bool' ? 'bool' : infoOf(f.ctype).cs;
     return 'out ' + t + ' ' + csIdent({ name: f.name }, 0);
@@ -479,6 +529,18 @@ function emitOutBinding(e, mn) {
   if (trimRet) L.push('            int __ret = Native.Out_' + mn + '_ret(__b);');
   for (const f of outs) {
     const nm = csIdent({ name: f.name }, 0);
+    if (f.bulk) {
+      const src = f.lenKey ? 'Native.Out_' + mn + '_' + f.lenKey + '(__b)' : String(f.arrayLen);
+      L.push('            {');
+      L.push('                int __n_' + f.key + ' = (int)(' + src + ');');
+      L.push('                if (__n_' + f.key + ' < 0) __n_' + f.key + ' = 0;');
+      L.push('                if (__n_' + f.key + ' > ' + f.arrayLen + ') __n_' + f.key + ' = ' + f.arrayLen + ';');
+      L.push('                var __a_' + f.key + ' = new ' + accCsType(f.ctype) + '[__n_' + f.key + '];');
+      L.push('                Native.Out_' + mn + '_' + f.key + '(__b, __a_' + f.key + ');');
+      L.push('                ' + nm + ' = __a_' + f.key + ';');
+      L.push('            }');
+      continue;
+    }
     if (f.bytes) {
       const ck = 'n' + f.key.slice(1);
       L.push('            int __n_' + f.key + ' = Native.Out_' + mn + '_' + ck + '(__b);');
@@ -572,7 +634,8 @@ function buildCs(open) {
     if (!c.out) continue;
     for (const f of outFields(c.entry)) {
       accs.push({ reg: 'Joy.Api.Native::Out_' + c.mn + '_' + f.key,
-        mn: 'Out_' + c.mn + '_' + f.key, ctype: f.ctype, indexed: !!f.array });
+        mn: 'Out_' + c.mn + '_' + f.key, ctype: f.ctype, bulk: !!f.bulk,
+        indexed: !!f.array && !f.bulk });
     }
   }
 
@@ -675,6 +738,15 @@ function buildCs(open) {
     L.push('');
   }
   for (const a of accs) {
+    if (a.bulk) {
+      const t = accCsType(a.ctype);
+      L.push('        internal static int ' + a.mn + '(ulong h, ' + t + '[] dst)');
+      L.push('        {');
+      L.push('            fixed (' + t + '* __p = dst) return s_' + a.mn + '(h, __p, dst == null ? 0 : dst.Length);');
+      L.push('        }');
+      L.push('');
+      continue;
+    }
     L.push('        internal static ' + accCsType(a.ctype) + ' ' + a.mn + '(ulong h'
       + (a.indexed ? ', int idx' : '') + ')');
     L.push('        {');

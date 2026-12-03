@@ -108,14 +108,19 @@ static bool w_world_to_screen(uint64_t r, float x, float y, float z,
         joy_r3d_p rp = deref_r3d(r);
         if (!rp) return false;
         joy_vec3_t world = { x, y, z };
-        return joy_r3d_world_to_screen(rp, world, screen_x, screen_y);
+        joy_r3d_world_to_screen_result_t res = joy_r3d_world_to_screen(rp, world);
+        if (screen_x) *screen_x = res.screenX;
+        if (screen_y) *screen_y = res.screenY;
+        return res.ok;
 }
 
 static void w_get_window_size(uint64_t r, int* out_w, int* out_h)
 {
         joy_r3d_p rp = deref_r3d(r);
         if (!rp) { if (out_w) *out_w = 0; if (out_h) *out_h = 0; return; }
-        joy_r3d_get_window_size(rp, out_w, out_h);
+        joy_r3d_get_window_size_result_t sz = joy_r3d_get_window_size(rp);
+        if (out_w) *out_w = sz.w;
+        if (out_h) *out_h = sz.h;
 }
 
 /* mesh_custom: C# passes a float* vertex buffer (5 floats per vertex: x,y,z,u,v),

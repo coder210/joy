@@ -91,6 +91,210 @@ static inline float pixels_to_meters(float pixels) { return pixels / (float)PIXE
 #define JOY_POSITION_CORRECTION 1
 #define JOY_MAX_POINTS 2
 
+/* ---------- core/sys 出参函数的结果结构体 ----------
+ * 原「参数当返回值」的 API 统一改为按值返回结果结构体，名字严格为 <API 名>_result_t。
+ * 字段只用生成器可展开的标量 / 定长标量数组：数组长度写字面量（structs.js 只认数字），
+ * 容量分别沿用 JOY_MT_N(624)、IDL byteArrayOut 标注(33/1024/127)与 JPM_MAX_CELLS(16384)。
+ * 指针/字符串结果用 uint64_t ptr/handle 承载，C 侧调用点再强转。 */
+
+/* 动态容量出参的统一上限（实现按传入容量与这些上限取较小值，不无限增大）。 */
+#define JOY_CORE_DATETIME_MAX        128
+#define JOY_CORE_UTF8_MAX_CODES      1024
+#define JOY_CORE_PACK_MAX            1024
+#define JOY_CORE_UNPACK_STRING_MAX   1024
+
+typedef struct joy_core_utils_random_get_state_result {
+        uint32_t mt[624];   /* JOY_MT_N */
+        int count;          /* 实际写入 mt 的元素数 */
+        int index;          /* MT 内部索引 */
+} joy_core_utils_random_get_state_result_t;
+
+typedef struct joy_core_lcg_random_get_state_result {
+        uint64_t state;
+} joy_core_lcg_random_get_state_result_t;
+
+typedef struct joy_scene_procmap_rasterize_result {
+        int count;          /* 实际写入 walkable 的格子数 */
+        int walkable[16384]; /* JPM_MAX_CELLS = 128*128 */
+} joy_scene_procmap_rasterize_result_t;
+
+typedef struct joy_scene_procmap_sample_open_tiles_result {
+        int count;          /* 实际采样数 */
+        int tiles[16384];   /* 上限 JPM_MAX_CELLS */
+} joy_scene_procmap_sample_open_tiles_result_t;
+
+typedef struct joy_core_utils_strdup_result {
+        uint64_t ptr;       /* char* 结果，C 侧强转 */
+        size_t sz;
+} joy_core_utils_strdup_result_t;
+
+typedef struct joy_core_utils_get_current_time_result {
+        bool ok;
+        uint64_t ms_ticks;
+} joy_core_utils_get_current_time_result_t;
+
+typedef struct joy_core_utils_current_datetime_result {
+        uint8_t buf[128];   /* JOY_CORE_DATETIME_MAX，NUL 结尾 */
+        size_t len;         /* 不含结尾 NUL 的字符数 */
+} joy_core_utils_current_datetime_result_t;
+
+typedef struct joy_core_utils_read_file_result {
+        uint64_t ptr;       /* char* 结果，C 侧强转 */
+        size_t sz;
+} joy_core_utils_read_file_result_t;
+
+typedef struct joy_core_utils_read_script_result {
+        uint64_t ptr;       /* char* 结果，C 侧强转 */
+        size_t data_size;
+} joy_core_utils_read_script_result_t;
+
+typedef struct joy_core_utils_short2bit_result {
+        uint8_t buf[2];
+        size_t count;
+} joy_core_utils_short2bit_result_t;
+
+typedef struct joy_core_utils_int2bit_result {
+        uint8_t buf[4];
+        size_t count;
+} joy_core_utils_int2bit_result_t;
+
+typedef struct joy_core_utils_wait_delay_result {
+        bool fired;
+        uint64_t time;      /* inout time 的更新值 */
+} joy_core_utils_wait_delay_result_t;
+
+typedef struct joy_core_utils_md5x_result {
+        uint8_t output[33]; /* IDL byteArrayOut 固定容量，NUL 结尾 */
+        int count;          /* 十六进制字符数，恒 32 */
+} joy_core_utils_md5x_result_t;
+
+typedef struct joy_core_utils_des_crypt_result {
+        uint64_t ptr;       /* char* 结果，C 侧强转 */
+        size_t out_len;
+} joy_core_utils_des_crypt_result_t;
+
+typedef struct joy_core_utils_des_decrypt_result {
+        uint64_t ptr;       /* char* 结果，C 侧强转 */
+        size_t out_len;
+} joy_core_utils_des_decrypt_result_t;
+
+typedef struct joy_core_utf8_decode_result {
+        size_t consumed;    /* 成功消耗的字节数，失败为 0 */
+        int32_t code;
+} joy_core_utf8_decode_result_t;
+
+typedef struct joy_core_utf8_next_result {
+        int result;         /* 1=成功，0=结束或错误 */
+        size_t pos;         /* inout pos 的更新值 */
+        int32_t code;
+} joy_core_utf8_next_result_t;
+
+typedef struct joy_core_utf8_decode_all_result {
+        int32_t codes[1024]; /* JOY_CORE_UTF8_MAX_CODES */
+        size_t count;        /* 实际写入的码点数 */
+        bool truncated;      /* 原串码点数超过上限 */
+} joy_core_utf8_decode_all_result_t;
+
+typedef struct joy_core_pack_int8_result {
+        uint8_t buf[1024];  /* JOY_CORE_PACK_MAX */
+        int offset;         /* 新偏移，失败为 -1 */
+        size_t len;         /* buf 中有效字节数 */
+} joy_core_pack_int8_result_t;
+
+typedef struct joy_core_pack_int16_result {
+        uint8_t buf[1024];
+        int offset;
+        size_t len;
+} joy_core_pack_int16_result_t;
+
+typedef struct joy_core_pack_int32_result {
+        uint8_t buf[1024];
+        int offset;
+        size_t len;
+} joy_core_pack_int32_result_t;
+
+typedef struct joy_core_pack_uint32_result {
+        uint8_t buf[1024];
+        int offset;
+        size_t len;
+} joy_core_pack_uint32_result_t;
+
+typedef struct joy_core_pack_int64_result {
+        uint8_t buf[1024];
+        int offset;
+        size_t len;
+} joy_core_pack_int64_result_t;
+
+typedef struct joy_core_unpack_int8_result {
+        int offset;
+        int8_t value;
+} joy_core_unpack_int8_result_t;
+
+typedef struct joy_core_unpack_int16_result {
+        int offset;
+        int16_t value;
+} joy_core_unpack_int16_result_t;
+
+typedef struct joy_core_unpack_int32_result {
+        int offset;
+        int32_t value;
+} joy_core_unpack_int32_result_t;
+
+typedef struct joy_core_unpack_uint32_result {
+        int offset;
+        uint32_t value;
+} joy_core_unpack_uint32_result_t;
+
+typedef struct joy_core_unpack_int64_result {
+        int offset;
+        int64_t value;
+} joy_core_unpack_int64_result_t;
+
+typedef struct joy_core_pack_string_result {
+        uint8_t buf[1024];
+        int offset;
+        size_t len;
+} joy_core_pack_string_result_t;
+
+typedef struct joy_core_unpack_string_result {
+        uint8_t value[1024]; /* JOY_CORE_UNPACK_STRING_MAX */
+        int offset;
+        size_t len;
+} joy_core_unpack_string_result_t;
+
+typedef struct joy_core_get_mouse_pos_result {
+        float x;
+        float y;
+} joy_core_get_mouse_pos_result_t;
+
+typedef struct joy_core_get_clipboard_text_result {
+        uint64_t ptr;       /* char* 结果，C 侧强转 */
+        size_t len;
+} joy_core_get_clipboard_text_result_t;
+
+typedef struct joy_sys_accept_result {
+        uint64_t handle;    /* int64_t sockfd 结果 */
+        uint8_t ip[127];    /* JOY_MAX_IP，NUL 结尾 */
+        int port;
+} joy_sys_accept_result_t;
+
+typedef struct joy_sys_recv_result {
+        uint8_t buf[1024];  /* JOY_MAX_BUFFER，成功时 NUL 结尾 */
+        int len;
+} joy_sys_recv_result_t;
+
+typedef struct joy_sys_recvfrom_result {
+        uint8_t buf[1024];
+        uint8_t ip[127];
+        int port;
+        int len;
+} joy_sys_recvfrom_result_t;
+
+typedef struct joy_sys_get_local_ip_result {
+        uint8_t buf[127];   /* JOY_MAX_IP，NUL 结尾 */
+        int len;
+} joy_sys_get_local_ip_result_t;
+
 
 #define jVERTOR_INIT(name, type) \
 typedef struct joy_vector_##name { \
@@ -167,7 +371,7 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
         JOY_API uint32_t     joy_core_utils_random_next(joy_random_num_p rnum);
         // 导出/恢复随机数内部状态（帧同步：客户端 join 时需用服务端当前状态恢复，
         // 仅同步 seed 会让已推进的 random 与初始状态不同步，导致 AI 随机序列分叉）
-        JOY_API int          joy_core_utils_random_get_state(joy_random_num_p rnum, uint32_t* mt_out, int mt_capacity, int* index_out);
+        JOY_API joy_core_utils_random_get_state_result_t joy_core_utils_random_get_state(joy_random_num_p rnum, int mt_capacity);
         JOY_API void         joy_core_utils_random_set_state(joy_random_num_p rnum, const uint32_t* mt_in, int index_in);
 
         typedef struct joy_lcg_num joy_lcg_num_t, * joy_lcg_num_p;
@@ -180,7 +384,7 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
         JOY_API uint32_t    joy_core_lcg_random_next(joy_lcg_num_p lcg);
         // 导出/恢复 LCG 当前状态（单值）。帧同步：客户端 join 时用服务端当前状态恢复，
         // 保证两端从同一推进位置继续，随机序列一致。
-        JOY_API void        joy_core_lcg_random_get_state(joy_lcg_num_p lcg, uint64_t* state_out);
+        JOY_API joy_core_lcg_random_get_state_result_t joy_core_lcg_random_get_state(joy_lcg_num_p lcg);
         JOY_API void        joy_core_lcg_random_set_state(joy_lcg_num_p lcg, uint64_t state);
 
         // ============ 泛洪聚团程序化地图生成（jprocmap） ============
@@ -247,15 +451,14 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
         JOY_API void joy_scene_procmap_generate(joy_pm_config_p cfg, joy_random_num_p rng, joy_pm_layout_p out);
         // 整数栅格化：按配置从障碍实体重建可通行栅格（含 pad 外扩）；
         // walkable 按 walkable_capacity 写入，返回值是实际写入的格子数（grid_n²）
-        JOY_API int joy_scene_procmap_rasterize(joy_pm_config_p cfg, int* walkable, int walkable_capacity,
+        JOY_API joy_scene_procmap_rasterize_result_t joy_scene_procmap_rasterize(joy_pm_config_p cfg, int walkable_capacity,
                                    const joy_pm_obstacle_t* obs, int n);
         // 4 方向 BFS：返回从起点可达的格子总数（用于连通性校验）
         JOY_API int joy_scene_procmap_bfs(const int* walkable, int walkable_count, int grid_n, int sx, int sz);
         // 从布局开放格中随机采样 count 个格子（洗牌取前 count），返回实际采样数；
         // min_dist10 限制距玩家区（spawns[0] 圆心）的最小距离（十分之一米）。
-        JOY_API int joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, joy_pm_config_p cfg,
-                                          joy_pm_layout_p L, int count, int min_dist10,
-                                          int* out_tiles);
+        JOY_API joy_scene_procmap_sample_open_tiles_result_t joy_scene_procmap_sample_open_tiles(joy_random_num_p rng, joy_pm_config_p cfg,
+                                          joy_pm_layout_p L, int count, int min_dist10);
 
         typedef void (*joy_timer_callback)(int actual_interval, int interval, void* userdata);
         typedef struct joy_timer joy_timer_t, *joy_timer_p;

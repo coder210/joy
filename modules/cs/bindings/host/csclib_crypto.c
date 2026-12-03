@@ -26,7 +26,11 @@ static const char* w_md5_hex(const char* input)
         size_t len = strlen(input);
 
         memset(out, 0, sizeof(out));
-        joy_core_utils_md5x(input, len, out);
+        joy_core_utils_md5x_result_t digest = joy_core_utils_md5x(input, len);
+        int n = digest.count;
+        if (n > 32) n = 32;
+        memcpy(out, digest.output, (size_t)n);
+        out[n] = '\0';
         return out;  /* C# 侧立即 Marshal.PtrToStringUTF8 拷贝，无需释放 */
 }
 
