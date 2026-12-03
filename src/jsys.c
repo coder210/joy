@@ -448,9 +448,9 @@ bool joy_sys_listen(int64_t sockfd)
 	return resval;
 }
 
-joy_sys_accept_result_t joy_sys_accept(int64_t sockfd)
+int64_t joy_sys_accept(int64_t sockfd, char* ip, int* port)
 {
-	joy_sys_accept_result_t ret = { 0, { 0 }, 0 };
+	int64_t acceptfd;
 #if defined(JOY_WIN) || defined(JOY_LINUX)
 	struct sockaddr_in client;
 #if defined(JOY_WIN)
@@ -458,16 +458,13 @@ joy_sys_accept_result_t joy_sys_accept(int64_t sockfd)
 #else
 	socklen_t len = sizeof(client);
 #endif
-	int64_t acceptfd = accept(sockfd, (struct sockaddr*)&client, &len);
-	ret.handle = (uint64_t)acceptfd;
-	/* 只有 accept 成功时 peer 才有效，失败时保留全零结果 */
-	if (acceptfd >= 0) {
-		strncpy((char*)ret.ip, inet_ntoa(client.sin_addr), sizeof(ret.ip) - 1);
-		ret.ip[sizeof(ret.ip) - 1] = 0;
-		ret.port = ntohs(client.sin_port);
-	}
+	acceptfd = accept(sockfd, (struct sockaddr*)&client, &len);
+	strncpy(ip, inet_ntoa(client.sin_addr), JOY_MAX_IP);
+	*port = ntohs(client.sin_port);
+#else
+	acceptfd = 0;
 #endif
-	return ret;
+	return acceptfd;
 }
 
 int joy_sys_send(int64_t sockfd, const char* buf, int len)
@@ -481,39 +478,43 @@ int joy_sys_send(int64_t sockfd, const char* buf, int len)
 	return n;
 }
 
-joy_sys_recv_result_t joy_sys_recv(int64_t sockfd)
+int joy_sys_recv(int64_t sockfd, char* buf)
 {
-	joy_sys_recv_result_t ret = { { 0 }, -1 };
+	int n;
 #if defined(JOY_WIN) || defined(JOY_LINUX)
-	/* 结果结构体的 buf 是 JOY_MAX_BUFFER 字节，留 1 字节给结尾的 '\0' */
-	int n = recv(sockfd, (char*)ret.buf, sizeof(ret.buf) - 1, 0);
-	if (n > 0) ret.buf[n] = 0;
-	ret.len = n;
+	/* 调用方的 buf 是 char[JOY_MAX_BUFFER], 留 1 字节给结尾的 '\0' */
+	n = recv(sockfd, buf, JOY_MAX_BUFFER - 1, 0);
+	if (n > 0) buf[n] = 0;
+#else
+	n = -1;
 #endif
-	return ret;
+	return n;
 }
 
-joy_sys_recvfrom_result_t joy_sys_recvfrom(int64_t sockfd)
+int joy_sys_recvfrom(int64_t sockfd, char* buf, char* ip, int* port)
 {
-	joy_sys_recvfrom_result_t ret = { { 0 }, { 0 }, 0, -1 };
+	int n;
 #if defined(JOY_WIN)
 	int len;
 #else
 	socklen_t len;
 #endif
+	if (ip) ip[0] = '\0';
+	if (port) *port = 0;
 #if defined(JOY_WIN) || defined(JOY_LINUX)
 	struct sockaddr_in peer;
 	len = sizeof(peer);
-	ret.len = recvfrom(sockfd, (char*)ret.buf, sizeof(ret.buf), 0,
+	n = recvfrom(sockfd, buf, JOY_MAX_BUFFER, 0,
 		(struct sockaddr*)&peer, &len);
 	/* 只有成功收到数据时 peer 才被填充, 失败时不能读未初始化内容 */
-	if (ret.len >= 0) {
-		strncpy((char*)ret.ip, inet_ntoa(peer.sin_addr), sizeof(ret.ip) - 1);
-		ret.ip[sizeof(ret.ip) - 1] = 0;
-		ret.port = ntohs(peer.sin_port);
+	if (n >= 0 && ip && port) {
+		strcpy(ip, inet_ntoa(peer.sin_addr));
+		*port = ntohs(peer.sin_port);
 	}
+#else
+	n = -1;
 #endif
-	return ret;
+	return n;
 }
 
 int joy_sys_sendto(int64_t sockfd, const char* buf, int len,
@@ -754,20 +755,17 @@ int joy_sys_get_local_ip_count(void)
         return sys_collect_local_ips(ips, JOY_SYS_MAX_LOCAL_IPS);
 }
 
-joy_sys_get_local_ip_result_t joy_sys_get_local_ip(int index, int buf_capacity)
+int joy_sys_get_local_ip(int index, char* buf, int buf_capacity)
 {
-        joy_sys_get_local_ip_result_t ret = { { 0 }, 0 };
         char ips[JOY_SYS_MAX_LOCAL_IPS][JOY_MAX_IP];
-        int count, cap;
+        int count;
 
-        if (index < 0 || buf_capacity <= 0) return ret;
-        cap = buf_capacity < (int)sizeof(ret.buf) ? buf_capacity : (int)sizeof(ret.buf);
+        if (index < 0 || !buf || buf_capacity <= 0) return 0;
         count = sys_collect_local_ips(ips, JOY_SYS_MAX_LOCAL_IPS);
-        if (index >= count) return ret;
-        strncpy((char*)ret.buf, ips[index], (size_t)cap - 1);
-        ret.buf[cap - 1] = '\0';
-        ret.len = (int)strlen((char*)ret.buf);
-        return ret;
+        if (index >= count) return 0;
+        strncpy(buf, ips[index], (size_t)buf_capacity - 1);
+        buf[buf_capacity - 1] = '\0';
+        return (int)strlen(buf);
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */

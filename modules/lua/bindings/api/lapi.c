@@ -18,6 +18,7 @@
 #include <joy/joy.h>
 #include <joy/api/runtime/joy_value.h>
 #include <joy/api/runtime/joy_obj.h>
+#include <joy/api/runtime/joy_out_field.h>
 #include <joy/api/runtime/joy_thunk.h>
 #include <stdio.h>
 #include <string.h>
@@ -52,6 +53,53 @@ static const char* luax_where(void)
 {
         const char* w = joy_last_error_where();
         return w ? w : "?";
+}
+
+/* 出参 bundle 的字段 → Lua 值。标量直推；字节缓冲推 lstring。
+ * 句柄字段不暴露（bundle 持有唯一引用，脚本再持有一份会重复释放）。 */
+static int luax_push_out_field(lua_State* L, const joy_out_field_t* f)
+{
+        if (f->kind == JOY_OUT_FIELD_BYTES) {
+                lua_pushlstring(L, (const char*)f->bytes, (size_t)(f->len > 0 ? f->len : 0));
+                return 1;
+        }
+        if (f->kind == JOY_OUT_FIELD_VALUE) {
+                switch (f->value.kind) {
+                case JOY_V_BOOL: lua_pushboolean(L, f->value.as.b != 0); return 1;
+                case JOY_V_I32:  lua_pushinteger(L, (lua_Integer)f->value.as.i32); return 1;
+                case JOY_V_U32:  lua_pushinteger(L, (lua_Integer)f->value.as.u32); return 1;
+                case JOY_V_I64:  lua_pushinteger(L, (lua_Integer)f->value.as.i64); return 1;
+                case JOY_V_U64:  lua_pushinteger(L, (lua_Integer)f->value.as.u64); return 1;
+                case JOY_V_F64:  lua_pushnumber(L, (lua_Number)f->value.as.f64); return 1;
+                case JOY_V_STR:  lua_pushstring(L, f->value.as.str ? f->value.as.str : ""); return 1;
+                default: break;
+                }
+        }
+        lua_pushnil(L);
+        return 1;
+}
+
+/* 句柄取字段：多值返回的 API 在脚本层拿到的是 bundle 句柄，
+ * 用 h.field 直接读，字段名与结构体字段一致。 */
+static int luax_handle_index(lua_State* L)
+{
+        luax_handle* u;
+        const char* key;
+        joy_out_field_t f;
+        int count;
+        int i;
+
+        if (!lua_isstring(L, 2)) { lua_pushnil(L); return 1; }
+        u = (luax_handle*)luaL_checkudata(L, 1, LUAX_HANDLE_MT);
+        if (!u->h) { lua_pushnil(L); return 1; }
+        key = lua_tostring(L, 2);
+        count = joy_api_out_field_count(u->h);
+        for (i = 0; i < count; ++i) {
+                if (!joy_api_out_field_get(u->h, i, &f)) break;
+                if (f.name && strcmp(f.name, key) == 0) return luax_push_out_field(L, &f);
+        }
+        lua_pushnil(L);
+        return 1;
 }
 
 /* upvalue 1：C API 名（snake_case） */
@@ -135,6 +183,8 @@ void luax_open_api(void* Lv)
         luaL_newmetatable(L, LUAX_HANDLE_MT);
         lua_pushcfunction(L, luax_handle_gc);
         lua_setfield(L, -2, "__gc");
+        lua_pushcfunction(L, luax_handle_index);
+        lua_setfield(L, -2, "__index");
         lua_pop(L, 1);
 
         lua_newtable(L);  /* Joy */
@@ -179,6 +229,11 @@ const char* luax_api_selftest(void)
                 "assert(Joy.Api.Bindings.JmathFtClamp(5, 0, 3) == 3, 'jmath/ft_clamp')\n"
                 "assert(Joy.Api.Bindings.JmathVec3CrossZ(1, 0, 0, 0, 1, 0) == 1, 'jmath/vec3_cross')\n"
                 "assert(math.abs(Joy.Api.Bindings.JmathVec2NormalizeX(3, 4) - 0.6) < 0.01, 'jmath/normalize')\n"
+                /* 多值返回：bundle 句柄按字段名直接读。 */
+                "local st = Joy.Api.Bindings.LcgRandomGetState(r)\n"
+                "assert(type(st) == 'userdata', 'bundle/handle')\n"
+                "assert(type(st.state) == 'number', 'bundle/field')\n"
+                "st = nil\n"
                 "r = nil\n"
                 "collectgarbage('collect')\n") != 0) {
                 const char* msg = lua_tostring(L, -1);

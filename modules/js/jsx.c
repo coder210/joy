@@ -198,9 +198,8 @@ void* jsx_get_context(jsx_p jsx)
 
 bool jsx_dofile(jsx_p jsx, const char* filename)
 {
-	joy_core_utils_read_file_result_t loaded = joy_core_utils_read_file(filename);
-	size_t data_size = loaded.sz;
-	char* data = (char*)(uintptr_t)loaded.ptr;
+	size_t data_size = 0;
+	char* data = joy_core_utils_read_file(filename, &data_size);
 	if (data) {
 		duk_push_lstring(jsx->ctx, data, data_size);
 		if (duk_peval(jsx->ctx) != 0) {

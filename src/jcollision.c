@@ -603,11 +603,12 @@ joy_collision_2df_check_polygons(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t
 
 /* OBB 沿 (dx,dy) 平移的扫掠凸包（Andrew monotone chain，8 点）。
  * 语义/绕序约定见 joy.h 中 joy_collision_2df_swept_obb 的注释。 */
-joy_collision_2df_swept_obb_result_t
+int
 joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
-	joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy)
+	joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy,
+	joy_fp_t* out_xy, int cap)
 {
-        joy_collision_2df_swept_obb_result_t result = {0};
+        if (!out_xy || cap < 4) return 0;
         const joy_fp_t one = fp_one();
         const joy_fp_t neg = fp_sub(fp_zero(), one);
 
@@ -684,12 +685,12 @@ joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
                 }
         }
 
-	result.count = n * 2;
+	if (n * 2 > cap) n = cap / 2;
 	for (int i = 0; i < n; i++) {
-		result.out_xy[i * 2] = h[i].x;
-		result.out_xy[i * 2 + 1] = h[i].y;
+		out_xy[i * 2] = h[i].x;
+		out_xy[i * 2 + 1] = h[i].y;
 	}
-	return result;
+	return n * 2;
 }
 
 /* Circle vs AABB: find closest point on rect to circle center */

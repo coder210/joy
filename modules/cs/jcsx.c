@@ -461,9 +461,8 @@ static bool csx_mono_ensure_image(csx_p csx)
 {
         if (csx->mono_image) return true;
 
-        joy_core_utils_read_file_result_t loaded = joy_core_utils_read_file(JOY_CS_ASSEMBLY_FILE);
-        size_t data_size = loaded.sz;
-        char* data = (char*)(uintptr_t)loaded.ptr;
+        size_t data_size = 0;
+        char* data = joy_core_utils_read_file(JOY_CS_ASSEMBLY_FILE, &data_size);
         if (!data || data_size == 0) {
                 JPROBE("P7-FAIL joy_core_utils_read_file(JoyGame.dll) NULL");
                 joy_core_log_error("read JoyGame.dll via SDL failed");

@@ -644,17 +644,14 @@ void joy_r3d_release_buffer(joy_raw_p device, joy_raw_p buffer)
 	SDL_ReleaseGPUBuffer((SDL_GPUDevice*)device, (SDL_GPUBuffer*)buffer);
 }
 
-joy_r3d_mat44_to_float16_result_t joy_r3d_mat44_to_float16(const joy_mat44_t* m, int capacity)
+int joy_r3d_mat44_to_float16(const joy_mat44_t* m, float* out, int capacity)
 {
-	joy_r3d_mat44_to_float16_result_t r;
-	memset(&r, 0, sizeof(r));
-	if (!m || capacity < 16) return r;
-	r.out[0]  = m->m0;  r.out[1]  = m->m1;  r.out[2]  = m->m2;  r.out[3]  = m->m3;
-	r.out[4]  = m->m4;  r.out[5]  = m->m5;  r.out[6]  = m->m6;  r.out[7]  = m->m7;
-	r.out[8]  = m->m8;  r.out[9]  = m->m9;  r.out[10] = m->m10; r.out[11] = m->m11;
-	r.out[12] = m->m12; r.out[13] = m->m13; r.out[14] = m->m14; r.out[15] = m->m15;
-	r.count = 16;
-	return r;
+	if (!m || !out || capacity < 16) return 0;
+	out[0]  = m->m0;  out[1]  = m->m1;  out[2]  = m->m2;  out[3]  = m->m3;
+	out[4]  = m->m4;  out[5]  = m->m5;  out[6]  = m->m6;  out[7]  = m->m7;
+	out[8]  = m->m8;  out[9]  = m->m9;  out[10] = m->m10; out[11] = m->m11;
+	out[12] = m->m12; out[13] = m->m13; out[14] = m->m14; out[15] = m->m15;
+	return 16;
 }
 
 /* ================================================================
@@ -3173,7 +3170,7 @@ joy_r3d_checkbox_p joy_r3d_checkbox_create(float x, float y, float size, const c
 	cb->state = JOY_R3D_CHECKBOX_UNCHECKED;
 	cb->hovered = false;
 	cb->enabled = true;
-	cb->label = label ? (char*)(uintptr_t)joy_core_utils_strdup(label).ptr : NULL;
+	cb->label = label ? joy_core_utils_strdup(label, NULL) : NULL;
 	cb->label_w = label ? (float)strlen(label) * 8.0f : 0.0f;
 	cb->box_color = (joy_color_t){ 0, 0, 0, 255 };
 	cb->check_color = (joy_color_t){ 0, 120, 0, 255 };
@@ -3691,10 +3688,9 @@ static void draw_mesh_internal_proj(joy_r3d_p r, joy_render_mesh_p m, joy_mat44_
 
 	memset(&mvp, 0, sizeof(mvp));
 	{
-		joy_r3d_mat44_to_float16_result_t vp = joy_r3d_mat44_to_float16(proj, 16);
-		joy_r3d_mat44_to_float16_result_t md = joy_r3d_mat44_to_float16(model, 16);
-		if (vp.count == 16) memcpy(mvp.viewProj, vp.out, sizeof(mvp.viewProj));
-		if (md.count == 16) memcpy(mvp.model, md.out, sizeof(mvp.model));
+		float vp[16], md[16];
+		if (joy_r3d_mat44_to_float16(proj, vp, 16) == 16) memcpy(mvp.viewProj, vp, sizeof(mvp.viewProj));
+		if (joy_r3d_mat44_to_float16(model, md, 16) == 16) memcpy(mvp.model, md, sizeof(mvp.model));
 	}
 	SDL_PushGPUVertexUniformData(r->cmd, 0, &mvp, sizeof(mvp));
 
@@ -3866,25 +3862,19 @@ float joy_r3d_fov_ray_dist(const joy_fov_rect* blocks, int n,
 	return best;
 }
 
-joy_r3d_fov_compute_radii_result_t joy_r3d_fov_compute_radii(const joy_fov_rect* blocks, int n,
+int joy_r3d_fov_compute_radii(const joy_fov_rect* blocks, int n,
                            float px, float pz, float vis_radius,
-                           float angle_start, float angle_step, int seg)
+                           float angle_start, float angle_step, int seg, float* out)
 {
-	joy_r3d_fov_compute_radii_result_t res;
-	memset(&res, 0, sizeof(res));
-	/* count 为实际写入的半径个数（0 = 参数无效）；超过定长数组容量时截断。 */
-	if (seg <= 0) return res;
-	int count = seg;
-	const int cap = (int)(sizeof(res.radii) / sizeof(res.radii[0]));
-	if (count > cap) count = cap;
-	for (int i = 0; i < count; i++) {
+	/* 返回实际写入的半径个数（0 = 参数无效）。 */
+	if (!out || seg <= 0) return 0;
+	for (int i = 0; i < seg; i++) {
 		float a = (angle_start + angle_step * i) * JOY_FOV_DEG2RAD;
 		float dx = sinf(a), dz = cosf(a);
 		float rd = joy_r3d_fov_ray_dist(blocks, n, px, pz, dx, dz);
-		res.radii[i] = (rd < vis_radius) ? rd : vis_radius;
+		out[i] = (rd < vis_radius) ? rd : vis_radius;
 	}
-	res.count = count;
-	return res;
+	return seg;
 }
 
 /* 渐变纹理: v=0 透明 → v=1 全浓, 每帧复用采样以实现软边。
@@ -3989,12 +3979,8 @@ void joy_r3d_draw_mesh_lit(joy_r3d_p r, joy_render_mesh_p m, const joy_mat44_t* 
 	}
 
 	memset(&mvp, 0, sizeof(mvp));
-	{
-		joy_r3d_mat44_to_float16_result_t vp = joy_r3d_mat44_to_float16(&r->viewProj, 16);
-		joy_r3d_mat44_to_float16_result_t md = joy_r3d_mat44_to_float16(model, 16);
-		if (vp.count == 16) memcpy(mvp.viewProj, vp.out, sizeof(mvp.viewProj));
-		if (md.count == 16) memcpy(mvp.model, md.out, sizeof(mvp.model));
-	}
+	(void)joy_r3d_mat44_to_float16(&r->viewProj, mvp.viewProj, 16);
+	(void)joy_r3d_mat44_to_float16(model, mvp.model, 16);
 	SDL_PushGPUVertexUniformData(r->cmd, 0, &mvp, sizeof(mvp));
 	SDL_PushGPUFragmentUniformData(r->cmd, 0, &r->light_block, sizeof(r->light_block));
 

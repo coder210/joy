@@ -197,9 +197,8 @@ bool luax_dofile(luax_p luax, const char* filename)
         char chunkname[JOY_MAX_PATH] = { 0 };
         strcat(chunkname, "@");
         strcat(chunkname, filename);
-        joy_core_utils_read_file_result_t loaded = joy_core_utils_read_file(filename);
-        size_t data_sz = loaded.sz;
-        char* data = (char*)(uintptr_t)loaded.ptr;
+        size_t data_sz = 0;
+        char* data = joy_core_utils_read_file(filename, &data_sz);
         if (data) {
                 if (luaL_loadbuffer(luax->L, data, data_sz, chunkname) != LUA_OK) {
                         const char* error_msg = lua_tostring(luax->L, -1);

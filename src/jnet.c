@@ -32,12 +32,6 @@
 #include <emscripten/websocket.h>
 #endif
 
-/* core 工具改成结果结构体后，net 内部仍按 char* 使用这些 malloc 字符串。 */
-static char* net_dup_text(const char* s)
-{
-        return (char*)(uintptr_t)joy_core_utils_strdup(s).ptr;
-}
-
 typedef struct joy_kcp_connection
 {
         ikcpcb *kcp;
@@ -221,7 +215,7 @@ kcpserver_input(joy_kcpserver_p ks, const char* data, int len,
         kcp_connection_p conn;
         joy_net_message_t msg;
 
-        conv = joy_core_utils_bit2int((uint8_t*)data);
+        conv = joy_core_utils_bit2int(data, len);
         k = kh_get(kconn, ks->conns, conv);
 
         if (k != kh_end(ks->conns))
@@ -275,14 +269,11 @@ kcpserver_input(joy_kcpserver_p ks, const char* data, int len,
         }
         kh_val(ks->conns, k) = conn;
 
-        {
-                joy_core_utils_int2bit_result_t convbuf = joy_core_utils_int2bit(conv);
-                memcpy(buf, convbuf.buf, 4);
-        }
+        joy_core_utils_int2bit(buf, 4, conv);
         joy_sys_sendto(ks->sockfd, buf, 4, conn->ip, conn->port);
 
         msg.type = NET_TYPE_CONNECTED;
-        msg.data = net_dup_text("connected");
+        msg.data = joy_core_utils_strdup("connected", NULL);
         msg.len = strlen(msg.data);
         msg.conv = conv;
 
@@ -337,17 +328,15 @@ void joy_net_kcpserver_offline(joy_kcpserver_p ks, int conv)
 void joy_net_kcpserver_update(joy_kcpserver_p ks)
 {
         uint64_t current_time;
-        int len;
-        char buf[JOY_MAX_BUFFER];
+        int len, port;
+        char buf[JOY_MAX_BUFFER], ip[JOY_MAX_IP];
         joy_net_message_t msg;
-        joy_sys_recvfrom_result_t rr;
 
         current_time = joy_sys_current_time();
-        rr = joy_sys_recvfrom(ks->sockfd);
-        len = rr.len;
+        len = joy_sys_recvfrom(ks->sockfd, buf, ip, &port);
         if (len > 0)
         {
-                kcpserver_input(ks, (const char*)rr.buf, len, (const char*)rr.ip, rr.port);
+                kcpserver_input(ks, buf, len, ip, port);
         }
 
         khint_t* del_list = malloc(kh_size(ks->conns) * sizeof(khint_t));
@@ -396,7 +385,7 @@ void joy_net_kcpserver_update(joy_kcpserver_p ks)
                 kcp_connection_p conn = kh_val(ks->conns, p);
 
                 msg.type = NET_TYPE_DISCONNECTED;
-                msg.data = net_dup_text("disconnected");
+                msg.data = joy_core_utils_strdup("disconnected", NULL);
                 msg.len = strlen(msg.data);
                 msg.conv = ikcp_getconv(conn->kcp);
 
@@ -511,13 +500,13 @@ kcpclient_input(joy_kcpclient_p kc, const char* data, int sz)
                 if (sz != 4) return;
 
                 joy_core_log_debug("kcpclient create");
-                conv = joy_core_utils_bit2int((uint8_t*)data);
+                conv = joy_core_utils_bit2int(data, 4);
                 kc->kcp = ikcp_create(conv, kc);
                 ikcp_wndsize(kc->kcp, 512, 512);
                 ikcp_nodelay(kc->kcp, 0, 40, 0, 0);
                 ikcp_setoutput(kc->kcp, kcpclient_output);
                 msg.conv = conv;
-                msg.data = net_dup_text("connected");
+                msg.data = joy_core_utils_strdup("connected", NULL);
                 msg.len = strlen(msg.data);
                 msg.type = NET_TYPE_CONNECTED;
                 if (kc->cb)
@@ -546,15 +535,14 @@ void joy_net_kcpclient_update(joy_kcpclient_p kc)
         joy_net_message_t msg;
         char data[4] = { 0 };
         char buf[JOY_MAX_BUFFER];
-        int len;
-        joy_sys_recvfrom_result_t rr;
+        char ip[JOY_MAX_IP];
+        int port, len;
 
         current_time = joy_sys_current_time();
-        rr = joy_sys_recvfrom(kc->sockfd);
-        len = rr.len;
+        len = joy_sys_recvfrom(kc->sockfd, buf, ip, &port);
 
         if (len > 0) {
-                kcpclient_input(kc, (const char*)rr.buf, len);
+                kcpclient_input(kc, buf, len);
         }
 
         if (kc->kcp)
@@ -577,7 +565,7 @@ void joy_net_kcpclient_update(joy_kcpclient_p kc)
                         msg.type = NET_TYPE_DISCONNECTED;
                         msg.conv = 0;
                         msg.len = 11;
-                        msg.data = net_dup_text("disconnected");
+                        msg.data = joy_core_utils_strdup("disconnected", NULL);
                         if (kc->cb)
                         {
                                 kc->cb(&msg, kc->userdata);
@@ -609,12 +597,9 @@ void joy_net_kcpclient_update(joy_kcpclient_p kc)
         {
                 joy_core_utils_wait_delay_result_t w = joy_core_utils_wait_delay(kc->connection_delay.time, kc->connection_delay.timeout, current_time);
                 kc->connection_delay.time = w.time;
-                if (w.fired)
-                {
-                        data[0] = data[1] = data[2] = data[3] = 0;
-                        joy_sys_sendto(kc->sockfd, data, 4, kc->server_ip, kc->server_port);
-                        kc->connection_delay.time = current_time;
-                }
+                if (!w.fired) return;
+                data[0] = data[1] = data[2] = data[3] = 0;
+                joy_sys_sendto(kc->sockfd, data, 4, kc->server_ip, kc->server_port);
         }
 }
 
@@ -733,7 +718,7 @@ tcpserver_accpet(joy_tcpserver_p tcpserver, int32_t sockfd, const char *ip, int 
         kh_val(tcpserver->conns, k) = conn;
 
         msg.type = NET_TYPE_CONNECTED;
-        msg.data = net_dup_text("connected");
+        msg.data = joy_core_utils_strdup("connected", NULL);
         msg.len = strlen(msg.data);
         msg.conv = conv;
         *kl_pushp(kmq, tcpserver->mq) = msg;
@@ -784,19 +769,17 @@ void joy_net_tcpserver_update(joy_tcpserver_p tcpserver)
 {
         uint64_t current_time;
         int64_t sockfd;
-        int len, conv;
+        int len, port, conv;
+        char buf[JOY_MAX_BUFFER], ip[JOY_MAX_IP];
         khint_t p;
         tcp_connection_p conn;
         joy_net_message_t msg;
-        joy_sys_accept_result_t ar;
-        joy_sys_recv_result_t rr;
 
         current_time = joy_sys_current_time();
-        ar = joy_sys_accept(tcpserver->sockfd);
-        sockfd = (int64_t)ar.handle;
+        sockfd = joy_sys_accept(tcpserver->sockfd, ip, &port);
         if (sockfd > 0)
         {
-                tcpserver_accpet(tcpserver, sockfd, (const char*)ar.ip, ar.port);
+                tcpserver_accpet(tcpserver, sockfd, ip, port);
         }
 
         for (p = kh_begin(tcpserver->conns); p != kh_end(tcpserver->conns); p++)
@@ -805,14 +788,13 @@ void joy_net_tcpserver_update(joy_tcpserver_p tcpserver)
                 {
                         conv = kh_key(tcpserver->conns, p);
                         conn = kh_val(tcpserver->conns, p);
-                        rr = joy_sys_recv(conn->sockfd);
-                        len = rr.len;
+                        len = joy_sys_recv(conn->sockfd, buf);
                         if (len > 0)
                         {
                                 msg.type = NET_TYPE_MESSAGE;
                                 msg.len = len;
                                 msg.data = (char *)malloc(msg.len);
-                                memcpy(msg.data, rr.buf, msg.len);
+                                memcpy(msg.data, buf, msg.len);
                                 msg.conv = conv;
                                 *kl_pushp(kmq, tcpserver->mq) = msg;
                         }
@@ -828,7 +810,7 @@ void joy_net_tcpserver_update(joy_tcpserver_p tcpserver)
                         if (conn->timeout < 0)
                         {
                                 msg.type = NET_TYPE_DISCONNECTED;
-                                msg.data = net_dup_text("disconnected");
+                                msg.data = joy_core_utils_strdup("disconnected", NULL);
                                 msg.len = strlen(msg.data);
                                 msg.conv = conv;
                                 *kl_pushp(kmq, tcpserver->mq) = msg;
@@ -901,21 +883,20 @@ void joy_net_tcpclient_update(joy_tcpclient_p tcpclient)
 {
         int64_t current_time;
         joy_net_message_t msg;
+        char buf[JOY_MAX_BUFFER];
         int len;
-        joy_sys_recv_result_t rr;
         joy_core_log_debug("joy_net_tcpclient_update");
         current_time = joy_sys_current_time();
         if (tcpclient->connected)
         {
-                rr = joy_sys_recv(tcpclient->sockfd);
-                len = rr.len;
+                len = joy_sys_recv(tcpclient->sockfd, buf);
                 if (len > 0)
                 {
                         msg.type = NET_TYPE_MESSAGE;
                         msg.conv = (int)tcpclient->sockfd;
                         msg.len = len;
                         msg.data = (char *)malloc(msg.len);
-                        memcpy(msg.data, rr.buf, msg.len);
+                        memcpy(msg.data, buf, msg.len);
                         *kl_pushp(kmq, tcpclient->mq) = msg;
                 }
         }
@@ -928,7 +909,7 @@ void joy_net_tcpclient_update(joy_tcpclient_p tcpclient)
                                 tcpclient->connected = true;
                                 msg.type = NET_TYPE_CONNECTED;
                                 msg.conv = (int)tcpclient->sockfd;
-                                msg.data = net_dup_text("connected");
+                                msg.data = joy_core_utils_strdup("connected", NULL);
                                 msg.len = strlen(msg.data);
                                 *kl_pushp(kmq, tcpclient->mq) = msg;
                         }
@@ -943,7 +924,7 @@ void joy_net_tcpclient_update(joy_tcpclient_p tcpclient)
                         tcpclient->connected = true;
                         msg.type = NET_TYPE_CONNECTED;
                         msg.conv = (int)tcpclient->sockfd;
-                        msg.data = net_dup_text("connected");
+                        msg.data = joy_core_utils_strdup("connected", NULL);
                         msg.len = strlen(msg.data);
                         *kl_pushp(kmq, tcpclient->mq) = msg;
                 }
@@ -967,7 +948,7 @@ void joy_net_tcpclient_update(joy_tcpclient_p tcpclient)
                 msg.type = NET_TYPE_DISCONNECTED;
                 msg.conv = (int)tcpclient->sockfd;
                 msg.len = 9;
-                msg.data = net_dup_text("disconnected");
+                msg.data = joy_core_utils_strdup("disconnected", NULL);
                 *kl_pushp(kmq, tcpclient->mq) = msg;
                 return;
         }
@@ -1021,7 +1002,7 @@ static void wsnetserver_ev_handler(struct mg_connection* c, int ev, void* ev_dat
                         joy_net_message_t msg;
                         msg.type = NET_TYPE_CONNECTED;
                         msg.conv = ctx->conv;
-                        msg.data = net_dup_text("connected");
+                        msg.data = joy_core_utils_strdup("connected", NULL);
                         msg.len = (int)strlen(msg.data);
                         if (ws->cb) {
                                 ws->cb(&msg, ws->userdata);
@@ -1071,7 +1052,7 @@ static void wsnetserver_ev_handler(struct mg_connection* c, int ev, void* ev_dat
                         joy_net_message_t msg;
                         msg.type = NET_TYPE_DISCONNECTED;
                         msg.conv = ctx->conv;
-                        msg.data = net_dup_text("disconnected");
+                        msg.data = joy_core_utils_strdup("disconnected", NULL);
                         msg.len = (int)strlen(msg.data);
                         if (server->cb) {
                                 server->cb(&msg, server->userdata);
@@ -1412,7 +1393,7 @@ static void wsnetclient_ev_handler(struct mg_connection* c, int ev, void* ev_dat
                 joy_net_message_t msg;
                 msg.type = NET_TYPE_CONNECTED;
                 msg.conv = 0;
-                msg.data = net_dup_text("connected");
+                msg.data = joy_core_utils_strdup("connected", NULL);
                 msg.len = (int)strlen(msg.data);
                 if (wc->cb) {
                         wc->cb(&msg, wc->userdata);
@@ -1449,7 +1430,7 @@ static void wsnetclient_ev_handler(struct mg_connection* c, int ev, void* ev_dat
                         joy_net_message_t msg;
                         msg.type = NET_TYPE_DISCONNECTED;
                         msg.conv = 0;
-                        msg.data = net_dup_text("disconnected");
+                        msg.data = joy_core_utils_strdup("disconnected", NULL);
                         msg.len = (int)strlen(msg.data);
                         if (wc->cb) {
                                 wc->cb(&msg, wc->userdata);
@@ -1496,7 +1477,7 @@ static bool em_ws_onopen(int eventType, const EmscriptenWebSocketOpenEvent* e, v
         joy_net_message_t msg;
         msg.type = NET_TYPE_CONNECTED;
         msg.conv = 0;
-        msg.data = net_dup_text("connected");
+        msg.data = joy_core_utils_strdup("connected", NULL);
         msg.len = (int)strlen(msg.data);
         if (wc->cb) {
                 wc->cb(&msg, wc->userdata);
@@ -1559,7 +1540,7 @@ static bool em_ws_onclose(int eventType, const EmscriptenWebSocketCloseEvent* e,
         joy_net_message_t msg;
         msg.type = NET_TYPE_DISCONNECTED;
         msg.conv = 0;
-        msg.data = net_dup_text("disconnected");
+        msg.data = joy_core_utils_strdup("disconnected", NULL);
         msg.len = (int)strlen(msg.data);
         if (wc->cb) {
                 wc->cb(&msg, wc->userdata);

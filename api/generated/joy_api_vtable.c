@@ -199,6 +199,32 @@ static void shim_joy_core_utils_append_file(void* _jv_ctx, const char* filename,
         return;
 }
 
+static short shim_joy_core_utils_bit2short(void* _jv_ctx, const char* buf, int buf_len)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_str(buf);
+        _jv_args[1] = joy_v_i32(buf_len);
+        _jv_r = joy_api_call("joy_core_utils_bit2short", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (short)0;
+        return (short) _jv_r.as.i32;
+}
+
+static int shim_joy_core_utils_bit2int(void* _jv_ctx, const char* buf, int buf_len)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_str(buf);
+        _jv_args[1] = joy_v_i32(buf_len);
+        _jv_r = joy_api_call("joy_core_utils_bit2int", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
 static unsigned long shim_joy_core_sdbm_hash(void* _jv_ctx, const char* str, int size)
 {
         joy_value_t _jv_args[2];
@@ -14916,6 +14942,8 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JpmGenerate = shim_joy_scene_procmap_generate;
         api->JoyCoreUtilsCheckFile = shim_joy_core_utils_check_file;
         api->JoyCoreUtilsAppendFile = shim_joy_core_utils_append_file;
+        api->JoyCoreUtilsBit2short = shim_joy_core_utils_bit2short;
+        api->JoyCoreUtilsBit2int = shim_joy_core_utils_bit2int;
         api->SdbmHash = shim_joy_core_sdbm_hash;
         api->Fnv1aHash = shim_joy_core_fnv1a_hash;
         api->JenkinsHash = shim_joy_core_jenkins_hash;

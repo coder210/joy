@@ -29,13 +29,8 @@ extern "C" {
         JOY_API joy_raw_p joy_r3d_create_depth_texture(joy_raw_p device, int width, int height);
         JOY_API joy_raw_p joy_r3d_create_sampler(joy_raw_p device);
 
-        /* 结果结构体：矩阵按列主序展开成定长 16 个 float；count 为实际写入个数 */
-        typedef struct joy_r3d_mat44_to_float16_result_t {
-                float out[16];
-                int   count;
-        } joy_r3d_mat44_to_float16_result_t;
-        JOY_API joy_r3d_mat44_to_float16_result_t joy_r3d_mat44_to_float16(
-                const joy_mat44_t* m, int capacity);
+        /* 矩阵按列主序写入 out（最多 16 个 float），返回实际写入个数。 */
+        JOY_API int   joy_r3d_mat44_to_float16(const joy_mat44_t* m, float* out, int capacity);
 
         /* ================================================================
          * 高级 API (v3.0) — 可重入，无 SDL3 类型暴露
@@ -490,18 +485,11 @@ extern "C" {
            blockers 为 NULL 或 n==0 时视为无遮挡(返回 1e9)。 */
         JOY_API float joy_r3d_fov_ray_dist(const joy_fov_rect* blockers, int n,
                 float px, float pz, float dx, float dz);
-        /* 结果结构体：radii 定长 360（角度以度为单位，每度一个方向，覆盖 360°）；
-           count 为实际写入方向数，seg 超过 360 时按 360 截断。 */
-        typedef struct joy_r3d_fov_compute_radii_result_t {
-                float radii[360];
-                int   count;
-        } joy_r3d_fov_compute_radii_result_t;
         /* 计算观察点周围 seg 个方向的可见半径(每方向=min(视距,遮挡距离), 逐角精确射线)。
-           angle_start/angle_step 单位度；count=0 仅当入参非法。 */
-        JOY_API joy_r3d_fov_compute_radii_result_t joy_r3d_fov_compute_radii(
-                const joy_fov_rect* blockers, int n,
+           angle_start/angle_step 单位度；out 按 seg 写入，返回实际写入方向数。 */
+        JOY_API int joy_r3d_fov_compute_radii(const joy_fov_rect* blockers, int n,
                 float px, float pz, float vis_radius,
-                float angle_start, float angle_step, int seg);
+                float angle_start, float angle_step, int seg, float* out);
         /* 绘制羽化视野网格: 观察点(py 为雾面高度), radii[seg] 每方向可见半径,
            feather=可见边界的羽化宽度(alpha 渐变), outer_radius=完全遮蔽的雾外径。
            需在 joy_r3d_begin/joy_r3d_end 之间调用。 */

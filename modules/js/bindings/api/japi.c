@@ -16,6 +16,7 @@
 #include <joy/joy.h>
 #include <joy/api/runtime/joy_value.h>
 #include <joy/api/runtime/joy_obj.h>
+#include <joy/api/runtime/joy_out_field.h>
 #include <joy/api/runtime/joy_thunk.h>
 #include <stdio.h>
 #include <string.h>
@@ -26,6 +27,7 @@
  * duk_set_finalizer 不接受，而且也不该让脚本读到二进制内容。 */
 #define JSAPI_HANDLE_LO "\xFF" "joylo"
 #define JSAPI_HANDLE_HI "\xFF" "joyhi"
+#define JSAPI_FIELD_KEY "\xFF" "joyf"
 
 static duk_ret_t jsapi_handle_finalizer(duk_context* ctx)
 {
@@ -44,15 +46,79 @@ static duk_ret_t jsapi_handle_finalizer(duk_context* ctx)
         return 0;
 }
 
+static duk_ret_t jsapi_handle_field_getter(duk_context* ctx)
+{
+        duk_uint_t lo, hi;
+        int idx;
+        uint64_t h;
+        joy_out_field_t f;
+
+        /* duktape 调用访问器时不绑定 this（栈为空），所以句柄与字段序号都
+         * 记在访问器函数自身的隐藏属性上。 */
+        duk_push_current_function(ctx);
+        duk_get_prop_string(ctx, -1, JSAPI_FIELD_KEY);
+        idx = (int)duk_get_int(ctx, -1);
+        duk_get_prop_string(ctx, -2, JSAPI_HANDLE_LO);
+        lo = duk_get_uint(ctx, -1);
+        duk_get_prop_string(ctx, -3, JSAPI_HANDLE_HI);
+        hi = duk_get_uint(ctx, -1);
+        duk_pop_n(ctx, 4);
+
+        h = ((uint64_t)hi << 32) | (uint64_t)lo;
+        if (!joy_api_out_field_get(h, idx, &f)) { duk_push_undefined(ctx); return 1; }
+        if (f.kind == JOY_OUT_FIELD_BYTES) {
+                if (!f.bytes || f.len <= 0) { duk_push_lstring(ctx, "", 0); return 1; }
+                duk_push_lstring(ctx, (const char*)f.bytes, (duk_size_t)f.len);
+                return 1;
+        }
+        if (f.kind == JOY_OUT_FIELD_VALUE) {
+                switch (f.value.kind) {
+                case JOY_V_BOOL: duk_push_boolean(ctx, f.value.as.b != 0); return 1;
+                case JOY_V_I32:  duk_push_int(ctx, (duk_int_t)f.value.as.i32); return 1;
+                case JOY_V_U32:  duk_push_uint(ctx, (duk_uint_t)f.value.as.u32); return 1;
+                case JOY_V_I64:  duk_push_number(ctx, (duk_double_t)f.value.as.i64); return 1;
+                case JOY_V_U64:  duk_push_number(ctx, (duk_double_t)f.value.as.u64); return 1;
+                case JOY_V_F64:  duk_push_number(ctx, f.value.as.f64); return 1;
+                case JOY_V_STR:  duk_push_string(ctx, f.value.as.str ? f.value.as.str : ""); return 1;
+                default: break;
+                }
+        }
+        duk_push_undefined(ctx);
+        return 1;
+}
+
 static void jsapi_push_handle(duk_context* ctx, uint64_t h)
 {
+        duk_idx_t obj;
+        int count;
+        int i;
+
         duk_push_object(ctx);
+        obj = duk_get_top(ctx) - 1;
         duk_push_uint(ctx, (duk_uint_t)(h & 0xFFFFFFFFu));
         duk_put_prop_string(ctx, -2, JSAPI_HANDLE_LO);
         duk_push_uint(ctx, (duk_uint_t)(h >> 32));
         duk_put_prop_string(ctx, -2, JSAPI_HANDLE_HI);
         duk_push_c_function(ctx, jsapi_handle_finalizer, 1);
         duk_set_finalizer(ctx, -2);
+
+        /* 出参 bundle：为每个字段定义一个只读访问器，脚本里 h.w / h.ok 直接用。
+         * 普通对象句柄没有字段，这里什么也不加。 */
+        count = joy_api_out_field_count(h);
+        for (i = 0; i < count; ++i) {
+                joy_out_field_t f;
+                if (!joy_api_out_field_get(h, i, &f) || !f.name) continue;
+                duk_push_string(ctx, f.name);
+                duk_push_c_function(ctx, jsapi_handle_field_getter, 0);
+                duk_push_int(ctx, i);
+                duk_put_prop_string(ctx, -2, JSAPI_FIELD_KEY);
+                duk_push_uint(ctx, (duk_uint_t)(h & 0xFFFFFFFFu));
+                duk_put_prop_string(ctx, -2, JSAPI_HANDLE_LO);
+                duk_push_uint(ctx, (duk_uint_t)(h >> 32));
+                duk_put_prop_string(ctx, -2, JSAPI_HANDLE_HI);
+                duk_def_prop(ctx, obj, DUK_DEFPROP_HAVE_GETTER
+                        | DUK_DEFPROP_SET_ENUMERABLE | DUK_DEFPROP_SET_CONFIGURABLE);
+        }
 }
 
 /* 隐藏属性里存 joy_thunks_table() 的下标 */
@@ -191,6 +257,11 @@ const char* jsopen_api_selftest(void)
                 "var threw = false;\n"
                 "try { Joy.Api.Bindings.LcgRandomNext(1); } catch (e) { threw = true; }\n"
                 "if (!threw) throw new Error('type guard');\n"
+                /* 多值返回：bundle 句柄按字段名直接读。 */
+                "var st = Joy.Api.Bindings.LcgRandomGetState(r);\n"
+                "if (typeof st !== 'object' || st === null) throw new Error('bundle/handle');\n"
+                "if (typeof st.state !== 'number') throw new Error('bundle/field');\n"
+                "st = null;\n"
                 "r = null;\n") != 0) {
                 snprintf(errbuf, sizeof(errbuf), "js/%s", duk_safe_to_string(ctx, -1));
                 duk_destroy_heap(ctx);

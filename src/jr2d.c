@@ -843,10 +843,8 @@ joy_text_p joy_r2d_text_createx(joy_r2d_p r2d, joy_font_p font,
         joy_text_p texture;
         int capacity_codepoints = len * 4;
         int* codepoints = (int*)SDL_malloc(sizeof(int) * capacity_codepoints);
-        joy_core_utf8_decode_all_result_t decoded = joy_core_utf8_decode_all(str, len);
-        int num_codepoints = (int)decoded.count;
+        int num_codepoints = (int)joy_core_utf8_decode_all(str, len, codepoints, (size_t)capacity_codepoints);
         if (num_codepoints > capacity_codepoints) num_codepoints = capacity_codepoints;
-        if (num_codepoints > 0) memcpy(codepoints, decoded.codes, (size_t)num_codepoints * sizeof(int));
         texture = joy_r2d_text_create(r2d, font, codepoints, num_codepoints, color);
         SDL_free(codepoints);
         return texture;
@@ -968,10 +966,8 @@ void joy_r2d_text_updatex(joy_text_p text, joy_font_p font,
         joy_text_p texture;
         int capacity_codepoints = len * 4;
         int* codepoints = (int*)SDL_malloc(sizeof(int) * capacity_codepoints);
-        joy_core_utf8_decode_all_result_t decoded = joy_core_utf8_decode_all(str, len);
-        int num_codepoints = (int)decoded.count;
+        int num_codepoints = (int)joy_core_utf8_decode_all(str, len, codepoints, (size_t)capacity_codepoints);
         if (num_codepoints > capacity_codepoints) num_codepoints = capacity_codepoints;
-        if (num_codepoints > 0) memcpy(codepoints, decoded.codes, (size_t)num_codepoints * sizeof(int));
         joy_r2d_text_update(text, font, codepoints, num_codepoints, color);
         SDL_free(codepoints);
 }
@@ -3250,10 +3246,8 @@ void joy_r2d_combobox_add_item(joy_combobox_p combobox, joy_font_p font, const c
 {
         int capacity_codepoints = len * 4;
         int* codepoints = (int*)SDL_malloc(sizeof(int) * capacity_codepoints);
-        joy_core_utf8_decode_all_result_t decoded = joy_core_utf8_decode_all(str, len);
-        int num_codepoints = (int)decoded.count;
+        int num_codepoints = (int)joy_core_utf8_decode_all(str, len, codepoints, (size_t)capacity_codepoints);
         if (num_codepoints > capacity_codepoints) num_codepoints = capacity_codepoints;
-        if (num_codepoints > 0) memcpy(codepoints, decoded.codes, (size_t)num_codepoints * sizeof(int));
         joy_r2d_combobox_add_itemx(combobox, font, codepoints, num_codepoints, color);
         SDL_free(codepoints);
 }
@@ -4024,7 +4018,7 @@ void joy_r2d_datagrid_setcell(joy_datagrid_p grid, int row_index, int col_index,
         if (row_index < (int)kv_size(grid->data) && col_index < grid->col_count) {
                 joy_dg_row_t* row = &kv_A(grid->data, row_index);
                 if (kv_A(*row, col_index)) free(kv_A(*row, col_index));
-                kv_A(*row, col_index) = data ? (char*)(uintptr_t)joy_core_utils_strdup(data).ptr : NULL;
+                kv_A(*row, col_index) = data ? joy_core_utils_strdup(data, NULL) : NULL;
         }
 }
 
@@ -4184,7 +4178,7 @@ joy_radio_p joy_r2d_radio_create(float fx, float fy, float size_frac, const char
 
         // 复制标签文本
         if (label) {
-                radio->label = (char*)(uintptr_t)joy_core_utils_strdup(label).ptr;
+                radio->label = joy_core_utils_strdup(label, NULL);
         }
         else {
                 radio->label = NULL;
@@ -4332,7 +4326,7 @@ joy_checkbox_p joy_r2d_checkbox_create(float fx, float fy, float size_frac, cons
         cb->size_frac = size_frac;
         cb->r2d = NULL;
         cb->state = JOY_CHECKBOX_UNCHECKED;
-        cb->label = label ? (char*)(uintptr_t)joy_core_utils_strdup(label).ptr : NULL;
+        cb->label = label ? joy_core_utils_strdup(label, NULL) : NULL;
         cb->hover = false;
         cb->enabled = true;
 
@@ -5187,9 +5181,9 @@ void joy_r2d_inputbox_delete(joy_inputbox_p ti)
 void joy_r2d_inputbox_paste(joy_inputbox_p ti)
 {
         if (!ti) return;
-        joy_core_get_clipboard_text_result_t clip_res = joy_core_get_clipboard_text();
-        const char* clip = (const char*)(uintptr_t)clip_res.ptr;
-        if (clip) joy_r2d_inputbox_insert(ti, clip, (int)clip_res.len);
+        size_t clip_len = 0;
+        const char* clip = joy_core_get_clipboard_text(&clip_len);
+        if (clip) joy_r2d_inputbox_insert(ti, clip, (int)clip_len);
 }
 
 void joy_r2d_inputbox_copy(joy_inputbox_p ti)
@@ -6371,23 +6365,20 @@ joy_r2d_layout_grid_label_result_t joy_r2d_layout_grid_label(joy_layout_grid_t* 
 
 /* 在当前行创建等宽按钮（横向按钮条/菜单），各占一列。
  * labels 用 '\n' 分隔；按钮尺寸取单元格的 0.86×0.7 居中，避免贴边；
- * 返回实际创建数与按钮句柄数组。列数受栅格 ncols、capacity 和
- * JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX 共同限制。创建后自动换到下一行。 */
-joy_r2d_layout_grid_button_row_result_t joy_r2d_layout_grid_button_row(joy_layout_grid_t* g,
-                             joy_r2d_p r2d, joy_font_p font, const char* labels, int capacity)
+ * 句柄写入 out[]（调用方按 capacity 分配），返回实际创建数。
+ * 列数受栅格 ncols 与 capacity 共同限制。创建后自动换到下一行。 */
+int joy_r2d_layout_grid_button_row(joy_layout_grid_t* g,
+                             joy_r2d_p r2d, joy_font_p font, const char* labels, joy_button_p* out, int capacity)
 {
-        joy_r2d_layout_grid_button_row_result_t result = { 0 };
-        if (!g || !r2d || capacity <= 0) return result;
+        if (!g || !r2d || capacity <= 0 || !out) return 0;
         int lw = 0, lh = 0;
         r2d_logical_size(r2d, &lw, &lh);
         const float LW = (lw > 0) ? (float)lw : 960.0f;
         const float LH = (lh > 0) ? (float)lh : 640.0f;
         const int cnt = (capacity < g->ncols) ? capacity : g->ncols;
-        const int limit = (cnt < JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX)
-                ? cnt : JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX;
         const char* cursor = labels ? labels : "";
         int created = 0;
-        for (int i = 0; i < limit; i++) {
+        for (int i = 0; i < cnt; i++) {
                 char* label = joy_split_line(&cursor);
                 if (!label) break;
                 joy_r2d_layout_grid_cell_result_t cell = joy_r2d_layout_grid_cell(g, i);
@@ -6396,13 +6387,12 @@ joy_r2d_layout_grid_button_row_result_t joy_r2d_layout_grid_button_row(joy_layou
                 joy_button_p b = joy_r2d_button_create(r2d, bx / LW, by / LH, bw / LW, bh / LH);
                 if (b && *label)
                         joy_r2d_button_set_textx(b, font, label, (int)strlen(label), (joy_color_t){ 0, 0, 0, 255 });
-                result.handles[created] = (uint64_t)(uintptr_t)b;
+                out[created] = b;
                 created++;
                 free(label);
         }
-        result.count = created;
         joy_r2d_layout_grid_next_row(g);
-        return result;
+        return created;
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */

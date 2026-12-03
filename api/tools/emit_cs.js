@@ -481,16 +481,74 @@ function emitArrayOutBinding(e, mn, ins, ret, arr) {
   return L.join('\n');
 }
 
-function emitOutBinding(e, mn) {
-  const L = [];
-  const ins = inputParams(e, LAYOUTS).filter(p => !p.byteBlobLen && !p.rawArrayLen);
+/* 一个出参接口的公开形态。多值返回统一收成托管结果结构体，只有
+ * 「无返回值 + 单个出参」这种退化形态才保留 out 参数。 */
+function outBindingInfo(e) {
   const fields = outFields(e);
   const arrays = fields.filter(f => f.array && !f.bytes && !f.bulk);
   const ret = fields.find(f => f.isRet);
-  if (arrays.length === 1 && (!ret || ret.ctype === 'bool' || !!MAP[ret.ctype])) {
+  const outs = fields.filter(f => !f.isRet && !f.hidden);
+  const sfields = fields.filter(f => !f.hidden);
+  /* 单数组出参直接返回 T[]，不走结果结构体。 */
+  const fastArray = arrays.length === 1 && (!ret || ret.ctype === 'bool' || !!MAP[ret.ctype]);
+  const structMode = !fastArray && ((!!structRetOf(e) && sfields.length > 0)
+    || (!!ret && outs.length > 0)
+    || outs.length > 1);
+  return { fields, arrays, ret, outs, sfields, structMode, fastArray,
+    sname: methodName(e.name) + 'Result' };
+}
+
+/* 结果结构体字段类型：与 out 参数/返回值保持同一套托管映射。 */
+function resultFieldType(e, f) {
+  if (f.bytes) return f.mode === 'text' ? 'string' : 'byte[]';
+  if (f.bulk) return accCsType(f.ctype) + '[]';
+  if (f.isRet && f.handle) return handleClass(e.ret);
+  if (f.ctype === 'bool') return 'bool';
+  return infoOf(f.ctype).cs;
+}
+
+/* ret_ok / ret_ms_ticks / ip → Ok / MsTicks / Ip。结构体字段名统一 PascalCase。 */
+function resultFieldName(f) {
+  const raw = String(f.name || f.key).replace(/^ret_/, '');
+  const parts = raw.split('_').filter(Boolean);
+  let n = parts.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
+  if (!/^[A-Za-z_]/.test(n)) n = 'F' + n;
+  return n;
+}
+
+function resultCtorParam(f) {
+  const n = resultFieldName(f);
+  return n.charAt(0).toLowerCase() + n.slice(1);
+}
+
+function emitResultStruct(e, info) {
+  const L = [];
+  L.push('    /// <summary>' + e.name + ' 的多值返回。</summary>');
+  L.push('    public readonly struct ' + info.sname);
+  L.push('    {');
+  for (const f of info.sfields) {
+    L.push('        public readonly ' + resultFieldType(e, f) + ' ' + resultFieldName(f) + ';');
+  }
+  L.push('        public ' + info.sname + '(' + info.sfields
+    .map(f => resultFieldType(e, f) + ' ' + resultCtorParam(f)).join(', ') + ')');
+  L.push('        {');
+  for (const f of info.sfields) {
+    L.push('            ' + resultFieldName(f) + ' = ' + resultCtorParam(f) + ';');
+  }
+  L.push('        }');
+  L.push('    }');
+  return L.join('\n');
+}
+
+function emitOutBinding(e, mn) {
+  const L = [];
+  const ins = inputParams(e, LAYOUTS).filter(p => !p.byteBlobLen && !p.rawArrayLen);
+  const info = outBindingInfo(e);
+  const { arrays, ret, outs, sfields, structMode, sname, fastArray } = info;
+  const targetOf = f => structMode ? '__v_' + f.key : csIdent({ name: f.name }, 0);
+  if (fastArray) {
     return emitArrayOutBinding(e, mn, ins, ret, arrays[0]);
   }
-  const outs = fields.filter(f => !f.isRet && !f.hidden);
 
   const inDecl = ins.map((p, i) => {
     if (p.byteBlob) return 'byte[] ' + csIdent(p, i);
@@ -508,12 +566,14 @@ function emitOutBinding(e, mn) {
     const t = f.ctype === 'bool' ? 'bool' : infoOf(f.ctype).cs;
     return 'out ' + t + ' ' + csIdent({ name: f.name }, 0);
   });
-  const pubRet = !ret ? 'void'
-    : ret.bytes ? 'byte[]'
-      : ret.handle ? handleClass(e.ret)
-        : (ret.ctype === 'bool' ? 'bool' : infoOf(ret.ctype).cs);
+  const pubRet = structMode ? sname
+    : !ret ? 'void'
+      : ret.bytes ? 'byte[]'
+        : ret.handle ? handleClass(e.ret)
+          : (ret.ctype === 'bool' ? 'bool' : infoOf(ret.ctype).cs);
 
-  L.push('        public static ' + pubRet + ' ' + mn + '(' + inDecl.concat(outDecl).join(', ') + ')');
+  const decls = structMode ? inDecl : inDecl.concat(outDecl);
+  L.push('        public static ' + pubRet + ' ' + mn + '(' + decls.join(', ') + ')');
   L.push('        {');
   ins.forEach((p, i) => {
     if (isOpaque(p.ctype)) {
@@ -527,8 +587,33 @@ function emitOutBinding(e, mn) {
   const trimRet = ret && (ret.ctype === 'int' || ret.ctype === 'int32_t')
     && outs.some(f => f.bytes && f.retLen);
   if (trimRet) L.push('            int __ret = Native.Out_' + mn + '_ret(__b);');
-  for (const f of outs) {
-    const nm = csIdent({ name: f.name }, 0);
+  if (structMode) {
+    for (const f of sfields) L.push('            ' + resultFieldType(e, f) + ' ' + targetOf(f) + ';');
+  }
+  for (const f of (structMode ? sfields : outs)) {
+    const nm = targetOf(f);
+    if (f.isRet) {
+      if (f.bytes) {
+        L.push('            {');
+        L.push('                int __n_ret = Native.Out_' + mn + '_ret_len(__b);');
+        L.push('                if (__n_ret < 0) __n_ret = 0;');
+        L.push('                var __a_ret = new byte[__n_ret];');
+        L.push('                for (int __i = 0; __i < __n_ret; ++__i)');
+        L.push('                    __a_ret[__i] = (byte)Native.Out_' + mn + '_ret(__b, __i);');
+        L.push('                ' + nm + ' = __a_ret;');
+        L.push('            }');
+      } else if (f.handle) {
+        L.push('            {');
+        L.push('                ulong __h = Native.Out_' + mn + '_ret(__b);');
+        L.push('                if (__h == 0) throw new InvalidOperationException(' + q(e.name + ' failed') + ');');
+        L.push('                ' + nm + ' = new ' + handleClass(e.ret) + '(__h);');
+        L.push('            }');
+      } else {
+        const rcall = trimRet ? '__ret' : 'Native.Out_' + mn + '_ret(__b)';
+        L.push('            ' + nm + ' = ' + (f.ctype === 'bool' ? rcall + ' != 0' : rcall) + ';');
+      }
+      continue;
+    }
     if (f.bulk) {
       const src = f.lenKey ? 'Native.Out_' + mn + '_' + f.lenKey + '(__b)' : String(f.arrayLen);
       L.push('            {');
@@ -569,7 +654,10 @@ function emitOutBinding(e, mn) {
     const call = 'Native.Out_' + mn + '_' + f.key + '(__b)';
     L.push('            ' + nm + ' = ' + (f.ctype === 'bool' ? call + ' != 0' : call) + ';');
   }
-  if (ret && ret.bytes) {
+  if (structMode) {
+    L.push('            Native.Release(__b);');
+    L.push('            return new ' + sname + '(' + sfields.map(targetOf).join(', ') + ');');
+  } else if (ret && ret.bytes) {
     L.push('            int __n_ret = Native.Out_' + mn + '_ret_len(__b);');
     L.push('            if (__n_ret < 0) __n_ret = 0;');
     L.push('            var __a_ret = new byte[__n_ret];');
@@ -775,6 +863,13 @@ function buildCs(open) {
     L.push('            if (h != 0) Native.Release(h);');
     L.push('        }');
     L.push('    }');
+    L.push('');
+  }
+  for (const e of open) {
+    if (!hasOutBundle(e)) continue;
+    const info = outBindingInfo(e);
+    if (!info.structMode) continue;
+    L.push(emitResultStruct(e, info));
     L.push('');
   }
   L.push('    public static class Bindings');

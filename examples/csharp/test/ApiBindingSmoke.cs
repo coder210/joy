@@ -57,7 +57,15 @@ namespace JoyGame
             _r3dDetail += " | plus=" + r3dPlusDetail;
             r3dOk = r3dOk && r3dPlusOk;
 
-            return seedOk && hashOk && vec2Ok && r3dOk;
+            // 多值返回：托管结果结构体按值返回，字段直接读（不再是一串 out 参数）。
+            var wait = Joy.Api.Bindings.JoyCoreUtilsWaitDelay(0UL, 0UL, 100UL);
+            bool resultStructOk = wait.Fired && wait.Time == 100UL;
+
+            // 返回值 + 字节缓冲出参：摘要长度与内容都在同一个结构体里。
+            var md5 = Joy.Api.Bindings.JoyCoreUtilsMd5x("joy", 3UL);
+            bool structBufferOk = md5.Ret == 32 && md5.Output != null && md5.Output.Length == 32;
+
+            return seedOk && hashOk && vec2Ok && r3dOk && resultStructOk && structBufferOk;
         }
 
         /* P4 前置检查：新链路 public 入口不能把 IntPtr / 裸句柄暴露给业务层。 */

@@ -183,14 +183,10 @@ extern "C" {
          * 判定结果完全相反。
          *
          * 典型用法：把 out_xy 按 (x,y) 成对读成 joy_polygonf_t，再交给 joy_collision_2df_check_polygons。 */
-        /* 原 out_xy 出参 + cap 容量参数改为定长数组：实现内部上限 8 顶点 = 16 个 joy_fp_t。
-         * 数组长度写成字面量，便于 gen_bindings.js 的定长数组字段解析。 */
-        typedef struct joy_collision_2df_swept_obb_result {
-                int count;
-                joy_fp_t out_xy[16];
-        } joy_collision_2df_swept_obb_result_t;
-        JOY_API joy_collision_2df_swept_obb_result_t joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
-                joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy);
+        /* out_xy 按 (x,y) 成对写入（调用方按 cap 分配），返回实际写入的 joy_fp_t 个数。 */
+        JOY_API int joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
+                joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy,
+                joy_fp_t* out_xy, int cap);
 
         /* ---- 瓦片地图扫掠碰撞（定点数，帧同步确定）----
          * solid 是按行主序的布尔网格（solid[row * cols + col] != 0 表示不可通行），

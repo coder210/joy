@@ -91,6 +91,12 @@ void* joy_obj_deref(uint64_t handle, const char* tag, joy_status_t* st)
         return s->ptr;
 }
 
+const char* joy_obj_tag(uint64_t handle)
+{
+        joy_obj_slot* s = lookup(handle, NULL, NULL);
+        return s ? s->tag : NULL;
+}
+
 void joy_obj_retain(uint64_t handle)
 {
         uint32_t idx;

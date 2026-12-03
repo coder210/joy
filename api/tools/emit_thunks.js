@@ -46,7 +46,8 @@ const SCALAR = {
 };
 
 const { isOpaque, methodName } = require('./naming');
-const { collectStructs, canExpand, expandParams, structLayoutOf, effectiveEntry, arrayElemInfo } = require('./structs');
+const { collectStructs, canExpand, expandParams, structLayoutOf, effectiveEntry, arrayElemInfo,
+  structTopLayout } = require('./structs');
 const LAYOUTS = collectStructs();
 function typeInfo(t) { return SCALAR[t] || null; }
 
@@ -200,15 +201,13 @@ function emitCpConvert(L, e) {
   if (j < 0) return;
   L.push('        {');
   L.push('                size_t clen = strlen(p' + j + ');');
-  L.push('                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p' + j + ', clen);');
-  L.push('                size_t need = (size_t)_dec.count;');
+  L.push('                size_t need = joy_core_utf8_decode_all(p' + j + ', clen, NULL, 0);');
   L.push('                if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, '
     + q(e.name + '.text') + ');');
   L.push('                if (need) {');
   L.push('                        cps = (int32_t*)malloc(need * sizeof *cps);');
   L.push('                        if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, ' + q(e.name) + ');');
-  L.push('                        memcpy(cps, _dec.codes, need * sizeof *cps);');
-  L.push('                        n_cps = (int)need;');
+  L.push('                        n_cps = (int)joy_core_utf8_decode_all(p' + j + ', clen, cps, need);');
   L.push('                }');
   L.push('        }');
 }
@@ -845,6 +844,124 @@ function emitSelftest(open, layouts) {
   return L.join('\n');
 }
 
+/* bundle 里对脚本可读的字段。标量 / 字符串进 joy_value，字节缓冲单独给
+ * 指针+长度；数组槽（句柄数组等）无法用单个 joy_value 表达，暂不暴露。 */
+function outFieldList(e, layouts) {
+  const list = [];
+  const lf = structRetOf(e);
+  const top = lf ? structTopLayout(e.ret) : null;
+  if (top) {
+    for (const f of top) {
+      if (f.arrayLen) continue;
+      list.push({ name: f.name, kind: 'value', ctype: f.ctype, expr: 'b->ret.' + f.path.join('.') });
+    }
+  } else if (lf) {
+    for (const f of lf) {
+      list.push({ name: f.name, kind: 'value', ctype: f.ctype, expr: 'b->ret.' + f.path.join('.') });
+    }
+  } else if (e.ret !== 'void') {
+    if (e.retBytes) {
+      list.push({ name: 'ret', kind: 'bytes', expr: 'b->ret', len: 'b->ret_len' });
+    } else if (isOpaque(e.ret)) {
+      list.push({ name: 'ret', kind: 'handle', expr: 'b->ret_handle' });
+    } else {
+      list.push({ name: 'ret', kind: 'value', ctype: e.ret, expr: 'b->ret' });
+    }
+  }
+  for (const s of outSlots(e, layouts) || []) {
+    if (s.kind === 'scalar') {
+      if (s.hidden) continue;
+      list.push({ name: s.param.name, kind: 'value', ctype: s.ctype, expr: 'b->' + s.key });
+    } else if (s.kind === 'bytes') {
+      list.push({ name: s.param.name, kind: 'bytes', expr: 'b->' + s.key,
+        len: 'b->n' + s.key.slice(1), text: s.mode === 'text' });
+    } else if (s.kind === 'struct') {
+      for (const f of s.leaf) {
+        list.push({ name: s.param.name + '_' + f.name, kind: 'value', ctype: f.ctype,
+          expr: 'b->' + s.key + '.' + f.path.join('.') });
+      }
+    }
+  }
+  return list;
+}
+
+/* 生成 joy_api_out_field_count / _get 的实现：每条 bundle 一个探针函数，
+ * 公共入口按 tag 前缀快筛后依次尝试。 */
+function emitOutFieldApi(open, layouts) {
+  const entries = open.filter(e => hasOutBundle(e));
+  const L = [];
+  L.push('/* ============ 出参 bundle 字段读取（Lua / JS 适配层用） ============ */');
+  L.push('typedef int (*joy_out_field_probe)(uint64_t h, int idx, joy_out_field_t* out);');
+  L.push('');
+  for (const e of entries) {
+    const bundle = outBundleName(e);
+    const list = outFieldList(e, layouts);
+    L.push('static int o_' + e.name + '(uint64_t h, int idx, joy_out_field_t* out)');
+    L.push('{');
+    L.push('        ' + bundle + '* b;');
+    L.push('        if (!out) return 0;');
+    if (list.length) {
+      L.push('        b = (' + bundle + '*)joy_obj_deref(h, ' + q(bundle) + ', NULL);');
+      L.push('        if (!b) return 0;');
+      L.push('        switch (idx) {');
+      list.forEach((f, i) => {
+        L.push('        case ' + i + ':');
+        L.push('                out->name = ' + q(f.name) + ';');
+        if (f.kind === 'bytes') {
+          L.push('                out->kind = JOY_OUT_FIELD_BYTES;');
+          L.push('                out->bytes = (const void*)' + f.expr + ';');
+          if (f.text) {
+            L.push('                { int n = 0; while (n < (int)' + f.len
+              + ' && ' + f.expr + '[n]) n++; out->len = n; }');
+          } else {
+            L.push('                out->len = (int)' + f.len + ';');
+          }
+        } else if (f.kind === 'handle') {
+          /* 句柄字段不交给脚本：bundle 持有唯一引用，脚本再拿会重复释放。 */
+          L.push('                out->kind = JOY_OUT_FIELD_NONE;');
+          L.push('                out->value = joy_v_null();');
+        } else {
+          const ti = typeInfo(f.ctype);
+          L.push('                out->kind = JOY_OUT_FIELD_VALUE;');
+          L.push('                out->value = ' + ti.wrap + '(' + ti.cast + f.expr + ');');
+        }
+        L.push('                return 1;');
+      });
+      L.push('        }');
+    }
+    L.push('        return 0;');
+    L.push('}');
+    L.push('');
+  }
+  L.push('static const joy_out_field_probe s_out_probes[] = {');
+  for (const e of entries) L.push('        o_' + e.name + ',');
+  L.push('};');
+  L.push('');
+  L.push('int joy_api_out_field_get(uint64_t h, int idx, joy_out_field_t* out)');
+  L.push('{');
+  L.push('        size_t i;');
+  L.push('        const char* tag;');
+  L.push('        if (!h || idx < 0 || !out) return 0;');
+  /* 普通对象句柄（jr2d / 节点等）直接拒绝，避免逐个尝试 bundle tag。 */
+  L.push('        tag = joy_obj_tag(h);');
+  L.push('        if (!tag || strncmp(tag, "joy_out_", 8) != 0) return 0;');
+  L.push('        for (i = 0; i < sizeof(s_out_probes) / sizeof(s_out_probes[0]); ++i) {');
+  L.push('                if (s_out_probes[i](h, idx, out)) return 1;');
+  L.push('        }');
+  L.push('        return 0;');
+  L.push('}');
+  L.push('');
+  L.push('int joy_api_out_field_count(uint64_t h)');
+  L.push('{');
+  L.push('        joy_out_field_t f;');
+  L.push('        int n = 0;');
+  L.push('        while (n < 64 && joy_api_out_field_get(h, n, &f)) n++;');
+  L.push('        return n;');
+  L.push('}');
+  L.push('');
+  return L.join('\n');
+}
+
 function buildThunks(entries) {
   const layouts = LAYOUTS;
   const open = entries.map(effectiveEntry).filter(e => e.status === 'on' && !e.orphan);
@@ -888,6 +1005,7 @@ function buildThunks(entries) {
   L.push('#include "runtime/joy_value.h"');
   L.push('#include "runtime/joy_obj.h"');
   L.push('#include "runtime/joy_thunk.h"');
+  L.push('#include "runtime/joy_out_field.h"');
   L.push('#include "joy_out_types.h"');
   L.push('');
   for (const o of owners) {
@@ -932,6 +1050,7 @@ function buildThunks(entries) {
   L.push('');
   L.push(emitSelftest(open, layouts));
   L.push('');
+  L.push(emitOutFieldApi(open, layouts));
   return L.join('\n');
 }
 

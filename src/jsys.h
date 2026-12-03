@@ -18,7 +18,7 @@ extern "C" {
         JOY_API bool joy_sys_init_netenv(void);
         JOY_API bool joy_sys_release_netenv(void);
         JOY_API int joy_sys_get_local_ip_count(void);
-        JOY_API joy_sys_get_local_ip_result_t joy_sys_get_local_ip(int index, int buf_capacity);
+        JOY_API int joy_sys_get_local_ip(int index, char* buf, int buf_capacity);
         JOY_API int joy_sys_anyaddr(void);
         JOY_API bool joy_sys_closesocket(int64_t sockfd);
         JOY_API int joy_sys_set_sock_sndtimeo(int64_t sockfd, int ms);
@@ -32,10 +32,10 @@ extern "C" {
         JOY_API bool joy_sys_bind(int64_t sockfd, const char* ip, int port);
         JOY_API bool joy_sys_connect(int64_t sockfd, const char* ip, int port);
         JOY_API bool joy_sys_listen(int64_t sockfd);
-        JOY_API joy_sys_accept_result_t joy_sys_accept(int64_t sockfd);
+        JOY_API int64_t joy_sys_accept(int64_t sockfd, char* ip, int* port);
         JOY_API int joy_sys_send(int64_t sockfd, const char* buf, int len);
-        JOY_API joy_sys_recv_result_t joy_sys_recv(int64_t sockfd);
-        JOY_API joy_sys_recvfrom_result_t joy_sys_recvfrom(int64_t sockfd);
+        JOY_API int joy_sys_recv(int64_t sockfd, char* buf);
+        JOY_API int joy_sys_recvfrom(int64_t sockfd, char* buf, char* ip, int* port);
         JOY_API int joy_sys_sendto(int64_t sockfd, const char* buf,
                 int len, const char* ip, int port);
         JOY_API int64_t joy_sys_current_time();

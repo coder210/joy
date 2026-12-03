@@ -468,20 +468,11 @@ extern "C" {
         JOY_API joy_r2d_layout_grid_label_result_t joy_r2d_layout_grid_label(joy_layout_grid_p g,
                 joy_r2d_p r2d, joy_font_p font, const char* text, int n, joy_color_t c, int col);
 
-        /* 单次 button_row 最多返回的按钮句柄数；capacity 与栅格列数还会进一步夹紧。 */
-#define JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX 64
-
-        /* 定长数组写成字面量 64 而非宏，生成器按 [N] 展开成 handles_0..handles_63。 */
-        typedef struct joy_r2d_layout_grid_button_row_result {
-                int count;
-                uint64_t handles[64];
-        } joy_r2d_layout_grid_button_row_result_t;
-
         /* 在当前行创建等宽按钮（横向按钮条/菜单），各占一列；
-         * labels 用 '\n' 分隔，实际创建数受 capacity、栅格列数和
-         * JOY_R2D_LAYOUT_GRID_BUTTON_ROW_MAX 三者最小值限制。创建后自动换到下一行。 */
-        JOY_API joy_r2d_layout_grid_button_row_result_t joy_r2d_layout_grid_button_row(joy_layout_grid_p g,
-                joy_r2d_p r2d, joy_font_p font, const char* labels, int capacity);
+         * labels 用 '\n' 分隔，实际创建数受 capacity 与栅格列数限制。
+         * 句柄写入 out[]（调用方按 capacity 分配），返回实际创建数；创建后自动换到下一行。 */
+        JOY_API int joy_r2d_layout_grid_button_row(joy_layout_grid_p g,
+                joy_r2d_p r2d, joy_font_p font, const char* labels, joy_button_p* out, int capacity);
 
         // 可输入下拉列表框
         JOY_API joy_combobox_input_p joy_r2d_combobox_input_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, joy_font_p font, int buf_len);

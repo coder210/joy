@@ -194,6 +194,8 @@ typedef struct JoyApi {
         void (*JpmGenerate)(void* _jv_ctx, JpmConfig cfg, RandomNum rng, JpmLayout out);
         bool (*JoyCoreUtilsCheckFile)(void* _jv_ctx, const char* filename);
         void (*JoyCoreUtilsAppendFile)(void* _jv_ctx, const char* filename, const char* data);
+        short (*JoyCoreUtilsBit2short)(void* _jv_ctx, const char* buf, int buf_len);
+        int (*JoyCoreUtilsBit2int)(void* _jv_ctx, const char* buf, int buf_len);
         unsigned long (*SdbmHash)(void* _jv_ctx, const char* str, int size);
         unsigned long (*Fnv1aHash)(void* _jv_ctx, const char* str, int size);
         unsigned long (*JenkinsHash)(void* _jv_ctx, const char* str, int size);

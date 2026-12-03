@@ -9,6 +9,7 @@
 #include "runtime/joy_value.h"
 #include "runtime/joy_obj.h"
 #include "runtime/joy_thunk.h"
+#include "runtime/joy_out_field.h"
 #include "joy_out_types.h"
 
 static void dtor_joy_core_utils_random_destroy(void* p) { joy_core_utils_random_destroy((joy_random_num_p)p); }
@@ -121,10 +122,16 @@ static joy_value_t t_joy_core_utils_random_get_state(joy_value_t* a, int n, joy_
         if (!p0) return joy_v_err(st, *st, "joy_core_utils_random_get_state.arg0");
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_random_get_state.arg1");
         p1 = (int)a[1].as.i32;
-        b = (joy_out_joy_core_utils_random_get_state_t*)malloc(sizeof *b);
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_core_utils_random_get_state_t*)malloc(sizeof *b + (size_t)cap1 * sizeof(*b->o1));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_random_get_state");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_random_get_state(p0, p1);
+        b->o1 = (uint32_t*)(b + 1);
+        b->ret = joy_core_utils_random_get_state(p0, (uint32_t*)b->o1, p1, &b->o3);
+        b->n1 = (b->ret);
+        if (b->n1 > cap1) b->n1 = cap1;
+        if (b->n1 < 0) b->n1 = 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_random_get_state_t", dtor_out_joy_core_utils_random_get_state, "joy_core_utils_random_get_state");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_random_get_state"); }
@@ -320,10 +327,16 @@ static joy_value_t t_joy_scene_procmap_rasterize(joy_value_t* a, int n, joy_stat
         p2 = (const joy_pm_obstacle_t*)a[2].as.str;
         if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_procmap_rasterize.arg3");
         p3 = (int)a[3].as.i32;
-        b = (joy_out_joy_scene_procmap_rasterize_t*)malloc(sizeof *b);
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_scene_procmap_rasterize_t*)malloc(sizeof *b + (size_t)cap1 * sizeof(*b->o1));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_procmap_rasterize");
         memset(b, 0, sizeof *b);
-        b->ret = joy_scene_procmap_rasterize(p0, p1, p2, p3);
+        b->o1 = (int*)(b + 1);
+        b->ret = joy_scene_procmap_rasterize(p0, (int*)b->o1, p1, p2, p3);
+        b->n1 = (b->ret);
+        if (b->n1 > cap1) b->n1 = cap1;
+        if (b->n1 < 0) b->n1 = 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_procmap_rasterize_t", dtor_out_joy_scene_procmap_rasterize, "joy_scene_procmap_rasterize");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_procmap_rasterize"); }
@@ -378,10 +391,16 @@ static joy_value_t t_joy_scene_procmap_sample_open_tiles(joy_value_t* a, int n, 
         p3 = (int)a[3].as.i32;
         if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_procmap_sample_open_tiles.arg4");
         p4 = (int)a[4].as.i32;
-        b = (joy_out_joy_scene_procmap_sample_open_tiles_t*)malloc(sizeof *b);
+        int32_t cap5 = (int32_t)p3;
+        if (cap5 < 0) cap5 = 0;
+        b = (joy_out_joy_scene_procmap_sample_open_tiles_t*)malloc(sizeof *b + (size_t)cap5 * sizeof(*b->o5));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_procmap_sample_open_tiles");
         memset(b, 0, sizeof *b);
-        b->ret = joy_scene_procmap_sample_open_tiles(p0, p1, p2, p3, p4);
+        b->o5 = (int*)(b + 1);
+        b->ret = joy_scene_procmap_sample_open_tiles(p0, p1, p2, p3, p4, (int*)b->o5);
+        b->n5 = (b->ret);
+        if (b->n5 > cap5) b->n5 = cap5;
+        if (b->n5 < 0) b->n5 = 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_procmap_sample_open_tiles_t", dtor_out_joy_scene_procmap_sample_open_tiles, "joy_scene_procmap_sample_open_tiles");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_procmap_sample_open_tiles"); }
@@ -389,7 +408,12 @@ static joy_value_t t_joy_scene_procmap_sample_open_tiles(joy_value_t* a, int n, 
         }
 }
 
-static void dtor_out_joy_core_utils_strdup(void* p) { free(p); }
+static void dtor_out_joy_core_utils_strdup(void* p)
+{
+        joy_out_joy_core_utils_strdup_t* b = (joy_out_joy_core_utils_strdup_t*)p;
+        if (b->ret) free(b->ret);
+        free(b);
+}
 
 static joy_value_t t_joy_core_utils_strdup(joy_value_t* a, int n, joy_status_t* st)
 {
@@ -401,7 +425,8 @@ static joy_value_t t_joy_core_utils_strdup(joy_value_t* a, int n, joy_status_t* 
         b = (joy_out_joy_core_utils_strdup_t*)malloc(sizeof *b);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_strdup");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_strdup(p0);
+        b->ret = joy_core_utils_strdup(p0, &b->o1);
+        b->ret_len = b->ret ? (int32_t)b->o1 : 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_strdup_t", dtor_out_joy_core_utils_strdup, "joy_core_utils_strdup");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_strdup"); }
@@ -438,10 +463,14 @@ static joy_value_t t_joy_core_utils_current_datetime(joy_value_t* a, int n, joy_
         p0 = (const char*)a[0].as.str;
         if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_current_datetime.arg1");
         p1 = (size_t)a[1].as.u64;
-        b = (joy_out_joy_core_utils_current_datetime_t*)malloc(sizeof *b);
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_core_utils_current_datetime_t*)malloc(sizeof *b + (size_t)cap1);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_current_datetime");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_current_datetime(p0, p1);
+        b->o1 = (char*)(b + 1);
+        joy_core_utils_current_datetime(p0, b->o1, p1);
+        b->n1 = cap1;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_current_datetime_t", dtor_out_joy_core_utils_current_datetime, "joy_core_utils_current_datetime");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_current_datetime"); }
@@ -449,7 +478,12 @@ static joy_value_t t_joy_core_utils_current_datetime(joy_value_t* a, int n, joy_
         }
 }
 
-static void dtor_out_joy_core_utils_read_file(void* p) { free(p); }
+static void dtor_out_joy_core_utils_read_file(void* p)
+{
+        joy_out_joy_core_utils_read_file_t* b = (joy_out_joy_core_utils_read_file_t*)p;
+        if (b->ret) SDL_free(b->ret);
+        free(b);
+}
 
 static joy_value_t t_joy_core_utils_read_file(joy_value_t* a, int n, joy_status_t* st)
 {
@@ -461,7 +495,8 @@ static joy_value_t t_joy_core_utils_read_file(joy_value_t* a, int n, joy_status_
         b = (joy_out_joy_core_utils_read_file_t*)malloc(sizeof *b);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_read_file");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_read_file(p0);
+        b->ret = joy_core_utils_read_file(p0, &b->o1);
+        b->ret_len = b->ret ? (int32_t)b->o1 : 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_read_file_t", dtor_out_joy_core_utils_read_file, "joy_core_utils_read_file");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_read_file"); }
@@ -493,7 +528,12 @@ static joy_value_t t_joy_core_utils_append_file(joy_value_t* a, int n, joy_statu
         return joy_v_null();
 }
 
-static void dtor_out_joy_core_utils_read_script(void* p) { free(p); }
+static void dtor_out_joy_core_utils_read_script(void* p)
+{
+        joy_out_joy_core_utils_read_script_t* b = (joy_out_joy_core_utils_read_script_t*)p;
+        if (b->ret) SDL_free(b->ret);
+        free(b);
+}
 
 static joy_value_t t_joy_core_utils_read_script(joy_value_t* a, int n, joy_status_t* st)
 {
@@ -505,7 +545,8 @@ static joy_value_t t_joy_core_utils_read_script(joy_value_t* a, int n, joy_statu
         b = (joy_out_joy_core_utils_read_script_t*)malloc(sizeof *b);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_read_script");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_read_script(p0);
+        b->ret = joy_core_utils_read_script(p0, &b->o1);
+        b->ret_len = b->ret ? (int32_t)b->o1 : 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_read_script_t", dtor_out_joy_core_utils_read_script, "joy_core_utils_read_script");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_read_script"); }
@@ -513,36 +554,40 @@ static joy_value_t t_joy_core_utils_read_script(joy_value_t* a, int n, joy_statu
         }
 }
 
-static void dtor_out_joy_core_utils_bit2short(void* p) { free(p); }
-
 static joy_value_t t_joy_core_utils_bit2short(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_out_joy_core_utils_bit2short_t* b;
-        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_bit2short");
-        b = (joy_out_joy_core_utils_bit2short_t*)malloc(sizeof *b);
-        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_bit2short");
-        memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_bit2short(&b->o0);
-        {
-                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_bit2short_t", dtor_out_joy_core_utils_bit2short, "joy_core_utils_bit2short");
-                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_bit2short"); }
-                return joy_v_handle(_h);
-        }
+        const char* p0;
+        int p1;
+        short _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_bit2short");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_bit2short.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_bit2short.arg1");
+        p0 = (const char*)a[0].as.str;
+        p1 = (int)a[1].as.i32;
+        _r = joy_core_utils_bit2short(p0, p1);
+        return joy_v_i32((short)_r);
 }
 
 static void dtor_out_joy_core_utils_short2bit(void* p) { free(p); }
 
 static joy_value_t t_joy_core_utils_short2bit(joy_value_t* a, int n, joy_status_t* st)
 {
-        short p0;
+        int p0;
+        short p1;
         joy_out_joy_core_utils_short2bit_t* b;
-        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_short2bit");
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_short2bit");
         if (a[0].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_short2bit.arg0");
-        p0 = (short)a[0].as.i32;
-        b = (joy_out_joy_core_utils_short2bit_t*)malloc(sizeof *b);
+        p0 = (int)a[0].as.i32;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_short2bit.arg1");
+        p1 = (short)a[1].as.i32;
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_utils_short2bit_t*)malloc(sizeof *b + (size_t)cap0);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_short2bit");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_short2bit(p0);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_utils_short2bit(b->o0, p0, p1);
+        b->n0 = cap0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_short2bit_t", dtor_out_joy_core_utils_short2bit, "joy_core_utils_short2bit");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_short2bit"); }
@@ -550,21 +595,18 @@ static joy_value_t t_joy_core_utils_short2bit(joy_value_t* a, int n, joy_status_
         }
 }
 
-static void dtor_out_joy_core_utils_bit2int(void* p) { free(p); }
-
 static joy_value_t t_joy_core_utils_bit2int(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_out_joy_core_utils_bit2int_t* b;
-        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_bit2int");
-        b = (joy_out_joy_core_utils_bit2int_t*)malloc(sizeof *b);
-        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_bit2int");
-        memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_bit2int(&b->o0);
-        {
-                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_bit2int_t", dtor_out_joy_core_utils_bit2int, "joy_core_utils_bit2int");
-                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_bit2int"); }
-                return joy_v_handle(_h);
-        }
+        const char* p0;
+        int p1;
+        int _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_bit2int");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_bit2int.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_bit2int.arg1");
+        p0 = (const char*)a[0].as.str;
+        p1 = (int)a[1].as.i32;
+        _r = joy_core_utils_bit2int(p0, p1);
+        return joy_v_i32((int)_r);
 }
 
 static void dtor_out_joy_core_utils_int2bit(void* p) { free(p); }
@@ -572,14 +614,21 @@ static void dtor_out_joy_core_utils_int2bit(void* p) { free(p); }
 static joy_value_t t_joy_core_utils_int2bit(joy_value_t* a, int n, joy_status_t* st)
 {
         int p0;
+        int p1;
         joy_out_joy_core_utils_int2bit_t* b;
-        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_int2bit");
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_int2bit");
         if (a[0].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_int2bit.arg0");
         p0 = (int)a[0].as.i32;
-        b = (joy_out_joy_core_utils_int2bit_t*)malloc(sizeof *b);
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_int2bit.arg1");
+        p1 = (int)a[1].as.i32;
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_utils_int2bit_t*)malloc(sizeof *b + (size_t)cap0);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_int2bit");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_int2bit(p0);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_utils_int2bit(b->o0, p0, p1);
+        b->n0 = cap0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_int2bit_t", dtor_out_joy_core_utils_int2bit, "joy_core_utils_int2bit");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_int2bit"); }
@@ -625,10 +674,13 @@ static joy_value_t t_joy_core_utils_md5x(joy_value_t* a, int n, joy_status_t* st
         p0 = (const char*)a[0].as.str;
         if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_md5x.arg1");
         p1 = (size_t)a[1].as.u64;
-        b = (joy_out_joy_core_utils_md5x_t*)malloc(sizeof *b);
+        int32_t cap2 = 33;
+        b = (joy_out_joy_core_utils_md5x_t*)malloc(sizeof *b + (size_t)cap2);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_md5x");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_md5x(p0, p1);
+        b->o2 = (char*)(b + 1);
+        b->ret = joy_core_utils_md5x(p0, p1, b->o2);
+        b->n2 = cap2;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_md5x_t", dtor_out_joy_core_utils_md5x, "joy_core_utils_md5x");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_md5x"); }
@@ -636,7 +688,12 @@ static joy_value_t t_joy_core_utils_md5x(joy_value_t* a, int n, joy_status_t* st
         }
 }
 
-static void dtor_out_joy_core_utils_des_crypt(void* p) { free(p); }
+static void dtor_out_joy_core_utils_des_crypt(void* p)
+{
+        joy_out_joy_core_utils_des_crypt_t* b = (joy_out_joy_core_utils_des_crypt_t*)p;
+        if (b->ret) SDL_free(b->ret);
+        free(b);
+}
 
 static joy_value_t t_joy_core_utils_des_crypt(joy_value_t* a, int n, joy_status_t* st)
 {
@@ -654,7 +711,8 @@ static joy_value_t t_joy_core_utils_des_crypt(joy_value_t* a, int n, joy_status_
         b = (joy_out_joy_core_utils_des_crypt_t*)malloc(sizeof *b);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_des_crypt");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_des_crypt(p0, p1, p2);
+        b->ret = joy_core_utils_des_crypt(p0, p1, p2, &b->o3);
+        b->ret_len = b->ret ? (int32_t)b->o3 : 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_des_crypt_t", dtor_out_joy_core_utils_des_crypt, "joy_core_utils_des_crypt");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_des_crypt"); }
@@ -662,7 +720,12 @@ static joy_value_t t_joy_core_utils_des_crypt(joy_value_t* a, int n, joy_status_
         }
 }
 
-static void dtor_out_joy_core_utils_des_decrypt(void* p) { free(p); }
+static void dtor_out_joy_core_utils_des_decrypt(void* p)
+{
+        joy_out_joy_core_utils_des_decrypt_t* b = (joy_out_joy_core_utils_des_decrypt_t*)p;
+        if (b->ret) SDL_free(b->ret);
+        free(b);
+}
 
 static joy_value_t t_joy_core_utils_des_decrypt(joy_value_t* a, int n, joy_status_t* st)
 {
@@ -680,7 +743,8 @@ static joy_value_t t_joy_core_utils_des_decrypt(joy_value_t* a, int n, joy_statu
         b = (joy_out_joy_core_utils_des_decrypt_t*)malloc(sizeof *b);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_des_decrypt");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utils_des_decrypt(p0, p1, p2);
+        b->ret = joy_core_utils_des_decrypt(p0, p1, p2, &b->o3);
+        b->ret_len = b->ret ? (int32_t)b->o3 : 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_des_decrypt_t", dtor_out_joy_core_utils_des_decrypt, "joy_core_utils_des_decrypt");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_des_decrypt"); }
@@ -810,16 +874,25 @@ static joy_value_t t_joy_core_utf8_decode_all(joy_value_t* a, int n, joy_status_
 {
         const char* p0;
         size_t p1;
+        size_t p2;
         joy_out_joy_core_utf8_decode_all_t* b;
-        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utf8_decode_all");
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utf8_decode_all");
         if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utf8_decode_all.arg0");
         p0 = (const char*)a[0].as.str;
         if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utf8_decode_all.arg1");
         p1 = (size_t)a[1].as.u64;
-        b = (joy_out_joy_core_utf8_decode_all_t*)malloc(sizeof *b);
+        if (a[2].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utf8_decode_all.arg2");
+        p2 = (size_t)a[2].as.u64;
+        int32_t cap2 = (int32_t)p2;
+        if (cap2 < 0) cap2 = 0;
+        b = (joy_out_joy_core_utf8_decode_all_t*)malloc(sizeof *b + (size_t)cap2 * sizeof(*b->o2));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utf8_decode_all");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_utf8_decode_all(p0, p1);
+        b->o2 = (int32_t*)(b + 1);
+        b->ret = joy_core_utf8_decode_all(p0, p1, (int32_t*)b->o2, p2);
+        b->n2 = (b->ret);
+        if (b->n2 > cap2) b->n2 = cap2;
+        if (b->n2 < 0) b->n2 = 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utf8_decode_all_t", dtor_out_joy_core_utf8_decode_all, "joy_core_utf8_decode_all");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utf8_decode_all"); }
@@ -842,10 +915,14 @@ static joy_value_t t_joy_core_pack_int8(joy_value_t* a, int n, joy_status_t* st)
         p1 = (int8_t)a[1].as.i32;
         if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int8.arg2");
         p2 = (int)a[2].as.i32;
-        b = (joy_out_joy_core_pack_int8_t*)malloc(sizeof *b);
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_int8_t*)malloc(sizeof *b + (size_t)cap0);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int8");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_pack_int8(p0, p1, p2);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_int8(b->o0, p0, p1, p2);
+        b->n0 = cap0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_int8_t", dtor_out_joy_core_pack_int8, "joy_core_pack_int8");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int8"); }
@@ -868,10 +945,14 @@ static joy_value_t t_joy_core_pack_int16(joy_value_t* a, int n, joy_status_t* st
         p1 = (int16_t)a[1].as.i32;
         if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int16.arg2");
         p2 = (int)a[2].as.i32;
-        b = (joy_out_joy_core_pack_int16_t*)malloc(sizeof *b);
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_int16_t*)malloc(sizeof *b + (size_t)cap0);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int16");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_pack_int16(p0, p1, p2);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_int16(b->o0, p0, p1, p2);
+        b->n0 = cap0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_int16_t", dtor_out_joy_core_pack_int16, "joy_core_pack_int16");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int16"); }
@@ -894,10 +975,14 @@ static joy_value_t t_joy_core_pack_int32(joy_value_t* a, int n, joy_status_t* st
         p1 = (int32_t)a[1].as.i32;
         if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int32.arg2");
         p2 = (int)a[2].as.i32;
-        b = (joy_out_joy_core_pack_int32_t*)malloc(sizeof *b);
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_int32_t*)malloc(sizeof *b + (size_t)cap0);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int32");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_pack_int32(p0, p1, p2);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_int32(b->o0, p0, p1, p2);
+        b->n0 = cap0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_int32_t", dtor_out_joy_core_pack_int32, "joy_core_pack_int32");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int32"); }
@@ -920,10 +1005,14 @@ static joy_value_t t_joy_core_pack_uint32(joy_value_t* a, int n, joy_status_t* s
         p1 = (uint32_t)a[1].as.u32;
         if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_uint32.arg2");
         p2 = (int)a[2].as.i32;
-        b = (joy_out_joy_core_pack_uint32_t*)malloc(sizeof *b);
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_uint32_t*)malloc(sizeof *b + (size_t)cap0);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_uint32");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_pack_uint32(p0, p1, p2);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_uint32(b->o0, p0, p1, p2);
+        b->n0 = cap0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_uint32_t", dtor_out_joy_core_pack_uint32, "joy_core_pack_uint32");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_uint32"); }
@@ -946,10 +1035,14 @@ static joy_value_t t_joy_core_pack_int64(joy_value_t* a, int n, joy_status_t* st
         p1 = (int64_t)a[1].as.i64;
         if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_int64.arg2");
         p2 = (int)a[2].as.i32;
-        b = (joy_out_joy_core_pack_int64_t*)malloc(sizeof *b);
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_int64_t*)malloc(sizeof *b + (size_t)cap0);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int64");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_pack_int64(p0, p1, p2);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_int64(b->o0, p0, p1, p2);
+        b->n0 = cap0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_int64_t", dtor_out_joy_core_pack_int64, "joy_core_pack_int64");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_int64"); }
@@ -1090,10 +1183,14 @@ static joy_value_t t_joy_core_pack_string(joy_value_t* a, int n, joy_status_t* s
         p2 = (int)a[2].as.i32;
         if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_pack_string.arg3");
         p3 = (int)a[3].as.i32;
-        b = (joy_out_joy_core_pack_string_t*)malloc(sizeof *b);
+        int32_t cap0 = (int32_t)p0;
+        if (cap0 < 0) cap0 = 0;
+        b = (joy_out_joy_core_pack_string_t*)malloc(sizeof *b + (size_t)cap0);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_string");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_pack_string(p0, p1, p2, p3);
+        b->o0 = (char*)(b + 1);
+        b->ret = joy_core_pack_string(b->o0, p0, p1, p2, p3);
+        b->n0 = cap0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_pack_string_t", dtor_out_joy_core_pack_string, "joy_core_pack_string");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_pack_string"); }
@@ -1116,10 +1213,14 @@ static joy_value_t t_joy_core_unpack_string(joy_value_t* a, int n, joy_status_t*
         p1 = (int)a[1].as.i32;
         if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_unpack_string.arg2");
         p2 = (int)a[2].as.i32;
-        b = (joy_out_joy_core_unpack_string_t*)malloc(sizeof *b);
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_core_unpack_string_t*)malloc(sizeof *b + (size_t)cap1);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_unpack_string");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_unpack_string(p0, p1, p2);
+        b->o1 = (char*)(b + 1);
+        b->ret = joy_core_unpack_string(p0, b->o1, p1, p2);
+        b->n1 = cap1;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_unpack_string_t", dtor_out_joy_core_unpack_string, "joy_core_unpack_string");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_unpack_string"); }
@@ -1628,7 +1729,12 @@ static joy_value_t t_joy_core_game_timer_get_target_fps(joy_value_t* a, int n, j
         return joy_v_i32((int)_r);
 }
 
-static void dtor_out_joy_core_get_clipboard_text(void* p) { free(p); }
+static void dtor_out_joy_core_get_clipboard_text(void* p)
+{
+        joy_out_joy_core_get_clipboard_text_t* b = (joy_out_joy_core_get_clipboard_text_t*)p;
+        if (b->ret) free(b->ret);
+        free(b);
+}
 
 static joy_value_t t_joy_core_get_clipboard_text(joy_value_t* a, int n, joy_status_t* st)
 {
@@ -1637,7 +1743,8 @@ static joy_value_t t_joy_core_get_clipboard_text(joy_value_t* a, int n, joy_stat
         b = (joy_out_joy_core_get_clipboard_text_t*)malloc(sizeof *b);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_get_clipboard_text");
         memset(b, 0, sizeof *b);
-        b->ret = joy_core_get_clipboard_text();
+        b->ret = joy_core_get_clipboard_text(&b->o0);
+        b->ret_len = b->ret ? (int32_t)b->o0 : 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_get_clipboard_text_t", dtor_out_joy_core_get_clipboard_text, "joy_core_get_clipboard_text");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_get_clipboard_text"); }
@@ -1824,10 +1931,13 @@ static joy_value_t t_joy_sys_accept(joy_value_t* a, int n, joy_status_t* st)
         if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_accept");
         if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_accept.arg0");
         p0 = (int64_t)a[0].as.i64;
-        b = (joy_out_joy_sys_accept_t*)malloc(sizeof *b);
+        int32_t cap1 = 127;
+        b = (joy_out_joy_sys_accept_t*)malloc(sizeof *b + (size_t)cap1);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_accept");
         memset(b, 0, sizeof *b);
-        b->ret = joy_sys_accept(p0);
+        b->o1 = (char*)(b + 1);
+        b->ret = joy_sys_accept(p0, b->o1, &b->o2);
+        b->n1 = cap1;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_accept_t", dtor_out_joy_sys_accept, "joy_sys_accept");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_accept"); }
@@ -1861,10 +1971,13 @@ static joy_value_t t_joy_sys_recv(joy_value_t* a, int n, joy_status_t* st)
         if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_recv");
         if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recv.arg0");
         p0 = (int64_t)a[0].as.i64;
-        b = (joy_out_joy_sys_recv_t*)malloc(sizeof *b);
+        int32_t cap1 = 1024;
+        b = (joy_out_joy_sys_recv_t*)malloc(sizeof *b + (size_t)cap1);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recv");
         memset(b, 0, sizeof *b);
-        b->ret = joy_sys_recv(p0);
+        b->o1 = (char*)(b + 1);
+        b->ret = joy_sys_recv(p0, b->o1);
+        b->n1 = cap1;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_recv_t", dtor_out_joy_sys_recv, "joy_sys_recv");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recv"); }
@@ -1881,10 +1994,16 @@ static joy_value_t t_joy_sys_recvfrom(joy_value_t* a, int n, joy_status_t* st)
         if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_recvfrom");
         if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recvfrom.arg0");
         p0 = (int64_t)a[0].as.i64;
-        b = (joy_out_joy_sys_recvfrom_t*)malloc(sizeof *b);
+        int32_t cap1 = 1024;
+        int32_t cap2 = 127;
+        b = (joy_out_joy_sys_recvfrom_t*)malloc(sizeof *b + (size_t)cap1 + (size_t)cap2);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recvfrom");
         memset(b, 0, sizeof *b);
-        b->ret = joy_sys_recvfrom(p0);
+        b->o1 = (char*)(b + 1);
+        b->o2 = (char*)(((b + 1) + cap1));
+        b->ret = joy_sys_recvfrom(p0, b->o1, b->o2, &b->o3);
+        b->n1 = cap1;
+        b->n2 = cap2;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_recvfrom_t", dtor_out_joy_sys_recvfrom, "joy_sys_recvfrom");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recvfrom"); }
@@ -3000,14 +3119,12 @@ static joy_value_t t_joy_r2d_text_create(joy_value_t* a, int n, joy_status_t* st
         p3.a = (uint8_t)a[6].as.u32;
         {
                 size_t clen = strlen(p2);
-                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p2, clen);
-                size_t need = (size_t)_dec.count;
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
                 if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_create.text");
                 if (need) {
                         cps = (int32_t*)malloc(need * sizeof *cps);
                         if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_text_create");
-                        memcpy(cps, _dec.codes, need * sizeof *cps);
-                        n_cps = (int)need;
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
                 }
         }
         _r = joy_r2d_text_create(p0, p1, cps, n_cps, p3);
@@ -3075,14 +3192,12 @@ static joy_value_t t_joy_r2d_text_update(joy_value_t* a, int n, joy_status_t* st
         p3.a = (uint8_t)a[6].as.u32;
         {
                 size_t clen = strlen(p2);
-                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p2, clen);
-                size_t need = (size_t)_dec.count;
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
                 if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_text_update.text");
                 if (need) {
                         cps = (int32_t*)malloc(need * sizeof *cps);
                         if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_text_update");
-                        memcpy(cps, _dec.codes, need * sizeof *cps);
-                        n_cps = (int)need;
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
                 }
         }
         joy_r2d_text_update(p0, p1, cps, n_cps, p3);
@@ -3805,10 +3920,16 @@ static joy_value_t t_joy_r3d_mat44_to_float16(joy_value_t* a, int n, joy_status_
         p0 = (const joy_mat44_t*)a[0].as.str;
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_mat44_to_float16.arg1");
         p1 = (int)a[1].as.i32;
-        b = (joy_out_joy_r3d_mat44_to_float16_t*)malloc(sizeof *b);
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_r3d_mat44_to_float16_t*)malloc(sizeof *b + (size_t)cap1 * sizeof(*b->o1));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r3d_mat44_to_float16");
         memset(b, 0, sizeof *b);
-        b->ret = joy_r3d_mat44_to_float16(p0, p1);
+        b->o1 = (float*)(b + 1);
+        b->ret = joy_r3d_mat44_to_float16(p0, (float*)b->o1, p1);
+        b->n1 = (b->ret);
+        if (b->n1 > cap1) b->n1 = cap1;
+        if (b->n1 < 0) b->n1 = 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_r3d_mat44_to_float16_t", dtor_out_joy_r3d_mat44_to_float16, "joy_r3d_mat44_to_float16");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r3d_mat44_to_float16"); }
@@ -6677,10 +6798,16 @@ static joy_value_t t_joy_r3d_fov_compute_radii(joy_value_t* a, int n, joy_status
         p6 = (float)a[6].as.f64;
         if (a[7].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r3d_fov_compute_radii.arg7");
         p7 = (int)a[7].as.i32;
-        b = (joy_out_joy_r3d_fov_compute_radii_t*)malloc(sizeof *b);
+        int32_t cap8 = (int32_t)p7;
+        if (cap8 < 0) cap8 = 0;
+        b = (joy_out_joy_r3d_fov_compute_radii_t*)malloc(sizeof *b + (size_t)cap8 * sizeof(*b->o8));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r3d_fov_compute_radii");
         memset(b, 0, sizeof *b);
-        b->ret = joy_r3d_fov_compute_radii(p0, p1, p2, p3, p4, p5, p6, p7);
+        b->o8 = (float*)(b + 1);
+        b->ret = joy_r3d_fov_compute_radii(p0, p1, p2, p3, p4, p5, p6, p7, (float*)b->o8);
+        b->n8 = (b->ret);
+        if (b->n8 > cap8) b->n8 = cap8;
+        if (b->n8 < 0) b->n8 = 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_r3d_fov_compute_radii_t", dtor_out_joy_r3d_fov_compute_radii, "joy_r3d_fov_compute_radii");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r3d_fov_compute_radii"); }
@@ -8079,8 +8206,9 @@ static joy_value_t t_joy_collision_2df_swept_obb(joy_value_t* a, int n, joy_stat
         joy_fp_t p5;
         joy_fp_t p6;
         joy_fp_t p7;
+        int p8;
         joy_out_joy_collision_2df_swept_obb_t* b;
-        if (n != 8) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_swept_obb");
+        if (n != 9) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_swept_obb");
         if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg0");
         p0.x = (int64_t)a[0].as.i64;
         if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg1");
@@ -8097,10 +8225,18 @@ static joy_value_t t_joy_collision_2df_swept_obb(joy_value_t* a, int n, joy_stat
         p6 = (joy_fp_t)a[6].as.i64;
         if (a[7].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg7");
         p7 = (joy_fp_t)a[7].as.i64;
-        b = (joy_out_joy_collision_2df_swept_obb_t*)malloc(sizeof *b);
+        if (a[8].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_swept_obb.arg8");
+        p8 = (int)a[8].as.i32;
+        int32_t cap6 = (int32_t)p8;
+        if (cap6 < 0) cap6 = 0;
+        b = (joy_out_joy_collision_2df_swept_obb_t*)malloc(sizeof *b + (size_t)cap6 * sizeof(*b->o6));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_swept_obb");
         memset(b, 0, sizeof *b);
-        b->ret = joy_collision_2df_swept_obb(p0, p2, p4, p5, p6, p7);
+        b->o6 = (joy_fp_t*)(b + 1);
+        b->ret = joy_collision_2df_swept_obb(p0, p2, p4, p5, p6, p7, (joy_fp_t*)b->o6, p8);
+        b->n6 = (b->ret);
+        if (b->n6 > cap6) b->n6 = cap6;
+        if (b->n6 < 0) b->n6 = 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_2df_swept_obb_t", dtor_out_joy_collision_2df_swept_obb, "joy_collision_2df_swept_obb");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_2df_swept_obb"); }
@@ -9806,14 +9942,12 @@ static joy_value_t t_joy_r2d_label_create(joy_value_t* a, int n, joy_status_t* s
         p2 = (const char*)a[2].as.str;
         {
                 size_t clen = strlen(p2);
-                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p2, clen);
-                size_t need = (size_t)_dec.count;
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
                 if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_create.text");
                 if (need) {
                         cps = (int32_t*)malloc(need * sizeof *cps);
                         if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_label_create");
-                        memcpy(cps, _dec.codes, need * sizeof *cps);
-                        n_cps = (int)need;
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
                 }
         }
         _r = joy_r2d_label_create(p0, p1, cps, n_cps);
@@ -9859,14 +9993,12 @@ static joy_value_t t_joy_r2d_label_set_text(joy_value_t* a, int n, joy_status_t*
         p3.a = (uint8_t)a[6].as.u32;
         {
                 size_t clen = strlen(p2);
-                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p2, clen);
-                size_t need = (size_t)_dec.count;
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
                 if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_label_set_text.text");
                 if (need) {
                         cps = (int32_t*)malloc(need * sizeof *cps);
                         if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_label_set_text");
-                        memcpy(cps, _dec.codes, need * sizeof *cps);
-                        n_cps = (int)need;
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
                 }
         }
         joy_r2d_label_set_text(p0, p1, cps, n_cps, p3);
@@ -10138,14 +10270,12 @@ static joy_value_t t_joy_r2d_button_set_text(joy_value_t* a, int n, joy_status_t
         p3.a = (uint8_t)a[6].as.u32;
         {
                 size_t clen = strlen(p2);
-                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p2, clen);
-                size_t need = (size_t)_dec.count;
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
                 if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_set_text.text");
                 if (need) {
                         cps = (int32_t*)malloc(need * sizeof *cps);
                         if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_button_set_text");
-                        memcpy(cps, _dec.codes, need * sizeof *cps);
-                        n_cps = (int)need;
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
                 }
         }
         joy_r2d_button_set_text(p0, p1, cps, n_cps, p3);
@@ -10545,14 +10675,12 @@ static joy_value_t t_joy_r2d_combobox_set_text(joy_value_t* a, int n, joy_status
         p3.a = (uint8_t)a[6].as.u32;
         {
                 size_t clen = strlen(p2);
-                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p2, clen);
-                size_t need = (size_t)_dec.count;
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
                 if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_set_text.text");
                 if (need) {
                         cps = (int32_t*)malloc(need * sizeof *cps);
                         if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_combobox_set_text");
-                        memcpy(cps, _dec.codes, need * sizeof *cps);
-                        n_cps = (int)need;
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
                 }
         }
         joy_r2d_combobox_set_text(p0, p1, cps, n_cps, p3);
@@ -10617,14 +10745,12 @@ static joy_value_t t_joy_r2d_combobox_add_itemx(joy_value_t* a, int n, joy_statu
         p3.a = (uint8_t)a[6].as.u32;
         {
                 size_t clen = strlen(p2);
-                joy_core_utf8_decode_all_result_t _dec = joy_core_utf8_decode_all(p2, clen);
-                size_t need = (size_t)_dec.count;
+                size_t need = joy_core_utf8_decode_all(p2, clen, NULL, 0);
                 if (clen && !need) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_add_itemx.text");
                 if (need) {
                         cps = (int32_t*)malloc(need * sizeof *cps);
                         if (!cps) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_combobox_add_itemx");
-                        memcpy(cps, _dec.codes, need * sizeof *cps);
-                        n_cps = (int)need;
+                        n_cps = (int)joy_core_utf8_decode_all(p2, clen, cps, need);
                 }
         }
         joy_r2d_combobox_add_itemx(p0, p1, cps, n_cps, p3);
@@ -10907,10 +11033,19 @@ static joy_value_t t_joy_r2d_layout_grid_button_row(joy_value_t* a, int n, joy_s
         p3 = (const char*)a[3].as.str;
         if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_layout_grid_button_row.arg4");
         p4 = (int)a[4].as.i32;
-        b = (joy_out_joy_r2d_layout_grid_button_row_t*)malloc(sizeof *b);
+        int32_t cap4 = (int32_t)p4;
+        if (cap4 < 0) cap4 = 0;
+        b = (joy_out_joy_r2d_layout_grid_button_row_t*)malloc(sizeof *b + (size_t)cap4 * sizeof(*b->o4));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_layout_grid_button_row");
         memset(b, 0, sizeof *b);
-        b->ret = joy_r2d_layout_grid_button_row(p0, p1, p2, p3, p4);
+        b->o4 = (uint64_t*)(b + 1);
+        b->ret = joy_r2d_layout_grid_button_row(p0, p1, p2, p3, (joy_button_p*)b->o4, p4);
+        b->n4 = (b->ret);
+        if (b->n4 > cap4) b->n4 = cap4;
+        if (b->n4 < 0) b->n4 = 0;
+        for (int32_t _i = 0; _i < b->n4; ++_i) {
+                b->o4[_i] = joy_obj_register((void*)b->o4[_i], "joy_button_p", NULL, "joy_r2d_layout_grid_button_row");
+        }
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_r2d_layout_grid_button_row_t", dtor_out_joy_r2d_layout_grid_button_row, "joy_r2d_layout_grid_button_row");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_r2d_layout_grid_button_row"); }
@@ -13754,7 +13889,12 @@ static joy_value_t t_joy_scene_tilemap_resolve_gid(joy_value_t* a, int n, joy_st
         b = (joy_out_joy_scene_tilemap_resolve_gid_t*)malloc(sizeof *b);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_tilemap_resolve_gid");
         memset(b, 0, sizeof *b);
-        b->ret = joy_scene_tilemap_resolve_gid(p0, p1);
+        {
+                joy_tilemap_tileset_p _o = joy_scene_tilemap_resolve_gid(p0, p1, &b->o2, &b->o3, &b->o4);
+                if (!_o) { free(b); return joy_v_err(st, JOY_ERR_CREATE, "joy_scene_tilemap_resolve_gid"); }
+                b->ret_handle = joy_obj_register((void*)_o, "joy_tilemap_tileset_p", NULL, "joy_scene_tilemap_resolve_gid");
+                if (!b->ret_handle) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_tilemap_resolve_gid"); }
+        }
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_tilemap_resolve_gid_t", dtor_out_joy_scene_tilemap_resolve_gid, "joy_scene_tilemap_resolve_gid");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_tilemap_resolve_gid"); }
@@ -13808,8 +13948,9 @@ static joy_value_t t_joy_scene_tilemap_get_tile_uv(joy_value_t* a, int n, joy_st
         joy_tilemap_p p0;
         int p1;
         uint32_t p2;
+        int p3;
         joy_out_joy_scene_tilemap_get_tile_uv_t* b;
-        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_tilemap_get_tile_uv");
+        if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_tilemap_get_tile_uv");
         if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_tilemap_get_tile_uv.arg0");
         p0 = (joy_tilemap_p)joy_obj_deref(a[0].as.handle, "joy_tilemap_p", st);
         if (!p0) return joy_v_err(st, *st, "joy_scene_tilemap_get_tile_uv.arg0");
@@ -13817,10 +13958,18 @@ static joy_value_t t_joy_scene_tilemap_get_tile_uv(joy_value_t* a, int n, joy_st
         p1 = (int)a[1].as.i32;
         if (a[2].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_tilemap_get_tile_uv.arg2");
         p2 = (uint32_t)a[2].as.u32;
-        b = (joy_out_joy_scene_tilemap_get_tile_uv_t*)malloc(sizeof *b);
+        if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_tilemap_get_tile_uv.arg3");
+        p3 = (int)a[3].as.i32;
+        int32_t cap3 = (int32_t)p3;
+        if (cap3 < 0) cap3 = 0;
+        b = (joy_out_joy_scene_tilemap_get_tile_uv_t*)malloc(sizeof *b + (size_t)cap3 * sizeof(*b->o3));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_tilemap_get_tile_uv");
         memset(b, 0, sizeof *b);
-        b->ret = joy_scene_tilemap_get_tile_uv(p0, p1, p2);
+        b->o3 = (float*)(b + 1);
+        b->ret = joy_scene_tilemap_get_tile_uv(p0, p1, p2, (float*)b->o3, p3);
+        b->n3 = (b->ret);
+        if (b->n3 > cap3) b->n3 = cap3;
+        if (b->n3 < 0) b->n3 = 0;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_tilemap_get_tile_uv_t", dtor_out_joy_scene_tilemap_get_tile_uv, "joy_scene_tilemap_get_tile_uv");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_tilemap_get_tile_uv"); }
@@ -15214,17 +15363,29 @@ static joy_value_t t_joy_scene_find_nodes_by_tag(joy_value_t* a, int n, joy_stat
 {
         joy_scene_node_p p0;
         const char* p1;
+        int p2;
         joy_out_joy_scene_find_nodes_by_tag_t* b;
-        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_find_nodes_by_tag");
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_find_nodes_by_tag");
         if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag.arg0");
         p0 = (joy_scene_node_p)joy_obj_deref(a[0].as.handle, "joy_scene_node_p", st);
         if (!p0) return joy_v_err(st, *st, "joy_scene_find_nodes_by_tag.arg0");
         if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag.arg1");
         p1 = (const char*)a[1].as.str;
-        b = (joy_out_joy_scene_find_nodes_by_tag_t*)malloc(sizeof *b);
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap2 = (int32_t)p2;
+        if (cap2 < 0) cap2 = 0;
+        b = (joy_out_joy_scene_find_nodes_by_tag_t*)malloc(sizeof *b + (size_t)cap2 * sizeof(*b->o2));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_find_nodes_by_tag");
         memset(b, 0, sizeof *b);
-        b->ret = joy_scene_find_nodes_by_tag(p0, p1);
+        b->o2 = (uint64_t*)(b + 1);
+        b->ret = joy_scene_find_nodes_by_tag(p0, p1, (joy_scene_node_p*)b->o2, p2);
+        b->n2 = (b->ret);
+        if (b->n2 > cap2) b->n2 = cap2;
+        if (b->n2 < 0) b->n2 = 0;
+        for (int32_t _i = 0; _i < b->n2; ++_i) {
+                b->o2[_i] = joy_obj_register((void*)b->o2[_i], "joy_scene_node_p", NULL, "joy_scene_find_nodes_by_tag");
+        }
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_find_nodes_by_tag_t", dtor_out_joy_scene_find_nodes_by_tag, "joy_scene_find_nodes_by_tag");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_find_nodes_by_tag"); }
@@ -15238,17 +15399,29 @@ static joy_value_t t_joy_scene_find_nodes_by_tag_deep(joy_value_t* a, int n, joy
 {
         joy_scene_p p0;
         const char* p1;
+        int p2;
         joy_out_joy_scene_find_nodes_by_tag_deep_t* b;
-        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_find_nodes_by_tag_deep");
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_find_nodes_by_tag_deep");
         if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag_deep.arg0");
         p0 = (joy_scene_p)joy_obj_deref(a[0].as.handle, "joy_scene_p", st);
         if (!p0) return joy_v_err(st, *st, "joy_scene_find_nodes_by_tag_deep.arg0");
         if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag_deep.arg1");
         p1 = (const char*)a[1].as.str;
-        b = (joy_out_joy_scene_find_nodes_by_tag_deep_t*)malloc(sizeof *b);
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_find_nodes_by_tag_deep.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap2 = (int32_t)p2;
+        if (cap2 < 0) cap2 = 0;
+        b = (joy_out_joy_scene_find_nodes_by_tag_deep_t*)malloc(sizeof *b + (size_t)cap2 * sizeof(*b->o2));
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_find_nodes_by_tag_deep");
         memset(b, 0, sizeof *b);
-        b->ret = joy_scene_find_nodes_by_tag_deep(p0, p1);
+        b->o2 = (uint64_t*)(b + 1);
+        b->ret = joy_scene_find_nodes_by_tag_deep(p0, p1, (joy_scene_node_p*)b->o2, p2);
+        b->n2 = (b->ret);
+        if (b->n2 > cap2) b->n2 = cap2;
+        if (b->n2 < 0) b->n2 = 0;
+        for (int32_t _i = 0; _i < b->n2; ++_i) {
+                b->o2[_i] = joy_obj_register((void*)b->o2[_i], "joy_scene_node_p", NULL, "joy_scene_find_nodes_by_tag_deep");
+        }
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_find_nodes_by_tag_deep_t", dtor_out_joy_scene_find_nodes_by_tag_deep, "joy_scene_find_nodes_by_tag_deep");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_find_nodes_by_tag_deep"); }
@@ -21915,10 +22088,14 @@ static joy_value_t t_joy_sys_get_local_ip(joy_value_t* a, int n, joy_status_t* s
         p0 = (int)a[0].as.i32;
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_get_local_ip.arg1");
         p1 = (int)a[1].as.i32;
-        b = (joy_out_joy_sys_get_local_ip_t*)malloc(sizeof *b);
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_sys_get_local_ip_t*)malloc(sizeof *b + (size_t)cap1);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_get_local_ip");
         memset(b, 0, sizeof *b);
-        b->ret = joy_sys_get_local_ip(p0, p1);
+        b->o1 = (char*)(b + 1);
+        b->ret = joy_sys_get_local_ip(p0, b->o1, p1);
+        b->n1 = cap1;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_get_local_ip_t", dtor_out_joy_sys_get_local_ip, "joy_sys_get_local_ip");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_get_local_ip"); }
@@ -21950,8 +22127,10 @@ static const joy_value_kind k_joy_core_utils_read_file[] = { JOY_V_STR };
 static const joy_value_kind k_joy_core_utils_check_file[] = { JOY_V_STR };
 static const joy_value_kind k_joy_core_utils_append_file[] = { JOY_V_STR, JOY_V_STR };
 static const joy_value_kind k_joy_core_utils_read_script[] = { JOY_V_STR };
-static const joy_value_kind k_joy_core_utils_short2bit[] = { JOY_V_I32 };
-static const joy_value_kind k_joy_core_utils_int2bit[] = { JOY_V_I32 };
+static const joy_value_kind k_joy_core_utils_bit2short[] = { JOY_V_STR, JOY_V_I32 };
+static const joy_value_kind k_joy_core_utils_short2bit[] = { JOY_V_I32, JOY_V_I32 };
+static const joy_value_kind k_joy_core_utils_bit2int[] = { JOY_V_STR, JOY_V_I32 };
+static const joy_value_kind k_joy_core_utils_int2bit[] = { JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_core_utils_wait_delay[] = { JOY_V_U64, JOY_V_U64, JOY_V_U64 };
 static const joy_value_kind k_joy_core_utils_md5x[] = { JOY_V_STR, JOY_V_U64 };
 static const joy_value_kind k_joy_core_utils_des_crypt[] = { JOY_V_STR, JOY_V_STR, JOY_V_U64 };
@@ -21963,7 +22142,7 @@ static const joy_value_kind k_joy_core_murmur3_hash[] = { JOY_V_STR };
 static const joy_value_kind k_joy_core_kr_hash[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_utf8_decode[] = { JOY_V_STR, JOY_V_U64 };
 static const joy_value_kind k_joy_core_utf8_next[] = { JOY_V_STR, JOY_V_U64, JOY_V_U64 };
-static const joy_value_kind k_joy_core_utf8_decode_all[] = { JOY_V_STR, JOY_V_U64 };
+static const joy_value_kind k_joy_core_utf8_decode_all[] = { JOY_V_STR, JOY_V_U64, JOY_V_U64 };
 static const joy_value_kind k_joy_core_pack_int8[] = { JOY_V_U64, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_core_pack_int16[] = { JOY_V_U64, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_core_pack_int32[] = { JOY_V_U64, JOY_V_I32, JOY_V_I32 };
@@ -22292,7 +22471,7 @@ static const joy_value_kind k_joy_collision_2df_get_circles[] = { JOY_V_I64, JOY
 static const joy_value_kind k_joy_collision_2df_get_rectangles[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_find_min_separation[] = { JOY_V_NULL, JOY_V_I32, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_2df_get_polygons[] = { JOY_V_NULL, JOY_V_I32, JOY_V_NULL, JOY_V_I32 };
-static const joy_value_kind k_joy_collision_2df_swept_obb[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_2df_swept_obb[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_tilemap_sweep_x[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_NULL, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_tilemap_sweep_y[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_NULL, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_3df_get_ray_triangle[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
@@ -22594,7 +22773,7 @@ static const joy_value_kind k_joy_scene_tilemap_get_tileheight[] = { JOY_V_HANDL
 static const joy_value_kind k_joy_scene_tilemap_resolve_gid[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_tilemap_get_tile_image[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_tilemap_get_tile_def_size[] = { JOY_V_HANDLE, JOY_V_I32 };
-static const joy_value_kind k_joy_scene_tilemap_get_tile_uv[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_U32 };
+static const joy_value_kind k_joy_scene_tilemap_get_tile_uv[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_U32, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_tilemap_get_anim_tileid[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_U32 };
 static const joy_value_kind k_joy_scene_tilemap_find_tile_layer[] = { JOY_V_HANDLE, JOY_V_STR };
 static const joy_value_kind k_joy_scene_tilemap_find_object_layer[] = { JOY_V_HANDLE, JOY_V_STR };
@@ -22685,8 +22864,8 @@ static const joy_value_kind k_joy_scene_node_set_tag[] = { JOY_V_HANDLE, JOY_V_S
 static const joy_value_kind k_joy_scene_node_get_tag[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_scene_find_node_by_name[] = { JOY_V_HANDLE, JOY_V_STR };
 static const joy_value_kind k_joy_scene_find_node_by_name_deep[] = { JOY_V_HANDLE, JOY_V_STR };
-static const joy_value_kind k_joy_scene_find_nodes_by_tag[] = { JOY_V_HANDLE, JOY_V_STR };
-static const joy_value_kind k_joy_scene_find_nodes_by_tag_deep[] = { JOY_V_HANDLE, JOY_V_STR };
+static const joy_value_kind k_joy_scene_find_nodes_by_tag[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
+static const joy_value_kind k_joy_scene_find_nodes_by_tag_deep[] = { JOY_V_HANDLE, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_node_handle_event[] = { JOY_V_HANDLE, JOY_V_HANDLE };
 static const joy_value_kind k_joy_scene_node_update[] = { JOY_V_HANDLE, JOY_V_F64 };
 static const joy_value_kind k_joy_scene_node_render[] = { JOY_V_HANDLE, JOY_V_HANDLE };
@@ -23089,10 +23268,10 @@ static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_utils_check_file", "JoyCoreUtilsCheckFile", t_joy_core_utils_check_file, 1, k_joy_core_utils_check_file, JOY_V_BOOL },
         { "core", "joy_core_utils_append_file", "JoyCoreUtilsAppendFile", t_joy_core_utils_append_file, 2, k_joy_core_utils_append_file, JOY_V_NULL },
         { "core", "joy_core_utils_read_script", "JoyCoreUtilsReadScript", t_joy_core_utils_read_script, 1, k_joy_core_utils_read_script, JOY_V_HANDLE },
-        { "core", "joy_core_utils_bit2short", "JoyCoreUtilsBit2short", t_joy_core_utils_bit2short, 0, NULL, JOY_V_HANDLE },
-        { "core", "joy_core_utils_short2bit", "JoyCoreUtilsShort2bit", t_joy_core_utils_short2bit, 1, k_joy_core_utils_short2bit, JOY_V_HANDLE },
-        { "core", "joy_core_utils_bit2int", "JoyCoreUtilsBit2int", t_joy_core_utils_bit2int, 0, NULL, JOY_V_HANDLE },
-        { "core", "joy_core_utils_int2bit", "JoyCoreUtilsInt2bit", t_joy_core_utils_int2bit, 1, k_joy_core_utils_int2bit, JOY_V_HANDLE },
+        { "core", "joy_core_utils_bit2short", "JoyCoreUtilsBit2short", t_joy_core_utils_bit2short, 2, k_joy_core_utils_bit2short, JOY_V_I32 },
+        { "core", "joy_core_utils_short2bit", "JoyCoreUtilsShort2bit", t_joy_core_utils_short2bit, 2, k_joy_core_utils_short2bit, JOY_V_HANDLE },
+        { "core", "joy_core_utils_bit2int", "JoyCoreUtilsBit2int", t_joy_core_utils_bit2int, 2, k_joy_core_utils_bit2int, JOY_V_I32 },
+        { "core", "joy_core_utils_int2bit", "JoyCoreUtilsInt2bit", t_joy_core_utils_int2bit, 2, k_joy_core_utils_int2bit, JOY_V_HANDLE },
         { "core", "joy_core_utils_wait_delay", "JoyCoreUtilsWaitDelay", t_joy_core_utils_wait_delay, 3, k_joy_core_utils_wait_delay, JOY_V_HANDLE },
         { "core", "joy_core_utils_md5x", "JoyCoreUtilsMd5x", t_joy_core_utils_md5x, 2, k_joy_core_utils_md5x, JOY_V_HANDLE },
         { "core", "joy_core_utils_des_crypt", "JoyCoreUtilsDesCrypt", t_joy_core_utils_des_crypt, 3, k_joy_core_utils_des_crypt, JOY_V_HANDLE },
@@ -23104,7 +23283,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_kr_hash", "KrHash", t_joy_core_kr_hash, 2, k_joy_core_kr_hash, JOY_V_U64 },
         { "core", "joy_core_utf8_decode", "Utf8Decode", t_joy_core_utf8_decode, 2, k_joy_core_utf8_decode, JOY_V_HANDLE },
         { "core", "joy_core_utf8_next", "Utf8Next", t_joy_core_utf8_next, 3, k_joy_core_utf8_next, JOY_V_HANDLE },
-        { "core", "joy_core_utf8_decode_all", "Utf8DecodeAll", t_joy_core_utf8_decode_all, 2, k_joy_core_utf8_decode_all, JOY_V_HANDLE },
+        { "core", "joy_core_utf8_decode_all", "Utf8DecodeAll", t_joy_core_utf8_decode_all, 3, k_joy_core_utf8_decode_all, JOY_V_HANDLE },
         { "core", "joy_core_pack_int8", "PackInt8", t_joy_core_pack_int8, 3, k_joy_core_pack_int8, JOY_V_HANDLE },
         { "core", "joy_core_pack_int16", "PackInt16", t_joy_core_pack_int16, 3, k_joy_core_pack_int16, JOY_V_HANDLE },
         { "core", "joy_core_pack_int32", "PackInt32", t_joy_core_pack_int32, 3, k_joy_core_pack_int32, JOY_V_HANDLE },
@@ -23450,7 +23629,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "collision", "joy_collision_2df_get_rectangles", "Collision2dfGetRectangles", t_joy_collision_2df_get_rectangles, 10, k_joy_collision_2df_get_rectangles, JOY_V_HANDLE },
         { "collision", "joy_collision_find_min_separation", "FindMinSeparation", t_joy_collision_find_min_separation, 4, k_joy_collision_find_min_separation, JOY_V_HANDLE },
         { "collision", "joy_collision_2df_get_polygons", "Collision2dfGetPolygons", t_joy_collision_2df_get_polygons, 4, k_joy_collision_2df_get_polygons, JOY_V_HANDLE },
-        { "collision", "joy_collision_2df_swept_obb", "Collision2dfSweptObb", t_joy_collision_2df_swept_obb, 8, k_joy_collision_2df_swept_obb, JOY_V_HANDLE },
+        { "collision", "joy_collision_2df_swept_obb", "Collision2dfSweptObb", t_joy_collision_2df_swept_obb, 9, k_joy_collision_2df_swept_obb, JOY_V_HANDLE },
         { "collision", "joy_collision_tilemap_sweep_x", "JoyMathTilemapSweepX", t_joy_collision_tilemap_sweep_x, 8, k_joy_collision_tilemap_sweep_x, JOY_V_HANDLE },
         { "collision", "joy_collision_tilemap_sweep_y", "JoyMathTilemapSweepY", t_joy_collision_tilemap_sweep_y, 9, k_joy_collision_tilemap_sweep_y, JOY_V_HANDLE },
         { "collision", "joy_collision_3df_get_ray_triangle", "Collision3dfGetRayTriangle", t_joy_collision_3df_get_ray_triangle, 15, k_joy_collision_3df_get_ray_triangle, JOY_V_HANDLE },
@@ -23752,7 +23931,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "scene", "joy_scene_tilemap_resolve_gid", "JtilemapResolveGid", t_joy_scene_tilemap_resolve_gid, 2, k_joy_scene_tilemap_resolve_gid, JOY_V_HANDLE },
         { "scene", "joy_scene_tilemap_get_tile_image", "JtilemapGetTileImage", t_joy_scene_tilemap_get_tile_image, 2, k_joy_scene_tilemap_get_tile_image, JOY_V_STR },
         { "scene", "joy_scene_tilemap_get_tile_def_size", "JtilemapGetTileDefSize", t_joy_scene_tilemap_get_tile_def_size, 2, k_joy_scene_tilemap_get_tile_def_size, JOY_V_HANDLE },
-        { "scene", "joy_scene_tilemap_get_tile_uv", "JtilemapGetTileUv", t_joy_scene_tilemap_get_tile_uv, 3, k_joy_scene_tilemap_get_tile_uv, JOY_V_HANDLE },
+        { "scene", "joy_scene_tilemap_get_tile_uv", "JtilemapGetTileUv", t_joy_scene_tilemap_get_tile_uv, 4, k_joy_scene_tilemap_get_tile_uv, JOY_V_HANDLE },
         { "scene", "joy_scene_tilemap_get_anim_tileid", "JtilemapGetAnimTileid", t_joy_scene_tilemap_get_anim_tileid, 3, k_joy_scene_tilemap_get_anim_tileid, JOY_V_I32 },
         { "scene", "joy_scene_tilemap_find_tile_layer", "JtilemapFindTileLayer", t_joy_scene_tilemap_find_tile_layer, 2, k_joy_scene_tilemap_find_tile_layer, JOY_V_HANDLE },
         { "scene", "joy_scene_tilemap_find_object_layer", "JtilemapFindObjectLayer", t_joy_scene_tilemap_find_object_layer, 2, k_joy_scene_tilemap_find_object_layer, JOY_V_HANDLE },
@@ -23844,8 +24023,8 @@ static const joy_thunk_entry s_thunks[] = {
         { "scene", "joy_scene_node_get_tag", "SceneNodeGetTag", t_joy_scene_node_get_tag, 1, k_joy_scene_node_get_tag, JOY_V_STR },
         { "scene", "joy_scene_find_node_by_name", "SceneFindNodeByName", t_joy_scene_find_node_by_name, 2, k_joy_scene_find_node_by_name, JOY_V_HANDLE },
         { "scene", "joy_scene_find_node_by_name_deep", "SceneFindNodeByNameDeep", t_joy_scene_find_node_by_name_deep, 2, k_joy_scene_find_node_by_name_deep, JOY_V_HANDLE },
-        { "scene", "joy_scene_find_nodes_by_tag", "SceneFindNodesByTag", t_joy_scene_find_nodes_by_tag, 2, k_joy_scene_find_nodes_by_tag, JOY_V_HANDLE },
-        { "scene", "joy_scene_find_nodes_by_tag_deep", "SceneFindNodesByTagDeep", t_joy_scene_find_nodes_by_tag_deep, 2, k_joy_scene_find_nodes_by_tag_deep, JOY_V_HANDLE },
+        { "scene", "joy_scene_find_nodes_by_tag", "SceneFindNodesByTag", t_joy_scene_find_nodes_by_tag, 3, k_joy_scene_find_nodes_by_tag, JOY_V_HANDLE },
+        { "scene", "joy_scene_find_nodes_by_tag_deep", "SceneFindNodesByTagDeep", t_joy_scene_find_nodes_by_tag_deep, 3, k_joy_scene_find_nodes_by_tag_deep, JOY_V_HANDLE },
         { "scene", "joy_scene_node_handle_event", "SceneNodeHandleEvent", t_joy_scene_node_handle_event, 2, k_joy_scene_node_handle_event, JOY_V_NULL },
         { "scene", "joy_scene_node_update", "SceneNodeUpdate", t_joy_scene_node_update, 2, k_joy_scene_node_update, JOY_V_NULL },
         { "scene", "joy_scene_node_render", "SceneNodeRender", t_joy_scene_node_render, 2, k_joy_scene_node_render, JOY_V_NULL },
@@ -24275,7 +24454,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_utils_random_next", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_random_next";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_random_get_state", NULL, 3, &st);
+        joy_api_call("joy_core_utils_random_get_state", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_random_get_state";
         st = JOY_OK;
         joy_api_call("joy_core_utils_random_set_state", NULL, 4, &st);
@@ -24311,25 +24490,25 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_scene_procmap_generate", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_procmap_generate";
         st = JOY_OK;
-        joy_api_call("joy_scene_procmap_rasterize", NULL, 5, &st);
+        joy_api_call("joy_scene_procmap_rasterize", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_procmap_rasterize";
         st = JOY_OK;
         joy_api_call("joy_scene_procmap_bfs", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_procmap_bfs";
         st = JOY_OK;
-        joy_api_call("joy_scene_procmap_sample_open_tiles", NULL, 6, &st);
+        joy_api_call("joy_scene_procmap_sample_open_tiles", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_procmap_sample_open_tiles";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_strdup", NULL, 2, &st);
+        joy_api_call("joy_core_utils_strdup", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_strdup";
         st = JOY_OK;
         joy_api_call("joy_core_utils_get_current_time", NULL, 1, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_get_current_time";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_current_datetime", NULL, 3, &st);
+        joy_api_call("joy_core_utils_current_datetime", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_current_datetime";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_read_file", NULL, 2, &st);
+        joy_api_call("joy_core_utils_read_file", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_read_file";
         st = JOY_OK;
         joy_api_call("joy_core_utils_check_file", NULL, 2, &st);
@@ -24338,31 +24517,31 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_utils_append_file", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_append_file";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_read_script", NULL, 2, &st);
+        joy_api_call("joy_core_utils_read_script", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_read_script";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_bit2short", NULL, 2, &st);
+        joy_api_call("joy_core_utils_bit2short", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_bit2short";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_short2bit", NULL, 2, &st);
+        joy_api_call("joy_core_utils_short2bit", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_short2bit";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_bit2int", NULL, 2, &st);
+        joy_api_call("joy_core_utils_bit2int", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_bit2int";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_int2bit", NULL, 2, &st);
+        joy_api_call("joy_core_utils_int2bit", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_int2bit";
         st = JOY_OK;
         joy_api_call("joy_core_utils_wait_delay", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_wait_delay";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_md5x", NULL, 3, &st);
+        joy_api_call("joy_core_utils_md5x", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_md5x";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_des_crypt", NULL, 4, &st);
+        joy_api_call("joy_core_utils_des_crypt", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_des_crypt";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_des_decrypt", NULL, 4, &st);
+        joy_api_call("joy_core_utils_des_decrypt", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_des_decrypt";
         st = JOY_OK;
         joy_api_call("joy_core_sdbm_hash", NULL, 3, &st);
@@ -24386,22 +24565,22 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_utf8_next", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utf8_next";
         st = JOY_OK;
-        joy_api_call("joy_core_utf8_decode_all", NULL, 3, &st);
+        joy_api_call("joy_core_utf8_decode_all", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utf8_decode_all";
         st = JOY_OK;
-        joy_api_call("joy_core_pack_int8", NULL, 4, &st);
+        joy_api_call("joy_core_pack_int8", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_int8";
         st = JOY_OK;
-        joy_api_call("joy_core_pack_int16", NULL, 4, &st);
+        joy_api_call("joy_core_pack_int16", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_int16";
         st = JOY_OK;
-        joy_api_call("joy_core_pack_int32", NULL, 4, &st);
+        joy_api_call("joy_core_pack_int32", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_int32";
         st = JOY_OK;
-        joy_api_call("joy_core_pack_uint32", NULL, 4, &st);
+        joy_api_call("joy_core_pack_uint32", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_uint32";
         st = JOY_OK;
-        joy_api_call("joy_core_pack_int64", NULL, 4, &st);
+        joy_api_call("joy_core_pack_int64", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_int64";
         st = JOY_OK;
         joy_api_call("joy_core_unpack_int8", NULL, 3, &st);
@@ -24419,10 +24598,10 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_unpack_int64", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_unpack_int64";
         st = JOY_OK;
-        joy_api_call("joy_core_pack_string", NULL, 5, &st);
+        joy_api_call("joy_core_pack_string", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_pack_string";
         st = JOY_OK;
-        joy_api_call("joy_core_unpack_string", NULL, 4, &st);
+        joy_api_call("joy_core_unpack_string", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_unpack_string";
         st = JOY_OK;
         joy_api_call("joy_core_timer_destroy", NULL, 2, &st);
@@ -24548,7 +24727,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_game_timer_get_target_fps", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_game_timer_get_target_fps";
         st = JOY_OK;
-        joy_api_call("joy_core_get_clipboard_text", NULL, 1, &st);
+        joy_api_call("joy_core_get_clipboard_text", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_get_clipboard_text";
         st = JOY_OK;
         joy_api_call("joy_core_set_clipboard_text", NULL, 2, &st);
@@ -24596,16 +24775,16 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_sys_listen", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_listen";
         st = JOY_OK;
-        joy_api_call("joy_sys_accept", NULL, 2, &st);
+        joy_api_call("joy_sys_accept", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_accept";
         st = JOY_OK;
         joy_api_call("joy_sys_send", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_send";
         st = JOY_OK;
-        joy_api_call("joy_sys_recv", NULL, 2, &st);
+        joy_api_call("joy_sys_recv", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_recv";
         st = JOY_OK;
-        joy_api_call("joy_sys_recvfrom", NULL, 2, &st);
+        joy_api_call("joy_sys_recvfrom", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_recvfrom";
         st = JOY_OK;
         joy_api_call("joy_sys_sendto", NULL, 6, &st);
@@ -24896,7 +25075,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r3d_create_sampler", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_create_sampler";
         st = JOY_OK;
-        joy_api_call("joy_r3d_mat44_to_float16", NULL, 3, &st);
+        joy_api_call("joy_r3d_mat44_to_float16", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_mat44_to_float16";
         st = JOY_OK;
         joy_api_call("joy_r3d_create", NULL, 3, &st);
@@ -25283,7 +25462,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r3d_fov_ray_dist", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_fov_ray_dist";
         st = JOY_OK;
-        joy_api_call("joy_r3d_fov_compute_radii", NULL, 9, &st);
+        joy_api_call("joy_r3d_fov_compute_radii", NULL, 10, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_fov_compute_radii";
         st = JOY_OK;
         joy_api_call("joy_r3d_fov_draw", NULL, 9, &st);
@@ -25424,7 +25603,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_collision_2df_get_polygons", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_get_polygons";
         st = JOY_OK;
-        joy_api_call("joy_collision_2df_swept_obb", NULL, 9, &st);
+        joy_api_call("joy_collision_2df_swept_obb", NULL, 11, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_2df_swept_obb";
         st = JOY_OK;
         joy_api_call("joy_collision_tilemap_sweep_x", NULL, 9, &st);
@@ -25826,7 +26005,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_r2d_layout_grid_label", NULL, 11, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_layout_grid_label";
         st = JOY_OK;
-        joy_api_call("joy_r2d_layout_grid_button_row", NULL, 6, &st);
+        joy_api_call("joy_r2d_layout_grid_button_row", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_layout_grid_button_row";
         st = JOY_OK;
         joy_api_call("joy_r2d_combobox_input_create", NULL, 8, &st);
@@ -26321,7 +26500,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_scene_tilemap_get_tileheight", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_tilemap_get_tileheight";
         st = JOY_OK;
-        joy_api_call("joy_scene_tilemap_resolve_gid", NULL, 3, &st);
+        joy_api_call("joy_scene_tilemap_resolve_gid", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_tilemap_resolve_gid";
         st = JOY_OK;
         joy_api_call("joy_scene_tilemap_get_tile_image", NULL, 3, &st);
@@ -26330,7 +26509,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_scene_tilemap_get_tile_def_size", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_tilemap_get_tile_def_size";
         st = JOY_OK;
-        joy_api_call("joy_scene_tilemap_get_tile_uv", NULL, 4, &st);
+        joy_api_call("joy_scene_tilemap_get_tile_uv", NULL, 6, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_tilemap_get_tile_uv";
         st = JOY_OK;
         joy_api_call("joy_scene_tilemap_get_anim_tileid", NULL, 4, &st);
@@ -26606,10 +26785,10 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_scene_find_node_by_name_deep", NULL, 3, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_find_node_by_name_deep";
         st = JOY_OK;
-        joy_api_call("joy_scene_find_nodes_by_tag", NULL, 3, &st);
+        joy_api_call("joy_scene_find_nodes_by_tag", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_find_nodes_by_tag";
         st = JOY_OK;
-        joy_api_call("joy_scene_find_nodes_by_tag_deep", NULL, 3, &st);
+        joy_api_call("joy_scene_find_nodes_by_tag_deep", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_find_nodes_by_tag_deep";
         st = JOY_OK;
         joy_api_call("joy_scene_node_handle_event", NULL, 3, &st);
@@ -27806,7 +27985,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_sys_get_local_ip_count", NULL, 1, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_get_local_ip_count";
         st = JOY_OK;
-        joy_api_call("joy_sys_get_local_ip", NULL, 3, &st);
+        joy_api_call("joy_sys_get_local_ip", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_get_local_ip";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
@@ -28125,4 +28304,3112 @@ const char* joy_api_selftest(void)
                 return "stale-handle";
 
         return NULL;
+}
+
+/* ============ 出参 bundle 字段读取（Lua / JS 适配层用） ============ */
+typedef int (*joy_out_field_probe)(uint64_t h, int idx, joy_out_field_t* out);
+
+static int o_joy_core_utils_random_get_state(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_random_get_state_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_random_get_state_t*)joy_obj_deref(h, "joy_out_joy_core_utils_random_get_state_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "index_out";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->o3);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_lcg_random_get_state(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_lcg_random_get_state_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_lcg_random_get_state_t*)joy_obj_deref(h, "joy_out_joy_core_lcg_random_get_state_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "state";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u64((uint64_t)b->ret.state);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_procmap_rasterize(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_procmap_rasterize_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_procmap_rasterize_t*)joy_obj_deref(h, "joy_out_joy_scene_procmap_rasterize_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_procmap_sample_open_tiles(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_procmap_sample_open_tiles_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_procmap_sample_open_tiles_t*)joy_obj_deref(h, "joy_out_joy_scene_procmap_sample_open_tiles_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_strdup(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_strdup_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_strdup_t*)joy_obj_deref(h, "joy_out_joy_core_utils_strdup_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->ret;
+                out->len = (int)b->ret_len;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_get_current_time(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_get_current_time_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_get_current_time_t*)joy_obj_deref(h, "joy_out_joy_core_utils_get_current_time_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "ms_ticks";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u64((uint64_t)b->ret.ms_ticks);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_current_datetime(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_current_datetime_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_current_datetime_t*)joy_obj_deref(h, "joy_out_joy_core_utils_current_datetime_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o1;
+                { int n = 0; while (n < (int)b->n1 && b->o1[n]) n++; out->len = n; }
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_read_file(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_read_file_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_read_file_t*)joy_obj_deref(h, "joy_out_joy_core_utils_read_file_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->ret;
+                out->len = (int)b->ret_len;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_read_script(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_read_script_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_read_script_t*)joy_obj_deref(h, "joy_out_joy_core_utils_read_script_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->ret;
+                out->len = (int)b->ret_len;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_short2bit(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_short2bit_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_short2bit_t*)joy_obj_deref(h, "joy_out_joy_core_utils_short2bit_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o0;
+                out->len = (int)b->n0;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_int2bit(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_int2bit_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_int2bit_t*)joy_obj_deref(h, "joy_out_joy_core_utils_int2bit_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o0;
+                out->len = (int)b->n0;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_wait_delay(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_wait_delay_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_wait_delay_t*)joy_obj_deref(h, "joy_out_joy_core_utils_wait_delay_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "fired";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.fired);
+                return 1;
+        case 1:
+                out->name = "time";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u64((uint64_t)b->ret.time);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_md5x(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_md5x_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_md5x_t*)joy_obj_deref(h, "joy_out_joy_core_utils_md5x_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((short)b->ret);
+                return 1;
+        case 1:
+                out->name = "output";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o2;
+                { int n = 0; while (n < (int)b->n2 && b->o2[n]) n++; out->len = n; }
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_des_crypt(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_des_crypt_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_des_crypt_t*)joy_obj_deref(h, "joy_out_joy_core_utils_des_crypt_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->ret;
+                out->len = (int)b->ret_len;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utils_des_decrypt(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utils_des_decrypt_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utils_des_decrypt_t*)joy_obj_deref(h, "joy_out_joy_core_utils_des_decrypt_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->ret;
+                out->len = (int)b->ret_len;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utf8_decode(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utf8_decode_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utf8_decode_t*)joy_obj_deref(h, "joy_out_joy_core_utf8_decode_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "consumed";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u64((size_t)b->ret.consumed);
+                return 1;
+        case 1:
+                out->name = "code";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int32_t)b->ret.code);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utf8_next(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utf8_next_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utf8_next_t*)joy_obj_deref(h, "joy_out_joy_core_utf8_next_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "result";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.result);
+                return 1;
+        case 1:
+                out->name = "pos";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u64((size_t)b->ret.pos);
+                return 1;
+        case 2:
+                out->name = "code";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int32_t)b->ret.code);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_utf8_decode_all(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_utf8_decode_all_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_utf8_decode_all_t*)joy_obj_deref(h, "joy_out_joy_core_utf8_decode_all_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u64((size_t)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_pack_int8(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_pack_int8_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_pack_int8_t*)joy_obj_deref(h, "joy_out_joy_core_pack_int8_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o0;
+                out->len = (int)b->n0;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_pack_int16(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_pack_int16_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_pack_int16_t*)joy_obj_deref(h, "joy_out_joy_core_pack_int16_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o0;
+                out->len = (int)b->n0;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_pack_int32(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_pack_int32_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_pack_int32_t*)joy_obj_deref(h, "joy_out_joy_core_pack_int32_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o0;
+                out->len = (int)b->n0;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_pack_uint32(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_pack_uint32_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_pack_uint32_t*)joy_obj_deref(h, "joy_out_joy_core_pack_uint32_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o0;
+                out->len = (int)b->n0;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_pack_int64(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_pack_int64_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_pack_int64_t*)joy_obj_deref(h, "joy_out_joy_core_pack_int64_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o0;
+                out->len = (int)b->n0;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_unpack_int8(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_unpack_int8_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_unpack_int8_t*)joy_obj_deref(h, "joy_out_joy_core_unpack_int8_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "offset";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.offset);
+                return 1;
+        case 1:
+                out->name = "value";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int8_t)b->ret.value);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_unpack_int16(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_unpack_int16_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_unpack_int16_t*)joy_obj_deref(h, "joy_out_joy_core_unpack_int16_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "offset";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.offset);
+                return 1;
+        case 1:
+                out->name = "value";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int16_t)b->ret.value);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_unpack_int32(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_unpack_int32_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_unpack_int32_t*)joy_obj_deref(h, "joy_out_joy_core_unpack_int32_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "offset";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.offset);
+                return 1;
+        case 1:
+                out->name = "value";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int32_t)b->ret.value);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_unpack_uint32(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_unpack_uint32_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_unpack_uint32_t*)joy_obj_deref(h, "joy_out_joy_core_unpack_uint32_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "offset";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.offset);
+                return 1;
+        case 1:
+                out->name = "value";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u32((uint32_t)b->ret.value);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_unpack_int64(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_unpack_int64_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_unpack_int64_t*)joy_obj_deref(h, "joy_out_joy_core_unpack_int64_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "offset";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.offset);
+                return 1;
+        case 1:
+                out->name = "value";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.value);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_pack_string(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_pack_string_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_pack_string_t*)joy_obj_deref(h, "joy_out_joy_core_pack_string_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o0;
+                out->len = (int)b->n0;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_unpack_string(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_unpack_string_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_unpack_string_t*)joy_obj_deref(h, "joy_out_joy_core_unpack_string_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "value";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o1;
+                out->len = (int)b->n1;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_get_mouse_pos(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_get_mouse_pos_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_get_mouse_pos_t*)joy_obj_deref(h, "joy_out_joy_core_get_mouse_pos_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_core_get_clipboard_text(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_core_get_clipboard_text_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_core_get_clipboard_text_t*)joy_obj_deref(h, "joy_out_joy_core_get_clipboard_text_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->ret;
+                out->len = (int)b->ret_len;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_sys_accept(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_sys_accept_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_sys_accept_t*)joy_obj_deref(h, "joy_out_joy_sys_accept_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret);
+                return 1;
+        case 1:
+                out->name = "ip";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o1;
+                { int n = 0; while (n < (int)b->n1 && b->o1[n]) n++; out->len = n; }
+                return 1;
+        case 2:
+                out->name = "port";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->o2);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_sys_recv(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_sys_recv_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_sys_recv_t*)joy_obj_deref(h, "joy_out_joy_sys_recv_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o1;
+                out->len = (int)b->n1;
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_sys_recvfrom(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_sys_recvfrom_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_sys_recvfrom_t*)joy_obj_deref(h, "joy_out_joy_sys_recvfrom_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o1;
+                out->len = (int)b->n1;
+                return 1;
+        case 2:
+                out->name = "ip";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o2;
+                { int n = 0; while (n < (int)b->n2 && b->o2[n]) n++; out->len = n; }
+                return 1;
+        case 3:
+                out->name = "port";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->o3);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_coordinates_from_window(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_coordinates_from_window_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_coordinates_from_window_t*)joy_obj_deref(h, "joy_out_joy_r2d_coordinates_from_window_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_get_color(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_get_color_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_get_color_t*)joy_obj_deref(h, "joy_out_joy_r2d_get_color_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "r";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u32((uint8_t)b->ret.r);
+                return 1;
+        case 2:
+                out->name = "g";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u32((uint8_t)b->ret.g);
+                return 1;
+        case 3:
+                out->name = "b";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u32((uint8_t)b->ret.b);
+                return 1;
+        case 4:
+                out->name = "a";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u32((uint8_t)b->ret.a);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_get_logical_presentation(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_get_logical_presentation_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_get_logical_presentation_t*)joy_obj_deref(h, "joy_out_joy_r2d_get_logical_presentation_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.w);
+                return 1;
+        case 2:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.h);
+                return 1;
+        case 3:
+                out->name = "mode";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.mode);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_get_size(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_get_size_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_get_size_t*)joy_obj_deref(h, "joy_out_joy_r2d_get_size_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.w);
+                return 1;
+        case 1:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_get_colorf(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_get_colorf_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_get_colorf_t*)joy_obj_deref(h, "joy_out_joy_r2d_get_colorf_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "r";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.r);
+                return 1;
+        case 1:
+                out->name = "g";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.g);
+                return 1;
+        case 2:
+                out->name = "b";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.b);
+                return 1;
+        case 3:
+                out->name = "a";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.a);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_get_clip_rect(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_get_clip_rect_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_get_clip_rect_t*)joy_obj_deref(h, "joy_out_joy_r2d_get_clip_rect_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 2:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        case 3:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.w);
+                return 1;
+        case 4:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_image_get_size(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_image_get_size_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_image_get_size_t*)joy_obj_deref(h, "joy_out_joy_r2d_image_get_size_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.w);
+                return 1;
+        case 2:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_frect(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_frect_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_frect_t*)joy_obj_deref(h, "joy_out_joy_r2d_frect_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        case 2:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.w);
+                return 1;
+        case 3:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_fpx(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_fpx_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_fpx_t*)joy_obj_deref(h, "joy_out_joy_r2d_fpx_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        case 2:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.w);
+                return 1;
+        case 3:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_text_measurex(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_text_measurex_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_text_measurex_t*)joy_obj_deref(h, "joy_out_joy_r2d_text_measurex_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.w);
+                return 1;
+        case 2:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r3d_mat44_to_float16(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r3d_mat44_to_float16_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r3d_mat44_to_float16_t*)joy_obj_deref(h, "joy_out_joy_r3d_mat44_to_float16_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r3d_load_texture_png(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r3d_load_texture_png_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r3d_load_texture_png_t*)joy_obj_deref(h, "joy_out_joy_r3d_load_texture_png_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ptr";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_u64((uint64_t)b->ret.ptr);
+                return 1;
+        case 1:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.w);
+                return 1;
+        case 2:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r3d_get_window_size(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r3d_get_window_size_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r3d_get_window_size_t*)joy_obj_deref(h, "joy_out_joy_r3d_get_window_size_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.w);
+                return 1;
+        case 1:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r3d_world_to_screen(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r3d_world_to_screen_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r3d_world_to_screen_t*)joy_obj_deref(h, "joy_out_joy_r3d_world_to_screen_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "screenX";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.screenX);
+                return 1;
+        case 2:
+                out->name = "screenY";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.screenY);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r3d_get_logical_presentation(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r3d_get_logical_presentation_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r3d_get_logical_presentation_t*)joy_obj_deref(h, "joy_out_joy_r3d_get_logical_presentation_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.w);
+                return 1;
+        case 1:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r3d_window_to_logical(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r3d_window_to_logical_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r3d_window_to_logical_t*)joy_obj_deref(h, "joy_out_joy_r3d_window_to_logical_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "lx";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.lx);
+                return 1;
+        case 1:
+                out->name = "ly";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.ly);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r3d_logical_to_window(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r3d_logical_to_window_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r3d_logical_to_window_t*)joy_obj_deref(h, "joy_out_joy_r3d_logical_to_window_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "wx";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.wx);
+                return 1;
+        case 1:
+                out->name = "wy";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.wy);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r3d_fov_compute_radii(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r3d_fov_compute_radii_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r3d_fov_compute_radii_t*)joy_obj_deref(h, "joy_out_joy_r3d_fov_compute_radii_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2d_get_ray_circle(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2d_get_ray_circle_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2d_get_ray_circle_t*)joy_obj_deref(h, "joy_out_joy_collision_2d_get_ray_circle_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.x);
+                return 1;
+        case 5:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2d_get_ray_rectangle(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2d_get_ray_rectangle_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2d_get_ray_rectangle_t*)joy_obj_deref(h, "joy_out_joy_collision_2d_get_ray_rectangle_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.x);
+                return 1;
+        case 5:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2d_get_ray_rectanglex(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2d_get_ray_rectanglex_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2d_get_ray_rectanglex_t*)joy_obj_deref(h, "joy_out_joy_collision_2d_get_ray_rectanglex_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.x);
+                return 1;
+        case 5:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2d_get_ray_polygon(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2d_get_ray_polygon_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2d_get_ray_polygon_t*)joy_obj_deref(h, "joy_out_joy_collision_2d_get_ray_polygon_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.x);
+                return 1;
+        case 5:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2d_check_lines(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2d_check_lines_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2d_check_lines_t*)joy_obj_deref(h, "joy_out_joy_collision_2d_check_lines_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "cp_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.cp_x);
+                return 1;
+        case 2:
+                out->name = "cp_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.cp_y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2d_get_circles(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2d_get_circles_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2d_get_circles_t*)joy_obj_deref(h, "joy_out_joy_collision_2d_get_circles_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "count";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.count);
+                return 1;
+        case 1:
+                out->name = "sp_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.sp_x);
+                return 1;
+        case 2:
+                out->name = "sp_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.sp_y);
+                return 1;
+        case 3:
+                out->name = "ep_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.ep_x);
+                return 1;
+        case 4:
+                out->name = "ep_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.ep_y);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal_x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal_y);
+                return 1;
+        case 7:
+                out->name = "depth";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.depth);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2d_get_rectangles(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2d_get_rectangles_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2d_get_rectangles_t*)joy_obj_deref(h, "joy_out_joy_collision_2d_get_rectangles_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "count";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.count);
+                return 1;
+        case 1:
+                out->name = "sp_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.sp_x);
+                return 1;
+        case 2:
+                out->name = "sp_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.sp_y);
+                return 1;
+        case 3:
+                out->name = "ep_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.ep_x);
+                return 1;
+        case 4:
+                out->name = "ep_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.ep_y);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal_x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal_y);
+                return 1;
+        case 7:
+                out->name = "depth";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.depth);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2d_get_polygons(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2d_get_polygons_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2d_get_polygons_t*)joy_obj_deref(h, "joy_out_joy_collision_2d_get_polygons_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "count";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.count);
+                return 1;
+        case 1:
+                out->name = "sp_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.sp_x);
+                return 1;
+        case 2:
+                out->name = "sp_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.sp_y);
+                return 1;
+        case 3:
+                out->name = "ep_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.ep_x);
+                return 1;
+        case 4:
+                out->name = "ep_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.ep_y);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal_x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal_y);
+                return 1;
+        case 7:
+                out->name = "depth";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.depth);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3d_get_ray_triangle(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3d_get_ray_triangle_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3d_get_ray_triangle_t*)joy_obj_deref(h, "joy_out_joy_collision_3d_get_ray_triangle_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3d_get_ray_quad(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3d_get_ray_quad_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3d_get_ray_quad_t*)joy_obj_deref(h, "joy_out_joy_collision_3d_get_ray_quad_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3d_get_ray_sphere(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3d_get_ray_sphere_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3d_get_ray_sphere_t*)joy_obj_deref(h, "joy_out_joy_collision_3d_get_ray_sphere_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3d_get_ray_box(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3d_get_ray_box_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3d_get_ray_box_t*)joy_obj_deref(h, "joy_out_joy_collision_3d_get_ray_box_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_get_ray_circle(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_get_ray_circle_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_get_ray_circle_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_get_ray_circle_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 5:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_get_ray_rectangle(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_get_ray_rectangle_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_get_ray_rectangle_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_get_ray_rectangle_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 5:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_get_ray_rectanglex(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_get_ray_rectanglex_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_get_ray_rectanglex_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_get_ray_rectanglex_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 5:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_get_ray_polygon(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_get_ray_polygon_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_get_ray_polygon_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_get_ray_polygon_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 5:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_check_lines(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_check_lines_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_check_lines_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_check_lines_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "cp_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.cp_x);
+                return 1;
+        case 2:
+                out->name = "cp_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.cp_y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_get_circles(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_get_circles_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_get_circles_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_get_circles_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "count";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.count);
+                return 1;
+        case 1:
+                out->name = "sp_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.sp_x);
+                return 1;
+        case 2:
+                out->name = "sp_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.sp_y);
+                return 1;
+        case 3:
+                out->name = "ep_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.ep_x);
+                return 1;
+        case 4:
+                out->name = "ep_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.ep_y);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal_x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal_y);
+                return 1;
+        case 7:
+                out->name = "depth";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.depth);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_get_rectangles(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_get_rectangles_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_get_rectangles_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_get_rectangles_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "count";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.count);
+                return 1;
+        case 1:
+                out->name = "sp_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.sp_x);
+                return 1;
+        case 2:
+                out->name = "sp_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.sp_y);
+                return 1;
+        case 3:
+                out->name = "ep_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.ep_x);
+                return 1;
+        case 4:
+                out->name = "ep_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.ep_y);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal_x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal_y);
+                return 1;
+        case 7:
+                out->name = "depth";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.depth);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_find_min_separation(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_find_min_separation_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_find_min_separation_t*)joy_obj_deref(h, "joy_out_joy_collision_find_min_separation_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "separation";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.separation);
+                return 1;
+        case 1:
+                out->name = "axis_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.axis_x);
+                return 1;
+        case 2:
+                out->name = "axis_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.axis_y);
+                return 1;
+        case 3:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point_x);
+                return 1;
+        case 4:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point_y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_get_polygons(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_get_polygons_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_get_polygons_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_get_polygons_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "count";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.count);
+                return 1;
+        case 1:
+                out->name = "sp_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.sp_x);
+                return 1;
+        case 2:
+                out->name = "sp_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.sp_y);
+                return 1;
+        case 3:
+                out->name = "ep_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.ep_x);
+                return 1;
+        case 4:
+                out->name = "ep_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.ep_y);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal_x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal_y);
+                return 1;
+        case 7:
+                out->name = "depth";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.depth);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_2df_swept_obb(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_2df_swept_obb_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_2df_swept_obb_t*)joy_obj_deref(h, "joy_out_joy_collision_2df_swept_obb_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_tilemap_sweep_x(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_tilemap_sweep_x_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_tilemap_sweep_x_t*)joy_obj_deref(h, "joy_out_joy_collision_tilemap_sweep_x_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "px";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.px);
+                return 1;
+        case 2:
+                out->name = "py";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.py);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_tilemap_sweep_y(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_tilemap_sweep_y_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_tilemap_sweep_y_t*)joy_obj_deref(h, "joy_out_joy_collision_tilemap_sweep_y_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "px";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.px);
+                return 1;
+        case 2:
+                out->name = "py";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.py);
+                return 1;
+        case 3:
+                out->name = "vy";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.vy);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3df_get_ray_triangle(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3df_get_ray_triangle_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3df_get_ray_triangle_t*)joy_obj_deref(h, "joy_out_joy_collision_3df_get_ray_triangle_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3df_get_ray_quad(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3df_get_ray_quad_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3df_get_ray_quad_t*)joy_obj_deref(h, "joy_out_joy_collision_3df_get_ray_quad_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3df_get_ray_sphere(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3df_get_ray_sphere_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3df_get_ray_sphere_t*)joy_obj_deref(h, "joy_out_joy_collision_3df_get_ray_sphere_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3df_get_ray_box(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3df_get_ray_box_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3df_get_ray_box_t*)joy_obj_deref(h, "joy_out_joy_collision_3df_get_ray_box_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_3df_get_ray_obb(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_3df_get_ray_obb_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_3df_get_ray_obb_t*)joy_obj_deref(h, "joy_out_joy_collision_3df_get_ray_obb_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "distance";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.distance);
+                return 1;
+        case 2:
+                out->name = "point_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.x);
+                return 1;
+        case 3:
+                out->name = "point_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.y);
+                return 1;
+        case 4:
+                out->name = "point_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.point.z);
+                return 1;
+        case 5:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 6:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        case 7:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.z);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_spine_instance_bounds(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_spine_instance_bounds_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_spine_instance_bounds_t*)joy_obj_deref(h, "joy_out_joy_r2d_spine_instance_bounds_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 2:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        case 3:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.w);
+                return 1;
+        case 4:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_button_get_position(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_button_get_position_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_button_get_position_t*)joy_obj_deref(h, "joy_out_joy_r2d_button_get_position_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_layout_grid_cell(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_layout_grid_cell_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_layout_grid_cell_t*)joy_obj_deref(h, "joy_out_joy_r2d_layout_grid_cell_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        case 2:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.w);
+                return 1;
+        case 3:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_layout_grid_label(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_layout_grid_label_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_layout_grid_label_t*)joy_obj_deref(h, "joy_out_joy_r2d_layout_grid_label_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "cx";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.cx);
+                return 1;
+        case 1:
+                out->name = "cy";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.cy);
+                return 1;
+        case 2:
+                out->name = "cw";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.cw);
+                return 1;
+        case 3:
+                out->name = "ch";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.ch);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_layout_grid_button_row(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_layout_grid_button_row_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_layout_grid_button_row_t*)joy_obj_deref(h, "joy_out_joy_r2d_layout_grid_button_row_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_joystick_get_direction(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_joystick_get_direction_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_joystick_get_direction_t*)joy_obj_deref(h, "joy_out_joy_r2d_joystick_get_direction_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_get_mouse(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_get_mouse_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_get_mouse_t*)joy_obj_deref(h, "joy_out_joy_r2d_get_mouse_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_text_measure(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_text_measure_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_text_measure_t*)joy_obj_deref(h, "joy_out_joy_r2d_text_measure_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ok";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.ok);
+                return 1;
+        case 1:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.w);
+                return 1;
+        case 2:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_checkbox(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_checkbox_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_checkbox_t*)joy_obj_deref(h, "joy_out_joy_r2d_checkbox_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "changed";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.changed);
+                return 1;
+        case 1:
+                out->name = "value";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.value);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_slider(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_slider_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_slider_t*)joy_obj_deref(h, "joy_out_joy_r2d_slider_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "changed";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.changed);
+                return 1;
+        case 1:
+                out->name = "value";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.value);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_tilemap_resolve_gid(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_tilemap_resolve_gid_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_tilemap_resolve_gid_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_resolve_gid_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_NONE;
+                out->value = joy_v_null();
+                return 1;
+        case 1:
+                out->name = "local_id_out";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->o2);
+                return 1;
+        case 2:
+                out->name = "has_anim_out";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->o3);
+                return 1;
+        case 3:
+                out->name = "anim_idx_out";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->o4);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_tilemap_get_tile_def_size(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_tilemap_get_tile_def_size_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_tilemap_get_tile_def_size_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_get_tile_def_size_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "found";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.found);
+                return 1;
+        case 1:
+                out->name = "w";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.w);
+                return 1;
+        case 2:
+                out->name = "h";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.h);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_tilemap_get_tile_uv(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_tilemap_get_tile_uv_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_tilemap_get_tile_uv_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_get_tile_uv_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_node_get_position(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_node_get_position_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_node_get_position_t*)joy_obj_deref(h, "joy_out_joy_scene_node_get_position_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_node_get_world_position(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_node_get_world_position_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_node_get_world_position_t*)joy_obj_deref(h, "joy_out_joy_scene_node_get_world_position_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_node_get_scale(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_node_get_scale_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_node_get_scale_t*)joy_obj_deref(h, "joy_out_joy_scene_node_get_scale_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_find_nodes_by_tag(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_find_nodes_by_tag_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_find_nodes_by_tag_t*)joy_obj_deref(h, "joy_out_joy_scene_find_nodes_by_tag_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_scene_find_nodes_by_tag_deep(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_find_nodes_by_tag_deep_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_find_nodes_by_tag_deep_t*)joy_obj_deref(h, "joy_out_joy_scene_find_nodes_by_tag_deep_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_r2d_particle_cfg_default(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_r2d_particle_cfg_default_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_r2d_particle_cfg_default_t*)joy_obj_deref(h, "joy_out_joy_r2d_particle_cfg_default_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 1:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        case 2:
+                out->name = "spawn_radius";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.spawn_radius);
+                return 1;
+        case 3:
+                out->name = "direction";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.direction);
+                return 1;
+        case 4:
+                out->name = "spread";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.spread);
+                return 1;
+        case 5:
+                out->name = "speed_min";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.speed_min);
+                return 1;
+        case 6:
+                out->name = "speed_max";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.speed_max);
+                return 1;
+        case 7:
+                out->name = "lifetime_min";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.lifetime_min);
+                return 1;
+        case 8:
+                out->name = "lifetime_max";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.lifetime_max);
+                return 1;
+        case 9:
+                out->name = "size_start";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.size_start);
+                return 1;
+        case 10:
+                out->name = "size_end";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.size_end);
+                return 1;
+        case 11:
+                out->name = "r";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.r);
+                return 1;
+        case 12:
+                out->name = "g";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.g);
+                return 1;
+        case 13:
+                out->name = "b";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.b);
+                return 1;
+        case 14:
+                out->name = "a";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.a);
+                return 1;
+        case 15:
+                out->name = "fadeout";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.fadeout);
+                return 1;
+        case 16:
+                out->name = "burst";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.burst);
+                return 1;
+        case 17:
+                out->name = "rate";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.rate);
+                return 1;
+        case 18:
+                out->name = "gravity";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.gravity);
+                return 1;
+        case 19:
+                out->name = "gravity_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.gravity_y);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_sys_get_local_ip(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_sys_get_local_ip_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_sys_get_local_ip_t*)joy_obj_deref(h, "joy_out_joy_sys_get_local_ip_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o1;
+                { int n = 0; while (n < (int)b->n1 && b->o1[n]) n++; out->len = n; }
+                return 1;
+        }
+        return 0;
+}
+
+static const joy_out_field_probe s_out_probes[] = {
+        o_joy_core_utils_random_get_state,
+        o_joy_core_lcg_random_get_state,
+        o_joy_scene_procmap_rasterize,
+        o_joy_scene_procmap_sample_open_tiles,
+        o_joy_core_utils_strdup,
+        o_joy_core_utils_get_current_time,
+        o_joy_core_utils_current_datetime,
+        o_joy_core_utils_read_file,
+        o_joy_core_utils_read_script,
+        o_joy_core_utils_short2bit,
+        o_joy_core_utils_int2bit,
+        o_joy_core_utils_wait_delay,
+        o_joy_core_utils_md5x,
+        o_joy_core_utils_des_crypt,
+        o_joy_core_utils_des_decrypt,
+        o_joy_core_utf8_decode,
+        o_joy_core_utf8_next,
+        o_joy_core_utf8_decode_all,
+        o_joy_core_pack_int8,
+        o_joy_core_pack_int16,
+        o_joy_core_pack_int32,
+        o_joy_core_pack_uint32,
+        o_joy_core_pack_int64,
+        o_joy_core_unpack_int8,
+        o_joy_core_unpack_int16,
+        o_joy_core_unpack_int32,
+        o_joy_core_unpack_uint32,
+        o_joy_core_unpack_int64,
+        o_joy_core_pack_string,
+        o_joy_core_unpack_string,
+        o_joy_core_get_mouse_pos,
+        o_joy_core_get_clipboard_text,
+        o_joy_sys_accept,
+        o_joy_sys_recv,
+        o_joy_sys_recvfrom,
+        o_joy_r2d_coordinates_from_window,
+        o_joy_r2d_get_color,
+        o_joy_r2d_get_logical_presentation,
+        o_joy_r2d_get_size,
+        o_joy_r2d_get_colorf,
+        o_joy_r2d_get_clip_rect,
+        o_joy_r2d_image_get_size,
+        o_joy_r2d_frect,
+        o_joy_r2d_fpx,
+        o_joy_r2d_text_measurex,
+        o_joy_r3d_mat44_to_float16,
+        o_joy_r3d_load_texture_png,
+        o_joy_r3d_get_window_size,
+        o_joy_r3d_world_to_screen,
+        o_joy_r3d_get_logical_presentation,
+        o_joy_r3d_window_to_logical,
+        o_joy_r3d_logical_to_window,
+        o_joy_r3d_fov_compute_radii,
+        o_joy_collision_2d_get_ray_circle,
+        o_joy_collision_2d_get_ray_rectangle,
+        o_joy_collision_2d_get_ray_rectanglex,
+        o_joy_collision_2d_get_ray_polygon,
+        o_joy_collision_2d_check_lines,
+        o_joy_collision_2d_get_circles,
+        o_joy_collision_2d_get_rectangles,
+        o_joy_collision_2d_get_polygons,
+        o_joy_collision_3d_get_ray_triangle,
+        o_joy_collision_3d_get_ray_quad,
+        o_joy_collision_3d_get_ray_sphere,
+        o_joy_collision_3d_get_ray_box,
+        o_joy_collision_2df_get_ray_circle,
+        o_joy_collision_2df_get_ray_rectangle,
+        o_joy_collision_2df_get_ray_rectanglex,
+        o_joy_collision_2df_get_ray_polygon,
+        o_joy_collision_2df_check_lines,
+        o_joy_collision_2df_get_circles,
+        o_joy_collision_2df_get_rectangles,
+        o_joy_collision_find_min_separation,
+        o_joy_collision_2df_get_polygons,
+        o_joy_collision_2df_swept_obb,
+        o_joy_collision_tilemap_sweep_x,
+        o_joy_collision_tilemap_sweep_y,
+        o_joy_collision_3df_get_ray_triangle,
+        o_joy_collision_3df_get_ray_quad,
+        o_joy_collision_3df_get_ray_sphere,
+        o_joy_collision_3df_get_ray_box,
+        o_joy_collision_3df_get_ray_obb,
+        o_joy_r2d_spine_instance_bounds,
+        o_joy_r2d_button_get_position,
+        o_joy_r2d_layout_grid_cell,
+        o_joy_r2d_layout_grid_label,
+        o_joy_r2d_layout_grid_button_row,
+        o_joy_r2d_joystick_get_direction,
+        o_joy_r2d_get_mouse,
+        o_joy_r2d_text_measure,
+        o_joy_r2d_checkbox,
+        o_joy_r2d_slider,
+        o_joy_scene_tilemap_resolve_gid,
+        o_joy_scene_tilemap_get_tile_def_size,
+        o_joy_scene_tilemap_get_tile_uv,
+        o_joy_scene_node_get_position,
+        o_joy_scene_node_get_world_position,
+        o_joy_scene_node_get_scale,
+        o_joy_scene_find_nodes_by_tag,
+        o_joy_scene_find_nodes_by_tag_deep,
+        o_joy_r2d_particle_cfg_default,
+        o_joy_sys_get_local_ip,
+};
+
+int joy_api_out_field_get(uint64_t h, int idx, joy_out_field_t* out)
+{
+        size_t i;
+        const char* tag;
+        if (!h || idx < 0 || !out) return 0;
+        tag = joy_obj_tag(h);
+        if (!tag || strncmp(tag, "joy_out_", 8) != 0) return 0;
+        for (i = 0; i < sizeof(s_out_probes) / sizeof(s_out_probes[0]); ++i) {
+                if (s_out_probes[i](h, idx, out)) return 1;
+        }
+        return 0;
+}
+
+int joy_api_out_field_count(uint64_t h)
+{
+        joy_out_field_t f;
+        int n = 0;
+        while (n < 64 && joy_api_out_field_get(h, n, &f)) n++;
+        return n;
 }

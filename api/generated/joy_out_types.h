@@ -7,7 +7,10 @@
 #include <joy/joy.h>
 
 typedef struct joy_out_joy_core_utils_random_get_state_t {
-        joy_core_utils_random_get_state_result_t ret;
+        int ret;
+        uint32_t* o1;
+        int32_t n1;
+        int o3;
 } joy_out_joy_core_utils_random_get_state_t;
 
 typedef struct joy_out_joy_core_lcg_random_get_state_t {
@@ -15,15 +18,21 @@ typedef struct joy_out_joy_core_lcg_random_get_state_t {
 } joy_out_joy_core_lcg_random_get_state_t;
 
 typedef struct joy_out_joy_scene_procmap_rasterize_t {
-        joy_scene_procmap_rasterize_result_t ret;
+        int ret;
+        int* o1;
+        int32_t n1;
 } joy_out_joy_scene_procmap_rasterize_t;
 
 typedef struct joy_out_joy_scene_procmap_sample_open_tiles_t {
-        joy_scene_procmap_sample_open_tiles_result_t ret;
+        int ret;
+        int* o5;
+        int32_t n5;
 } joy_out_joy_scene_procmap_sample_open_tiles_t;
 
 typedef struct joy_out_joy_core_utils_strdup_t {
-        joy_core_utils_strdup_result_t ret;
+        char* ret;
+        int32_t ret_len;
+        size_t o1;
 } joy_out_joy_core_utils_strdup_t;
 
 typedef struct joy_out_joy_core_utils_get_current_time_t {
@@ -31,33 +40,32 @@ typedef struct joy_out_joy_core_utils_get_current_time_t {
 } joy_out_joy_core_utils_get_current_time_t;
 
 typedef struct joy_out_joy_core_utils_current_datetime_t {
-        joy_core_utils_current_datetime_result_t ret;
+        char* o1;
+        int32_t n1;
 } joy_out_joy_core_utils_current_datetime_t;
 
 typedef struct joy_out_joy_core_utils_read_file_t {
-        joy_core_utils_read_file_result_t ret;
+        char* ret;
+        int32_t ret_len;
+        size_t o1;
 } joy_out_joy_core_utils_read_file_t;
 
 typedef struct joy_out_joy_core_utils_read_script_t {
-        joy_core_utils_read_script_result_t ret;
+        char* ret;
+        int32_t ret_len;
+        size_t o1;
 } joy_out_joy_core_utils_read_script_t;
 
-typedef struct joy_out_joy_core_utils_bit2short_t {
-        short ret;
-        uint8_t o0;
-} joy_out_joy_core_utils_bit2short_t;
-
 typedef struct joy_out_joy_core_utils_short2bit_t {
-        joy_core_utils_short2bit_result_t ret;
+        int ret;
+        char* o0;
+        int32_t n0;
 } joy_out_joy_core_utils_short2bit_t;
 
-typedef struct joy_out_joy_core_utils_bit2int_t {
-        int ret;
-        uint8_t o0;
-} joy_out_joy_core_utils_bit2int_t;
-
 typedef struct joy_out_joy_core_utils_int2bit_t {
-        joy_core_utils_int2bit_result_t ret;
+        int ret;
+        char* o0;
+        int32_t n0;
 } joy_out_joy_core_utils_int2bit_t;
 
 typedef struct joy_out_joy_core_utils_wait_delay_t {
@@ -65,15 +73,21 @@ typedef struct joy_out_joy_core_utils_wait_delay_t {
 } joy_out_joy_core_utils_wait_delay_t;
 
 typedef struct joy_out_joy_core_utils_md5x_t {
-        joy_core_utils_md5x_result_t ret;
+        short ret;
+        char* o2;
+        int32_t n2;
 } joy_out_joy_core_utils_md5x_t;
 
 typedef struct joy_out_joy_core_utils_des_crypt_t {
-        joy_core_utils_des_crypt_result_t ret;
+        char* ret;
+        int32_t ret_len;
+        size_t o3;
 } joy_out_joy_core_utils_des_crypt_t;
 
 typedef struct joy_out_joy_core_utils_des_decrypt_t {
-        joy_core_utils_des_decrypt_result_t ret;
+        char* ret;
+        int32_t ret_len;
+        size_t o3;
 } joy_out_joy_core_utils_des_decrypt_t;
 
 typedef struct joy_out_joy_core_utf8_decode_t {
@@ -85,27 +99,39 @@ typedef struct joy_out_joy_core_utf8_next_t {
 } joy_out_joy_core_utf8_next_t;
 
 typedef struct joy_out_joy_core_utf8_decode_all_t {
-        joy_core_utf8_decode_all_result_t ret;
+        size_t ret;
+        int32_t* o2;
+        int32_t n2;
 } joy_out_joy_core_utf8_decode_all_t;
 
 typedef struct joy_out_joy_core_pack_int8_t {
-        joy_core_pack_int8_result_t ret;
+        int ret;
+        char* o0;
+        int32_t n0;
 } joy_out_joy_core_pack_int8_t;
 
 typedef struct joy_out_joy_core_pack_int16_t {
-        joy_core_pack_int16_result_t ret;
+        int ret;
+        char* o0;
+        int32_t n0;
 } joy_out_joy_core_pack_int16_t;
 
 typedef struct joy_out_joy_core_pack_int32_t {
-        joy_core_pack_int32_result_t ret;
+        int ret;
+        char* o0;
+        int32_t n0;
 } joy_out_joy_core_pack_int32_t;
 
 typedef struct joy_out_joy_core_pack_uint32_t {
-        joy_core_pack_uint32_result_t ret;
+        int ret;
+        char* o0;
+        int32_t n0;
 } joy_out_joy_core_pack_uint32_t;
 
 typedef struct joy_out_joy_core_pack_int64_t {
-        joy_core_pack_int64_result_t ret;
+        int ret;
+        char* o0;
+        int32_t n0;
 } joy_out_joy_core_pack_int64_t;
 
 typedef struct joy_out_joy_core_unpack_int8_t {
@@ -129,11 +155,15 @@ typedef struct joy_out_joy_core_unpack_int64_t {
 } joy_out_joy_core_unpack_int64_t;
 
 typedef struct joy_out_joy_core_pack_string_t {
-        joy_core_pack_string_result_t ret;
+        int ret;
+        char* o0;
+        int32_t n0;
 } joy_out_joy_core_pack_string_t;
 
 typedef struct joy_out_joy_core_unpack_string_t {
-        joy_core_unpack_string_result_t ret;
+        int ret;
+        char* o1;
+        int32_t n1;
 } joy_out_joy_core_unpack_string_t;
 
 typedef struct joy_out_joy_core_get_mouse_pos_t {
@@ -141,19 +171,31 @@ typedef struct joy_out_joy_core_get_mouse_pos_t {
 } joy_out_joy_core_get_mouse_pos_t;
 
 typedef struct joy_out_joy_core_get_clipboard_text_t {
-        joy_core_get_clipboard_text_result_t ret;
+        char* ret;
+        int32_t ret_len;
+        size_t o0;
 } joy_out_joy_core_get_clipboard_text_t;
 
 typedef struct joy_out_joy_sys_accept_t {
-        joy_sys_accept_result_t ret;
+        int64_t ret;
+        char* o1;
+        int32_t n1;
+        int o2;
 } joy_out_joy_sys_accept_t;
 
 typedef struct joy_out_joy_sys_recv_t {
-        joy_sys_recv_result_t ret;
+        int ret;
+        char* o1;
+        int32_t n1;
 } joy_out_joy_sys_recv_t;
 
 typedef struct joy_out_joy_sys_recvfrom_t {
-        joy_sys_recvfrom_result_t ret;
+        int ret;
+        char* o1;
+        int32_t n1;
+        char* o2;
+        int32_t n2;
+        int o3;
 } joy_out_joy_sys_recvfrom_t;
 
 typedef struct joy_out_joy_r2d_coordinates_from_window_t {
@@ -197,7 +239,9 @@ typedef struct joy_out_joy_r2d_text_measurex_t {
 } joy_out_joy_r2d_text_measurex_t;
 
 typedef struct joy_out_joy_r3d_mat44_to_float16_t {
-        joy_r3d_mat44_to_float16_result_t ret;
+        int ret;
+        float* o1;
+        int32_t n1;
 } joy_out_joy_r3d_mat44_to_float16_t;
 
 typedef struct joy_out_joy_r3d_load_texture_png_t {
@@ -225,7 +269,9 @@ typedef struct joy_out_joy_r3d_logical_to_window_t {
 } joy_out_joy_r3d_logical_to_window_t;
 
 typedef struct joy_out_joy_r3d_fov_compute_radii_t {
-        joy_r3d_fov_compute_radii_result_t ret;
+        int ret;
+        float* o8;
+        int32_t n8;
 } joy_out_joy_r3d_fov_compute_radii_t;
 
 typedef struct joy_out_joy_collision_2d_get_ray_circle_t {
@@ -313,7 +359,9 @@ typedef struct joy_out_joy_collision_2df_get_polygons_t {
 } joy_out_joy_collision_2df_get_polygons_t;
 
 typedef struct joy_out_joy_collision_2df_swept_obb_t {
-        joy_collision_2df_swept_obb_result_t ret;
+        int ret;
+        joy_fp_t* o6;
+        int32_t n6;
 } joy_out_joy_collision_2df_swept_obb_t;
 
 typedef struct joy_out_joy_collision_tilemap_sweep_x_t {
@@ -361,7 +409,9 @@ typedef struct joy_out_joy_r2d_layout_grid_label_t {
 } joy_out_joy_r2d_layout_grid_label_t;
 
 typedef struct joy_out_joy_r2d_layout_grid_button_row_t {
-        joy_r2d_layout_grid_button_row_result_t ret;
+        int ret;
+        uint64_t* o4;
+        int32_t n4;
 } joy_out_joy_r2d_layout_grid_button_row_t;
 
 typedef struct joy_out_joy_r2d_joystick_get_direction_t {
@@ -385,7 +435,10 @@ typedef struct joy_out_joy_r2d_slider_t {
 } joy_out_joy_r2d_slider_t;
 
 typedef struct joy_out_joy_scene_tilemap_resolve_gid_t {
-        joy_scene_tilemap_resolve_gid_result_t ret;
+        uint64_t ret_handle;
+        int o2;
+        bool o3;
+        int o4;
 } joy_out_joy_scene_tilemap_resolve_gid_t;
 
 typedef struct joy_out_joy_scene_tilemap_get_tile_def_size_t {
@@ -393,7 +446,9 @@ typedef struct joy_out_joy_scene_tilemap_get_tile_def_size_t {
 } joy_out_joy_scene_tilemap_get_tile_def_size_t;
 
 typedef struct joy_out_joy_scene_tilemap_get_tile_uv_t {
-        joy_scene_tilemap_get_tile_uv_result_t ret;
+        int ret;
+        float* o3;
+        int32_t n3;
 } joy_out_joy_scene_tilemap_get_tile_uv_t;
 
 typedef struct joy_out_joy_scene_node_get_position_t {
@@ -409,11 +464,15 @@ typedef struct joy_out_joy_scene_node_get_scale_t {
 } joy_out_joy_scene_node_get_scale_t;
 
 typedef struct joy_out_joy_scene_find_nodes_by_tag_t {
-        joy_scene_find_nodes_by_tag_result_t ret;
+        int ret;
+        uint64_t* o2;
+        int32_t n2;
 } joy_out_joy_scene_find_nodes_by_tag_t;
 
 typedef struct joy_out_joy_scene_find_nodes_by_tag_deep_t {
-        joy_scene_find_nodes_by_tag_deep_result_t ret;
+        int ret;
+        uint64_t* o2;
+        int32_t n2;
 } joy_out_joy_scene_find_nodes_by_tag_deep_t;
 
 typedef struct joy_out_joy_r2d_particle_cfg_default_t {
@@ -421,7 +480,9 @@ typedef struct joy_out_joy_r2d_particle_cfg_default_t {
 } joy_out_joy_r2d_particle_cfg_default_t;
 
 typedef struct joy_out_joy_sys_get_local_ip_t {
-        joy_sys_get_local_ip_result_t ret;
+        int ret;
+        char* o1;
+        int32_t n1;
 } joy_out_joy_sys_get_local_ip_t;
 
 #endif /* JOY_OUT_TYPES_H */
