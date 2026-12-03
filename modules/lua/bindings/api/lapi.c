@@ -24,7 +24,7 @@
 #include <string.h>
 
 #define LUAX_HANDLE_MT "joy.handle"
-/* 与 api/tools/emit_thunks.js 的 THUNK_MAX_ARGS 保持一致：
+/* 与 api/tools/emit_thunks.js 的 THUNK_MAX_ARGS、japi.c 的 JSAPI_MAX_ARGS 保持一致：
  * joy_ui_theme_t 展开后 65 个标量，32 的旧上限已不够。 */
 #define LUAX_MAX_ARGS  96
 

@@ -552,7 +552,7 @@ iOS / wasm 静态形态、Android 真机冒烟、C# 在 iOS/wasm（宿主模型�
    已经失效**：本轮改名后 C 名分别是 `joy_r2d_fov_draw_2d`、`joy_r3d_fov_*`、
    `joy_collision_tilemap_sweep_x|y`（本轮又从 `joy_math_*` 改为 `joy_collision_*`），
    全部落在白名单域内。别再当成「例外」去豁免。
-   该文件仍须保留（存量 1156 条靠它通过 `--check`）。
+   该文件已删除：门禁改为全量校验，不再有豁免名单。
 4. **两个域门禁的判定口径**（`audit_domain_purity.js` 查纯域，
    `audit_domain_layout.js` 再加「一域一 .c / 每 .c 配同名 .h」）：
    只算函数定义（签名后紧跟 `{`）。跨域**调用**、注释提及、共享句柄类型

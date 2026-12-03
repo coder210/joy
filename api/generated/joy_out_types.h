@@ -69,7 +69,7 @@ typedef struct joy_out_joy_core_utils_wait_delay_t {
 } joy_out_joy_core_utils_wait_delay_t;
 
 typedef struct joy_out_joy_core_utils_md5x_t {
-        short ret;
+        int ret;
         char* o2;
         int32_t n2;
 } joy_out_joy_core_utils_md5x_t;

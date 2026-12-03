@@ -25,7 +25,7 @@ extern "C" {
         JOY_API joy_ray2d_collision_t joy_collision_2d_get_ray_rectangle(joy_ray2d_t ray, joy_rectangle_t rect);
         JOY_API joy_ray2d_collision_t joy_collision_2d_get_ray_rectanglex(joy_ray2d_t ray, joy_rectangle_t rect, joy_ft_t angle);
         JOY_API joy_ray2d_collision_t joy_collision_2d_get_ray_polygon(joy_ray2d_t ray,
-                joy_vec2_t* vertices, int num_vertices);
+                const joy_vec2_t* vertices, int num_vertices);
         JOY_API bool joy_collision_2d_check_point_rectangle(joy_vec2_t point, joy_rectangle_t rect);
         JOY_API bool joy_collision_2d_check_point_circle(joy_vec2_t point, joy_circle_t circle);
         JOY_API joy_ft_t joy_collision_2d_get_squared_distance_point_circle(joy_vec2_t point, joy_circle_t circle);
@@ -44,7 +44,7 @@ extern "C" {
                 const joy_vec2_t* b_vertices, int b_num);
         JOY_API bool joy_collision_2d_check_circle_rectangle(joy_circle_t a, joy_rectangle_t b);
         JOY_API bool joy_collision_2d_check_circle_polygon(joy_circle_t a,
-                joy_vec2_t* b_vertices, int b_num);
+                const joy_vec2_t* b_vertices, int b_num);
         /* 结果结构体：原 contact 出参摊平为标量；count 为接触点个数（0/1），未接触时其余字段为 0 */
         typedef struct joy_collision_2d_get_circles_result {
                 int count;
@@ -95,7 +95,7 @@ extern "C" {
         JOY_API joy_ray2d_collisionf_t joy_collision_2df_get_ray_rectanglex(joy_ray2df_t ray,
                 joy_rectanglef_t rect, joy_fp_t angle /* 旋转角, 单位: 度 */);
         JOY_API joy_ray2d_collisionf_t joy_collision_2df_get_ray_polygon(joy_ray2df_t ray,
-                joy_vec2f_t* vertices, int num_vertices);
+                const joy_vec2f_t* vertices, int num_vertices);
         JOY_API bool joy_collision_2df_check_point_rectangle(joy_vec2f_t point,
                 joy_rectanglef_t rect);
         JOY_API bool joy_collision_2df_check_point_circle(joy_vec2f_t point, joy_circlef_t circle);
@@ -118,7 +118,7 @@ extern "C" {
                 const joy_vec2f_t* b_vertices, int b_num);
         JOY_API bool joy_collision_2df_check_circle_rectangle(joy_circlef_t a, joy_rectanglef_t b);
         JOY_API bool joy_collision_2df_check_circle_polygon(joy_circlef_t a,
-                joy_vec2f_t* b_vertices, int b_num);
+                const joy_vec2f_t* b_vertices, int b_num);
         /* 结果结构体：原 contact 出参摊平为标量；count 为接触点个数（0/1），未接触时其余字段为 0 */
         typedef struct joy_collision_2df_get_circles_result {
                 int count;
@@ -235,7 +235,7 @@ extern "C" {
         JOY_API joy_gjk2d_collider_p joy_collision_gjk2d_init_circle(joy_vec2f_t pos, joy_fp_t radius);
         JOY_API joy_gjk2d_collider_p joy_collision_gjk2d_init_box(joy_vec2f_t pos, joy_vec2f_t half_size);
         JOY_API joy_gjk2d_collider_p joy_collision_gjk2d_init_capsule(joy_vec2f_t pos, joy_vec2f_t axis, joy_fp_t height, joy_fp_t radius);
-        JOY_API joy_gjk2d_collider_p joy_collision_gjk2d_init_polygon(joy_vec2f_t* vertices, int num);
+        JOY_API joy_gjk2d_collider_p joy_collision_gjk2d_init_polygon(const joy_vec2f_t* vertices, int num);
         JOY_API joy_gjk2d_collider_p joy_collision_gjk2d_init_pie(joy_vec2f_t pos, joy_fp_t radius, joy_fp_t sweep);
         JOY_API void joy_collision_gjk2d_collider_destroy(joy_gjk2d_collider_p c);
         JOY_API bool joy_collision_gjk3df_collide(joy_gjk3df_collider_p c1, joy_gjk3df_collider_p c2,
@@ -247,7 +247,7 @@ extern "C" {
         JOY_API joy_gjk3df_collider_p joy_collision_gjk3df_init_capsule(joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height, joy_vec3f_t axis);
         JOY_API joy_gjk3df_collider_p joy_collision_gjk3df_init_cylinder(joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height);
         JOY_API joy_gjk3df_collider_p joy_collision_gjk3df_init_cone(joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height);
-        JOY_API joy_gjk3df_collider_p joy_collision_gjk3df_init_mesh(joy_vec3f_t* vertices, int num);
+        JOY_API joy_gjk3df_collider_p joy_collision_gjk3df_init_mesh(const joy_vec3f_t* vertices, int num);
         JOY_API void joy_collision_gjk3df_collider_destroy(joy_gjk3df_collider_p c);
 
         /* ============ GJK 3D 浮点版 (joy_ft_t/joy_vec3_t) ============ */
@@ -260,7 +260,7 @@ extern "C" {
         JOY_API joy_gjk3d_collider_p joy_collision_gjk3d_init_capsule(joy_vec3_t pos, joy_ft_t radius, joy_ft_t height, joy_vec3_t axis);
         JOY_API joy_gjk3d_collider_p joy_collision_gjk3d_init_cylinder(joy_vec3_t pos, joy_ft_t radius, joy_ft_t height);
         JOY_API joy_gjk3d_collider_p joy_collision_gjk3d_init_cone(joy_vec3_t pos, joy_ft_t radius, joy_ft_t height);
-        JOY_API joy_gjk3d_collider_p joy_collision_gjk3d_init_mesh(joy_vec3_t* vertices, int num);
+        JOY_API joy_gjk3d_collider_p joy_collision_gjk3d_init_mesh(const joy_vec3_t* vertices, int num);
         JOY_API void joy_collision_gjk3d_collider_destroy(joy_gjk3d_collider_p c);
 
         /* ==================== box2d ==================== */

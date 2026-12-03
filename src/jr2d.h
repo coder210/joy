@@ -127,7 +127,7 @@ extern "C" {
         JOY_API bool joy_r2d_shape_draw_line(joy_r2d_p r2d, float x1, float y1, float x2, float y2);
         JOY_API bool joy_r2d_draw_lines(joy_r2d_p r2d, const joy_vec2_t* points, int count);
         JOY_API bool joy_r2d_shape_draw_rectangle(joy_r2d_p r2d, const char* mode, joy_rect_t rect);
-        JOY_API bool joy_r2d_shape_draw_polygon(joy_r2d_p r2d, const char* mode, joy_vec2_t* points, int point_count, joy_color_t color);
+        JOY_API bool joy_r2d_shape_draw_polygon(joy_r2d_p r2d, const char* mode, const joy_vec2_t* points, int point_count, joy_color_t color);
         JOY_API bool joy_r2d_shape_draw_circle(joy_r2d_p r2d, const char* mode, joy_vec2_t center, float radius, int segments);
         JOY_API bool joy_r2d_shape_draw_grid(joy_r2d_p r2d, joy_vec2_t start, joy_vec2_t end, float grid_size);
         JOY_API bool joy_r2d_shape_draw_gridx(joy_r2d_p r2d, joy_vec2_t position, int rows, int cols, float grid_size);

@@ -126,13 +126,14 @@ typedef void (*csx_mono_free_fn)(void* ptr);
 typedef void (*csx_mono_jit_cleanup_fn)(void* domain);
 
 /* ---- internal call 函数指针表（name -> fn）---- */
-/* 每条 status:on 的 IDL 条目注册一项；IDL 已开放 955 条，加上各模块自注册
- * （msgpack 等），1024 已不够用（2026-12 出现 "table full" 导致 msgpack 注册失败）。
- * 表只在初始化时写入，查询也只在 Init 阶段做一次，放大到 4096 无运行期成本。 */
+/* 每条 status:on 的 IDL 条目注册一项，加上各模块自注册（msgpack 等）。
+ * 表只在初始化阶段写入；写完后排序，托管侧 Init 的上千次查表走 bsearch，
+ * 未排序（注册期间）回退线性扫描。规模上限给足，避免再出现 "table full"。 */
 #define CSX_MAX_ICALLS 4096
 typedef struct { const char* name; const void* fn; } csx_icall_t;
 static csx_icall_t s_icalls[CSX_MAX_ICALLS];
 static int s_icall_count = 0;
+static int s_icalls_sorted = 0;
 
 void csx_register_internal_call(const char* name, const void* method)
 {
@@ -144,12 +145,43 @@ void csx_register_internal_call(const char* name, const void* method)
         s_icalls[s_icall_count].name = name;
         s_icalls[s_icall_count].fn = method;
         s_icall_count++;
+        /* 排序后仍可能有人追加注册：作废有序状态，查表自动回退线性。 */
+        s_icalls_sorted = 0;
+}
+
+static int csx_icall_compare(const void* a, const void* b)
+{
+        const csx_icall_t* x = (const csx_icall_t*)a;
+        const csx_icall_t* y = (const csx_icall_t*)b;
+        return strcmp(x->name, y->name);
+}
+
+/* 注册全部完成后调用：托管侧 Init 会连续查上千个名字，排序后 bsearch 把
+ * O(n) 的字符串比较降到 O(log n)。 */
+static void csx_sort_icalls(void)
+{
+        if (s_icalls_sorted) return;
+        if (s_icall_count > 1) {
+                qsort(s_icalls, (size_t)s_icall_count, sizeof(s_icalls[0]), csx_icall_compare);
+        }
+        s_icalls_sorted = 1;
 }
 
 /* 交给 C# 的查表函数：const char* name -> void* fn（Cdecl）。*/
 static void* CSX_CDECL csx_lookup_internal_call(const char* name)
 {
         if (!name) return NULL;
+        if (s_icalls_sorted) {
+                csx_icall_t key;
+                const csx_icall_t* hit;
+                key.name = name;
+                key.fn = NULL;
+                hit = (const csx_icall_t*)bsearch(&key, s_icalls, (size_t)s_icall_count,
+                        sizeof(s_icalls[0]), csx_icall_compare);
+                if (hit) return (void*)hit->fn;
+                joy_core_log_error("internal call not found: %s", name);
+                return NULL;
+        }
         for (int i = 0; i < s_icall_count; ++i) {
                 if (strcmp(s_icalls[i].name, name) == 0)
                         return (void*)s_icalls[i].fn;
@@ -614,6 +646,8 @@ bool csx_load_assembly(csx_p csx, const char* filename)
                 return false;
         }
 
+        /* 托管侧 Init 会为每个包装查一次表：先排序，之后走 bsearch。 */
+        csx_sort_icalls();
         /* UCO 签名：void Initialize(IntPtr lookupFn)，Cdecl。 */
         JPROBE("P9 before calling Bootstrap (managed NativeFuncs.Initialize)");
         typedef void (CSX_CDECL *init_bindings_fn)(void*);

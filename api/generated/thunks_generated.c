@@ -659,18 +659,22 @@ static joy_value_t t_joy_core_utils_md5x(joy_value_t* a, int n, joy_status_t* st
 {
         const char* p0;
         size_t p1;
+        int p2;
         joy_out_joy_core_utils_md5x_t* b;
-        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_md5x");
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_utils_md5x");
         if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_md5x.arg0");
         p0 = (const char*)a[0].as.str;
         if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_md5x.arg1");
         p1 = (size_t)a[1].as.u64;
-        int32_t cap2 = 33;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_utils_md5x.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap2 = (int32_t)p2;
+        if (cap2 < 0) cap2 = 0;
         b = (joy_out_joy_core_utils_md5x_t*)malloc(sizeof *b + (size_t)cap2);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_utils_md5x");
         memset(b, 0, sizeof *b);
         b->o2 = (char*)(b + 1);
-        b->ret = joy_core_utils_md5x(p0, p1, b->o2);
+        b->ret = joy_core_utils_md5x(p0, p1, b->o2, p2);
         b->n2 = cap2;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_core_utils_md5x_t", dtor_out_joy_core_utils_md5x, "joy_core_utils_md5x");
@@ -2711,7 +2715,7 @@ static joy_value_t t_joy_r2d_shape_draw_polygon(joy_value_t* a, int n, joy_statu
 {
         joy_r2d_p p0;
         const char* p1;
-        joy_vec2_t* p2;
+        const joy_vec2_t* p2;
         int p3;
         joy_color_t p4 = { 0 };
         bool _r;
@@ -2722,7 +2726,7 @@ static joy_value_t t_joy_r2d_shape_draw_polygon(joy_value_t* a, int n, joy_statu
         if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg1");
         p1 = (const char*)a[1].as.str;
         if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg2");
-        p2 = (joy_vec2_t*)a[2].as.str;
+        p2 = (const joy_vec2_t*)a[2].as.str;
         if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg3");
         p3 = (int)a[3].as.i32;
         if (a[4].kind != JOY_V_U32) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_shape_draw_polygon.arg4");
@@ -6994,7 +6998,7 @@ static void dtor_out_joy_collision_2d_get_ray_polygon(void* p) { free(p); }
 static joy_value_t t_joy_collision_2d_get_ray_polygon(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_ray2d_t p0 = { 0 };
-        joy_vec2_t* p4;
+        const joy_vec2_t* p4;
         int p5;
         joy_out_joy_collision_2d_get_ray_polygon_t* b;
         if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2d_get_ray_polygon");
@@ -7007,7 +7011,7 @@ static joy_value_t t_joy_collision_2d_get_ray_polygon(joy_value_t* a, int n, joy
         if (a[3].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg3");
         p0.direction.y = (float)a[3].as.f64;
         if (a[4].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg4");
-        p4 = (joy_vec2_t*)a[4].as.str;
+        p4 = (const joy_vec2_t*)a[4].as.str;
         if (a[5].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_ray_polygon.arg5");
         p5 = (int)a[5].as.i32;
         b = (joy_out_joy_collision_2d_get_ray_polygon_t*)malloc(sizeof *b);
@@ -7269,7 +7273,7 @@ static joy_value_t t_joy_collision_2d_check_circle_rectangle(joy_value_t* a, int
 static joy_value_t t_joy_collision_2d_check_circle_polygon(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_circle_t p0 = { 0 };
-        joy_vec2_t* p1;
+        const joy_vec2_t* p1;
         int p2;
         bool _r;
         if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2d_check_circle_polygon");
@@ -7280,7 +7284,7 @@ static joy_value_t t_joy_collision_2d_check_circle_polygon(joy_value_t* a, int n
         if (a[2].kind != JOY_V_F64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_polygon.arg2");
         p0.radius = (float)a[2].as.f64;
         if (a[3].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_polygon.arg3");
-        p1 = (joy_vec2_t*)a[3].as.str;
+        p1 = (const joy_vec2_t*)a[3].as.str;
         if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_circle_polygon.arg4");
         p2 = (int)a[4].as.i32;
         _r = joy_collision_2d_check_circle_polygon(p0, p1, p2);
@@ -7780,7 +7784,7 @@ static void dtor_out_joy_collision_2df_get_ray_polygon(void* p) { free(p); }
 static joy_value_t t_joy_collision_2df_get_ray_polygon(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_ray2df_t p0 = { 0 };
-        joy_vec2f_t* p4;
+        const joy_vec2f_t* p4;
         int p5;
         joy_out_joy_collision_2df_get_ray_polygon_t* b;
         if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_get_ray_polygon");
@@ -7793,7 +7797,7 @@ static joy_value_t t_joy_collision_2df_get_ray_polygon(joy_value_t* a, int n, jo
         if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg3");
         p0.direction.y = (int64_t)a[3].as.i64;
         if (a[4].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg4");
-        p4 = (joy_vec2f_t*)a[4].as.str;
+        p4 = (const joy_vec2f_t*)a[4].as.str;
         if (a[5].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_ray_polygon.arg5");
         p5 = (int)a[5].as.i32;
         b = (joy_out_joy_collision_2df_get_ray_polygon_t*)malloc(sizeof *b);
@@ -8055,7 +8059,7 @@ static joy_value_t t_joy_collision_2df_check_circle_rectangle(joy_value_t* a, in
 static joy_value_t t_joy_collision_2df_check_circle_polygon(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_circlef_t p0 = { 0 };
-        joy_vec2f_t* p1;
+        const joy_vec2f_t* p1;
         int p2;
         bool _r;
         if (n != 5) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_check_circle_polygon");
@@ -8066,7 +8070,7 @@ static joy_value_t t_joy_collision_2df_check_circle_polygon(joy_value_t* a, int 
         if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_polygon.arg2");
         p0.radius = (int64_t)a[2].as.i64;
         if (a[3].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_polygon.arg3");
-        p1 = (joy_vec2f_t*)a[3].as.str;
+        p1 = (const joy_vec2f_t*)a[3].as.str;
         if (a[4].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_circle_polygon.arg4");
         p2 = (int)a[4].as.i32;
         _r = joy_collision_2df_check_circle_polygon(p0, p1, p2);
@@ -8765,14 +8769,14 @@ static joy_value_t t_joy_collision_gjk2d_init_capsule(joy_value_t* a, int n, joy
 
 static joy_value_t t_joy_collision_gjk2d_init_polygon(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_vec2f_t* p0;
+        const joy_vec2f_t* p0;
         int p1;
         joy_gjk2d_collider_p _r;
         uint64_t _h;
         if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk2d_init_polygon");
         if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_polygon.arg0");
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk2d_init_polygon.arg1");
-        p0 = (joy_vec2f_t*)a[0].as.str;
+        p0 = (const joy_vec2f_t*)a[0].as.str;
         p1 = (int)a[1].as.i32;
         _r = joy_collision_gjk2d_init_polygon(p0, p1);
         if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk2d_init_polygon");
@@ -8996,14 +9000,14 @@ static joy_value_t t_joy_collision_gjk3df_init_cone(joy_value_t* a, int n, joy_s
 
 static joy_value_t t_joy_collision_gjk3df_init_mesh(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_vec3f_t* p0;
+        const joy_vec3f_t* p0;
         int p1;
         joy_gjk3df_collider_p _r;
         uint64_t _h;
         if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_init_mesh");
         if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_mesh.arg0");
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_init_mesh.arg1");
-        p0 = (joy_vec3f_t*)a[0].as.str;
+        p0 = (const joy_vec3f_t*)a[0].as.str;
         p1 = (int)a[1].as.i32;
         _r = joy_collision_gjk3df_init_mesh(p0, p1);
         if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3df_init_mesh");
@@ -9171,14 +9175,14 @@ static joy_value_t t_joy_collision_gjk3d_init_cone(joy_value_t* a, int n, joy_st
 
 static joy_value_t t_joy_collision_gjk3d_init_mesh(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_vec3_t* p0;
+        const joy_vec3_t* p0;
         int p1;
         joy_gjk3d_collider_p _r;
         uint64_t _h;
         if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3d_init_mesh");
         if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_mesh.arg0");
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3d_init_mesh.arg1");
-        p0 = (joy_vec3_t*)a[0].as.str;
+        p0 = (const joy_vec3_t*)a[0].as.str;
         p1 = (int)a[1].as.i32;
         _r = joy_collision_gjk3d_init_mesh(p0, p1);
         if (!_r) return joy_v_err(st, JOY_ERR_CREATE, "joy_collision_gjk3d_init_mesh");
@@ -22139,7 +22143,7 @@ static const joy_value_kind k_joy_core_utils_short2bit[] = { JOY_V_I32, JOY_V_I3
 static const joy_value_kind k_joy_core_utils_bit2int[] = { JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_core_utils_int2bit[] = { JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_core_utils_wait_delay[] = { JOY_V_U64, JOY_V_U64, JOY_V_U64 };
-static const joy_value_kind k_joy_core_utils_md5x[] = { JOY_V_STR, JOY_V_U64 };
+static const joy_value_kind k_joy_core_utils_md5x[] = { JOY_V_STR, JOY_V_U64, JOY_V_I32 };
 static const joy_value_kind k_joy_core_utils_des_crypt[] = { JOY_V_STR, JOY_V_STR, JOY_V_U64 };
 static const joy_value_kind k_joy_core_utils_des_decrypt[] = { JOY_V_STR, JOY_V_STR, JOY_V_U64 };
 static const joy_value_kind k_joy_core_sdbm_hash[] = { JOY_V_STR, JOY_V_I32 };
@@ -23280,7 +23284,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_utils_bit2int", "JoyCoreUtilsBit2int", t_joy_core_utils_bit2int, 2, k_joy_core_utils_bit2int, JOY_V_I32 },
         { "core", "joy_core_utils_int2bit", "JoyCoreUtilsInt2bit", t_joy_core_utils_int2bit, 2, k_joy_core_utils_int2bit, JOY_V_HANDLE },
         { "core", "joy_core_utils_wait_delay", "JoyCoreUtilsWaitDelay", t_joy_core_utils_wait_delay, 3, k_joy_core_utils_wait_delay, JOY_V_HANDLE },
-        { "core", "joy_core_utils_md5x", "JoyCoreUtilsMd5x", t_joy_core_utils_md5x, 2, k_joy_core_utils_md5x, JOY_V_HANDLE },
+        { "core", "joy_core_utils_md5x", "JoyCoreUtilsMd5x", t_joy_core_utils_md5x, 3, k_joy_core_utils_md5x, JOY_V_HANDLE },
         { "core", "joy_core_utils_des_crypt", "JoyCoreUtilsDesCrypt", t_joy_core_utils_des_crypt, 3, k_joy_core_utils_des_crypt, JOY_V_HANDLE },
         { "core", "joy_core_utils_des_decrypt", "JoyCoreUtilsDesDecrypt", t_joy_core_utils_des_decrypt, 3, k_joy_core_utils_des_decrypt, JOY_V_HANDLE },
         { "core", "joy_core_sdbm_hash", "SdbmHash", t_joy_core_sdbm_hash, 2, k_joy_core_sdbm_hash, JOY_V_U64 },
@@ -24542,7 +24546,7 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_utils_wait_delay", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_wait_delay";
         st = JOY_OK;
-        joy_api_call("joy_core_utils_md5x", NULL, 4, &st);
+        joy_api_call("joy_core_utils_md5x", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_utils_md5x";
         st = JOY_OK;
         joy_api_call("joy_core_utils_des_crypt", NULL, 5, &st);
@@ -28533,7 +28537,7 @@ static int o_joy_core_utils_md5x(uint64_t h, int idx, joy_out_field_t* out)
         case 0:
                 out->name = "ret";
                 out->kind = JOY_OUT_FIELD_VALUE;
-                out->value = joy_v_i32((short)b->ret);
+                out->value = joy_v_i32((int)b->ret);
                 return 1;
         case 1:
                 out->name = "output";

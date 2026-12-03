@@ -62,7 +62,7 @@ namespace JoyGame
             bool resultStructOk = wait.Fired && wait.Time == 100UL;
 
             // 返回值 + 字节缓冲出参：摘要长度与内容都在同一个结构体里。
-            var md5 = Joy.Api.Bindings.JoyCoreUtilsMd5x("joy", 3UL);
+            var md5 = Joy.Api.Bindings.JoyCoreUtilsMd5x("joy", 3UL, 33);
             bool structBufferOk = md5.Ret == 32 && md5.Output != null && md5.Output.Length == 32;
 
             return seedOk && hashOk && vec2Ok && r3dOk && resultStructOk && structBufferOk;

@@ -293,25 +293,24 @@ joy_collision_2df_get_ray_rectanglex(joy_ray2df_t ray, joy_rectanglef_t rect, jo
 }
 
 joy_ray2d_collisionf_t
-joy_collision_2df_get_ray_polygon(joy_ray2df_t ray, joy_vec2f_t* vertices, int num_vertices)
+joy_collision_2df_get_ray_polygon(joy_ray2df_t ray, const joy_vec2f_t* vertices, int num_vertices)
 {
-	joy_polygonf_t polygon = { vertices, num_vertices };
 	joy_ray2d_collisionf_t result = {0};
         joy_vec2f_t edge_start, edge_end, edge_vec, diff;
         joy_fp_t denom, t, u;
         joy_fp_t closest_t = fp_max_value();
         joy_vec2f_t hit_edge = {0, 0};
 
-        if (polygon.num_vertices < 3)
+        if (num_vertices < 3)
                 return result;
 
         /* 1. Normalize ray direction */
         ray.direction = vec2f_normalize(ray.direction);
 
         /* 2. Test each edge for intersection */
-        for (int i = 0; i < polygon.num_vertices; i++) {
-                edge_start = polygon.vertices[i];
-                edge_end = polygon.vertices[(i + 1) % polygon.num_vertices];
+        for (int i = 0; i < num_vertices; i++) {
+                edge_start = vertices[i];
+                edge_end = vertices[(i + 1) % num_vertices];
                 edge_vec = vec2f_sub(edge_end, edge_start);
 
                 /* Cross product: if zero, ray is parallel to this edge */
@@ -705,16 +704,15 @@ joy_collision_2df_check_circle_rectangle(joy_circlef_t a, joy_rectanglef_t b)
 
 /* Circle vs convex polygon */
 bool
-joy_collision_2df_check_circle_polygon(joy_circlef_t a, joy_vec2f_t* b_vertices, int b_num)
+joy_collision_2df_check_circle_polygon(joy_circlef_t a, const joy_vec2f_t* b_vertices, int b_num)
 {
-	joy_polygonf_t b = { b_vertices, b_num };
-	if (b.num_vertices < 3)
+	if (b_num < 3)
                 return false;
 
         /* 1. Check distance from center to each edge */
-        for (int i = 0; i < b.num_vertices; i++) {
-                joy_vec2f_t e1 = b.vertices[i];
-                joy_vec2f_t e2 = b.vertices[(i + 1) % b.num_vertices];
+        for (int i = 0; i < b_num; i++) {
+                joy_vec2f_t e1 = b_vertices[i];
+                joy_vec2f_t e2 = b_vertices[(i + 1) % b_num];
                 joy_vec2f_t edge = vec2f_sub(e2, e1);
                 joy_vec2f_t to_center = vec2f_sub(a.center, e1);
 
@@ -735,9 +733,9 @@ joy_collision_2df_check_circle_polygon(joy_circlef_t a, joy_vec2f_t* b_vertices,
         /* 3. Point-in-polygon test for circle center */
         {
                 bool inside = true;
-                for (int i = 0; i < b.num_vertices; i++) {
-                        joy_vec2f_t e1 = b.vertices[i];
-                        joy_vec2f_t e2 = b.vertices[(i + 1) % b.num_vertices];
+                for (int i = 0; i < b_num; i++) {
+                        joy_vec2f_t e1 = b_vertices[i];
+                        joy_vec2f_t e2 = b_vertices[(i + 1) % b_num];
                         joy_vec2f_t edge = vec2f_sub(e2, e1);
                         joy_vec2f_t normal = vec2f_normal(edge); /* inward normal */
                         joy_vec2f_t to_center = vec2f_sub(a.center, e1);
@@ -1525,21 +1523,20 @@ joy_collision_2d_get_ray_rectanglex(joy_ray2d_t ray, joy_rectangle_t rect, joy_f
 }
 
 joy_ray2d_collision_t
-joy_collision_2d_get_ray_polygon(joy_ray2d_t ray, joy_vec2_t* vertices, int num_vertices)
+joy_collision_2d_get_ray_polygon(joy_ray2d_t ray, const joy_vec2_t* vertices, int num_vertices)
 {
-	joy_polygon_t polygon = { vertices, num_vertices };
 	joy_ray2d_collision_t result = {0};
         joy_vec2_t edge_start, edge_end, edge_vec, diff;
         joy_ft_t denom, t, u;
         joy_ft_t closest_t = FLT_MAX;
         joy_vec2_t hit_edge = {0, 0};
 
-        if (polygon.num_vertices < 3) return result;
+        if (num_vertices < 3) return result;
         ray.direction = vec2_normalize(ray.direction);
 
-        for (int i = 0; i < polygon.num_vertices; i++) {
-                edge_start = polygon.vertices[i];
-                edge_end = polygon.vertices[(i + 1) % polygon.num_vertices];
+        for (int i = 0; i < num_vertices; i++) {
+                edge_start = vertices[i];
+                edge_end = vertices[(i + 1) % num_vertices];
                 edge_vec = vec2_sub(edge_end, edge_start);
                 denom = vec2_cross(ray.direction, edge_vec);
                 if (denom == 0.0f) continue;
@@ -1700,13 +1697,12 @@ bool joy_collision_2d_check_polygons(const joy_vec2_t* a_vertices, int a_num, co
         return true;
 }
 
-bool joy_collision_2d_check_circle_polygon(joy_circle_t a, joy_vec2_t* b_vertices, int b_num)
+bool joy_collision_2d_check_circle_polygon(joy_circle_t a, const joy_vec2_t* b_vertices, int b_num)
 {
-	joy_polygon_t b = { b_vertices, b_num };
-	if (b.num_vertices < 3) return false;
-        for (int i = 0; i < b.num_vertices; i++) {
-                joy_vec2_t e1 = b.vertices[i];
-                joy_vec2_t e2 = b.vertices[(i + 1) % b.num_vertices];
+	if (b_num < 3) return false;
+        for (int i = 0; i < b_num; i++) {
+                joy_vec2_t e1 = b_vertices[i];
+                joy_vec2_t e2 = b_vertices[(i + 1) % b_num];
                 joy_vec2_t edge = vec2_sub(e2, e1);
                 joy_vec2_t to_center = vec2_sub(a.center, e1);
                 joy_ft_t edge_len_sq = vec2_length_squared(edge);
@@ -1719,9 +1715,9 @@ bool joy_collision_2d_check_circle_polygon(joy_circle_t a, joy_vec2_t* b_vertice
         }
         {
                 bool inside = true;
-                for (int i = 0; i < b.num_vertices; i++) {
-                        joy_vec2_t e1 = b.vertices[i];
-                        joy_vec2_t e2 = b.vertices[(i + 1) % b.num_vertices];
+                for (int i = 0; i < b_num; i++) {
+                        joy_vec2_t e1 = b_vertices[i];
+                        joy_vec2_t e2 = b_vertices[(i + 1) % b_num];
                         joy_vec2_t edge = vec2_sub(e2, e1);
                         joy_vec2_t normal = vec2_normal(edge);
                         joy_vec2_t to_center = vec2_sub(a.center, e1);
@@ -2644,7 +2640,7 @@ joy_gjk3df_collider_p joy_collision_gjk3df_init_cone(joy_vec3f_t pos, joy_fp_t r
 	return c;
 }
 
-joy_gjk3df_collider_p joy_collision_gjk3df_init_mesh(joy_vec3f_t *vertices, int num)
+joy_gjk3df_collider_p joy_collision_gjk3df_init_mesh(const joy_vec3f_t *vertices, int num)
 {
 	joy_gjk3df_collider_t* c = (joy_gjk3df_collider_t*)calloc(1, sizeof *c);
 	if (!c) return NULL;
@@ -3255,7 +3251,7 @@ joy_gjk3d_collider_p joy_collision_gjk3d_init_cone(joy_vec3_t pos, joy_ft_t radi
 	return c;
 }
 
-joy_gjk3d_collider_p joy_collision_gjk3d_init_mesh(joy_vec3_t *vertices, int num)
+joy_gjk3d_collider_p joy_collision_gjk3d_init_mesh(const joy_vec3_t *vertices, int num)
 {
 	joy_gjk3d_collider_t* c = (joy_gjk3d_collider_t*)calloc(1, sizeof *c);
 	if (!c) return NULL;
@@ -3648,7 +3644,7 @@ joy_gjk2d_collider_p joy_collision_gjk2d_init_capsule(joy_vec2f_t pos, joy_vec2f
 	return c;
 }
 
-joy_gjk2d_collider_p joy_collision_gjk2d_init_polygon(joy_vec2f_t *vertices, int num)
+joy_gjk2d_collider_p joy_collision_gjk2d_init_polygon(const joy_vec2f_t *vertices, int num)
 {
 	joy_gjk2d_collider_t* c = (joy_gjk2d_collider_t*)calloc(1, sizeof *c);
 	if (!c) return NULL;

@@ -891,11 +891,12 @@ joy_core_utils_wait_delay(uint64_t time, uint64_t timeout, uint64_t current_time
 	return ret;
 }
 
-short
-joy_core_utils_md5x(const char* input, size_t len, char* output)
+int
+joy_core_utils_md5x(const char* input, size_t len, char* output, int output_cap)
 {
 	char value[16] = { 0 };
-	if (!output) return 0;
+	/* 32 个 hex 字符 + 结尾 '\0'，容量不足时一个字节都不写 */
+	if (!output || output_cap < 33) return -1;
 	output[0] = 0;
 	md5(input, len, value);
 	for (int i = 0; i < 16; i++) {

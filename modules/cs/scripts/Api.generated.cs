@@ -38,7 +38,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<byte*, int, int> s_JoyCoreUtilsBit2int;
         private static delegate* unmanaged[Cdecl]<int, int, ulong> s_JoyCoreUtilsInt2bit;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, ulong> s_JoyCoreUtilsWaitDelay;
-        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_JoyCoreUtilsMd5x;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong, int, ulong> s_JoyCoreUtilsMd5x;
         private static delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong> s_JoyCoreUtilsDesCrypt;
         private static delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong> s_JoyCoreUtilsDesDecrypt;
         private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_SdbmHash;
@@ -1641,7 +1641,7 @@ namespace Joy.Api
             s_JoyCoreUtilsBit2int = (delegate* unmanaged[Cdecl]<byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsBit2int");
             s_JoyCoreUtilsInt2bit = (delegate* unmanaged[Cdecl]<int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsInt2bit");
             s_JoyCoreUtilsWaitDelay = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsWaitDelay");
-            s_JoyCoreUtilsMd5x = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsMd5x");
+            s_JoyCoreUtilsMd5x = (delegate* unmanaged[Cdecl]<byte*, ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsMd5x");
             s_JoyCoreUtilsDesCrypt = (delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsDesCrypt");
             s_JoyCoreUtilsDesDecrypt = (delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsDesDecrypt");
             s_SdbmHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SdbmHash");
@@ -3392,10 +3392,10 @@ namespace Joy.Api
             return s_JoyCoreUtilsWaitDelay(time, timeout, current_time);
         }
 
-        internal static ulong JoyCoreUtilsMd5x(string input, ulong len)
+        internal static ulong JoyCoreUtilsMd5x(string input, ulong len, int output_cap)
         {
             byte* __p0 = NativeFuncs.Utf8(input);
-            try { return s_JoyCoreUtilsMd5x(__p0, len); }
+            try { return s_JoyCoreUtilsMd5x(__p0, len, output_cap); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
@@ -14235,9 +14235,9 @@ namespace Joy.Api
             Native.Release(__b);
             return new JoyCoreUtilsWaitDelayResult(__v_ret_fired, __v_ret_time);
         }
-        public static JoyCoreUtilsMd5xResult JoyCoreUtilsMd5x(string input, ulong len)
+        public static JoyCoreUtilsMd5xResult JoyCoreUtilsMd5x(string input, ulong len, int output_cap)
         {
-            ulong __b = Native.JoyCoreUtilsMd5x(input, len);
+            ulong __b = Native.JoyCoreUtilsMd5x(input, len, output_cap);
             int __v_ret;
             string __v_o2;
             __v_ret = Native.Out_JoyCoreUtilsMd5x_ret(__b);

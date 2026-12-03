@@ -386,7 +386,7 @@ bool joy_r2d_shape_draw_rectangle(joy_r2d_p r2d, const char* mode, joy_rect_t re
 }
 
 static bool
-draw_polygon_outline(joy_r2d_p r2d, joy_vec2_t* points, int count)
+draw_polygon_outline(joy_r2d_p r2d, const joy_vec2_t* points, int count)
 {
         if (count >= 512) {
             SDL_FPoint* raw_points = SDL_malloc(sizeof(SDL_FPoint) * (count + 1));
@@ -414,7 +414,7 @@ draw_polygon_outline(joy_r2d_p r2d, joy_vec2_t* points, int count)
 
 static bool
 draw_polygon_filled(joy_r2d_p r2d,
-        joy_vec2_t* points, int point_count, joy_color_t color)
+        const joy_vec2_t* points, int point_count, joy_color_t color)
 {
         bool result;
         SDL_Vertex* vertices;
@@ -463,7 +463,7 @@ draw_polygon_filled(joy_r2d_p r2d,
 
 bool
 joy_r2d_shape_draw_polygon(joy_r2d_p r2d, const char* mode,
-        joy_vec2_t* points, int point_count, joy_color_t color)
+        const joy_vec2_t* points, int point_count, joy_color_t color)
 {
         bool result;
         if (SDL_strcmp(mode, "line") == 0) {

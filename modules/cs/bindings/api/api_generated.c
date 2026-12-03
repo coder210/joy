@@ -452,14 +452,15 @@ static uint64_t icall_JoyCoreUtilsWaitDelay(uint64_t p0, uint64_t p1, uint64_t p
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JoyCoreUtilsMd5x(const char* p0, uint64_t p1)
+static uint64_t icall_JoyCoreUtilsMd5x(const char* p0, uint64_t p1, int32_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
-        joy_value_t args[2];
+        joy_value_t args[3];
         args[0] = joy_v_str((const char*)p0);
         args[1] = joy_v_u64((uint64_t)p1);
-        r = joy_api_call("joy_core_utils_md5x", args, 2, &st);
+        args[2] = joy_v_i32((int32_t)p2);
+        r = joy_api_call("joy_core_utils_md5x", args, 3, &st);
         if (st != JOY_OK) {
                 fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_utils_md5x", joy_status_name(st), joy_last_error_where());
                 return 0;

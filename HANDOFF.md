@@ -43,7 +43,7 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
   调用点 / 生成物四处 C 符号一致。原 6 条例外（4 个 `joy_fov_*` +
   `joy_tilemap_sweep_x|y`）已按域改名归位：`joy_r2d_fov_draw_2d`、`joy_r3d_fov_*`、
   `joy_collision_tilemap_sweep_x|y`，全部落在白名单域内，不再依赖豁免；
-  `legacy_names.txt` 仍保留，作为 1156 条存量的 `--check` 豁免基线。
+  `legacy_names.txt` 后已退役：存量全部落在白名单域内，门禁改为全量校验。
 - Android：CI 已多次跑通（`Android APKs` 工作流 `success`），**已产出 4 个 APK**（见 §6）。
 - Web：已部署到 GitHub Pages（`web.yml` 仅 push 触发），站点 https://coder210.github.io/joy/ 可访问。
 
@@ -61,7 +61,7 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
    各后端 `--preload-file` 资源。线上站点 https://coder210.github.io/joy/。
 8. **P0 命名基础设施**：`naming.js` 加 10 域白名单 `DOMAINS` + `ALIASES`（冻结脚本层 PascalCase
    方法名）、`gen_bindings.js` 加 `domainOf()` / `SKIP_DOMAINS` / `--check` lint / `RENAME_MAP`
-   继承逻辑；`legacy_names.txt` 冻结 1156 存量；`compat.h` 放旧名 `#define` 桥接。
+   继承逻辑；`legacy_names.txt` 冻结存量（后已删除）；`compat.h` 放旧名 `#define` 桥接。
 9. **P1 分批改名（共 15 批 + 收尾）**：`core`/`net`/`scene`/`ui`/`r2d`/`r3d`/`input`/`audio`/`math`
    逐个域收敛到 `joy_<域>_<动作>`；`jmath` 220 条走 `jmath_wrap.js` 改名前缀；`script`(33)/
    `utils`(20) 因带函数指针/有意排除维持 X 级（改名后 `joy_script_*` / `joy_core_utils_*`）。
@@ -408,8 +408,8 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
     - **必须同步两处**：`rename_map.json` 追加 119 条「当前名 → 新名」，
       否则 `--scan` 会把 84 条 `status:on` 重置成 `off` 并丢掉 `owns`；
       `naming.js` 的 `ALIASES` 同步改 key、保留 value，否则脚本层方法名
-      退化成 `pascal(新名)`。旧名留在 `legacy_names.txt` 里作为历史豁免，
-      不动（6 条 `fov`/`tilemap` 旧名）。
+      退化成 `pascal(新名)`。旧名留在 `legacy_names.txt` 里作为历史豁免
+      （该文件后已删除，见 `api/README.md`）。
     - `jbehavior.c`（bt 域）/ `jgltf.c`（gltf 域）两个非白名单「概念域」
       一并收编为 `scene` / `r3d`，改名时**保留概念段**（`joy_bt_node_run`
       → `joy_scene_bt_node_run`），避免 `joy_scene_node_run` 这类过泛名与
@@ -551,7 +551,7 @@ framebuffer（`SDL_nullvideo.c` 没有 `CreateSDLWindow`），`SDL_CreateWindow`
 `j` 前缀是最初设计的项目命名空间，后来没贯彻，IDL 里一度长出 85 个 domain。
 现已统一为 `joy_<域>_<动作>`，白名单是 9 个手写域 + 生成物域 `math`，封闭在
 `api/tools/naming.js` 的 `DOMAINS`（归并表与门禁说明见 `api/README.md`）。
-`--check` 只卡新增，存量 1156 条冻结在 `api/idl/legacy_names.txt`。
+`--check` 做全量命名校验；`api/idl/legacy_names.txt` 已删除（存量已全部合规）。
 **迁移已收尾**：`api/idl/rename_map.json` 现有 **1626 条**旧名→新名映射
 （2026-11-10 清掉 4 条无声明的 `utils_aes_*` 死映射；2026-11-13 追加 16 条，
 去掉 `joy_scene_jtimer_*` / `joy_r2d_jtext_*` 域名后重复的历史 `j` 前缀；
@@ -562,8 +562,8 @@ jsys→sys 23 条）。
 会被重置成 `off`、`owns` 也会丢。同时 `naming.js` 的 `ALIASES` 要同步改 key
 （value 是冻结的脚本层方法名，保持不变），否则脚本层会退化成
 `pascal(newName)`。`include/joy/compat.h` 与 `include/joy/jcont.h` 均已删除，
-全仓不再有 `#define` 桥接。`legacy_names.txt` 仍须保留——存量 1156 条靠它通过
-`--check`；原 6 条例外已改名归位、不再依赖它豁免。
+全仓不再有 `#define` 桥接。`legacy_names.txt` 已删除：存量全部合规，原 6 条例外
+早已改名归位、不再需要豁免。
 `codec`(22) 的 msgpack 与 `core` 域里的
 `joy_core_utils_*`(20) 因带结构体指针 / 回调参数或属有意排除项，维持 X 级（不进
 thunk/vtable/C# 绑定）。脚本层 PascalCase 方法名由

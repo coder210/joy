@@ -25,16 +25,15 @@
 | `coverage.md` | 工具生成，勿手改 | 分级统计、按域分布、`owns` 待裁决、L3 手写清单 |
 | `thunks_generated.c` | 工具生成，勿手改 | `status: on` 的 L0/L1 及可展开的 L2 会生成 thunk、注册表与自检 |
 | `generated/joy_api_vtable.h` | 工具生成，勿手改 | 941 个强签名函数指针 + 句柄薄包装 typedef（`joy_r2d_p`→`Jr2d`，编译期不可混传）+ `abi_version` / `size`（`char*` 返回不进 vtable） |
-| `generated/joy_api_vtable.c` | 工具生成，勿手改 | 941 个 shim（强签名 ↔ `joy_value`）、宿主侧填表 `joy_api_vtable_init()`、自检 `joy_api_vtable_selftest()` |
+| `generated/joy_api_vtable.c` | 工具生成，勿手改 | 每个可开放条目一个 shim（强签名 ↔ `joy_value`）、宿主侧填表 `joy_api_vtable_init()`、自检 `joy_api_vtable_selftest()` |
 | `modules/cs/bindings/api/api_generated.c` | 工具生成，勿手改 | Mono 值 → `joy_value[]` → `joy_api_call()`，注册 `Joy.Api.Native::*` |
 | `modules/cs/scripts/Api.generated.cs` | 工具生成，勿手改 | `Joy.Api.Bindings` / `Diagnostics` / 强类型句柄类，public API 无 `IntPtr` |
-| `modules/lua/bindings/lapi.c` | 人工 | Lua 薄适配：遍历注册表、`joy_value` ↔ Lua 值、句柄 userdata `__gc` |
-| `modules/js/bindings/japi.c` | 人工 | JS 薄适配：遍历注册表、`joy_value` ↔ duktape 值、句柄对象 finalizer |
+| `modules/lua/bindings/api/lapi.c` | 人工 | Lua 薄适配：遍历注册表、`joy_value` ↔ Lua 值、句柄 userdata `__gc` |
+| `modules/js/bindings/api/japi.c` | 人工 | JS 薄适配：遍历注册表、`joy_value` ↔ duktape 值、句柄对象 finalizer |
 | `runtime/joy_value.*` | 人工 | 统一值容器（标量 / 字符串 / 句柄） |
 | `runtime/joy_obj.*` | 人工 | 句柄表、引用计数、类型 tag 校验、自动析构 |
 | `runtime/joy_thunk.*` | 人工 | thunk 签名 / 三端共用注册表，以及按名调用入口 `joy_api_call()` |
 | `joy_api.h` | 人工 | 对外唯一入口：`joy_api_selftest()` |
-| `idl/legacy_names.txt` | 工具冻结，只减不增 | P0 冻结的存量 API 名，命名门禁的豁免基线。**不能删除**：存量 1156 条靠它通过 `--check`；原 6 条 `joy_fov_*` / `joy_tilemap_sweep_*` 例外已改名归位、不再依赖它 |
 
 > `include/joy/compat.h`（旧名兼容层）与 `include/joy/jcont.h`（孤岛容器头）已于
 > 2026-11-11 删除：前者在 P1 收尾清空宏块后已无内容，后者仅被当时的 `src/jutils.c`
@@ -147,10 +146,14 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
 
 ### 门禁与生成链路
 
-- `--check` 只卡**新增**：不在 `idl/legacy_names.txt` 里的 `JOY_API` 必须匹配
-  `joy_<白名单域>_`，否则报错。存量 1156 条豁免，删掉该文件即变成全量强制。
-- `domainOf()` 对三段式名字取第二段；存量名字仍走 `GENERIC_FIRST` 旧分词，
-  **P0 期间 IDL 的 domain 列一字不变**。全量迁移后 `GENERIC_FIRST` 退休。
+- `--check` 做**全量**命名校验：每个 `JOY_API` 必须匹配 `joy_<白名单域>_`，否则报错。
+  豁免基线 `idl/legacy_names.txt` 已删除（1181 条存量全部合规）。
+- `--check` 同时校验 `joy.idl` 的标注键白名单：顶层或参数里出现未登记键（例如把
+  `byteArrayOut` 拼错）直接报错，避免 `--scan` 把这些标注静默丢掉。
+- 展开后的脚本参数个数按 Lua `LUAX_MAX_ARGS`、JS `JSAPI_MAX_ARGS` 与
+  `emit_thunks.js` 的 `THUNK_MAX_ARGS` 三者最小值卡；任一端宏读不到也会报错。
+- `domainOf()` 对三段式名字取第二段；非三段式名字仍走 `GENERIC_FIRST` 旧分词兜底。
+  当前 1181 条全部命中白名单域，兜底分支已不触发。
 - 不再有排除清单：历史 `SKIP_PREFIXES` / `SKIP_DOMAINS` / `SKIP_NAMES` 已删除，每个声明都按真实签名分级。
 - 迁移改名时在 `naming.js` 的 `ALIASES` 登记 `新C名 → 旧PascalCase名`，使
   三端方法名与 `api->R2dCreate` 保持冻结；不能用「剥掉 `joy_<域>`」自动推导
@@ -260,8 +263,8 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
    最后 `math` / `r3d` 大域；`jmath_wrappers.h` 的 220 条走 `jmath_wrap.js`。
 3. **改名必须原位替换**，不要增删 `api.h` / `defs.h` 的行，否则 IDL 的
    `source` 行号整体漂移（见 `HANDOFF.md`）。
-4. `legacy_names.txt` **必须保留**：6 条 `joy_fov_*` / `joy_tilemap_sweep_*` 例外的
-   域名回退成白名单外的 `joy`，删掉会让 `--check` 立刻失败。`compat.h` 已删除。
+4. 命名门禁已无豁免名单：`legacy_names.txt` 已删除，`joy_fov_*` / `joy_tilemap_sweep_*`
+   等历史例外早已改名归位，新增名字必须落在白名单域内。`compat.h` 已删除。
 
 ### vtable 的自检边界
 
@@ -438,19 +441,19 @@ SDL GPU 对象（`load_shader` / `create_pipeline` / `create_*_texture` / `creat
 `runtime/` 是三后端共用的 C 层，`thunks_generated.c` 是 IDL 驱动的生成物：
 
 ```text
-脚本 VM 值  →  vm.c（各后端唯一语言相关层）  →  joy_value[]
+脚本 VM 值  →  lapi.c / japi.c（各后端唯一语言相关层）  →  joy_value[]
                                               ↓
                                      thunks_generated.c
                                               ↓
                     joy_obj（句柄 / refcount / dtor）→ 真正的 joy C API
 ```
 
-**当前开放 955 条**（`--scan` 输出的 `open`）：由 `joy.idl` 的 1193 条里
-`status: on` 的条目逐条过闸生成；L3 与被闸门跳过的条目仍留在表外。
-分级明细以 `api/generated/coverage.md` 为准，本段不再列举逐批累计数。
+**全部 1181 条 `status:on`**（与 `joy.idl` 条数一致，`--scan` 的 `open` 即此数）：
+每条都逐条过闸生成。分级与计数以 `api/generated/coverage.md` 为准，本段不再列举
+逐批累计数，避免文档随接口增长漂移。
 
 `joy_thunk_entry` 除 `name` / `domain` / `argc` / `fn` 外，还带
-`arg_kinds[]` 与 `ret_kind`：Lua / JS 的 `vm.c` 直接读这张表就知道第 j 个脚本值
+`arg_kinds[]` 与 `ret_kind`：Lua / JS 的 `lapi.c` / `japi.c` 直接读这张表就知道第 j 个脚本值
 该转成哪种 `joy_value`，不必各解析一遍 IDL；方法名统一由 `naming.js` 生成。
 
 `joy_api_selftest()` 对**每一条**开放的 API 故意传错 `argc` 调一次

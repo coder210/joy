@@ -8,7 +8,7 @@ namespace Joy
     /// <summary>
     /// CoreCLR 函数指针表基础设施（Godot 模式）。
     ///
-    /// C 侧把 797 个 internal call 按名字注册到一张表，只把一个查找函数
+    /// C 侧把全部 internal call 按名字注册到一张表（排序后 bsearch），只把一个查找函数
     /// lookup(name_utf8) -> fn_ptr 作为唯一的 callback 传给 C#。C# 侧在本类
     /// 里按名字查到每个函数的 native 指针，转成 delegate* unmanaged 调用。
     /// 顺序无关：增改绑定不会导致函数指针错位。

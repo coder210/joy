@@ -21,7 +21,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#define JSAPI_MAX_ARGS 32
+/* 与 api/tools/emit_thunks.js 的 THUNK_MAX_ARGS、lapi.c 的 LUAX_MAX_ARGS 一致：
+ * joy_ui_theme_t 展开后 65 个标量，32 的旧上限会让 JS 运行期直接报错。 */
+#define JSAPI_MAX_ARGS 96
 #define JSAPI_IDX_KEY  "\xFF" "joyi"
 /* 句柄拆成两个 32 位整数放在普通对象上：plain buffer 不是 object，
  * duk_set_finalizer 不接受，而且也不该让脚本读到二进制内容。 */

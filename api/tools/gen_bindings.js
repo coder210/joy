@@ -46,12 +46,59 @@ const { isOpaque, namespacedDomain, isNamespaced } = require('./naming');
 /* jmath 包装生成器作为模块引入：--check 直接汇总它的错误，不再起子进程。 */
 const { check: checkJmathWrappers } = require('./jmath_wrap');
 
-/* 存量豁免名单：P0 冻结的 1156 条旧名字。命名门禁只检查不在这张表里的
- * 新增 API；全量迁移完成后删除该文件，届时所有名字都必须自带域。 */
-const LEGACY_NAMES = path.join(JOY_API, 'idl', 'legacy_names.txt');
 /* P1 分批改名：旧名 → 新名。--scan 时让新条目继承旧条目的 status/owns/note，
  * 且旧名不再变成 orphan，否则已开放的绑定会被静默关掉。每批填一次。 */
 const RENAME_MAP = path.join(JOY_API, 'idl', 'rename_map.json');
+/* joy.idl 允许的顶层键 / 参数键。mergeIdl 只复制这份白名单，拼错的标注会在
+ * 下一次 --scan 里被静默丢掉（安全标注失效且没有任何报错），所以 --check、
+ * --scan、--enable/--disable 三条写路径都要先校验。orphan 由 mergeIdl 自动加。 */
+const IDL_KEYS = new Set([
+  'name', 'domain', 'level', 'reason', 'status', 'owns', 'ret', 'params', 'source',
+  'note', 'borrowed', 'inout', 'textCodepoints', 'byteArrayIn', 'arrayIn',
+  'fixedArrayIn', 'byteArrayOut', 'retBytes', 'arrayOut', 'outArray', 'outStruct',
+  'orphan',
+]);
+const IDL_PARAM_KEYS = new Set(['name', 'ctype', 'isConst']);
+
+function idlKeyIssues(entries) {
+  const bad = [];
+  for (const e of entries) {
+    for (const k of Object.keys(e)) {
+      if (!IDL_KEYS.has(k)) bad.push(e.name + ' 顶层未知标注键: ' + k);
+    }
+    for (const p of e.params || []) {
+      for (const k of Object.keys(p)) {
+        if (!IDL_PARAM_KEYS.has(k)) bad.push(e.name + '.' + p.name + ' 参数未知键: ' + k);
+      }
+    }
+  }
+  return bad;
+}
+
+/* 三端脚本参数上限：thunk 生成按 THUNK_MAX_ARGS 走，但 Lua / JS 适配层各有自己的
+ * 编译期硬上限数组。门禁必须取三者最小值，否则 --check 放行、运行期才报
+ * "too many arguments"（joy_r2d_set_theme 展开 65 个就是这类）。 */
+const LUA_MAX_ARGS_FILE = path.join(JOY_REPO, 'modules/lua/bindings/api/lapi.c');
+const JS_MAX_ARGS_FILE = path.join(JOY_REPO, 'modules/js/bindings/api/japi.c');
+
+function readDefine(file, macro) {
+  if (!fs.existsSync(file)) return null;
+  const m = new RegExp('#define\\s+' + macro + '\\b\\s+(\\d+)').exec(fs.readFileSync(file, 'utf8'));
+  return m ? Number(m[1]) : null;
+}
+
+function backendMaxArgs() {
+  const lua = readDefine(LUA_MAX_ARGS_FILE, 'LUAX_MAX_ARGS');
+  const js = readDefine(JS_MAX_ARGS_FILE, 'JSAPI_MAX_ARGS');
+  return {
+    lua, js,
+    max: Math.min(
+      lua === null ? THUNK_MAX_ARGS : lua,
+      js === null ? THUNK_MAX_ARGS : js,
+      THUNK_MAX_ARGS,
+    ),
+  };
+}
 
 /* 不再有任何「有意排除」：codec / core utils / spine / 测试符号一律按真实签名
  * 分级，能自动生成的就进生成链，不能生成的按 L3 列出待手写清单。
@@ -293,6 +340,10 @@ function loadRenames() {
 function mergeIdl(fresh) {
   let old = [];
   if (fs.existsSync(IDL)) old = JSON.parse(fs.readFileSync(IDL, 'utf8'));
+  const badKeys = idlKeyIssues(old);
+  if (badKeys.length) {
+    throw new Error('joy.idl 存在未知标注键（--scan 会丢弃它们）: ' + badKeys.slice(0, 8).join('; '));
+  }
   const renames = loadRenames();
   const renamedFrom = new Map([...renames].map(([from, to]) => [to, from]));
   const byName = new Map(old.map(e => [e.name, e]));
@@ -405,7 +456,7 @@ function buildReport(entries, meta) {
   L.push('> 自动生成，勿手改：由 `api/tools/gen_bindings.js` 从 `include/joy/{defs,api}.h` + `api/idl/joy.idl` 产出。');
   L.push('> 生成物（共享 thunk 与 cs 薄适配）覆盖 `status: on` 的 L0/L1，');
   L.push('> 以及按字段展开成标量序列的 L2 条目；');
-  L.push('> 注册表同时携带参数 / 返回类型，供 lua / js / cs 三端 vm.c 共用；');
+  L.push('> 注册表同时携带参数 / 返回类型，供 Lua / JS / C# 三端适配层共用；');
   L.push('> `modules/*/bindings/legacy/` 旧手写胶水已删除，IDL 驱动层是唯一入口。');
   L.push('');
   L.push('## 总览');
@@ -528,6 +579,10 @@ function loadIdl() {
 /* 校验：IDL 字段完整、owns 指向存在、on 不能是 L3/X、joy.h 与 IDL 同步、报告最新。 */
 function check(entries) {
   const errors = [];
+  for (const msg of idlKeyIssues(entries)) errors.push(msg);
+  const argCap = backendMaxArgs();
+  if (argCap.lua === null) errors.push('读不到 lapi.c 的 LUAX_MAX_ARGS，无法校验脚本参数上限');
+  if (argCap.js === null) errors.push('读不到 japi.c 的 JSAPI_MAX_ARGS，无法校验脚本参数上限');
   const names = new Set();
   const meta = scanJoyHeader();
   const byNameCheck = new Map(entries.map(e => [e.name, e]));
@@ -696,13 +751,13 @@ function check(entries) {
       errors.push('只支持可生成的 L0/L1、可展开的 L2、可打包出参的 L3，不能 status:on: '
         + e.name + '(' + e.level + ')');
     }
-    /* lapi.c 的 LUAX_MAX_ARGS 是运行期硬上限；手工把 IDL 改成 status:on
+    /* Lua / JS 适配层的参数数组都是运行期硬上限；手工把 IDL 改成 status:on
      * 也要在门禁里拦住，不能只靠 --enable 时的 canThunk()。 */
     if (e.status === 'on') {
       const argc = expandParams(e, meta.structs).length;
-      if (argc > THUNK_MAX_ARGS) {
-        errors.push('展开后参数 ' + argc + ' 个，超过 LUAX_MAX_ARGS='
-          + THUNK_MAX_ARGS + '，不能 status:on: ' + e.name);
+      if (argc > argCap.max) {
+        errors.push('展开后参数 ' + argc + ' 个，超过运行期上限 ' + argCap.max
+          + '（Lua=' + argCap.lua + ', JS=' + argCap.js + '），不能 status:on: ' + e.name);
       }
     }
   }
@@ -723,19 +778,11 @@ function check(entries) {
     if (!e) { errors.push('joy.h 新增 API 未进 IDL，请跑 --scan: ' + f.name); continue; }
     if (auto(e) !== auto(f)) errors.push('joy.h 签名已变更，请跑 --scan: ' + f.name);
   }
-  /* P0 命名门禁：只卡新增，不卡存量。存量冻结在 legacy_names.txt；
-   * 迁移产生的新名符合 joy_<域>_<动作> 即放行。旧名兼容层 compat.h 已删除，
-   * 所有源码与生成物统一使用 joy_* 新名；legacy_names.txt 仍保留，因为 6 条
-   * joy_fov_* / joy_tilemap_sweep_* 例外的域名不在白名单，需靠豁免过门禁。 */
-  const legacy = new Set(
-    fs.existsSync(LEGACY_NAMES)
-      ? fs.readFileSync(LEGACY_NAMES, 'utf8').split(/\r?\n/).filter(Boolean)
-      : []
-  );
+  /* 命名门禁做全量校验：迁移已收尾，豁免名单 legacy_names.txt 已删除，
+   * 所有 JOY_API 都必须形如 joy_<白名单域>_<动作>。 */
   for (const f of meta.fresh) {
-    if (legacy.has(f.name)) continue;
     if (!isNamespaced(f.name)) {
-      errors.push('新增 API 命名不合规（应形如 joy_<域>_<动作>，域见 naming.js DOMAINS）: '
+      errors.push('API 命名不合规（应形如 joy_<域>_<动作>，域见 naming.js DOMAINS）: '
         + f.name);
     }
   }
@@ -880,6 +927,10 @@ function main() {
       console.log('scan: ' + meta.fresh.length + ' JOY_API decls, ' + entries.length + ' IDL entries');
     } else {
       entries = loadIdl();
+      const badKeys = idlKeyIssues(entries);
+      if (badKeys.length) {
+        throw new Error('joy.idl 存在未知标注键: ' + badKeys.slice(0, 8).join('; '));
+      }
       meta = scanJoyHeader();
     }
     if (hasEnable || hasDisable) {
