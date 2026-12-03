@@ -25,6 +25,7 @@
 #include <joy/joy.h>
 
 #include "joy_js.h"
+#include "joy_api.h"   /* joy_api_selftest()：--smoke 时跑 C 层绑定自检 */
 #include "duktape/duktape.h"
 
 #include <cstdio>
@@ -75,6 +76,26 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
     joy_examples_align_working_dir(argc > 0 ? argv[0] : NULL);
     int i = find_arg(argc, argv, "--smoke");
     if (i >= 0 && i + 1 < argc) g_smoke_frames = atoi(argv[i + 1]);
+
+    /* 冒烟模式先跑两层自检，让 ctest 覆盖绑定层而不只是游戏逻辑：
+     *   joy_api_selftest()    每条开放 API 故意传错 argc，验证注册表与守卫；
+     *   jsopen_api_selftest() 另开一个 duktape heap 验证值转换与句柄 GC。
+     * 都在建主 heap 之前跑，句柄计数才是干净的基线。 */
+    if (g_smoke_frames > 0) {
+        const char* err = joy_api_selftest();
+        if (err) {
+            fprintf(stderr, "[api] selftest FAILED: %s\n", err);
+            return SDL_APP_FAILURE;
+        }
+        printf("[api] selftest PASS\n");
+        err = jsopen_api_selftest();
+        if (err) {
+            fprintf(stderr, "[api] js selftest FAILED: %s\n", err);
+            return SDL_APP_FAILURE;
+        }
+        printf("[api] js selftest PASS\n");
+        fflush(stdout);
+    }
 
     /* 不覆盖任何平台/驱动默认：视频与渲染后端都由 SDL 默认或
      * SDL_VIDEODRIVER / SDL_RENDER_DRIVER 环境变量决定。无头环境（CI）

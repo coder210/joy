@@ -10,10 +10,10 @@
 
 | 项 | 数量 |
 |---|---|
-| `joy.h` 中 `JOY_API` 声明 | 1181 |
+| `joy.h` 中 `JOY_API` 声明 | 1183 |
 | `joy.h` 中值类型 `typedef struct` | 110 |
-| IDL 条目 | 1181 |
-| 已开放（`status: on`） | 1181 |
+| IDL 条目 | 1183 |
+| 已开放（`status: on`） | 1170 |
 | 借用句柄（`borrowed`，不注册析构） | 48（已开放 48） |
 | 待人工确认 `owns` | 0 |
 | 所有权待裁决（类型不匹配 / 缺 `owns`） | 0 |
@@ -22,7 +22,7 @@
 | 级别 | 含义 | 数量 |
 |---|---|---|
 | L0 | 纯标量 + const char*，可直接生成 | 296 |
-| L1 | 不透明指针 → 句柄，需所有权测试 | 658 |
+| L1 | 不透明指针 → 句柄，需所有权测试 | 660 |
 | L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 93 |
 | L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 134 |
 | X | 历史级别：早期有意排除，现已取消（不再产生） | 0 |
@@ -40,7 +40,7 @@
 | core | 33 | 44 | 0 | 30 | 0 | 107 |
 | math | 232 | 0 | 0 | 0 | 0 | 232 |
 | net | 0 | 64 | 0 | 0 | 0 | 64 |
-| r2d | 4 | 275 | 35 | 38 | 0 | 352 |
+| r2d | 4 | 277 | 35 | 38 | 0 | 354 |
 | r3d | 0 | 125 | 14 | 15 | 0 | 154 |
 | scene | 1 | 94 | 2 | 11 | 0 | 108 |
 | sys | 20 | 0 | 0 | 4 | 0 | 24 |
@@ -81,23 +81,23 @@
 | `joy_core_utils_md5x` | 非 const char* 输出缓冲 | src/jcore.h:34 |
 | `joy_core_utils_des_crypt` | 非不透明指针 / 输出参数：size_t* | src/jcore.h:35 |
 | `joy_core_utils_des_decrypt` | 非不透明指针 / 输出参数：size_t* | src/jcore.h:36 |
-| `joy_core_utf8_decode` | 结构体按值返回 | src/jcore.h:50 |
-| `joy_core_utf8_next` | 结构体按值返回 | src/jcore.h:59 |
-| `joy_core_utf8_decode_all` | 非不透明指针 / 输出参数：int32_t* | src/jcore.h:69 |
-| `joy_core_pack_int8` | 非 const char* 输出缓冲 | src/jcore.h:70 |
-| `joy_core_pack_int16` | 非 const char* 输出缓冲 | src/jcore.h:71 |
-| `joy_core_pack_int32` | 非 const char* 输出缓冲 | src/jcore.h:72 |
-| `joy_core_pack_uint32` | 非 const char* 输出缓冲 | src/jcore.h:73 |
-| `joy_core_pack_int64` | 非 const char* 输出缓冲 | src/jcore.h:74 |
-| `joy_core_unpack_int8` | 结构体按值返回 | src/jcore.h:75 |
-| `joy_core_unpack_int16` | 结构体按值返回 | src/jcore.h:76 |
-| `joy_core_unpack_int32` | 结构体按值返回 | src/jcore.h:77 |
-| `joy_core_unpack_uint32` | 结构体按值返回 | src/jcore.h:78 |
-| `joy_core_unpack_int64` | 结构体按值返回 | src/jcore.h:79 |
-| `joy_core_pack_string` | 非 const char* 输出缓冲 | src/jcore.h:80 |
-| `joy_core_unpack_string` | 非 const char* 输出缓冲 | src/jcore.h:81 |
-| `joy_core_get_mouse_pos` | 结构体按值返回 | src/jcore.h:100 |
-| `joy_core_get_clipboard_text` | 非不透明指针 / 输出参数：size_t* | src/jcore.h:153 |
+| `joy_core_utf8_decode` | 结构体按值返回 | src/jcore.h:52 |
+| `joy_core_utf8_next` | 结构体按值返回 | src/jcore.h:61 |
+| `joy_core_utf8_decode_all` | 非不透明指针 / 输出参数：int32_t* | src/jcore.h:71 |
+| `joy_core_pack_int8` | 非 const char* 输出缓冲 | src/jcore.h:72 |
+| `joy_core_pack_int16` | 非 const char* 输出缓冲 | src/jcore.h:73 |
+| `joy_core_pack_int32` | 非 const char* 输出缓冲 | src/jcore.h:74 |
+| `joy_core_pack_uint32` | 非 const char* 输出缓冲 | src/jcore.h:75 |
+| `joy_core_pack_int64` | 非 const char* 输出缓冲 | src/jcore.h:76 |
+| `joy_core_unpack_int8` | 结构体按值返回 | src/jcore.h:77 |
+| `joy_core_unpack_int16` | 结构体按值返回 | src/jcore.h:78 |
+| `joy_core_unpack_int32` | 结构体按值返回 | src/jcore.h:79 |
+| `joy_core_unpack_uint32` | 结构体按值返回 | src/jcore.h:80 |
+| `joy_core_unpack_int64` | 结构体按值返回 | src/jcore.h:81 |
+| `joy_core_pack_string` | 非 const char* 输出缓冲 | src/jcore.h:82 |
+| `joy_core_unpack_string` | 非 const char* 输出缓冲 | src/jcore.h:83 |
+| `joy_core_get_mouse_pos` | 结构体按值返回 | src/jcore.h:102 |
+| `joy_core_get_clipboard_text` | 非不透明指针 / 输出参数：size_t* | src/jcore.h:155 |
 | `joy_sys_accept` | 非 const char* 输出缓冲 | src/jsys.h:36 |
 | `joy_sys_recv` | 非 const char* 输出缓冲 | src/jsys.h:38 |
 | `joy_sys_recvfrom` | 非 const char* 输出缓冲 | src/jsys.h:39 |
@@ -184,11 +184,11 @@
 | `joy_r2d_layout_grid_label` | 结构体按值返回 | src/jr2d.h:468 |
 | `joy_r2d_layout_grid_button_row` | 非不透明指针 / 输出参数：joy_button_p* | src/jr2d.h:474 |
 | `joy_r2d_joystick_get_direction` | 结构体按值返回 | src/jr2d.h:548 |
-| `joy_r2d_set_theme` | 结构体指针参数 | src/jr2d.h:646 |
-| `joy_r2d_get_mouse` | 结构体按值返回 | src/jr2d.h:665 |
-| `joy_r2d_text_measure` | 结构体按值返回 | src/jr2d.h:692 |
-| `joy_r2d_checkbox` | 结构体按值返回 | src/jr2d.h:716 |
-| `joy_r2d_slider` | 结构体按值返回 | src/jr2d.h:726 |
+| `joy_r2d_set_theme` | 结构体指针参数 | src/jr2d.h:671 |
+| `joy_r2d_get_mouse` | 结构体按值返回 | src/jr2d.h:695 |
+| `joy_r2d_text_measure` | 结构体按值返回 | src/jr2d.h:722 |
+| `joy_r2d_checkbox` | 结构体按值返回 | src/jr2d.h:746 |
+| `joy_r2d_slider` | 结构体按值返回 | src/jr2d.h:756 |
 | `joy_scene_tilemap_resolve_gid` | 非不透明指针 / 输出参数：int* | src/jscene.h:78 |
 | `joy_scene_tilemap_get_tile_def_size` | 结构体按值返回 | src/jscene.h:81 |
 | `joy_scene_tilemap_get_tile_uv` | 非不透明指针 / 输出参数：float* | src/jscene.h:84 |

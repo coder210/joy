@@ -770,14 +770,14 @@ joy_core_utils_get_current_time(void)
 }
 
 void
-joy_core_utils_current_datetime(const char* fmt, char* buf, size_t len)
+joy_core_utils_current_datetime(const char* fmt, char* buf, size_t buf_cap)
 {
 	time_t t;
-	if (!fmt || !buf || len == 0) return;
+	if (!fmt || !buf || buf_cap == 0) return;
 	time(&t);
 	struct tm* now = (struct tm*)localtime(&t);
 	if (!now) return;
-	strftime(buf, len, fmt, now);
+	strftime(buf, buf_cap, fmt, now);
 }
 
 /* 读整个文件。走 SDL_LoadFile（不是 fopen）——
@@ -842,9 +842,9 @@ joy_core_utils_bit2short(const char* buf, int buf_len)
 
 /* 写入调用方缓冲；cap 为缓冲区容量，越界返回 -1。 */
 int
-joy_core_utils_short2bit(char* buf, int cap, short value)
+joy_core_utils_short2bit(char* buf, int buf_cap, short value)
 {
-	if (!buf || cap < 2) return -1;
+	if (!buf || buf_cap < 2) return -1;
 	buf[0] = (value >> 8) & 0xff;
 	buf[1] = value & 0xff;
 	return 2;
@@ -870,9 +870,9 @@ joy_core_utils_bit2int(const char* buf, int buf_len)
 * c# = BitConverter.ToUInt32
 */
 int
-joy_core_utils_int2bit(char* buf, int cap, int value)
+joy_core_utils_int2bit(char* buf, int buf_cap, int value)
 {
-	if (!buf || cap < 4) return -1;
+	if (!buf || buf_cap < 4) return -1;
 	buf[3] = ((0xff000000 & value) >> 24);
 	buf[2] = ((0xff0000 & value) >> 16);
 	buf[1] = ((0xff00 & value) >> 8);
@@ -1214,52 +1214,52 @@ joy_core_lcg_random_set_state(joy_lcg_num_p lcg, uint64_t state)
 	if (lcg) lcg->state = state;
 }
 
-unsigned long joy_core_sdbm_hash(const char* str, int size)
+uint32_t joy_core_sdbm_hash(const char* str, int size)
 {
-	unsigned long hash = 0;
-	int c;
-	while ((c = *str++)) {
-		hash = c + (hash << 6) + (hash << 16) - hash;
+	uint32_t hash = 0;
+	if (!str || size <= 0) return 0;
+	while (*str) {
+		hash = (uint32_t)(unsigned char)*str++ + (hash << 6) + (hash << 16) - hash;
 	}
-	return hash % size;
+	return hash % (uint32_t)size;
 }
 
-unsigned long joy_core_fnv1a_hash(const char* str, int size)
+uint32_t joy_core_fnv1a_hash(const char* str, int size)
 {
-	unsigned long hash = 2166136261u;  // FNV_offset_basis
-	int c;
-	while ((c = *str++)) {
-		hash ^= c;
+	uint32_t hash = 2166136261u;  // FNV_offset_basis
+	if (!str || size <= 0) return 0;
+	while (*str) {
+		hash ^= (uint32_t)(unsigned char)*str++;
 		hash *= 16777619u;  // FNV_prime
 	}
-	return hash % size;
+	return hash % (uint32_t)size;
 }
 
 
-unsigned long joy_core_jenkins_hash(const char* str, int size)
+uint32_t joy_core_jenkins_hash(const char* str, int size)
 {
-	unsigned long hash = 0;
-	int c;
-	while ((c = *str++)) {
-		hash += c;
+	uint32_t hash = 0;
+	if (!str || size <= 0) return 0;
+	while (*str) {
+		hash += (uint32_t)(unsigned char)*str++;
 		hash += (hash << 10);
 		hash ^= (hash >> 6);
 	}
 	hash += (hash << 3);
 	hash ^= (hash >> 11);
 	hash += (hash << 15);
-	return hash % size;
+	return hash % (uint32_t)size;
 }
 
-unsigned long joy_core_murmur3_hash(const char* str)
+uint32_t joy_core_murmur3_hash(const char* str)
 {
-	unsigned long hash = 0;
-	const unsigned int seed = 0x9747b28c;
+	uint32_t hash = 0;
 	const unsigned int c1 = 0xcc9e2d51;
 	const unsigned int c2 = 0x1b873593;
 
+	if (!str) return 0;
 	const unsigned char* data = (const unsigned char*)str;
-	int len = strlen(str);
+	int len = (int)strlen(str);
 
 	while (len >= 4) {
 		unsigned int k = *(unsigned int*)data;
@@ -1287,7 +1287,7 @@ unsigned long joy_core_murmur3_hash(const char* str)
 		hash ^= k;
 	}
 
-	hash ^= strlen(str);
+	hash ^= (uint32_t)strlen(str);
 	hash ^= hash >> 16;
 	hash *= 0x85ebca6b;
 	hash ^= hash >> 13;
@@ -1297,14 +1297,14 @@ unsigned long joy_core_murmur3_hash(const char* str)
 	return hash;
 }
 
-unsigned long joy_core_kr_hash(const char* str, int size)
+uint32_t joy_core_kr_hash(const char* str, int size)
 {
-	unsigned long hash = 0;
-	int c;
-	while ((c = *str++)) {
-		hash = c + hash * 31;
+	uint32_t hash = 0;
+	if (!str || size <= 0) return 0;
+	while (*str) {
+		hash = (uint32_t)(unsigned char)*str++ + hash * 31;
 	}
-	return hash % size;
+	return hash % (uint32_t)size;
 }
 
 
@@ -1425,38 +1425,38 @@ size_t joy_core_utf8_decode_all(const char* s, size_t len, int32_t* out_codes, s
 
 
 /* 写入调用方缓冲：cap 为缓冲区容量，越界返回 -1。 */
-int joy_core_pack_int8(char* buf, size_t cap, int8_t value, int offset)
+int joy_core_pack_int8(char* buf, size_t buf_cap, int8_t value, int offset)
 {
 	int type_size = sizeof(int8_t);
-	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
+	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int16(char* buf, size_t cap, int16_t value, int offset)
+int joy_core_pack_int16(char* buf, size_t buf_cap, int16_t value, int offset)
 {
 	int type_size = sizeof(int16_t);
-	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
+	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int32(char* buf, size_t cap, int32_t value, int offset)
+int joy_core_pack_int32(char* buf, size_t buf_cap, int32_t value, int offset)
 {
 	int type_size = sizeof(int32_t);
-	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
+	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_uint32(char* buf, size_t cap, uint32_t value, int offset)
+int joy_core_pack_uint32(char* buf, size_t buf_cap, uint32_t value, int offset)
 {
 	int type_size = sizeof(uint32_t);
-	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
+	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int64(char* buf, size_t cap, int64_t value, int offset)
+int joy_core_pack_int64(char* buf, size_t buf_cap, int64_t value, int offset)
 {
 	int type_size = sizeof(int64_t);
-	if (!buf || offset < 0 || (size_t)offset + type_size > cap) return -1;
+	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
@@ -1501,10 +1501,10 @@ joy_core_unpack_int64_result_t joy_core_unpack_int64(const char* buf, int offset
 	ret.offset = offset + (int)sizeof(int64_t);
 	return ret;
 }
-int joy_core_pack_string(char* buf, size_t cap, const char* value, int type_size, int offset)
+int joy_core_pack_string(char* buf, size_t buf_cap, const char* value, int type_size, int offset)
 {
 	if (!buf || !value || type_size < 0 || offset < 0
-		|| (size_t)offset + (size_t)type_size > cap) return -1;
+		|| (size_t)offset + (size_t)type_size > buf_cap) return -1;
 	memcpy(buf + offset, value, (size_t)type_size);
 	return offset + type_size;
 }

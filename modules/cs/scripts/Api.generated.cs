@@ -41,11 +41,11 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<byte*, ulong, int, ulong> s_JoyCoreUtilsMd5x;
         private static delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong> s_JoyCoreUtilsDesCrypt;
         private static delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong> s_JoyCoreUtilsDesDecrypt;
-        private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_SdbmHash;
-        private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_Fnv1aHash;
-        private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_JenkinsHash;
-        private static delegate* unmanaged[Cdecl]<byte*, ulong> s_Murmur3Hash;
-        private static delegate* unmanaged[Cdecl]<byte*, int, ulong> s_KrHash;
+        private static delegate* unmanaged[Cdecl]<byte*, int, uint> s_SdbmHash;
+        private static delegate* unmanaged[Cdecl]<byte*, int, uint> s_Fnv1aHash;
+        private static delegate* unmanaged[Cdecl]<byte*, int, uint> s_JenkinsHash;
+        private static delegate* unmanaged[Cdecl]<byte*, uint> s_Murmur3Hash;
+        private static delegate* unmanaged[Cdecl]<byte*, int, uint> s_KrHash;
         private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_Utf8Decode;
         private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong> s_Utf8Next;
         private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong> s_Utf8DecodeAll;
@@ -652,7 +652,6 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_JuiProcessEvent;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong> s_JuiCtxCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JuiCtxDestroy;
-        private static delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, void> s_JuiSetTheme;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JuiBegin;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JuiEnd;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_JuiInputMotion;
@@ -1023,41 +1022,30 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathFtLerp;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NegateX;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NegateY;
-        private static delegate* unmanaged[Cdecl]<float, float, ulong> s_JmathVec2Negate;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2Dot;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2Cross;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2Cross2X;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2Cross2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, ulong> s_JmathVec2Cross2;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2Cross3X;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2Cross3Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, ulong> s_JmathVec2Cross3;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2AddX;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2AddY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, ulong> s_JmathVec2Add;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2SubX;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2SubY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, ulong> s_JmathVec2Sub;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2ScaleX;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2ScaleY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, ulong> s_JmathVec2Scale;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2AbsX;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2AbsY;
-        private static delegate* unmanaged[Cdecl]<float, float, ulong> s_JmathVec2Abs;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2LengthSquared;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2Length;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NormalizeX;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NormalizeY;
-        private static delegate* unmanaged[Cdecl]<float, float, ulong> s_JmathVec2Normalize;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NormalX;
         private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NormalY;
-        private static delegate* unmanaged[Cdecl]<float, float, ulong> s_JmathVec2Normal;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2RotateX;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2RotateY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, ulong> s_JmathVec2Rotate;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float> s_JmathVec2LerpX;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float> s_JmathVec2LerpY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, ulong> s_JmathVec2Lerp;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2Distance;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3NegateX;
         private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3NegateY;
@@ -1089,7 +1077,6 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3Distance;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathMat22MulVec2X;
         private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathMat22MulVec2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, ulong> s_JmathMat22MulVec2;
         private static delegate* unmanaged[Cdecl]<float, float> s_JmathMat22RotateCol1X;
         private static delegate* unmanaged[Cdecl]<float, float> s_JmathMat22RotateCol1Y;
         private static delegate* unmanaged[Cdecl]<float, float> s_JmathMat22RotateCol2X;
@@ -1189,6 +1176,8 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, void> s_JoyCollisionGjk3dColliderDestroy;
         private static delegate* unmanaged[Cdecl]<int> s_JoySysGetLocalIpCount;
         private static delegate* unmanaged[Cdecl]<int, int, ulong> s_JoySysGetLocalIp;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint, void> s_JuiSetThemeColor;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_JuiGetThemeColor;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -1644,11 +1633,11 @@ namespace Joy.Api
             s_JoyCoreUtilsMd5x = (delegate* unmanaged[Cdecl]<byte*, ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsMd5x");
             s_JoyCoreUtilsDesCrypt = (delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsDesCrypt");
             s_JoyCoreUtilsDesDecrypt = (delegate* unmanaged[Cdecl]<byte*, byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoyCoreUtilsDesDecrypt");
-            s_SdbmHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SdbmHash");
-            s_Fnv1aHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Fnv1aHash");
-            s_JenkinsHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JenkinsHash");
-            s_Murmur3Hash = (delegate* unmanaged[Cdecl]<byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Murmur3Hash");
-            s_KrHash = (delegate* unmanaged[Cdecl]<byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::KrHash");
+            s_SdbmHash = (delegate* unmanaged[Cdecl]<byte*, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::SdbmHash");
+            s_Fnv1aHash = (delegate* unmanaged[Cdecl]<byte*, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Fnv1aHash");
+            s_JenkinsHash = (delegate* unmanaged[Cdecl]<byte*, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::JenkinsHash");
+            s_Murmur3Hash = (delegate* unmanaged[Cdecl]<byte*, uint>)NativeFuncs.Lookup("Joy.Api.Native::Murmur3Hash");
+            s_KrHash = (delegate* unmanaged[Cdecl]<byte*, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::KrHash");
             s_Utf8Decode = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8Decode");
             s_Utf8Next = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8Next");
             s_Utf8DecodeAll = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8DecodeAll");
@@ -2255,7 +2244,6 @@ namespace Joy.Api
             s_JuiProcessEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiProcessEvent");
             s_JuiCtxCreate = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JuiCtxCreate");
             s_JuiCtxDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiCtxDestroy");
-            s_JuiSetTheme = (delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiSetTheme");
             s_JuiBegin = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiBegin");
             s_JuiEnd = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiEnd");
             s_JuiInputMotion = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiInputMotion");
@@ -2626,41 +2614,30 @@ namespace Joy.Api
             s_JmathFtLerp = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathFtLerp");
             s_JmathVec2NegateX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2NegateX");
             s_JmathVec2NegateY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2NegateY");
-            s_JmathVec2Negate = (delegate* unmanaged[Cdecl]<float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Negate");
             s_JmathVec2Dot = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Dot");
             s_JmathVec2Cross = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Cross");
             s_JmathVec2Cross2X = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Cross2X");
             s_JmathVec2Cross2Y = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Cross2Y");
-            s_JmathVec2Cross2 = (delegate* unmanaged[Cdecl]<float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Cross2");
             s_JmathVec2Cross3X = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Cross3X");
             s_JmathVec2Cross3Y = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Cross3Y");
-            s_JmathVec2Cross3 = (delegate* unmanaged[Cdecl]<float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Cross3");
             s_JmathVec2AddX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2AddX");
             s_JmathVec2AddY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2AddY");
-            s_JmathVec2Add = (delegate* unmanaged[Cdecl]<float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Add");
             s_JmathVec2SubX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2SubX");
             s_JmathVec2SubY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2SubY");
-            s_JmathVec2Sub = (delegate* unmanaged[Cdecl]<float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Sub");
             s_JmathVec2ScaleX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2ScaleX");
             s_JmathVec2ScaleY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2ScaleY");
-            s_JmathVec2Scale = (delegate* unmanaged[Cdecl]<float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Scale");
             s_JmathVec2AbsX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2AbsX");
             s_JmathVec2AbsY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2AbsY");
-            s_JmathVec2Abs = (delegate* unmanaged[Cdecl]<float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Abs");
             s_JmathVec2LengthSquared = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2LengthSquared");
             s_JmathVec2Length = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Length");
             s_JmathVec2NormalizeX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2NormalizeX");
             s_JmathVec2NormalizeY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2NormalizeY");
-            s_JmathVec2Normalize = (delegate* unmanaged[Cdecl]<float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Normalize");
             s_JmathVec2NormalX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2NormalX");
             s_JmathVec2NormalY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2NormalY");
-            s_JmathVec2Normal = (delegate* unmanaged[Cdecl]<float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Normal");
             s_JmathVec2RotateX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2RotateX");
             s_JmathVec2RotateY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2RotateY");
-            s_JmathVec2Rotate = (delegate* unmanaged[Cdecl]<float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Rotate");
             s_JmathVec2LerpX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2LerpX");
             s_JmathVec2LerpY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2LerpY");
-            s_JmathVec2Lerp = (delegate* unmanaged[Cdecl]<float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Lerp");
             s_JmathVec2Distance = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec2Distance");
             s_JmathVec3NegateX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec3NegateX");
             s_JmathVec3NegateY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec3NegateY");
@@ -2692,7 +2669,6 @@ namespace Joy.Api
             s_JmathVec3Distance = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathVec3Distance");
             s_JmathMat22MulVec2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathMat22MulVec2X");
             s_JmathMat22MulVec2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathMat22MulVec2Y");
-            s_JmathMat22MulVec2 = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JmathMat22MulVec2");
             s_JmathMat22RotateCol1X = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathMat22RotateCol1X");
             s_JmathMat22RotateCol1Y = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathMat22RotateCol1Y");
             s_JmathMat22RotateCol2X = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Api.Native::JmathMat22RotateCol2X");
@@ -2792,6 +2768,8 @@ namespace Joy.Api
             s_JoyCollisionGjk3dColliderDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyCollisionGjk3dColliderDestroy");
             s_JoySysGetLocalIpCount = (delegate* unmanaged[Cdecl]<int>)NativeFuncs.Lookup("Joy.Api.Native::JoySysGetLocalIpCount");
             s_JoySysGetLocalIp = (delegate* unmanaged[Cdecl]<int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoySysGetLocalIp");
+            s_JuiSetThemeColor = (delegate* unmanaged[Cdecl]<ulong, int, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiSetThemeColor");
+            s_JuiGetThemeColor = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::JuiGetThemeColor");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
@@ -3325,10 +3303,10 @@ namespace Joy.Api
             return s_JoyCoreUtilsGetCurrentTime();
         }
 
-        internal static ulong JoyCoreUtilsCurrentDatetime(string fmt, ulong len)
+        internal static ulong JoyCoreUtilsCurrentDatetime(string fmt, ulong buf_cap)
         {
             byte* __p0 = NativeFuncs.Utf8(fmt);
-            try { return s_JoyCoreUtilsCurrentDatetime(__p0, len); }
+            try { return s_JoyCoreUtilsCurrentDatetime(__p0, buf_cap); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
@@ -3369,9 +3347,9 @@ namespace Joy.Api
             }
         }
 
-        internal static ulong JoyCoreUtilsShort2bit(int cap, int value)
+        internal static ulong JoyCoreUtilsShort2bit(int buf_cap, int value)
         {
-            return s_JoyCoreUtilsShort2bit(cap, value);
+            return s_JoyCoreUtilsShort2bit(buf_cap, value);
         }
 
         internal static int JoyCoreUtilsBit2int(byte[] buf)
@@ -3382,9 +3360,9 @@ namespace Joy.Api
             }
         }
 
-        internal static ulong JoyCoreUtilsInt2bit(int cap, int value)
+        internal static ulong JoyCoreUtilsInt2bit(int buf_cap, int value)
         {
-            return s_JoyCoreUtilsInt2bit(cap, value);
+            return s_JoyCoreUtilsInt2bit(buf_cap, value);
         }
 
         internal static ulong JoyCoreUtilsWaitDelay(ulong time, ulong timeout, ulong current_time)
@@ -3415,35 +3393,35 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p0); NativeFuncs.FreeUtf8(__p1); }
         }
 
-        internal static ulong SdbmHash(string str, int size)
+        internal static uint SdbmHash(string str, int size)
         {
             byte* __p0 = NativeFuncs.Utf8(str);
             try { return s_SdbmHash(__p0, size); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong Fnv1aHash(string str, int size)
+        internal static uint Fnv1aHash(string str, int size)
         {
             byte* __p0 = NativeFuncs.Utf8(str);
             try { return s_Fnv1aHash(__p0, size); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong JenkinsHash(string str, int size)
+        internal static uint JenkinsHash(string str, int size)
         {
             byte* __p0 = NativeFuncs.Utf8(str);
             try { return s_JenkinsHash(__p0, size); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong Murmur3Hash(string str)
+        internal static uint Murmur3Hash(string str)
         {
             byte* __p0 = NativeFuncs.Utf8(str);
             try { return s_Murmur3Hash(__p0); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong KrHash(string str, int size)
+        internal static uint KrHash(string str, int size)
         {
             byte* __p0 = NativeFuncs.Utf8(str);
             try { return s_KrHash(__p0, size); }
@@ -3471,29 +3449,29 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong PackInt8(ulong cap, int value, int offset)
+        internal static ulong PackInt8(ulong buf_cap, int value, int offset)
         {
-            return s_PackInt8(cap, value, offset);
+            return s_PackInt8(buf_cap, value, offset);
         }
 
-        internal static ulong PackInt16(ulong cap, int value, int offset)
+        internal static ulong PackInt16(ulong buf_cap, int value, int offset)
         {
-            return s_PackInt16(cap, value, offset);
+            return s_PackInt16(buf_cap, value, offset);
         }
 
-        internal static ulong PackInt32(ulong cap, int value, int offset)
+        internal static ulong PackInt32(ulong buf_cap, int value, int offset)
         {
-            return s_PackInt32(cap, value, offset);
+            return s_PackInt32(buf_cap, value, offset);
         }
 
-        internal static ulong PackUint32(ulong cap, uint value, int offset)
+        internal static ulong PackUint32(ulong buf_cap, uint value, int offset)
         {
-            return s_PackUint32(cap, value, offset);
+            return s_PackUint32(buf_cap, value, offset);
         }
 
-        internal static ulong PackInt64(ulong cap, long value, int offset)
+        internal static ulong PackInt64(ulong buf_cap, long value, int offset)
         {
-            return s_PackInt64(cap, value, offset);
+            return s_PackInt64(buf_cap, value, offset);
         }
 
         internal static ulong UnpackInt8(string buf, int offset)
@@ -3531,10 +3509,10 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong PackString(ulong cap, string value, int type_size, int offset)
+        internal static ulong PackString(ulong buf_cap, string value, int type_size, int offset)
         {
             byte* __p1 = NativeFuncs.Utf8(value);
-            try { return s_PackString(cap, __p1, type_size, offset); }
+            try { return s_PackString(buf_cap, __p1, type_size, offset); }
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
@@ -6798,11 +6776,6 @@ namespace Joy.Api
             s_JuiCtxDestroy(ctx);
         }
 
-        internal static void JuiSetTheme(ulong ctx, uint theme_text_r, uint theme_text_g, uint theme_text_b, uint theme_text_a, uint theme_btn_normal_r, uint theme_btn_normal_g, uint theme_btn_normal_b, uint theme_btn_normal_a, uint theme_btn_hover_r, uint theme_btn_hover_g, uint theme_btn_hover_b, uint theme_btn_hover_a, uint theme_btn_pressed_r, uint theme_btn_pressed_g, uint theme_btn_pressed_b, uint theme_btn_pressed_a, uint theme_btn_text_r, uint theme_btn_text_g, uint theme_btn_text_b, uint theme_btn_text_a, uint theme_cb_box_r, uint theme_cb_box_g, uint theme_cb_box_b, uint theme_cb_box_a, uint theme_cb_check_r, uint theme_cb_check_g, uint theme_cb_check_b, uint theme_cb_check_a, uint theme_cb_hover_r, uint theme_cb_hover_g, uint theme_cb_hover_b, uint theme_cb_hover_a, uint theme_cb_text_r, uint theme_cb_text_g, uint theme_cb_text_b, uint theme_cb_text_a, uint theme_sl_track_r, uint theme_sl_track_g, uint theme_sl_track_b, uint theme_sl_track_a, uint theme_sl_fill_r, uint theme_sl_fill_g, uint theme_sl_fill_b, uint theme_sl_fill_a, uint theme_sl_thumb_r, uint theme_sl_thumb_g, uint theme_sl_thumb_b, uint theme_sl_thumb_a, uint theme_sl_thumb_hover_r, uint theme_sl_thumb_hover_g, uint theme_sl_thumb_hover_b, uint theme_sl_thumb_hover_a, uint theme_panel_r, uint theme_panel_g, uint theme_panel_b, uint theme_panel_a, uint theme_panel_title_r, uint theme_panel_title_g, uint theme_panel_title_b, uint theme_panel_title_a, uint theme_border_r, uint theme_border_g, uint theme_border_b, uint theme_border_a)
-        {
-            s_JuiSetTheme(ctx, theme_text_r, theme_text_g, theme_text_b, theme_text_a, theme_btn_normal_r, theme_btn_normal_g, theme_btn_normal_b, theme_btn_normal_a, theme_btn_hover_r, theme_btn_hover_g, theme_btn_hover_b, theme_btn_hover_a, theme_btn_pressed_r, theme_btn_pressed_g, theme_btn_pressed_b, theme_btn_pressed_a, theme_btn_text_r, theme_btn_text_g, theme_btn_text_b, theme_btn_text_a, theme_cb_box_r, theme_cb_box_g, theme_cb_box_b, theme_cb_box_a, theme_cb_check_r, theme_cb_check_g, theme_cb_check_b, theme_cb_check_a, theme_cb_hover_r, theme_cb_hover_g, theme_cb_hover_b, theme_cb_hover_a, theme_cb_text_r, theme_cb_text_g, theme_cb_text_b, theme_cb_text_a, theme_sl_track_r, theme_sl_track_g, theme_sl_track_b, theme_sl_track_a, theme_sl_fill_r, theme_sl_fill_g, theme_sl_fill_b, theme_sl_fill_a, theme_sl_thumb_r, theme_sl_thumb_g, theme_sl_thumb_b, theme_sl_thumb_a, theme_sl_thumb_hover_r, theme_sl_thumb_hover_g, theme_sl_thumb_hover_b, theme_sl_thumb_hover_a, theme_panel_r, theme_panel_g, theme_panel_b, theme_panel_a, theme_panel_title_r, theme_panel_title_g, theme_panel_title_b, theme_panel_title_a, theme_border_r, theme_border_g, theme_border_b, theme_border_a);
-        }
-
         internal static void JuiBegin(ulong ctx)
         {
             s_JuiBegin(ctx);
@@ -8758,11 +8731,6 @@ namespace Joy.Api
             return s_JmathVec2NegateY(v_x, v_y);
         }
 
-        internal static ulong JmathVec2Negate(float v_x, float v_y)
-        {
-            return s_JmathVec2Negate(v_x, v_y);
-        }
-
         internal static float JmathVec2Dot(float a_x, float a_y, float b_x, float b_y)
         {
             return s_JmathVec2Dot(a_x, a_y, b_x, b_y);
@@ -8783,11 +8751,6 @@ namespace Joy.Api
             return s_JmathVec2Cross2Y(a_x, a_y, s);
         }
 
-        internal static ulong JmathVec2Cross2(float a_x, float a_y, float s)
-        {
-            return s_JmathVec2Cross2(a_x, a_y, s);
-        }
-
         internal static float JmathVec2Cross3X(float s, float a_x, float a_y)
         {
             return s_JmathVec2Cross3X(s, a_x, a_y);
@@ -8796,11 +8759,6 @@ namespace Joy.Api
         internal static float JmathVec2Cross3Y(float s, float a_x, float a_y)
         {
             return s_JmathVec2Cross3Y(s, a_x, a_y);
-        }
-
-        internal static ulong JmathVec2Cross3(float s, float a_x, float a_y)
-        {
-            return s_JmathVec2Cross3(s, a_x, a_y);
         }
 
         internal static float JmathVec2AddX(float a_x, float a_y, float b_x, float b_y)
@@ -8813,11 +8771,6 @@ namespace Joy.Api
             return s_JmathVec2AddY(a_x, a_y, b_x, b_y);
         }
 
-        internal static ulong JmathVec2Add(float a_x, float a_y, float b_x, float b_y)
-        {
-            return s_JmathVec2Add(a_x, a_y, b_x, b_y);
-        }
-
         internal static float JmathVec2SubX(float a_x, float a_y, float b_x, float b_y)
         {
             return s_JmathVec2SubX(a_x, a_y, b_x, b_y);
@@ -8826,11 +8779,6 @@ namespace Joy.Api
         internal static float JmathVec2SubY(float a_x, float a_y, float b_x, float b_y)
         {
             return s_JmathVec2SubY(a_x, a_y, b_x, b_y);
-        }
-
-        internal static ulong JmathVec2Sub(float a_x, float a_y, float b_x, float b_y)
-        {
-            return s_JmathVec2Sub(a_x, a_y, b_x, b_y);
         }
 
         internal static float JmathVec2ScaleX(float a_x, float a_y, float s)
@@ -8843,11 +8791,6 @@ namespace Joy.Api
             return s_JmathVec2ScaleY(a_x, a_y, s);
         }
 
-        internal static ulong JmathVec2Scale(float a_x, float a_y, float s)
-        {
-            return s_JmathVec2Scale(a_x, a_y, s);
-        }
-
         internal static float JmathVec2AbsX(float a_x, float a_y)
         {
             return s_JmathVec2AbsX(a_x, a_y);
@@ -8856,11 +8799,6 @@ namespace Joy.Api
         internal static float JmathVec2AbsY(float a_x, float a_y)
         {
             return s_JmathVec2AbsY(a_x, a_y);
-        }
-
-        internal static ulong JmathVec2Abs(float a_x, float a_y)
-        {
-            return s_JmathVec2Abs(a_x, a_y);
         }
 
         internal static float JmathVec2LengthSquared(float a_x, float a_y)
@@ -8883,11 +8821,6 @@ namespace Joy.Api
             return s_JmathVec2NormalizeY(a_x, a_y);
         }
 
-        internal static ulong JmathVec2Normalize(float a_x, float a_y)
-        {
-            return s_JmathVec2Normalize(a_x, a_y);
-        }
-
         internal static float JmathVec2NormalX(float a_x, float a_y)
         {
             return s_JmathVec2NormalX(a_x, a_y);
@@ -8896,11 +8829,6 @@ namespace Joy.Api
         internal static float JmathVec2NormalY(float a_x, float a_y)
         {
             return s_JmathVec2NormalY(a_x, a_y);
-        }
-
-        internal static ulong JmathVec2Normal(float a_x, float a_y)
-        {
-            return s_JmathVec2Normal(a_x, a_y);
         }
 
         internal static float JmathVec2RotateX(float a_x, float a_y, float angle)
@@ -8913,11 +8841,6 @@ namespace Joy.Api
             return s_JmathVec2RotateY(a_x, a_y, angle);
         }
 
-        internal static ulong JmathVec2Rotate(float a_x, float a_y, float angle)
-        {
-            return s_JmathVec2Rotate(a_x, a_y, angle);
-        }
-
         internal static float JmathVec2LerpX(float a_x, float a_y, float b_x, float b_y, float t)
         {
             return s_JmathVec2LerpX(a_x, a_y, b_x, b_y, t);
@@ -8926,11 +8849,6 @@ namespace Joy.Api
         internal static float JmathVec2LerpY(float a_x, float a_y, float b_x, float b_y, float t)
         {
             return s_JmathVec2LerpY(a_x, a_y, b_x, b_y, t);
-        }
-
-        internal static ulong JmathVec2Lerp(float a_x, float a_y, float b_x, float b_y, float t)
-        {
-            return s_JmathVec2Lerp(a_x, a_y, b_x, b_y, t);
         }
 
         internal static float JmathVec2Distance(float a_x, float a_y, float b_x, float b_y)
@@ -9086,11 +9004,6 @@ namespace Joy.Api
         internal static float JmathMat22MulVec2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
         {
             return s_JmathMat22MulVec2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
-        }
-
-        internal static ulong JmathMat22MulVec2(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
-        {
-            return s_JmathMat22MulVec2(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
 
         internal static float JmathMat22RotateCol1X(float angle)
@@ -9606,6 +9519,16 @@ namespace Joy.Api
         internal static ulong JoySysGetLocalIp(int index, int buf_capacity)
         {
             return s_JoySysGetLocalIp(index, buf_capacity);
+        }
+
+        internal static void JuiSetThemeColor(ulong ctx, int field, uint rgba)
+        {
+            s_JuiSetThemeColor(ctx, field, rgba);
+        }
+
+        internal static uint JuiGetThemeColor(ulong ctx, int field)
+        {
+            return s_JuiGetThemeColor(ctx, field);
         }
 
         internal static void Release(ulong handle)
@@ -14141,9 +14064,9 @@ namespace Joy.Api
             Native.Release(__b);
             return new JoyCoreUtilsGetCurrentTimeResult(__v_ret_ok, __v_ret_ms_ticks);
         }
-        public static void JoyCoreUtilsCurrentDatetime(string fmt, ulong len, out string buf)
+        public static void JoyCoreUtilsCurrentDatetime(string fmt, ulong buf_cap, out string buf)
         {
-            ulong __b = Native.JoyCoreUtilsCurrentDatetime(fmt, len);
+            ulong __b = Native.JoyCoreUtilsCurrentDatetime(fmt, buf_cap);
             int __n_o1 = Native.Out_JoyCoreUtilsCurrentDatetime_n1(__b);
             if (__n_o1 < 0) __n_o1 = 0;
             {
@@ -14191,9 +14114,9 @@ namespace Joy.Api
         {
             return Native.JoyCoreUtilsBit2short(buf);
         }
-        public static JoyCoreUtilsShort2bitResult JoyCoreUtilsShort2bit(int cap, int value)
+        public static JoyCoreUtilsShort2bitResult JoyCoreUtilsShort2bit(int buf_cap, int value)
         {
-            ulong __b = Native.JoyCoreUtilsShort2bit(cap, value);
+            ulong __b = Native.JoyCoreUtilsShort2bit(buf_cap, value);
             int __v_ret;
             byte[] __v_o0;
             __v_ret = Native.Out_JoyCoreUtilsShort2bit_ret(__b);
@@ -14210,9 +14133,9 @@ namespace Joy.Api
         {
             return Native.JoyCoreUtilsBit2int(buf);
         }
-        public static JoyCoreUtilsInt2bitResult JoyCoreUtilsInt2bit(int cap, int value)
+        public static JoyCoreUtilsInt2bitResult JoyCoreUtilsInt2bit(int buf_cap, int value)
         {
-            ulong __b = Native.JoyCoreUtilsInt2bit(cap, value);
+            ulong __b = Native.JoyCoreUtilsInt2bit(buf_cap, value);
             int __v_ret;
             byte[] __v_o0;
             __v_ret = Native.Out_JoyCoreUtilsInt2bit_ret(__b);
@@ -14277,23 +14200,23 @@ namespace Joy.Api
             Native.Release(__b);
             return __a_ret;
         }
-        public static ulong SdbmHash(string str, int size)
+        public static uint SdbmHash(string str, int size)
         {
             return Native.SdbmHash(str, size);
         }
-        public static ulong Fnv1aHash(string str, int size)
+        public static uint Fnv1aHash(string str, int size)
         {
             return Native.Fnv1aHash(str, size);
         }
-        public static ulong JenkinsHash(string str, int size)
+        public static uint JenkinsHash(string str, int size)
         {
             return Native.JenkinsHash(str, size);
         }
-        public static ulong Murmur3Hash(string str)
+        public static uint Murmur3Hash(string str)
         {
             return Native.Murmur3Hash(str);
         }
-        public static ulong KrHash(string str, int size)
+        public static uint KrHash(string str, int size)
         {
             return Native.KrHash(str, size);
         }
@@ -14329,9 +14252,9 @@ namespace Joy.Api
             Native.Release(__b);
             return __r;
         }
-        public static PackInt8Result PackInt8(ulong cap, int value, int offset)
+        public static PackInt8Result PackInt8(ulong buf_cap, int value, int offset)
         {
-            ulong __b = Native.PackInt8(cap, value, offset);
+            ulong __b = Native.PackInt8(buf_cap, value, offset);
             int __v_ret;
             byte[] __v_o0;
             __v_ret = Native.Out_PackInt8_ret(__b);
@@ -14344,9 +14267,9 @@ namespace Joy.Api
             Native.Release(__b);
             return new PackInt8Result(__v_ret, __v_o0);
         }
-        public static PackInt16Result PackInt16(ulong cap, int value, int offset)
+        public static PackInt16Result PackInt16(ulong buf_cap, int value, int offset)
         {
-            ulong __b = Native.PackInt16(cap, value, offset);
+            ulong __b = Native.PackInt16(buf_cap, value, offset);
             int __v_ret;
             byte[] __v_o0;
             __v_ret = Native.Out_PackInt16_ret(__b);
@@ -14359,9 +14282,9 @@ namespace Joy.Api
             Native.Release(__b);
             return new PackInt16Result(__v_ret, __v_o0);
         }
-        public static PackInt32Result PackInt32(ulong cap, int value, int offset)
+        public static PackInt32Result PackInt32(ulong buf_cap, int value, int offset)
         {
-            ulong __b = Native.PackInt32(cap, value, offset);
+            ulong __b = Native.PackInt32(buf_cap, value, offset);
             int __v_ret;
             byte[] __v_o0;
             __v_ret = Native.Out_PackInt32_ret(__b);
@@ -14374,9 +14297,9 @@ namespace Joy.Api
             Native.Release(__b);
             return new PackInt32Result(__v_ret, __v_o0);
         }
-        public static PackUint32Result PackUint32(ulong cap, uint value, int offset)
+        public static PackUint32Result PackUint32(ulong buf_cap, uint value, int offset)
         {
-            ulong __b = Native.PackUint32(cap, value, offset);
+            ulong __b = Native.PackUint32(buf_cap, value, offset);
             int __v_ret;
             byte[] __v_o0;
             __v_ret = Native.Out_PackUint32_ret(__b);
@@ -14389,9 +14312,9 @@ namespace Joy.Api
             Native.Release(__b);
             return new PackUint32Result(__v_ret, __v_o0);
         }
-        public static PackInt64Result PackInt64(ulong cap, long value, int offset)
+        public static PackInt64Result PackInt64(ulong buf_cap, long value, int offset)
         {
-            ulong __b = Native.PackInt64(cap, value, offset);
+            ulong __b = Native.PackInt64(buf_cap, value, offset);
             int __v_ret;
             byte[] __v_o0;
             __v_ret = Native.Out_PackInt64_ret(__b);
@@ -14454,9 +14377,9 @@ namespace Joy.Api
             Native.Release(__b);
             return new UnpackInt64Result(__v_ret_offset, __v_ret_value);
         }
-        public static PackStringResult PackString(ulong cap, string value, int type_size, int offset)
+        public static PackStringResult PackString(ulong buf_cap, string value, int type_size, int offset)
         {
-            ulong __b = Native.PackString(cap, value, type_size, offset);
+            ulong __b = Native.PackString(buf_cap, value, type_size, offset);
             int __v_ret;
             byte[] __v_o0;
             __v_ret = Native.Out_PackString_ret(__b);
@@ -18306,11 +18229,6 @@ namespace Joy.Api
             if (ctx == null) throw new ArgumentNullException(nameof(ctx));
             Native.JuiCtxDestroy(ctx.Handle);
         }
-        public static void JuiSetTheme(JuiCtx ctx, uint theme_text_r, uint theme_text_g, uint theme_text_b, uint theme_text_a, uint theme_btn_normal_r, uint theme_btn_normal_g, uint theme_btn_normal_b, uint theme_btn_normal_a, uint theme_btn_hover_r, uint theme_btn_hover_g, uint theme_btn_hover_b, uint theme_btn_hover_a, uint theme_btn_pressed_r, uint theme_btn_pressed_g, uint theme_btn_pressed_b, uint theme_btn_pressed_a, uint theme_btn_text_r, uint theme_btn_text_g, uint theme_btn_text_b, uint theme_btn_text_a, uint theme_cb_box_r, uint theme_cb_box_g, uint theme_cb_box_b, uint theme_cb_box_a, uint theme_cb_check_r, uint theme_cb_check_g, uint theme_cb_check_b, uint theme_cb_check_a, uint theme_cb_hover_r, uint theme_cb_hover_g, uint theme_cb_hover_b, uint theme_cb_hover_a, uint theme_cb_text_r, uint theme_cb_text_g, uint theme_cb_text_b, uint theme_cb_text_a, uint theme_sl_track_r, uint theme_sl_track_g, uint theme_sl_track_b, uint theme_sl_track_a, uint theme_sl_fill_r, uint theme_sl_fill_g, uint theme_sl_fill_b, uint theme_sl_fill_a, uint theme_sl_thumb_r, uint theme_sl_thumb_g, uint theme_sl_thumb_b, uint theme_sl_thumb_a, uint theme_sl_thumb_hover_r, uint theme_sl_thumb_hover_g, uint theme_sl_thumb_hover_b, uint theme_sl_thumb_hover_a, uint theme_panel_r, uint theme_panel_g, uint theme_panel_b, uint theme_panel_a, uint theme_panel_title_r, uint theme_panel_title_g, uint theme_panel_title_b, uint theme_panel_title_a, uint theme_border_r, uint theme_border_g, uint theme_border_b, uint theme_border_a)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiSetTheme(ctx.Handle, theme_text_r, theme_text_g, theme_text_b, theme_text_a, theme_btn_normal_r, theme_btn_normal_g, theme_btn_normal_b, theme_btn_normal_a, theme_btn_hover_r, theme_btn_hover_g, theme_btn_hover_b, theme_btn_hover_a, theme_btn_pressed_r, theme_btn_pressed_g, theme_btn_pressed_b, theme_btn_pressed_a, theme_btn_text_r, theme_btn_text_g, theme_btn_text_b, theme_btn_text_a, theme_cb_box_r, theme_cb_box_g, theme_cb_box_b, theme_cb_box_a, theme_cb_check_r, theme_cb_check_g, theme_cb_check_b, theme_cb_check_a, theme_cb_hover_r, theme_cb_hover_g, theme_cb_hover_b, theme_cb_hover_a, theme_cb_text_r, theme_cb_text_g, theme_cb_text_b, theme_cb_text_a, theme_sl_track_r, theme_sl_track_g, theme_sl_track_b, theme_sl_track_a, theme_sl_fill_r, theme_sl_fill_g, theme_sl_fill_b, theme_sl_fill_a, theme_sl_thumb_r, theme_sl_thumb_g, theme_sl_thumb_b, theme_sl_thumb_a, theme_sl_thumb_hover_r, theme_sl_thumb_hover_g, theme_sl_thumb_hover_b, theme_sl_thumb_hover_a, theme_panel_r, theme_panel_g, theme_panel_b, theme_panel_a, theme_panel_title_r, theme_panel_title_g, theme_panel_title_b, theme_panel_title_a, theme_border_r, theme_border_g, theme_border_b, theme_border_a);
-        }
         public static void JuiBegin(JuiCtx ctx)
         {
             if (ctx == null) throw new ArgumentNullException(nameof(ctx));
@@ -20233,10 +20151,6 @@ namespace Joy.Api
         {
             return Native.JmathVec2NegateY(v_x, v_y);
         }
-        public static ulong JmathVec2Negate(float v_x, float v_y)
-        {
-            return Native.JmathVec2Negate(v_x, v_y);
-        }
         public static float JmathVec2Dot(float a_x, float a_y, float b_x, float b_y)
         {
             return Native.JmathVec2Dot(a_x, a_y, b_x, b_y);
@@ -20253,10 +20167,6 @@ namespace Joy.Api
         {
             return Native.JmathVec2Cross2Y(a_x, a_y, s);
         }
-        public static ulong JmathVec2Cross2(float a_x, float a_y, float s)
-        {
-            return Native.JmathVec2Cross2(a_x, a_y, s);
-        }
         public static float JmathVec2Cross3X(float s, float a_x, float a_y)
         {
             return Native.JmathVec2Cross3X(s, a_x, a_y);
@@ -20264,10 +20174,6 @@ namespace Joy.Api
         public static float JmathVec2Cross3Y(float s, float a_x, float a_y)
         {
             return Native.JmathVec2Cross3Y(s, a_x, a_y);
-        }
-        public static ulong JmathVec2Cross3(float s, float a_x, float a_y)
-        {
-            return Native.JmathVec2Cross3(s, a_x, a_y);
         }
         public static float JmathVec2AddX(float a_x, float a_y, float b_x, float b_y)
         {
@@ -20277,10 +20183,6 @@ namespace Joy.Api
         {
             return Native.JmathVec2AddY(a_x, a_y, b_x, b_y);
         }
-        public static ulong JmathVec2Add(float a_x, float a_y, float b_x, float b_y)
-        {
-            return Native.JmathVec2Add(a_x, a_y, b_x, b_y);
-        }
         public static float JmathVec2SubX(float a_x, float a_y, float b_x, float b_y)
         {
             return Native.JmathVec2SubX(a_x, a_y, b_x, b_y);
@@ -20288,10 +20190,6 @@ namespace Joy.Api
         public static float JmathVec2SubY(float a_x, float a_y, float b_x, float b_y)
         {
             return Native.JmathVec2SubY(a_x, a_y, b_x, b_y);
-        }
-        public static ulong JmathVec2Sub(float a_x, float a_y, float b_x, float b_y)
-        {
-            return Native.JmathVec2Sub(a_x, a_y, b_x, b_y);
         }
         public static float JmathVec2ScaleX(float a_x, float a_y, float s)
         {
@@ -20301,10 +20199,6 @@ namespace Joy.Api
         {
             return Native.JmathVec2ScaleY(a_x, a_y, s);
         }
-        public static ulong JmathVec2Scale(float a_x, float a_y, float s)
-        {
-            return Native.JmathVec2Scale(a_x, a_y, s);
-        }
         public static float JmathVec2AbsX(float a_x, float a_y)
         {
             return Native.JmathVec2AbsX(a_x, a_y);
@@ -20312,10 +20206,6 @@ namespace Joy.Api
         public static float JmathVec2AbsY(float a_x, float a_y)
         {
             return Native.JmathVec2AbsY(a_x, a_y);
-        }
-        public static ulong JmathVec2Abs(float a_x, float a_y)
-        {
-            return Native.JmathVec2Abs(a_x, a_y);
         }
         public static float JmathVec2LengthSquared(float a_x, float a_y)
         {
@@ -20333,10 +20223,6 @@ namespace Joy.Api
         {
             return Native.JmathVec2NormalizeY(a_x, a_y);
         }
-        public static ulong JmathVec2Normalize(float a_x, float a_y)
-        {
-            return Native.JmathVec2Normalize(a_x, a_y);
-        }
         public static float JmathVec2NormalX(float a_x, float a_y)
         {
             return Native.JmathVec2NormalX(a_x, a_y);
@@ -20344,10 +20230,6 @@ namespace Joy.Api
         public static float JmathVec2NormalY(float a_x, float a_y)
         {
             return Native.JmathVec2NormalY(a_x, a_y);
-        }
-        public static ulong JmathVec2Normal(float a_x, float a_y)
-        {
-            return Native.JmathVec2Normal(a_x, a_y);
         }
         public static float JmathVec2RotateX(float a_x, float a_y, float angle)
         {
@@ -20357,10 +20239,6 @@ namespace Joy.Api
         {
             return Native.JmathVec2RotateY(a_x, a_y, angle);
         }
-        public static ulong JmathVec2Rotate(float a_x, float a_y, float angle)
-        {
-            return Native.JmathVec2Rotate(a_x, a_y, angle);
-        }
         public static float JmathVec2LerpX(float a_x, float a_y, float b_x, float b_y, float t)
         {
             return Native.JmathVec2LerpX(a_x, a_y, b_x, b_y, t);
@@ -20368,10 +20246,6 @@ namespace Joy.Api
         public static float JmathVec2LerpY(float a_x, float a_y, float b_x, float b_y, float t)
         {
             return Native.JmathVec2LerpY(a_x, a_y, b_x, b_y, t);
-        }
-        public static ulong JmathVec2Lerp(float a_x, float a_y, float b_x, float b_y, float t)
-        {
-            return Native.JmathVec2Lerp(a_x, a_y, b_x, b_y, t);
         }
         public static float JmathVec2Distance(float a_x, float a_y, float b_x, float b_y)
         {
@@ -20496,10 +20370,6 @@ namespace Joy.Api
         public static float JmathMat22MulVec2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
         {
             return Native.JmathMat22MulVec2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
-        }
-        public static ulong JmathMat22MulVec2(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
-        {
-            return Native.JmathMat22MulVec2(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
         public static float JmathMat22RotateCol1X(float angle)
         {
@@ -20987,6 +20857,16 @@ namespace Joy.Api
             }
             Native.Release(__b);
             return new JoySysGetLocalIpResult(__v_ret, __v_o1);
+        }
+        public static void JuiSetThemeColor(JuiCtx ctx, int field, uint rgba)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiSetThemeColor(ctx.Handle, field, rgba);
+        }
+        public static uint JuiGetThemeColor(JuiCtx ctx, int field)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiGetThemeColor(ctx.Handle, field);
         }
     }
 }

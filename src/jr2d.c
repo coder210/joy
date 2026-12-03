@@ -27,7 +27,7 @@
 
 /* 脚本友好的换行分隔字符串 → 逐项拷贝；返回 NULL 表示后续没有字段。
  * 调用方负责 free 返回值。 */
-static char* joy_split_line(const char** cursor)
+static char* jui_split_line(const char** cursor)
 {
         const char* s = *cursor;
         const char* e;
@@ -4004,7 +4004,7 @@ void joy_r2d_datagrid_addrow(joy_datagrid_p grid, const char* row_data)
         kv_init(row);
         const char* cursor = row_data ? row_data : "";
         for (int i = 0; i < grid->col_count; i++) {
-                char* cell = joy_split_line(&cursor);
+                char* cell = jui_split_line(&cursor);
                 kv_push(char*, row, cell && *cell ? cell : NULL);
                 if (cell && !*cell) free(cell);
         }
@@ -6379,7 +6379,7 @@ int joy_r2d_layout_grid_button_row(joy_layout_grid_t* g,
         const char* cursor = labels ? labels : "";
         int created = 0;
         for (int i = 0; i < cnt; i++) {
-                char* label = joy_split_line(&cursor);
+                char* label = jui_split_line(&cursor);
                 if (!label) break;
                 joy_r2d_layout_grid_cell_result_t cell = joy_r2d_layout_grid_cell(g, i);
                 float bw = cell.w * 0.86f, bh = cell.h * 0.7f;
@@ -6540,6 +6540,53 @@ void joy_r2d_ctx_destroy(joy_ui_ctx_p ctx)
 void joy_r2d_set_theme(joy_ui_ctx_p ctx, const joy_ui_theme_t* theme)
 {
         if (ctx && theme) ctx->theme = *theme;
+}
+
+/* 字段索引 → 成员地址。用 switch 而不是把结构体当 joy_color_t 数组强制转换：
+ * 一旦以后给 joy_ui_theme_t 加非颜色成员或改顺序，这里编译期就会失配。 */
+static joy_color_t* jui_theme_slot(joy_ui_theme_t* t, int field)
+{
+        switch (field) {
+        case JOY_UI_THEME_TEXT:           return &t->text;
+        case JOY_UI_THEME_BTN_NORMAL:     return &t->btn_normal;
+        case JOY_UI_THEME_BTN_HOVER:      return &t->btn_hover;
+        case JOY_UI_THEME_BTN_PRESSED:    return &t->btn_pressed;
+        case JOY_UI_THEME_BTN_TEXT:       return &t->btn_text;
+        case JOY_UI_THEME_CB_BOX:         return &t->cb_box;
+        case JOY_UI_THEME_CB_CHECK:       return &t->cb_check;
+        case JOY_UI_THEME_CB_HOVER:       return &t->cb_hover;
+        case JOY_UI_THEME_CB_TEXT:        return &t->cb_text;
+        case JOY_UI_THEME_SL_TRACK:       return &t->sl_track;
+        case JOY_UI_THEME_SL_FILL:        return &t->sl_fill;
+        case JOY_UI_THEME_SL_THUMB:       return &t->sl_thumb;
+        case JOY_UI_THEME_SL_THUMB_HOVER: return &t->sl_thumb_hover;
+        case JOY_UI_THEME_PANEL:          return &t->panel;
+        case JOY_UI_THEME_PANEL_TITLE:    return &t->panel_title;
+        case JOY_UI_THEME_BORDER:         return &t->border;
+        default:                          return NULL;
+        }
+}
+
+void joy_r2d_set_theme_u32(joy_ui_ctx_p ctx, int field, uint32_t rgba)
+{
+        joy_color_t* c;
+        if (!ctx) return;
+        c = jui_theme_slot(&ctx->theme, field);
+        if (!c) return;
+        c->r = (uint8_t)((rgba >> 24) & 0xFF);
+        c->g = (uint8_t)((rgba >> 16) & 0xFF);
+        c->b = (uint8_t)((rgba >> 8) & 0xFF);
+        c->a = (uint8_t)(rgba & 0xFF);
+}
+
+uint32_t joy_r2d_get_theme_u32(joy_ui_ctx_p ctx, int field)
+{
+        const joy_color_t* c;
+        if (!ctx) return 0;
+        c = jui_theme_slot(&ctx->theme, field);
+        if (!c) return 0;
+        return ((uint32_t)c->r << 24) | ((uint32_t)c->g << 16)
+             | ((uint32_t)c->b << 8) | (uint32_t)c->a;
 }
 
 /* ------------------------------ 槽位池 ------------------------------ */

@@ -641,9 +641,39 @@ extern "C" {
                 joy_color_t panel, panel_title, border;
         } joy_ui_theme_t;
 
+        /* 主题字段索引：顺序与 joy_ui_theme_t 的成员声明顺序一一对应。
+         * joy_r2d_set_theme_u32 / joy_r2d_get_theme_u32 只以 int 收这个索引，
+         * 脚本侧传数字即可（枚举只是给 C 调用方的可读名字）。 */
+        typedef enum joy_ui_theme_field {
+                JOY_UI_THEME_TEXT = 0,
+                JOY_UI_THEME_BTN_NORMAL,
+                JOY_UI_THEME_BTN_HOVER,
+                JOY_UI_THEME_BTN_PRESSED,
+                JOY_UI_THEME_BTN_TEXT,
+                JOY_UI_THEME_CB_BOX,
+                JOY_UI_THEME_CB_CHECK,
+                JOY_UI_THEME_CB_HOVER,
+                JOY_UI_THEME_CB_TEXT,
+                JOY_UI_THEME_SL_TRACK,
+                JOY_UI_THEME_SL_FILL,
+                JOY_UI_THEME_SL_THUMB,
+                JOY_UI_THEME_SL_THUMB_HOVER,
+                JOY_UI_THEME_PANEL,
+                JOY_UI_THEME_PANEL_TITLE,
+                JOY_UI_THEME_BORDER,
+                JOY_UI_THEME_FIELD_COUNT
+        } joy_ui_theme_field_t;
+
         JOY_API joy_ui_ctx_p joy_r2d_ctx_create(joy_r2d_p r2d, joy_font_p font);
         JOY_API void      joy_r2d_ctx_destroy(joy_ui_ctx_p ctx);
+        /* 整份主题：C/C++ 直传结构体最省事；脚本层用下面两个 u32 接口
+         * （16 个颜色按字段展开会变成 65 个位置参数，脚本无法阅读）。 */
         JOY_API void      joy_r2d_set_theme(joy_ui_ctx_p ctx, const joy_ui_theme_t* theme);
+        /* 按字段读写单个颜色。rgba 打包为 0xRRGGBBAA（r 在高位，与十六进制
+         * 字面量 0xFF8800FF 的习惯一致）。字段越界 / ctx 为空时 set 忽略、
+         * get 返回 0。 */
+        JOY_API void      joy_r2d_set_theme_u32(joy_ui_ctx_p ctx, int field, uint32_t rgba);
+        JOY_API uint32_t  joy_r2d_get_theme_u32(joy_ui_ctx_p ctx, int field);
 
         /* 每帧开始 / 结束。begin 会转存一次性输入（按下/抬起/滚轮），end 清零。 */
         JOY_API void joy_r2d_im_begin(joy_ui_ctx_p ctx);

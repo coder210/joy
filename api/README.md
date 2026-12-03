@@ -4,8 +4,9 @@
 三个后端共用同一套对象模型、方法名、参数与所有权规则。
 
 > **边界**：本目录只产出契约、报告，以及可被三后端共用的 C 运行层 / 薄适配生成物。
-> 旧的 `modules/*/bindings/` 手写胶水一行未删，新旧链路并行；哪些 API 真正开放由
-> `joy.idl` 的 `status: on` 决定（当前 1090 / 1204，含 L2 试点、jmath 包装 232 条）。**开放 ≠ 业务已调用**。
+> 旧的手写胶水 `modules/*/bindings/legacy/` 已整体删除，脚本层只剩这里生成的入口；
+> 哪些 API 真正开放由 `joy.idl` 的 `status: on` 决定（当前 1170 / 1183，含 L2 试点、
+> jmath 包装 220 条）。**开放 ≠ 业务已调用**。
 > 所有生成物都提交进仓，`git diff` 随时能看清改了什么。
 
 ## 文件
@@ -147,13 +148,14 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
 ### 门禁与生成链路
 
 - `--check` 做**全量**命名校验：每个 `JOY_API` 必须匹配 `joy_<白名单域>_`，否则报错。
-  豁免基线 `idl/legacy_names.txt` 已删除（1181 条存量全部合规）。
+  豁免基线 `idl/legacy_names.txt` 已删除（1183 条存量全部合规）。
 - `--check` 同时校验 `joy.idl` 的标注键白名单：顶层或参数里出现未登记键（例如把
   `byteArrayOut` 拼错）直接报错，避免 `--scan` 把这些标注静默丢掉。
 - 展开后的脚本参数个数按 Lua `LUAX_MAX_ARGS`、JS `JSAPI_MAX_ARGS` 与
-  `emit_thunks.js` 的 `THUNK_MAX_ARGS` 三者最小值卡；任一端宏读不到也会报错。
+  `emit_thunks.js` 的 `THUNK_MAX_ARGS` 三者最小值卡（当前三者都是 32）；任一端宏
+  读不到也会报错。现网最大展开值是 `joy_r2d_particle_create` 的 20。
 - `domainOf()` 对三段式名字取第二段；非三段式名字仍走 `GENERIC_FIRST` 旧分词兜底。
-  当前 1181 条全部命中白名单域，兜底分支已不触发。
+  当前 1183 条全部命中白名单域，兜底分支已不触发。
 - 不再有排除清单：历史 `SKIP_PREFIXES` / `SKIP_DOMAINS` / `SKIP_NAMES` 已删除，每个声明都按真实签名分级。
 - 迁移改名时在 `naming.js` 的 `ALIASES` 登记 `新C名 → 旧PascalCase名`，使
   三端方法名与 `api->R2dCreate` 保持冻结；不能用「剥掉 `joy_<域>`」自动推导
@@ -448,9 +450,9 @@ SDL GPU 对象（`load_shader` / `create_pipeline` / `create_*_texture` / `creat
                     joy_obj（句柄 / refcount / dtor）→ 真正的 joy C API
 ```
 
-**全部 1181 条 `status:on`**（与 `joy.idl` 条数一致，`--scan` 的 `open` 即此数）：
-每条都逐条过闸生成。分级与计数以 `api/generated/coverage.md` 为准，本段不再列举
-逐批累计数，避免文档随接口增长漂移。
+**1170 条 `status:on`**（`joy.idl` 共 1183 条，`--scan` 的 `open` 即 on 的条数）：
+每条都逐条过闸生成，剩下 13 条 `off` 见「P2 收尾」。分级与计数以
+`api/generated/coverage.md` 为准，本段不再列举逐批累计数，避免文档随接口增长漂移。
 
 `joy_thunk_entry` 除 `name` / `domain` / `argc` / `fn` 外，还带
 `arg_kinds[]` 与 `ret_kind`：Lua / JS 的 `lapi.c` / `japi.c` 直接读这张表就知道第 j 个脚本值
@@ -504,8 +506,30 @@ GC 后 live 归零且 destroyed +1。
 `jmath.h` 的 134 个数学函数里 114 个经 `jmath_wrap.js` 生成 220 条全标量包装
 （结构体入参展开、结构体返回拆分量），声明与实现都在 `generated/`，主头
 `joy.h` 只留一行 include；20 个 mat44 函数因 16 分量超限未接。
-三端都能调用这 1090 条（`joy.idl` 共 1204 条，剩 114 条受上述形态限制），
+三端都能调用这 1170 条（`joy.idl` 共 1183 条，13 条 `status:off` 见下节），
 主仓业务代码已通过 `Joy.Api.Bindings.*` 接入其中一部分（含 codec 域）。
+
+### P2 收尾：定宽返回 / 参数上限 / 主题 / 自检
+
+- **hash 返回定宽**：`joy_core_{sdbm,fnv1a,jenkins,murmur3,kr}_hash` 由 `unsigned long`
+  改为 `uint32_t`（Windows 32 位、LP64 平台 64 位，ABI 跨平台不一致；这些值只用于
+  取模选桶）。入参为空或 `size <= 0` 返回 0，调用方不必新增错误分支。
+- **jmath 打包返回关闭**：`vec2_negate` / `vec2_cross2|3` / `vec2_add|sub|scale|abs|
+  normalize|normal|rotate|lerp` / `mat22_mul_vec2` 把两个 float 塞进一个 `uint64`，
+  脚本无法解包，12 条改 `status:off`。脚本请用对应的 `*_x` / `*_y` 分量接口。
+- **主题按字段读写**：`joy_r2d_set_theme` 的 16 个颜色按字段展开是 65 个位置参数，
+  脚本读不懂顺序，改 `status:off`；新增 `joy_r2d_set_theme_u32(ctx, field, rgba)` 与
+  `joy_r2d_get_theme_u32(ctx, field)`（脚本名 `JuiSetThemeColor` / `JuiGetThemeColor`），
+  `field` 取 `joy_ui_theme_field_t`（0..15，顺序同 `joy_ui_theme_t` 成员），`rgba`
+  打包为 `0xRRGGBBAA`（r 在高位）。C/C++ 仍可直接传结构体。
+- **参数上限回落 32**：三端上限原本为容纳上面那 65 个参数抬到 96；现在回落到 32，
+  Lua/JS 每次派发的 `joy_value_t args[]` 栈帧随之缩小。当前最大展开值 20。
+- **容量参数命名统一**：`joy_core_utils_current_datetime` / `short2bit` / `int2bit` 与
+  `joy_core_pack_*` 的 `cap`/`len` 统一为 `buf_cap`，`joy.idl` 的 `byteArrayOut`
+  引用同步改名。`joy_core_unpack_string` 的 `type_size` 是入/出双语义，保持原名。
+- **Lua/JS 自检进 CI**：`luax_api_selftest()` / `jsopen_api_selftest()` 此前没有调用方，
+  现在由 `examples/{lua,js}` 的 `--smoke` 分支在建主 VM 之前各跑一次（连同 C 层的
+  `joy_api_selftest()`），失败即 `SDL_APP_FAILURE`，ctest 因此覆盖绑定层。
 
 ## 分级
 

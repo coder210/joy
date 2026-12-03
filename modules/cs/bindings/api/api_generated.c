@@ -500,7 +500,7 @@ static uint64_t icall_JoyCoreUtilsDesDecrypt(const char* p0, const char* p1, uin
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SdbmHash(const char* p0, int32_t p1)
+static uint32_t icall_SdbmHash(const char* p0, int32_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -512,10 +512,10 @@ static uint64_t icall_SdbmHash(const char* p0, int32_t p1)
                 fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_sdbm_hash", joy_status_name(st), joy_last_error_where());
                 return 0;
         }
-        return (uint64_t)r.as.u64;
+        return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_Fnv1aHash(const char* p0, int32_t p1)
+static uint32_t icall_Fnv1aHash(const char* p0, int32_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -527,10 +527,10 @@ static uint64_t icall_Fnv1aHash(const char* p0, int32_t p1)
                 fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_fnv1a_hash", joy_status_name(st), joy_last_error_where());
                 return 0;
         }
-        return (uint64_t)r.as.u64;
+        return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_JenkinsHash(const char* p0, int32_t p1)
+static uint32_t icall_JenkinsHash(const char* p0, int32_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -542,10 +542,10 @@ static uint64_t icall_JenkinsHash(const char* p0, int32_t p1)
                 fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_jenkins_hash", joy_status_name(st), joy_last_error_where());
                 return 0;
         }
-        return (uint64_t)r.as.u64;
+        return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_Murmur3Hash(const char* p0)
+static uint32_t icall_Murmur3Hash(const char* p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -556,10 +556,10 @@ static uint64_t icall_Murmur3Hash(const char* p0)
                 fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_murmur3_hash", joy_status_name(st), joy_last_error_where());
                 return 0;
         }
-        return (uint64_t)r.as.u64;
+        return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_KrHash(const char* p0, int32_t p1)
+static uint32_t icall_KrHash(const char* p0, int32_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -571,7 +571,7 @@ static uint64_t icall_KrHash(const char* p0, int32_t p1)
                 fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_kr_hash", joy_status_name(st), joy_last_error_where());
                 return 0;
         }
-        return (uint64_t)r.as.u64;
+        return (uint32_t)r.as.u32;
 }
 
 static uint64_t icall_Utf8Decode(const char* p0, uint64_t p1)
@@ -10306,83 +10306,6 @@ static void icall_JuiCtxDestroy(uint64_t p0)
         return;
 }
 
-static void icall_JuiSetTheme(uint64_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8, uint32_t p9, uint32_t p10, uint32_t p11, uint32_t p12, uint32_t p13, uint32_t p14, uint32_t p15, uint32_t p16, uint32_t p17, uint32_t p18, uint32_t p19, uint32_t p20, uint32_t p21, uint32_t p22, uint32_t p23, uint32_t p24, uint32_t p25, uint32_t p26, uint32_t p27, uint32_t p28, uint32_t p29, uint32_t p30, uint32_t p31, uint32_t p32, uint32_t p33, uint32_t p34, uint32_t p35, uint32_t p36, uint32_t p37, uint32_t p38, uint32_t p39, uint32_t p40, uint32_t p41, uint32_t p42, uint32_t p43, uint32_t p44, uint32_t p45, uint32_t p46, uint32_t p47, uint32_t p48, uint32_t p49, uint32_t p50, uint32_t p51, uint32_t p52, uint32_t p53, uint32_t p54, uint32_t p55, uint32_t p56, uint32_t p57, uint32_t p58, uint32_t p59, uint32_t p60, uint32_t p61, uint32_t p62, uint32_t p63, uint32_t p64)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t args[65];
-        args[0] = joy_v_handle((uint64_t)p0);
-        args[1] = joy_v_u32((uint32_t)p1);
-        args[2] = joy_v_u32((uint32_t)p2);
-        args[3] = joy_v_u32((uint32_t)p3);
-        args[4] = joy_v_u32((uint32_t)p4);
-        args[5] = joy_v_u32((uint32_t)p5);
-        args[6] = joy_v_u32((uint32_t)p6);
-        args[7] = joy_v_u32((uint32_t)p7);
-        args[8] = joy_v_u32((uint32_t)p8);
-        args[9] = joy_v_u32((uint32_t)p9);
-        args[10] = joy_v_u32((uint32_t)p10);
-        args[11] = joy_v_u32((uint32_t)p11);
-        args[12] = joy_v_u32((uint32_t)p12);
-        args[13] = joy_v_u32((uint32_t)p13);
-        args[14] = joy_v_u32((uint32_t)p14);
-        args[15] = joy_v_u32((uint32_t)p15);
-        args[16] = joy_v_u32((uint32_t)p16);
-        args[17] = joy_v_u32((uint32_t)p17);
-        args[18] = joy_v_u32((uint32_t)p18);
-        args[19] = joy_v_u32((uint32_t)p19);
-        args[20] = joy_v_u32((uint32_t)p20);
-        args[21] = joy_v_u32((uint32_t)p21);
-        args[22] = joy_v_u32((uint32_t)p22);
-        args[23] = joy_v_u32((uint32_t)p23);
-        args[24] = joy_v_u32((uint32_t)p24);
-        args[25] = joy_v_u32((uint32_t)p25);
-        args[26] = joy_v_u32((uint32_t)p26);
-        args[27] = joy_v_u32((uint32_t)p27);
-        args[28] = joy_v_u32((uint32_t)p28);
-        args[29] = joy_v_u32((uint32_t)p29);
-        args[30] = joy_v_u32((uint32_t)p30);
-        args[31] = joy_v_u32((uint32_t)p31);
-        args[32] = joy_v_u32((uint32_t)p32);
-        args[33] = joy_v_u32((uint32_t)p33);
-        args[34] = joy_v_u32((uint32_t)p34);
-        args[35] = joy_v_u32((uint32_t)p35);
-        args[36] = joy_v_u32((uint32_t)p36);
-        args[37] = joy_v_u32((uint32_t)p37);
-        args[38] = joy_v_u32((uint32_t)p38);
-        args[39] = joy_v_u32((uint32_t)p39);
-        args[40] = joy_v_u32((uint32_t)p40);
-        args[41] = joy_v_u32((uint32_t)p41);
-        args[42] = joy_v_u32((uint32_t)p42);
-        args[43] = joy_v_u32((uint32_t)p43);
-        args[44] = joy_v_u32((uint32_t)p44);
-        args[45] = joy_v_u32((uint32_t)p45);
-        args[46] = joy_v_u32((uint32_t)p46);
-        args[47] = joy_v_u32((uint32_t)p47);
-        args[48] = joy_v_u32((uint32_t)p48);
-        args[49] = joy_v_u32((uint32_t)p49);
-        args[50] = joy_v_u32((uint32_t)p50);
-        args[51] = joy_v_u32((uint32_t)p51);
-        args[52] = joy_v_u32((uint32_t)p52);
-        args[53] = joy_v_u32((uint32_t)p53);
-        args[54] = joy_v_u32((uint32_t)p54);
-        args[55] = joy_v_u32((uint32_t)p55);
-        args[56] = joy_v_u32((uint32_t)p56);
-        args[57] = joy_v_u32((uint32_t)p57);
-        args[58] = joy_v_u32((uint32_t)p58);
-        args[59] = joy_v_u32((uint32_t)p59);
-        args[60] = joy_v_u32((uint32_t)p60);
-        args[61] = joy_v_u32((uint32_t)p61);
-        args[62] = joy_v_u32((uint32_t)p62);
-        args[63] = joy_v_u32((uint32_t)p63);
-        args[64] = joy_v_u32((uint32_t)p64);
-        (void)joy_api_call("joy_r2d_set_theme", args, 65, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_set_theme", joy_status_name(st), joy_last_error_where());
-                return;
-        }
-        return;
-}
-
 static void icall_JuiBegin(uint64_t p0)
 {
         joy_status_t st = JOY_OK;
@@ -16000,21 +15923,6 @@ static float icall_JmathVec2NegateY(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static uint64_t icall_JmathVec2Negate(float p0, float p1)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_negate", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_negate", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
-}
-
 static float icall_JmathVec2Dot(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
@@ -16081,22 +15989,6 @@ static float icall_JmathVec2Cross2Y(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static uint64_t icall_JmathVec2Cross2(float p0, float p1, float p2)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_cross2", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_cross2", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
-}
-
 static float icall_JmathVec2Cross3X(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
@@ -16127,22 +16019,6 @@ static float icall_JmathVec2Cross3Y(float p0, float p1, float p2)
                 return 0;
         }
         return (float)r.as.f64;
-}
-
-static uint64_t icall_JmathVec2Cross3(float p0, float p1, float p2)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_cross3", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_cross3", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
 }
 
 static float icall_JmathVec2AddX(float p0, float p1, float p2, float p3)
@@ -16179,23 +16055,6 @@ static float icall_JmathVec2AddY(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static uint64_t icall_JmathVec2Add(float p0, float p1, float p2, float p3)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_add", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_add", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
-}
-
 static float icall_JmathVec2SubX(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
@@ -16230,23 +16089,6 @@ static float icall_JmathVec2SubY(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static uint64_t icall_JmathVec2Sub(float p0, float p1, float p2, float p3)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_sub", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_sub", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
-}
-
 static float icall_JmathVec2ScaleX(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
@@ -16279,22 +16121,6 @@ static float icall_JmathVec2ScaleY(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static uint64_t icall_JmathVec2Scale(float p0, float p1, float p2)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_scale", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_scale", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
-}
-
 static float icall_JmathVec2AbsX(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
@@ -16323,21 +16149,6 @@ static float icall_JmathVec2AbsY(float p0, float p1)
                 return 0;
         }
         return (float)r.as.f64;
-}
-
-static uint64_t icall_JmathVec2Abs(float p0, float p1)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_abs", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_abs", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
 }
 
 static float icall_JmathVec2LengthSquared(float p0, float p1)
@@ -16400,21 +16211,6 @@ static float icall_JmathVec2NormalizeY(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static uint64_t icall_JmathVec2Normalize(float p0, float p1)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_normalize", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_normalize", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
-}
-
 static float icall_JmathVec2NormalX(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
@@ -16443,21 +16239,6 @@ static float icall_JmathVec2NormalY(float p0, float p1)
                 return 0;
         }
         return (float)r.as.f64;
-}
-
-static uint64_t icall_JmathVec2Normal(float p0, float p1)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_normal", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_normal", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
 }
 
 static float icall_JmathVec2RotateX(float p0, float p1, float p2)
@@ -16490,22 +16271,6 @@ static float icall_JmathVec2RotateY(float p0, float p1, float p2)
                 return 0;
         }
         return (float)r.as.f64;
-}
-
-static uint64_t icall_JmathVec2Rotate(float p0, float p1, float p2)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_rotate", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_rotate", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
 }
 
 static float icall_JmathVec2LerpX(float p0, float p1, float p2, float p3, float p4)
@@ -16542,24 +16307,6 @@ static float icall_JmathVec2LerpY(float p0, float p1, float p2, float p3, float 
                 return 0;
         }
         return (float)r.as.f64;
-}
-
-static uint64_t icall_JmathVec2Lerp(float p0, float p1, float p2, float p3, float p4)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[5];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        r = joy_api_call("joy_math_vec2_lerp", args, 5, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_lerp", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
 }
 
 static float icall_JmathVec2Distance(float p0, float p1, float p2, float p3)
@@ -17111,25 +16858,6 @@ static float icall_JmathMat22MulVec2Y(float p0, float p1, float p2, float p3, fl
                 return 0;
         }
         return (float)r.as.f64;
-}
-
-static uint64_t icall_JmathMat22MulVec2(float p0, float p1, float p2, float p3, float p4, float p5)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_mat22_mul_vec2", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_mul_vec2", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (uint64_t)r.as.u64;
 }
 
 static float icall_JmathMat22RotateCol1X(float p0)
@@ -18645,6 +18373,36 @@ static uint64_t icall_JoySysGetLocalIp(int32_t p0, int32_t p1)
                 return 0;
         }
         return (uint64_t)r.as.handle;
+}
+
+static void icall_JuiSetThemeColor(uint64_t p0, int32_t p1, uint32_t p2)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[3];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        args[2] = joy_v_u32((uint32_t)p2);
+        (void)joy_api_call("joy_r2d_set_theme_u32", args, 3, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_set_theme_u32", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
+static uint32_t icall_JuiGetThemeColor(uint64_t p0, int32_t p1)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[2];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        r = joy_api_call("joy_r2d_get_theme_u32", args, 2, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_get_theme_u32", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint32_t)r.as.u32;
 }
 
 static int32_t icall_out_JoyCoreUtilsRandomGetState_ret(uint64_t h)
@@ -23907,7 +23665,6 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JuiProcessEvent", (const void*)icall_JuiProcessEvent);
         csx_register_internal_call("Joy.Api.Native::JuiCtxCreate", (const void*)icall_JuiCtxCreate);
         csx_register_internal_call("Joy.Api.Native::JuiCtxDestroy", (const void*)icall_JuiCtxDestroy);
-        csx_register_internal_call("Joy.Api.Native::JuiSetTheme", (const void*)icall_JuiSetTheme);
         csx_register_internal_call("Joy.Api.Native::JuiBegin", (const void*)icall_JuiBegin);
         csx_register_internal_call("Joy.Api.Native::JuiEnd", (const void*)icall_JuiEnd);
         csx_register_internal_call("Joy.Api.Native::JuiInputMotion", (const void*)icall_JuiInputMotion);
@@ -24278,41 +24035,30 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JmathFtLerp", (const void*)icall_JmathFtLerp);
         csx_register_internal_call("Joy.Api.Native::JmathVec2NegateX", (const void*)icall_JmathVec2NegateX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2NegateY", (const void*)icall_JmathVec2NegateY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Negate", (const void*)icall_JmathVec2Negate);
         csx_register_internal_call("Joy.Api.Native::JmathVec2Dot", (const void*)icall_JmathVec2Dot);
         csx_register_internal_call("Joy.Api.Native::JmathVec2Cross", (const void*)icall_JmathVec2Cross);
         csx_register_internal_call("Joy.Api.Native::JmathVec2Cross2X", (const void*)icall_JmathVec2Cross2X);
         csx_register_internal_call("Joy.Api.Native::JmathVec2Cross2Y", (const void*)icall_JmathVec2Cross2Y);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Cross2", (const void*)icall_JmathVec2Cross2);
         csx_register_internal_call("Joy.Api.Native::JmathVec2Cross3X", (const void*)icall_JmathVec2Cross3X);
         csx_register_internal_call("Joy.Api.Native::JmathVec2Cross3Y", (const void*)icall_JmathVec2Cross3Y);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Cross3", (const void*)icall_JmathVec2Cross3);
         csx_register_internal_call("Joy.Api.Native::JmathVec2AddX", (const void*)icall_JmathVec2AddX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2AddY", (const void*)icall_JmathVec2AddY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Add", (const void*)icall_JmathVec2Add);
         csx_register_internal_call("Joy.Api.Native::JmathVec2SubX", (const void*)icall_JmathVec2SubX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2SubY", (const void*)icall_JmathVec2SubY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Sub", (const void*)icall_JmathVec2Sub);
         csx_register_internal_call("Joy.Api.Native::JmathVec2ScaleX", (const void*)icall_JmathVec2ScaleX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2ScaleY", (const void*)icall_JmathVec2ScaleY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Scale", (const void*)icall_JmathVec2Scale);
         csx_register_internal_call("Joy.Api.Native::JmathVec2AbsX", (const void*)icall_JmathVec2AbsX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2AbsY", (const void*)icall_JmathVec2AbsY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Abs", (const void*)icall_JmathVec2Abs);
         csx_register_internal_call("Joy.Api.Native::JmathVec2LengthSquared", (const void*)icall_JmathVec2LengthSquared);
         csx_register_internal_call("Joy.Api.Native::JmathVec2Length", (const void*)icall_JmathVec2Length);
         csx_register_internal_call("Joy.Api.Native::JmathVec2NormalizeX", (const void*)icall_JmathVec2NormalizeX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2NormalizeY", (const void*)icall_JmathVec2NormalizeY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Normalize", (const void*)icall_JmathVec2Normalize);
         csx_register_internal_call("Joy.Api.Native::JmathVec2NormalX", (const void*)icall_JmathVec2NormalX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2NormalY", (const void*)icall_JmathVec2NormalY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Normal", (const void*)icall_JmathVec2Normal);
         csx_register_internal_call("Joy.Api.Native::JmathVec2RotateX", (const void*)icall_JmathVec2RotateX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2RotateY", (const void*)icall_JmathVec2RotateY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Rotate", (const void*)icall_JmathVec2Rotate);
         csx_register_internal_call("Joy.Api.Native::JmathVec2LerpX", (const void*)icall_JmathVec2LerpX);
         csx_register_internal_call("Joy.Api.Native::JmathVec2LerpY", (const void*)icall_JmathVec2LerpY);
-        csx_register_internal_call("Joy.Api.Native::JmathVec2Lerp", (const void*)icall_JmathVec2Lerp);
         csx_register_internal_call("Joy.Api.Native::JmathVec2Distance", (const void*)icall_JmathVec2Distance);
         csx_register_internal_call("Joy.Api.Native::JmathVec3NegateX", (const void*)icall_JmathVec3NegateX);
         csx_register_internal_call("Joy.Api.Native::JmathVec3NegateY", (const void*)icall_JmathVec3NegateY);
@@ -24344,7 +24090,6 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JmathVec3Distance", (const void*)icall_JmathVec3Distance);
         csx_register_internal_call("Joy.Api.Native::JmathMat22MulVec2X", (const void*)icall_JmathMat22MulVec2X);
         csx_register_internal_call("Joy.Api.Native::JmathMat22MulVec2Y", (const void*)icall_JmathMat22MulVec2Y);
-        csx_register_internal_call("Joy.Api.Native::JmathMat22MulVec2", (const void*)icall_JmathMat22MulVec2);
         csx_register_internal_call("Joy.Api.Native::JmathMat22RotateCol1X", (const void*)icall_JmathMat22RotateCol1X);
         csx_register_internal_call("Joy.Api.Native::JmathMat22RotateCol1Y", (const void*)icall_JmathMat22RotateCol1Y);
         csx_register_internal_call("Joy.Api.Native::JmathMat22RotateCol2X", (const void*)icall_JmathMat22RotateCol2X);
@@ -24444,6 +24189,8 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JoyCollisionGjk3dColliderDestroy", (const void*)icall_JoyCollisionGjk3dColliderDestroy);
         csx_register_internal_call("Joy.Api.Native::JoySysGetLocalIpCount", (const void*)icall_JoySysGetLocalIpCount);
         csx_register_internal_call("Joy.Api.Native::JoySysGetLocalIp", (const void*)icall_JoySysGetLocalIp);
+        csx_register_internal_call("Joy.Api.Native::JuiSetThemeColor", (const void*)icall_JuiSetThemeColor);
+        csx_register_internal_call("Joy.Api.Native::JuiGetThemeColor", (const void*)icall_JuiGetThemeColor);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_ret", (const void*)icall_out_JoyCoreUtilsRandomGetState_ret);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_o1", (const void*)icall_out_JoyCoreUtilsRandomGetState_o1);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_n1", (const void*)icall_out_JoyCoreUtilsRandomGetState_n1);

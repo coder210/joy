@@ -102,8 +102,11 @@ function ownsIssue(e, byName) {
 /* Lua 适配层 modules/lua/bindings/api/lapi.c 的 LUAX_MAX_ARGS 是运行期硬上限：
  * joy_value_t args[LUAX_MAX_ARGS]，argc 超过该值的 thunk 永远调不通。把同一约束前移到
  * 生成阶段，--enable 和 --check 都会在开放前拦住，不必再靠人工名单绕开。
- * 改动这个值时必须同步 lapi.c 的 #define。 */
-const THUNK_MAX_ARGS = 96;
+ * 改动这个值时必须同步 lapi.c 与 japi.c 的 #define。
+ * 现网最大展开值是 joy_r2d_particle_create 的 20；此前为容纳 joy_r2d_set_theme 的
+ * 65 个颜色分量把上限抬到 96，该接口改为按字段读写后回落 32，Lua/JS 的
+ * joy_value_t args[] 栈帧也随之缩小。 */
+const THUNK_MAX_ARGS = 32;
 
 /* 签名里只有「标量 / 句柄 / 可展开结构体（按值或 const 指针）」时，
  * 即使分级是 L3 也能安全生成 thunk。结构体指针按只读视图处理：thunk 在栈上

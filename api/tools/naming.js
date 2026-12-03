@@ -210,6 +210,10 @@ const ALIASES = new Map([
   ['joy_r2d_ctx_create', 'JuiCtxCreate'],
   ['joy_r2d_ctx_destroy', 'JuiCtxDestroy'],
   ['joy_r2d_set_theme', 'JuiSetTheme'],
+  /* 新增于 P2：主题的脚本入口。整份主题按字段展开是 65 个位置参数，脚本读不懂，
+   * 因此脚本侧走「按字段读写单个颜色」的两个接口，名字仍挂 Jui 家族。 */
+  ['joy_r2d_set_theme_u32', 'JuiSetThemeColor'],
+  ['joy_r2d_get_theme_u32', 'JuiGetThemeColor'],
   ['joy_r2d_im_begin', 'JuiBegin'],
   ['joy_r2d_im_end', 'JuiEnd'],
   ['joy_r2d_input_motion', 'JuiInputMotion'],
