@@ -191,25 +191,16 @@ static joy_value_t t_joy_core_lcg_random_next(joy_value_t* a, int n, joy_status_
         return joy_v_u32((uint32_t)_r);
 }
 
-static void dtor_out_joy_core_lcg_random_get_state(void* p) { free(p); }
-
 static joy_value_t t_joy_core_lcg_random_get_state(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_lcg_num_p p0;
-        joy_out_joy_core_lcg_random_get_state_t* b;
+        uint64_t _r;
         if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_lcg_random_get_state");
         if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_lcg_random_get_state.arg0");
         p0 = (joy_lcg_num_p)joy_obj_deref(a[0].as.handle, "joy_lcg_num_p", st);
         if (!p0) return joy_v_err(st, *st, "joy_core_lcg_random_get_state.arg0");
-        b = (joy_out_joy_core_lcg_random_get_state_t*)malloc(sizeof *b);
-        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_lcg_random_get_state");
-        memset(b, 0, sizeof *b);
-        b->ret = joy_core_lcg_random_get_state(p0);
-        {
-                uint64_t _h = joy_obj_register(b, "joy_out_joy_core_lcg_random_get_state_t", dtor_out_joy_core_lcg_random_get_state, "joy_core_lcg_random_get_state");
-                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_core_lcg_random_get_state"); }
-                return joy_v_handle(_h);
-        }
+        _r = joy_core_lcg_random_get_state(p0);
+        return joy_v_u64((uint64_t)_r);
 }
 
 static joy_value_t t_joy_core_lcg_random_set_state(joy_value_t* a, int n, joy_status_t* st)
@@ -1927,16 +1918,20 @@ static void dtor_out_joy_sys_accept(void* p) { free(p); }
 static joy_value_t t_joy_sys_accept(joy_value_t* a, int n, joy_status_t* st)
 {
         int64_t p0;
+        int p1;
         joy_out_joy_sys_accept_t* b;
-        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_accept");
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_accept");
         if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_accept.arg0");
         p0 = (int64_t)a[0].as.i64;
-        int32_t cap1 = 127;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_accept.arg1");
+        p1 = (int)a[1].as.i32;
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
         b = (joy_out_joy_sys_accept_t*)malloc(sizeof *b + (size_t)cap1);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_accept");
         memset(b, 0, sizeof *b);
         b->o1 = (char*)(b + 1);
-        b->ret = joy_sys_accept(p0, b->o1, &b->o2);
+        b->ret = joy_sys_accept(p0, b->o1, p1, &b->o3);
         b->n1 = cap1;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_accept_t", dtor_out_joy_sys_accept, "joy_sys_accept");
@@ -1967,16 +1962,20 @@ static void dtor_out_joy_sys_recv(void* p) { free(p); }
 static joy_value_t t_joy_sys_recv(joy_value_t* a, int n, joy_status_t* st)
 {
         int64_t p0;
+        int p1;
         joy_out_joy_sys_recv_t* b;
-        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_recv");
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_recv");
         if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recv.arg0");
         p0 = (int64_t)a[0].as.i64;
-        int32_t cap1 = 1024;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recv.arg1");
+        p1 = (int)a[1].as.i32;
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
         b = (joy_out_joy_sys_recv_t*)malloc(sizeof *b + (size_t)cap1);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recv");
         memset(b, 0, sizeof *b);
         b->o1 = (char*)(b + 1);
-        b->ret = joy_sys_recv(p0, b->o1);
+        b->ret = joy_sys_recv(p0, b->o1, p1);
         b->n1 = cap1;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_recv_t", dtor_out_joy_sys_recv, "joy_sys_recv");
@@ -1990,20 +1989,28 @@ static void dtor_out_joy_sys_recvfrom(void* p) { free(p); }
 static joy_value_t t_joy_sys_recvfrom(joy_value_t* a, int n, joy_status_t* st)
 {
         int64_t p0;
+        int p1;
+        int p2;
         joy_out_joy_sys_recvfrom_t* b;
-        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_recvfrom");
+        if (n != 3) return joy_v_err(st, JOY_ERR_ARGC, "joy_sys_recvfrom");
         if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recvfrom.arg0");
         p0 = (int64_t)a[0].as.i64;
-        int32_t cap1 = 1024;
-        int32_t cap2 = 127;
-        b = (joy_out_joy_sys_recvfrom_t*)malloc(sizeof *b + (size_t)cap1 + (size_t)cap2);
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recvfrom.arg1");
+        p1 = (int)a[1].as.i32;
+        if (a[2].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_sys_recvfrom.arg2");
+        p2 = (int)a[2].as.i32;
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        int32_t cap3 = (int32_t)p2;
+        if (cap3 < 0) cap3 = 0;
+        b = (joy_out_joy_sys_recvfrom_t*)malloc(sizeof *b + (size_t)cap1 + (size_t)cap3);
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recvfrom");
         memset(b, 0, sizeof *b);
         b->o1 = (char*)(b + 1);
-        b->o2 = (char*)(((b + 1) + cap1));
-        b->ret = joy_sys_recvfrom(p0, b->o1, b->o2, &b->o3);
+        b->o3 = (char*)(((b + 1) + cap1));
+        b->ret = joy_sys_recvfrom(p0, b->o1, p1, b->o3, p2, &b->o5);
         b->n1 = cap1;
-        b->n2 = cap2;
+        b->n3 = cap3;
         {
                 uint64_t _h = joy_obj_register(b, "joy_out_joy_sys_recvfrom_t", dtor_out_joy_sys_recvfrom, "joy_sys_recvfrom");
                 if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recvfrom"); }
@@ -7217,9 +7224,9 @@ static joy_value_t t_joy_collision_2d_check_rectangles(joy_value_t* a, int n, jo
 
 static joy_value_t t_joy_collision_2d_check_polygons(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_vec2_t* p0;
+        const joy_vec2_t* p0;
         int p1;
-        joy_vec2_t* p2;
+        const joy_vec2_t* p2;
         int p3;
         bool _r;
         if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2d_check_polygons");
@@ -7227,9 +7234,9 @@ static joy_value_t t_joy_collision_2d_check_polygons(joy_value_t* a, int n, joy_
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_polygons.arg1");
         if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_polygons.arg2");
         if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_check_polygons.arg3");
-        p0 = (joy_vec2_t*)a[0].as.str;
+        p0 = (const joy_vec2_t*)a[0].as.str;
         p1 = (int)a[1].as.i32;
-        p2 = (joy_vec2_t*)a[2].as.str;
+        p2 = (const joy_vec2_t*)a[2].as.str;
         p3 = (int)a[3].as.i32;
         _r = joy_collision_2d_check_polygons(p0, p1, p2, p3);
         return joy_v_bool((bool)_r);
@@ -7356,18 +7363,18 @@ static void dtor_out_joy_collision_2d_get_polygons(void* p) { free(p); }
 
 static joy_value_t t_joy_collision_2d_get_polygons(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_vec2_t* p0;
+        const joy_vec2_t* p0;
         int p1;
-        joy_vec2_t* p2;
+        const joy_vec2_t* p2;
         int p3;
         joy_out_joy_collision_2d_get_polygons_t* b;
         if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2d_get_polygons");
         if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_polygons.arg0");
-        p0 = (joy_vec2_t*)a[0].as.str;
+        p0 = (const joy_vec2_t*)a[0].as.str;
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_polygons.arg1");
         p1 = (int)a[1].as.i32;
         if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_polygons.arg2");
-        p2 = (joy_vec2_t*)a[2].as.str;
+        p2 = (const joy_vec2_t*)a[2].as.str;
         if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2d_get_polygons.arg3");
         p3 = (int)a[3].as.i32;
         b = (joy_out_joy_collision_2d_get_polygons_t*)malloc(sizeof *b);
@@ -8003,9 +8010,9 @@ static joy_value_t t_joy_collision_2df_check_rectangles(joy_value_t* a, int n, j
 
 static joy_value_t t_joy_collision_2df_check_polygons(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_vec2f_t* p0;
+        const joy_vec2f_t* p0;
         int p1;
-        joy_vec2f_t* p2;
+        const joy_vec2f_t* p2;
         int p3;
         bool _r;
         if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_check_polygons");
@@ -8013,9 +8020,9 @@ static joy_value_t t_joy_collision_2df_check_polygons(joy_value_t* a, int n, joy
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_polygons.arg1");
         if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_polygons.arg2");
         if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_check_polygons.arg3");
-        p0 = (joy_vec2f_t*)a[0].as.str;
+        p0 = (const joy_vec2f_t*)a[0].as.str;
         p1 = (int)a[1].as.i32;
-        p2 = (joy_vec2f_t*)a[2].as.str;
+        p2 = (const joy_vec2f_t*)a[2].as.str;
         p3 = (int)a[3].as.i32;
         _r = joy_collision_2df_check_polygons(p0, p1, p2, p3);
         return joy_v_bool((bool)_r);
@@ -8142,18 +8149,18 @@ static void dtor_out_joy_collision_find_min_separation(void* p) { free(p); }
 
 static joy_value_t t_joy_collision_find_min_separation(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_vec2f_t* p0;
+        const joy_vec2f_t* p0;
         int p1;
-        joy_vec2f_t* p2;
+        const joy_vec2f_t* p2;
         int p3;
         joy_out_joy_collision_find_min_separation_t* b;
         if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_find_min_separation");
         if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_find_min_separation.arg0");
-        p0 = (joy_vec2f_t*)a[0].as.str;
+        p0 = (const joy_vec2f_t*)a[0].as.str;
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_find_min_separation.arg1");
         p1 = (int)a[1].as.i32;
         if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_find_min_separation.arg2");
-        p2 = (joy_vec2f_t*)a[2].as.str;
+        p2 = (const joy_vec2f_t*)a[2].as.str;
         if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_find_min_separation.arg3");
         p3 = (int)a[3].as.i32;
         b = (joy_out_joy_collision_find_min_separation_t*)malloc(sizeof *b);
@@ -8171,18 +8178,18 @@ static void dtor_out_joy_collision_2df_get_polygons(void* p) { free(p); }
 
 static joy_value_t t_joy_collision_2df_get_polygons(joy_value_t* a, int n, joy_status_t* st)
 {
-        joy_vec2f_t* p0;
+        const joy_vec2f_t* p0;
         int p1;
-        joy_vec2f_t* p2;
+        const joy_vec2f_t* p2;
         int p3;
         joy_out_joy_collision_2df_get_polygons_t* b;
         if (n != 4) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_2df_get_polygons");
         if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_polygons.arg0");
-        p0 = (joy_vec2f_t*)a[0].as.str;
+        p0 = (const joy_vec2f_t*)a[0].as.str;
         if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_polygons.arg1");
         p1 = (int)a[1].as.i32;
         if (a[2].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_polygons.arg2");
-        p2 = (joy_vec2f_t*)a[2].as.str;
+        p2 = (const joy_vec2f_t*)a[2].as.str;
         if (a[3].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_2df_get_polygons.arg3");
         p3 = (int)a[3].as.i32;
         b = (joy_out_joy_collision_2df_get_polygons_t*)malloc(sizeof *b);
@@ -22199,10 +22206,10 @@ static const joy_value_kind k_joy_sys_set_sock_reuseaddr[] = { JOY_V_I64 };
 static const joy_value_kind k_joy_sys_bind[] = { JOY_V_I64, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_sys_connect[] = { JOY_V_I64, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_sys_listen[] = { JOY_V_I64 };
-static const joy_value_kind k_joy_sys_accept[] = { JOY_V_I64 };
+static const joy_value_kind k_joy_sys_accept[] = { JOY_V_I64, JOY_V_I32 };
 static const joy_value_kind k_joy_sys_send[] = { JOY_V_I64, JOY_V_STR, JOY_V_I32 };
-static const joy_value_kind k_joy_sys_recv[] = { JOY_V_I64 };
-static const joy_value_kind k_joy_sys_recvfrom[] = { JOY_V_I64 };
+static const joy_value_kind k_joy_sys_recv[] = { JOY_V_I64, JOY_V_I32 };
+static const joy_value_kind k_joy_sys_recvfrom[] = { JOY_V_I64, JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_sys_sendto[] = { JOY_V_I64, JOY_V_STR, JOY_V_I32, JOY_V_STR, JOY_V_I32 };
 static const joy_value_kind k_joy_sys_sleep[] = { JOY_V_I32 };
 static const joy_value_kind k_joy_net_iocp_server_create[] = { JOY_V_STR, JOY_V_I32 };
@@ -23251,7 +23258,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_lcg_random_create", "LcgRandomCreate", t_joy_core_lcg_random_create, 1, k_joy_core_lcg_random_create, JOY_V_HANDLE },
         { "core", "joy_core_lcg_random_destroy", "LcgRandomDestroy", t_joy_core_lcg_random_destroy, 1, k_joy_core_lcg_random_destroy, JOY_V_NULL },
         { "core", "joy_core_lcg_random_next", "LcgRandomNext", t_joy_core_lcg_random_next, 1, k_joy_core_lcg_random_next, JOY_V_U32 },
-        { "core", "joy_core_lcg_random_get_state", "LcgRandomGetState", t_joy_core_lcg_random_get_state, 1, k_joy_core_lcg_random_get_state, JOY_V_HANDLE },
+        { "core", "joy_core_lcg_random_get_state", "LcgRandomGetState", t_joy_core_lcg_random_get_state, 1, k_joy_core_lcg_random_get_state, JOY_V_U64 },
         { "core", "joy_core_lcg_random_set_state", "LcgRandomSetState", t_joy_core_lcg_random_set_state, 2, k_joy_core_lcg_random_set_state, JOY_V_NULL },
         { "scene", "joy_scene_procmap_config_default", "JpmConfigDefault", t_joy_scene_procmap_config_default, 1, k_joy_scene_procmap_config_default, JOY_V_NULL },
         { "scene", "joy_scene_procmap_config_add_spawn", "JpmConfigAddSpawn", t_joy_scene_procmap_config_add_spawn, 4, k_joy_scene_procmap_config_add_spawn, JOY_V_NULL },
@@ -23353,10 +23360,10 @@ static const joy_thunk_entry s_thunks[] = {
         { "sys", "joy_sys_bind", "SysBind", t_joy_sys_bind, 3, k_joy_sys_bind, JOY_V_BOOL },
         { "sys", "joy_sys_connect", "SysConnect", t_joy_sys_connect, 3, k_joy_sys_connect, JOY_V_BOOL },
         { "sys", "joy_sys_listen", "SysListen", t_joy_sys_listen, 1, k_joy_sys_listen, JOY_V_BOOL },
-        { "sys", "joy_sys_accept", "SysAccept", t_joy_sys_accept, 1, k_joy_sys_accept, JOY_V_HANDLE },
+        { "sys", "joy_sys_accept", "SysAccept", t_joy_sys_accept, 2, k_joy_sys_accept, JOY_V_HANDLE },
         { "sys", "joy_sys_send", "SysSend", t_joy_sys_send, 3, k_joy_sys_send, JOY_V_I32 },
-        { "sys", "joy_sys_recv", "SysRecv", t_joy_sys_recv, 1, k_joy_sys_recv, JOY_V_HANDLE },
-        { "sys", "joy_sys_recvfrom", "SysRecvfrom", t_joy_sys_recvfrom, 1, k_joy_sys_recvfrom, JOY_V_HANDLE },
+        { "sys", "joy_sys_recv", "SysRecv", t_joy_sys_recv, 2, k_joy_sys_recv, JOY_V_HANDLE },
+        { "sys", "joy_sys_recvfrom", "SysRecvfrom", t_joy_sys_recvfrom, 3, k_joy_sys_recvfrom, JOY_V_HANDLE },
         { "sys", "joy_sys_sendto", "SysSendto", t_joy_sys_sendto, 5, k_joy_sys_sendto, JOY_V_I32 },
         { "sys", "joy_sys_current_time", "SysCurrentTime", t_joy_sys_current_time, 0, NULL, JOY_V_I64 },
         { "sys", "joy_sys_sleep", "SysSleep", t_joy_sys_sleep, 1, k_joy_sys_sleep, JOY_V_NULL },
@@ -24775,16 +24782,16 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_sys_listen", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_listen";
         st = JOY_OK;
-        joy_api_call("joy_sys_accept", NULL, 4, &st);
+        joy_api_call("joy_sys_accept", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_accept";
         st = JOY_OK;
         joy_api_call("joy_sys_send", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_send";
         st = JOY_OK;
-        joy_api_call("joy_sys_recv", NULL, 3, &st);
+        joy_api_call("joy_sys_recv", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_recv";
         st = JOY_OK;
-        joy_api_call("joy_sys_recvfrom", NULL, 5, &st);
+        joy_api_call("joy_sys_recvfrom", NULL, 7, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_sys_recvfrom";
         st = JOY_OK;
         joy_api_call("joy_sys_sendto", NULL, 6, &st);
@@ -28330,22 +28337,6 @@ static int o_joy_core_utils_random_get_state(uint64_t h, int idx, joy_out_field_
         return 0;
 }
 
-static int o_joy_core_lcg_random_get_state(uint64_t h, int idx, joy_out_field_t* out)
-{
-        joy_out_joy_core_lcg_random_get_state_t* b;
-        if (!out) return 0;
-        b = (joy_out_joy_core_lcg_random_get_state_t*)joy_obj_deref(h, "joy_out_joy_core_lcg_random_get_state_t", NULL);
-        if (!b) return 0;
-        switch (idx) {
-        case 0:
-                out->name = "state";
-                out->kind = JOY_OUT_FIELD_VALUE;
-                out->value = joy_v_u64((uint64_t)b->ret.state);
-                return 1;
-        }
-        return 0;
-}
-
 static int o_joy_scene_procmap_rasterize(uint64_t h, int idx, joy_out_field_t* out)
 {
         joy_out_joy_scene_procmap_rasterize_t* b;
@@ -28969,7 +28960,7 @@ static int o_joy_sys_accept(uint64_t h, int idx, joy_out_field_t* out)
         case 2:
                 out->name = "port";
                 out->kind = JOY_OUT_FIELD_VALUE;
-                out->value = joy_v_i32((int)b->o2);
+                out->value = joy_v_i32((int)b->o3);
                 return 1;
         }
         return 0;
@@ -29018,13 +29009,13 @@ static int o_joy_sys_recvfrom(uint64_t h, int idx, joy_out_field_t* out)
         case 2:
                 out->name = "ip";
                 out->kind = JOY_OUT_FIELD_BYTES;
-                out->bytes = (const void*)b->o2;
-                { int n = 0; while (n < (int)b->n2 && b->o2[n]) n++; out->len = n; }
+                out->bytes = (const void*)b->o3;
+                { int n = 0; while (n < (int)b->n3 && b->o3[n]) n++; out->len = n; }
                 return 1;
         case 3:
                 out->name = "port";
                 out->kind = JOY_OUT_FIELD_VALUE;
-                out->value = joy_v_i32((int)b->o3);
+                out->value = joy_v_i32((int)b->o5);
                 return 1;
         }
         return 0;
@@ -31290,7 +31281,6 @@ static int o_joy_sys_get_local_ip(uint64_t h, int idx, joy_out_field_t* out)
 
 static const joy_out_field_probe s_out_probes[] = {
         o_joy_core_utils_random_get_state,
-        o_joy_core_lcg_random_get_state,
         o_joy_scene_procmap_rasterize,
         o_joy_scene_procmap_sample_open_tiles,
         o_joy_core_utils_strdup,

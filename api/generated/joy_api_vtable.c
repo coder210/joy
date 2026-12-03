@@ -87,6 +87,18 @@ static uint32_t shim_joy_core_lcg_random_next(void* _jv_ctx, LcgNum lcg)
         return (uint32_t) _jv_r.as.u32;
 }
 
+static uint64_t shim_joy_core_lcg_random_get_state(void* _jv_ctx, LcgNum lcg)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(lcg.h);
+        _jv_r = joy_api_call("joy_core_lcg_random_get_state", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U64) return (uint64_t)0;
+        return (uint64_t) _jv_r.as.u64;
+}
+
 static void shim_joy_core_lcg_random_set_state(void* _jv_ctx, LcgNum lcg, uint64_t state)
 {
         joy_value_t _jv_args[2];
@@ -14934,6 +14946,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->LcgRandomCreate = shim_joy_core_lcg_random_create;
         api->LcgRandomDestroy = shim_joy_core_lcg_random_destroy;
         api->LcgRandomNext = shim_joy_core_lcg_random_next;
+        api->LcgRandomGetState = shim_joy_core_lcg_random_get_state;
         api->LcgRandomSetState = shim_joy_core_lcg_random_set_state;
         api->JpmConfigDefault = shim_joy_scene_procmap_config_default;
         api->JpmConfigAddSpawn = shim_joy_scene_procmap_config_add_spawn;

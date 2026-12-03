@@ -11,7 +11,7 @@
 | 项 | 数量 |
 |---|---|
 | `joy.h` 中 `JOY_API` 声明 | 1181 |
-| `joy.h` 中值类型 `typedef struct` | 111 |
+| `joy.h` 中值类型 `typedef struct` | 110 |
 | IDL 条目 | 1181 |
 | 已开放（`status: on`） | 1181 |
 | 借用句柄（`borrowed`，不注册析构） | 48（已开放 48） |
@@ -22,9 +22,9 @@
 | 级别 | 含义 | 数量 |
 |---|---|---|
 | L0 | 纯标量 + const char*，可直接生成 | 296 |
-| L1 | 不透明指针 → 句柄，需所有权测试 | 657 |
+| L1 | 不透明指针 → 句柄，需所有权测试 | 658 |
 | L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 93 |
-| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 135 |
+| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 134 |
 | X | 历史级别：早期有意排除，现已取消（不再产生） | 0 |
 
 开放由 `joy.idl` 的 `status` 控制。`--enable` 只放行通过类型、所有权与
@@ -37,7 +37,7 @@
 | audio | 6 | 14 | 0 | 0 | 0 | 20 |
 | codec | 0 | 33 | 0 | 0 | 0 | 33 |
 | collision | 0 | 9 | 42 | 36 | 0 | 87 |
-| core | 33 | 43 | 0 | 31 | 0 | 107 |
+| core | 33 | 44 | 0 | 30 | 0 | 107 |
 | math | 232 | 0 | 0 | 0 | 0 | 232 |
 | net | 0 | 64 | 0 | 0 | 0 | 64 |
 | r2d | 4 | 275 | 35 | 38 | 0 | 352 |
@@ -65,12 +65,11 @@
 
 | 函数 | 原因 | 位置 |
 |---|---|---|
-| `joy_core_utils_random_get_state` | 非不透明指针 / 输出参数：uint32_t* | include/joy/jdefs.h:232 |
-| `joy_core_utils_random_set_state` | 非不透明指针 / 输出参数：uint32_t* | include/joy/jdefs.h:233 |
-| `joy_core_lcg_random_get_state` | 结构体按值返回 | include/joy/jdefs.h:245 |
-| `joy_scene_procmap_rasterize` | 非不透明指针 / 输出参数：int* | include/joy/jdefs.h:312 |
-| `joy_scene_procmap_bfs` | 非不透明指针 / 输出参数：int* | include/joy/jdefs.h:315 |
-| `joy_scene_procmap_sample_open_tiles` | 非不透明指针 / 输出参数：int* | include/joy/jdefs.h:318 |
+| `joy_core_utils_random_get_state` | 非不透明指针 / 输出参数：uint32_t* | include/joy/jdefs.h:228 |
+| `joy_core_utils_random_set_state` | 非不透明指针 / 输出参数：uint32_t* | include/joy/jdefs.h:229 |
+| `joy_scene_procmap_rasterize` | 非不透明指针 / 输出参数：int* | include/joy/jdefs.h:308 |
+| `joy_scene_procmap_bfs` | 非不透明指针 / 输出参数：int* | include/joy/jdefs.h:311 |
+| `joy_scene_procmap_sample_open_tiles` | 非不透明指针 / 输出参数：int* | include/joy/jdefs.h:314 |
 | `joy_core_utils_strdup` | 非不透明指针 / 输出参数：size_t* | src/jcore.h:20 |
 | `joy_core_utils_get_current_time` | 结构体按值返回 | src/jcore.h:21 |
 | `joy_core_utils_current_datetime` | 非 const char* 输出缓冲 | src/jcore.h:22 |
@@ -99,9 +98,9 @@
 | `joy_core_unpack_string` | 非 const char* 输出缓冲 | src/jcore.h:81 |
 | `joy_core_get_mouse_pos` | 结构体按值返回 | src/jcore.h:100 |
 | `joy_core_get_clipboard_text` | 非不透明指针 / 输出参数：size_t* | src/jcore.h:153 |
-| `joy_sys_accept` | 非 const char* 输出缓冲 | src/jsys.h:35 |
-| `joy_sys_recv` | 非 const char* 输出缓冲 | src/jsys.h:37 |
-| `joy_sys_recvfrom` | 非 const char* 输出缓冲 | src/jsys.h:38 |
+| `joy_sys_accept` | 非 const char* 输出缓冲 | src/jsys.h:36 |
+| `joy_sys_recv` | 非 const char* 输出缓冲 | src/jsys.h:38 |
+| `joy_sys_recvfrom` | 非 const char* 输出缓冲 | src/jsys.h:39 |
 | `joy_r2d_coordinates_from_window` | 结构体按值返回 | src/jr2d.h:38 |
 | `joy_r2d_get_color` | 结构体按值返回 | src/jr2d.h:49 |
 | `joy_r2d_get_logical_presentation` | 结构体按值返回 | src/jr2d.h:63 |

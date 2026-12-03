@@ -229,11 +229,10 @@ const char* luax_api_selftest(void)
                 "assert(Joy.Api.Bindings.JmathFtClamp(5, 0, 3) == 3, 'jmath/ft_clamp')\n"
                 "assert(Joy.Api.Bindings.JmathVec3CrossZ(1, 0, 0, 0, 1, 0) == 1, 'jmath/vec3_cross')\n"
                 "assert(math.abs(Joy.Api.Bindings.JmathVec2NormalizeX(3, 4) - 0.6) < 0.01, 'jmath/normalize')\n"
-                /* 多值返回：bundle 句柄按字段名直接读。 */
+                /* 状态是单个 uint64，直接返回数字。 */
                 "local st = Joy.Api.Bindings.LcgRandomGetState(r)\n"
-                "assert(type(st) == 'userdata', 'bundle/handle')\n"
-                "assert(type(st.state) == 'number', 'bundle/field')\n"
-                "st = nil\n"
+                "assert(type(st) == 'number', 'lcg/state')\n"
+                "assert(st == Joy.Api.Bindings.LcgRandomGetState(r), 'lcg/state stable')\n"
                 "r = nil\n"
                 "collectgarbage('collect')\n") != 0) {
                 const char* msg = lua_tostring(L, -1);

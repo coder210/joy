@@ -186,6 +186,7 @@ typedef struct JoyApi {
         LcgNum (*LcgRandomCreate)(void* _jv_ctx, uint64_t seed);
         void (*LcgRandomDestroy)(void* _jv_ctx, LcgNum lcg);
         uint32_t (*LcgRandomNext)(void* _jv_ctx, LcgNum lcg);
+        uint64_t (*LcgRandomGetState)(void* _jv_ctx, LcgNum lcg);
         void (*LcgRandomSetState)(void* _jv_ctx, LcgNum lcg, uint64_t state);
         void (*JpmConfigDefault)(void* _jv_ctx, JpmConfig cfg);
         void (*JpmConfigAddSpawn)(void* _jv_ctx, JpmConfig cfg, int cx10, int cz10, int radius10);

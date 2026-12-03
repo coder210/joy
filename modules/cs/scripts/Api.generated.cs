@@ -118,10 +118,10 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<long, byte*, int, byte> s_SysBind;
         private static delegate* unmanaged[Cdecl]<long, byte*, int, byte> s_SysConnect;
         private static delegate* unmanaged[Cdecl]<long, byte> s_SysListen;
-        private static delegate* unmanaged[Cdecl]<long, ulong> s_SysAccept;
+        private static delegate* unmanaged[Cdecl]<long, int, ulong> s_SysAccept;
         private static delegate* unmanaged[Cdecl]<long, byte*, int, int> s_SysSend;
-        private static delegate* unmanaged[Cdecl]<long, ulong> s_SysRecv;
-        private static delegate* unmanaged[Cdecl]<long, ulong> s_SysRecvfrom;
+        private static delegate* unmanaged[Cdecl]<long, int, ulong> s_SysRecv;
+        private static delegate* unmanaged[Cdecl]<long, int, int, ulong> s_SysRecvfrom;
         private static delegate* unmanaged[Cdecl]<long, byte*, int, byte*, int, int> s_SysSendto;
         private static delegate* unmanaged[Cdecl]<long> s_SysCurrentTime;
         private static delegate* unmanaged[Cdecl]<int, void> s_SysSleep;
@@ -1196,7 +1196,6 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoyCoreUtilsRandomGetState_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsRandomGetState_n1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoyCoreUtilsRandomGetState_o3;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_LcgRandomGetState_ret_state;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JpmRasterize_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int, int> s_Out_JpmRasterize_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JpmRasterize_n1;
@@ -1280,16 +1279,16 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_SysAccept_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysAccept_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysAccept_n1;
-        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysAccept_o2;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysAccept_o3;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecv_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysRecv_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecv_n1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysRecvfrom_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_n1;
-        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysRecvfrom_o2;
-        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_n2;
-        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_o3;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_SysRecvfrom_o3;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_n3;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_SysRecvfrom_o5;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_R2dCoordinatesFromWindow_ret_x;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_R2dCoordinatesFromWindow_ret_y;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_R2dGetColor_ret_ok;
@@ -1722,10 +1721,10 @@ namespace Joy.Api
             s_SysBind = (delegate* unmanaged[Cdecl]<long, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::SysBind");
             s_SysConnect = (delegate* unmanaged[Cdecl]<long, byte*, int, byte>)NativeFuncs.Lookup("Joy.Api.Native::SysConnect");
             s_SysListen = (delegate* unmanaged[Cdecl]<long, byte>)NativeFuncs.Lookup("Joy.Api.Native::SysListen");
-            s_SysAccept = (delegate* unmanaged[Cdecl]<long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysAccept");
+            s_SysAccept = (delegate* unmanaged[Cdecl]<long, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysAccept");
             s_SysSend = (delegate* unmanaged[Cdecl]<long, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::SysSend");
-            s_SysRecv = (delegate* unmanaged[Cdecl]<long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysRecv");
-            s_SysRecvfrom = (delegate* unmanaged[Cdecl]<long, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysRecvfrom");
+            s_SysRecv = (delegate* unmanaged[Cdecl]<long, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysRecv");
+            s_SysRecvfrom = (delegate* unmanaged[Cdecl]<long, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::SysRecvfrom");
             s_SysSendto = (delegate* unmanaged[Cdecl]<long, byte*, int, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::SysSendto");
             s_SysCurrentTime = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Api.Native::SysCurrentTime");
             s_SysSleep = (delegate* unmanaged[Cdecl]<int, void>)NativeFuncs.Lookup("Joy.Api.Native::SysSleep");
@@ -2800,7 +2799,6 @@ namespace Joy.Api
             s_Out_JoyCoreUtilsRandomGetState_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_o1");
             s_Out_JoyCoreUtilsRandomGetState_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_n1");
             s_Out_JoyCoreUtilsRandomGetState_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_o3");
-            s_Out_LcgRandomGetState_ret_state = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_LcgRandomGetState_ret_state");
             s_Out_JpmRasterize_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmRasterize_ret");
             s_Out_JpmRasterize_o1 = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmRasterize_o1");
             s_Out_JpmRasterize_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JpmRasterize_n1");
@@ -2884,16 +2882,16 @@ namespace Joy.Api
             s_Out_SysAccept_ret = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_ret");
             s_Out_SysAccept_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_o1");
             s_Out_SysAccept_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_n1");
-            s_Out_SysAccept_o2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_o2");
+            s_Out_SysAccept_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysAccept_o3");
             s_Out_SysRecv_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecv_ret");
             s_Out_SysRecv_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecv_o1");
             s_Out_SysRecv_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecv_n1");
             s_Out_SysRecvfrom_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_ret");
             s_Out_SysRecvfrom_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_o1");
             s_Out_SysRecvfrom_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_n1");
-            s_Out_SysRecvfrom_o2 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_o2");
-            s_Out_SysRecvfrom_n2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_n2");
-            s_Out_SysRecvfrom_o3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_o3");
+            s_Out_SysRecvfrom_o3 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_o3");
+            s_Out_SysRecvfrom_n3 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_n3");
+            s_Out_SysRecvfrom_o5 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_SysRecvfrom_o5");
             s_Out_R2dCoordinatesFromWindow_ret_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_R2dCoordinatesFromWindow_ret_x");
             s_Out_R2dCoordinatesFromWindow_ret_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_R2dCoordinatesFromWindow_ret_y");
             s_Out_R2dGetColor_ret_ok = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_R2dGetColor_ret_ok");
@@ -3848,9 +3846,9 @@ namespace Joy.Api
             return s_SysListen(sockfd) != 0;
         }
 
-        internal static ulong SysAccept(long sockfd)
+        internal static ulong SysAccept(long sockfd, int ip_cap)
         {
-            return s_SysAccept(sockfd);
+            return s_SysAccept(sockfd, ip_cap);
         }
 
         internal static int SysSend(long sockfd, string buf, int len)
@@ -3860,14 +3858,14 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
-        internal static ulong SysRecv(long sockfd)
+        internal static ulong SysRecv(long sockfd, int buf_cap)
         {
-            return s_SysRecv(sockfd);
+            return s_SysRecv(sockfd, buf_cap);
         }
 
-        internal static ulong SysRecvfrom(long sockfd)
+        internal static ulong SysRecvfrom(long sockfd, int buf_cap, int ip_cap)
         {
-            return s_SysRecvfrom(sockfd);
+            return s_SysRecvfrom(sockfd, buf_cap, ip_cap);
         }
 
         internal static int SysSendto(long sockfd, string buf, int len, string ip, int port)
@@ -9645,11 +9643,6 @@ namespace Joy.Api
             return s_Out_JoyCoreUtilsRandomGetState_o3(h);
         }
 
-        internal static ulong Out_LcgRandomGetState_ret_state(ulong h)
-        {
-            return s_Out_LcgRandomGetState_ret_state(h);
-        }
-
         internal static int Out_JpmRasterize_ret(ulong h)
         {
             return s_Out_JpmRasterize_ret(h);
@@ -10065,9 +10058,9 @@ namespace Joy.Api
             return s_Out_SysAccept_n1(h);
         }
 
-        internal static int Out_SysAccept_o2(ulong h)
+        internal static int Out_SysAccept_o3(ulong h)
         {
-            return s_Out_SysAccept_o2(h);
+            return s_Out_SysAccept_o3(h);
         }
 
         internal static int Out_SysRecv_ret(ulong h)
@@ -10100,19 +10093,19 @@ namespace Joy.Api
             return s_Out_SysRecvfrom_n1(h);
         }
 
-        internal static uint Out_SysRecvfrom_o2(ulong h, int idx)
+        internal static uint Out_SysRecvfrom_o3(ulong h, int idx)
         {
-            return s_Out_SysRecvfrom_o2(h, idx);
+            return s_Out_SysRecvfrom_o3(h, idx);
         }
 
-        internal static int Out_SysRecvfrom_n2(ulong h)
+        internal static int Out_SysRecvfrom_n3(ulong h)
         {
-            return s_Out_SysRecvfrom_n2(h);
+            return s_Out_SysRecvfrom_n3(h);
         }
 
-        internal static int Out_SysRecvfrom_o3(ulong h)
+        internal static int Out_SysRecvfrom_o5(ulong h)
         {
-            return s_Out_SysRecvfrom_o3(h);
+            return s_Out_SysRecvfrom_o5(h);
         }
 
         internal static float Out_R2dCoordinatesFromWindow_ret_x(ulong h)
@@ -12654,16 +12647,6 @@ namespace Joy.Api
         }
     }
 
-    /// <summary>joy_core_lcg_random_get_state 的多值返回。</summary>
-    public readonly struct LcgRandomGetStateResult
-    {
-        public readonly ulong State;
-        public LcgRandomGetStateResult(ulong state)
-        {
-            State = state;
-        }
-    }
-
     /// <summary>joy_core_utils_get_current_time 的多值返回。</summary>
     public readonly struct JoyCoreUtilsGetCurrentTimeResult
     {
@@ -14072,14 +14055,10 @@ namespace Joy.Api
             if (lcg == null) throw new ArgumentNullException(nameof(lcg));
             return Native.LcgRandomNext(lcg.Handle);
         }
-        public static LcgRandomGetStateResult LcgRandomGetState(LcgNum lcg)
+        public static ulong LcgRandomGetState(LcgNum lcg)
         {
             if (lcg == null) throw new ArgumentNullException(nameof(lcg));
-            ulong __b = Native.LcgRandomGetState(lcg.Handle);
-            ulong __v_ret_state;
-            __v_ret_state = Native.Out_LcgRandomGetState_ret_state(__b);
-            Native.Release(__b);
-            return new LcgRandomGetStateResult(__v_ret_state);
+            return Native.LcgRandomGetState(lcg.Handle);
         }
         public static void LcgRandomSetState(LcgNum lcg, ulong state)
         {
@@ -14785,12 +14764,12 @@ namespace Joy.Api
         {
             return Native.SysListen(sockfd);
         }
-        public static SysAcceptResult SysAccept(long sockfd)
+        public static SysAcceptResult SysAccept(long sockfd, int ip_cap)
         {
-            ulong __b = Native.SysAccept(sockfd);
+            ulong __b = Native.SysAccept(sockfd, ip_cap);
             long __v_ret;
             string __v_o1;
-            int __v_o2;
+            int __v_o3;
             __v_ret = Native.Out_SysAccept_ret(__b);
             int __n_o1 = Native.Out_SysAccept_n1(__b);
             if (__n_o1 < 0) __n_o1 = 0;
@@ -14803,17 +14782,17 @@ namespace Joy.Api
                 }
                 __v_o1 = __sb_o1.ToString();
             }
-            __v_o2 = Native.Out_SysAccept_o2(__b);
+            __v_o3 = Native.Out_SysAccept_o3(__b);
             Native.Release(__b);
-            return new SysAcceptResult(__v_ret, __v_o1, __v_o2);
+            return new SysAcceptResult(__v_ret, __v_o1, __v_o3);
         }
         public static int SysSend(long sockfd, string buf, int len)
         {
             return Native.SysSend(sockfd, buf, len);
         }
-        public static SysRecvResult SysRecv(long sockfd)
+        public static SysRecvResult SysRecv(long sockfd, int buf_cap)
         {
-            ulong __b = Native.SysRecv(sockfd);
+            ulong __b = Native.SysRecv(sockfd, buf_cap);
             int __ret = Native.Out_SysRecv_ret(__b);
             int __v_ret;
             byte[] __v_o1;
@@ -14828,14 +14807,14 @@ namespace Joy.Api
             Native.Release(__b);
             return new SysRecvResult(__v_ret, __v_o1);
         }
-        public static SysRecvfromResult SysRecvfrom(long sockfd)
+        public static SysRecvfromResult SysRecvfrom(long sockfd, int buf_cap, int ip_cap)
         {
-            ulong __b = Native.SysRecvfrom(sockfd);
+            ulong __b = Native.SysRecvfrom(sockfd, buf_cap, ip_cap);
             int __ret = Native.Out_SysRecvfrom_ret(__b);
             int __v_ret;
             byte[] __v_o1;
-            string __v_o2;
-            int __v_o3;
+            string __v_o3;
+            int __v_o5;
             __v_ret = __ret;
             int __n_o1 = Native.Out_SysRecvfrom_n1(__b);
             if (__n_o1 < 0) __n_o1 = 0;
@@ -14844,20 +14823,20 @@ namespace Joy.Api
             for (int __i = 0; __i < __n_o1; ++__i)
                 __a_o1[__i] = (byte)Native.Out_SysRecvfrom_o1(__b, __i);
             __v_o1 = __a_o1;
-            int __n_o2 = Native.Out_SysRecvfrom_n2(__b);
-            if (__n_o2 < 0) __n_o2 = 0;
+            int __n_o3 = Native.Out_SysRecvfrom_n3(__b);
+            if (__n_o3 < 0) __n_o3 = 0;
             {
-                var __sb_o2 = new System.Text.StringBuilder();
-                for (int __i = 0; __i < __n_o2; ++__i) {
-                    int __c = (int)Native.Out_SysRecvfrom_o2(__b, __i);
+                var __sb_o3 = new System.Text.StringBuilder();
+                for (int __i = 0; __i < __n_o3; ++__i) {
+                    int __c = (int)Native.Out_SysRecvfrom_o3(__b, __i);
                     if (__c == 0) break;
-                    __sb_o2.Append((char)__c);
+                    __sb_o3.Append((char)__c);
                 }
-                __v_o2 = __sb_o2.ToString();
+                __v_o3 = __sb_o3.ToString();
             }
-            __v_o3 = Native.Out_SysRecvfrom_o3(__b);
+            __v_o5 = Native.Out_SysRecvfrom_o5(__b);
             Native.Release(__b);
-            return new SysRecvfromResult(__v_ret, __v_o1, __v_o2, __v_o3);
+            return new SysRecvfromResult(__v_ret, __v_o1, __v_o3, __v_o5);
         }
         public static int SysSendto(long sockfd, string buf, int len, string ip, int port)
         {

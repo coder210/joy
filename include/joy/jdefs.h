@@ -99,10 +99,6 @@ static inline float pixels_to_meters(float pixels) { return pixels / (float)PIXE
 /* 解包字符串的唯一上限（超出返回 -1）。 */
 #define JOY_CORE_UNPACK_STRING_MAX   1024
 
-typedef struct joy_core_lcg_random_get_state_result {
-        uint64_t state;
-} joy_core_lcg_random_get_state_result_t;
-
 typedef struct joy_core_utils_get_current_time_result {
         bool ok;
         uint64_t ms_ticks;
@@ -242,7 +238,7 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
         JOY_API uint32_t    joy_core_lcg_random_next(joy_lcg_num_p lcg);
         // 导出/恢复 LCG 当前状态（单值）。帧同步：客户端 join 时用服务端当前状态恢复，
         // 保证两端从同一推进位置继续，随机序列一致。
-        JOY_API joy_core_lcg_random_get_state_result_t joy_core_lcg_random_get_state(joy_lcg_num_p lcg);
+        JOY_API uint64_t joy_core_lcg_random_get_state(joy_lcg_num_p lcg);
         JOY_API void        joy_core_lcg_random_set_state(joy_lcg_num_p lcg, uint64_t state);
 
         // ============ 泛洪聚团程序化地图生成（jprocmap） ============

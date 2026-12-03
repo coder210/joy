@@ -1201,12 +1201,10 @@ joy_core_lcg_random_next(joy_lcg_num_p lcg)
 	return (uint32_t)(lcg->state >> 32); // 取高 32 位，避免低位的短周期相关
 }
 
-joy_core_lcg_random_get_state_result_t
+uint64_t
 joy_core_lcg_random_get_state(joy_lcg_num_p lcg)
 {
-	joy_core_lcg_random_get_state_result_t ret = { 0 };
-	if (lcg) ret.state = lcg->state;
-	return ret;
+	return lcg ? lcg->state : 0;
 }
 
 void

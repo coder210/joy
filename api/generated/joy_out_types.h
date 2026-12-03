@@ -13,10 +13,6 @@ typedef struct joy_out_joy_core_utils_random_get_state_t {
         int o3;
 } joy_out_joy_core_utils_random_get_state_t;
 
-typedef struct joy_out_joy_core_lcg_random_get_state_t {
-        joy_core_lcg_random_get_state_result_t ret;
-} joy_out_joy_core_lcg_random_get_state_t;
-
 typedef struct joy_out_joy_scene_procmap_rasterize_t {
         int ret;
         int* o1;
@@ -180,7 +176,7 @@ typedef struct joy_out_joy_sys_accept_t {
         int64_t ret;
         char* o1;
         int32_t n1;
-        int o2;
+        int o3;
 } joy_out_joy_sys_accept_t;
 
 typedef struct joy_out_joy_sys_recv_t {
@@ -193,9 +189,9 @@ typedef struct joy_out_joy_sys_recvfrom_t {
         int ret;
         char* o1;
         int32_t n1;
-        char* o2;
-        int32_t n2;
-        int o3;
+        char* o3;
+        int32_t n3;
+        int o5;
 } joy_out_joy_sys_recvfrom_t;
 
 typedef struct joy_out_joy_r2d_coordinates_from_window_t {

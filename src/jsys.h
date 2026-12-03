@@ -32,10 +32,12 @@ extern "C" {
         JOY_API bool joy_sys_bind(int64_t sockfd, const char* ip, int port);
         JOY_API bool joy_sys_connect(int64_t sockfd, const char* ip, int port);
         JOY_API bool joy_sys_listen(int64_t sockfd);
-        JOY_API int64_t joy_sys_accept(int64_t sockfd, char* ip, int* port);
+        /* 输出缓冲一律由调用方给容量：容量 <= 0 或 buf 为空时返回 -1。 */
+        JOY_API int64_t joy_sys_accept(int64_t sockfd, char* ip, int ip_cap, int* port);
         JOY_API int joy_sys_send(int64_t sockfd, const char* buf, int len);
-        JOY_API int joy_sys_recv(int64_t sockfd, char* buf);
-        JOY_API int joy_sys_recvfrom(int64_t sockfd, char* buf, char* ip, int* port);
+        JOY_API int joy_sys_recv(int64_t sockfd, char* buf, int buf_cap);
+        JOY_API int joy_sys_recvfrom(int64_t sockfd, char* buf, int buf_cap,
+                char* ip, int ip_cap, int* port);
         JOY_API int joy_sys_sendto(int64_t sockfd, const char* buf,
                 int len, const char* ip, int port);
         JOY_API int64_t joy_sys_current_time();

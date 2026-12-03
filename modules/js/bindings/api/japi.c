@@ -257,11 +257,10 @@ const char* jsopen_api_selftest(void)
                 "var threw = false;\n"
                 "try { Joy.Api.Bindings.LcgRandomNext(1); } catch (e) { threw = true; }\n"
                 "if (!threw) throw new Error('type guard');\n"
-                /* 多值返回：bundle 句柄按字段名直接读。 */
+                /* 状态是单个 uint64，直接返回数字。 */
                 "var st = Joy.Api.Bindings.LcgRandomGetState(r);\n"
-                "if (typeof st !== 'object' || st === null) throw new Error('bundle/handle');\n"
-                "if (typeof st.state !== 'number') throw new Error('bundle/field');\n"
-                "st = null;\n"
+                "if (typeof st !== 'number') throw new Error('lcg/state');\n"
+                "if (st !== Joy.Api.Bindings.LcgRandomGetState(r)) throw new Error('lcg/state stable');\n"
                 "r = null;\n") != 0) {
                 snprintf(errbuf, sizeof(errbuf), "js/%s", duk_safe_to_string(ctx, -1));
                 duk_destroy_heap(ctx);

@@ -448,7 +448,7 @@ bool joy_sys_listen(int64_t sockfd)
 	return resval;
 }
 
-int64_t joy_sys_accept(int64_t sockfd, char* ip, int* port)
+int64_t joy_sys_accept(int64_t sockfd, char* ip, int ip_cap, int* port)
 {
 	int64_t acceptfd;
 #if defined(JOY_WIN) || defined(JOY_LINUX)
@@ -458,10 +458,21 @@ int64_t joy_sys_accept(int64_t sockfd, char* ip, int* port)
 #else
 	socklen_t len = sizeof(client);
 #endif
+	if (ip && ip_cap > 0) ip[0] = '\0';
+	if (port) *port = 0;
 	acceptfd = accept(sockfd, (struct sockaddr*)&client, &len);
-	strncpy(ip, inet_ntoa(client.sin_addr), JOY_MAX_IP);
-	*port = ntohs(client.sin_port);
+	if (acceptfd >= 0) {
+		if (ip && ip_cap > 0) {
+			strncpy(ip, inet_ntoa(client.sin_addr), (size_t)ip_cap - 1);
+			ip[ip_cap - 1] = '\0';
+		}
+		if (port) *port = ntohs(client.sin_port);
+	}
 #else
+	(void)sockfd;
+	(void)ip;
+	(void)ip_cap;
+	(void)port;
 	acceptfd = 0;
 #endif
 	return acceptfd;
@@ -478,20 +489,23 @@ int joy_sys_send(int64_t sockfd, const char* buf, int len)
 	return n;
 }
 
-int joy_sys_recv(int64_t sockfd, char* buf)
+int joy_sys_recv(int64_t sockfd, char* buf, int buf_cap)
 {
 	int n;
+	if (!buf || buf_cap <= 0) return -1;
 #if defined(JOY_WIN) || defined(JOY_LINUX)
-	/* 调用方的 buf 是 char[JOY_MAX_BUFFER], 留 1 字节给结尾的 '\0' */
-	n = recv(sockfd, buf, JOY_MAX_BUFFER - 1, 0);
-	if (n > 0) buf[n] = 0;
+	/* 留 1 字节给结尾的 '\0' */
+	n = recv(sockfd, buf, buf_cap - 1, 0);
+	if (n >= 0) buf[n] = 0;
 #else
+	(void)sockfd;
 	n = -1;
 #endif
 	return n;
 }
 
-int joy_sys_recvfrom(int64_t sockfd, char* buf, char* ip, int* port)
+int joy_sys_recvfrom(int64_t sockfd, char* buf, int buf_cap,
+	char* ip, int ip_cap, int* port)
 {
 	int n;
 #if defined(JOY_WIN)
@@ -499,19 +513,24 @@ int joy_sys_recvfrom(int64_t sockfd, char* buf, char* ip, int* port)
 #else
 	socklen_t len;
 #endif
-	if (ip) ip[0] = '\0';
+	if (!buf || buf_cap <= 0) return -1;
+	if (ip && ip_cap > 0) ip[0] = '\0';
 	if (port) *port = 0;
 #if defined(JOY_WIN) || defined(JOY_LINUX)
 	struct sockaddr_in peer;
 	len = sizeof(peer);
-	n = recvfrom(sockfd, buf, JOY_MAX_BUFFER, 0,
+	n = recvfrom(sockfd, buf, buf_cap, 0,
 		(struct sockaddr*)&peer, &len);
 	/* 只有成功收到数据时 peer 才被填充, 失败时不能读未初始化内容 */
-	if (n >= 0 && ip && port) {
-		strcpy(ip, inet_ntoa(peer.sin_addr));
-		*port = ntohs(peer.sin_port);
+	if (n >= 0) {
+		if (ip && ip_cap > 0) {
+			strncpy(ip, inet_ntoa(peer.sin_addr), (size_t)ip_cap - 1);
+			ip[ip_cap - 1] = '\0';
+		}
+		if (port) *port = ntohs(peer.sin_port);
 	}
 #else
+	(void)sockfd;
 	n = -1;
 #endif
 	return n;

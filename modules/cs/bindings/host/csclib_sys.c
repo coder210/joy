@@ -1,10 +1,11 @@
 /* C# -> joy glue: hand-written sys socket adapters.
  *
- * IDL L3 boundary: APIs with output buffers / out params (joy_sys_recv,
- * joy_sys_recvfrom, joy_sys_accept, joy_sys_get_local_ips) cannot be expressed
- * by the joy_value thunk ABI, so joy.idl keeps them status:off. These adapters
- * keep byte-safe managed signatures (byte[] / out) while still calling the same
- * joy sys API, following the csclib_net.c precedent.
+ * joy.idl keeps joy_sys_accept / joy_sys_recv / joy_sys_recvfrom status:on and
+ * generates Joy.Api.Sys.Sys* wrappers, but those take a capacity int and hand
+ * back a result bundle. Managed network code instead needs to pass its own
+ * byte[] buffer plus out params, so the adapters below stay hand-written and
+ * call the same joy sys API with explicit capacities, following the
+ * csclib_net.c precedent.
  *
  * ASCII-only comments: MSVC reads UTF-8-without-BOM as the local codepage.
  */
@@ -28,7 +29,7 @@ static void copy_text(uint8_t* out, int32_t cap, const char* src)
 static int32_t w_recv(int64_t sockfd, uint8_t* out, int32_t cap)
 {
         char buf[JOY_MAX_BUFFER];
-        int32_t n = (int32_t)joy_sys_recv(sockfd, buf);
+        int32_t n = (int32_t)joy_sys_recv(sockfd, buf, (int)sizeof(buf));
         if (n <= 0) return n;
         if (n > (int32_t)sizeof(buf)) n = (int32_t)sizeof(buf);
         if (out && cap > 0) {
@@ -44,7 +45,8 @@ static int32_t w_recvfrom(int64_t sockfd, uint8_t* out, int32_t cap,
         char buf[JOY_MAX_BUFFER];
         char ipbuf[JOY_MAX_IP];
         int peer_port = 0;
-        int32_t n = (int32_t)joy_sys_recvfrom(sockfd, buf, ipbuf, &peer_port);
+        int32_t n = (int32_t)joy_sys_recvfrom(sockfd, buf, (int)sizeof(buf),
+                                              ipbuf, (int)sizeof(ipbuf), &peer_port);
 
         if (port) *port = 0;
         if (n < 0) return n;
@@ -62,7 +64,7 @@ static int64_t w_accept(int64_t sockfd, uint8_t* ip, int32_t ipcap, int32_t* por
 {
         char ipbuf[JOY_MAX_IP];
         int peer_port = 0;
-        int64_t fd = joy_sys_accept(sockfd, ipbuf, &peer_port);
+        int64_t fd = joy_sys_accept(sockfd, ipbuf, (int)sizeof(ipbuf), &peer_port);
 
         if (port) *port = 0;
         /* joy_sys_accept fills ip only when accept() succeeds. */

@@ -588,14 +588,12 @@ joy_collision_tilemap_sweep_y(joy_fp_t px, joy_fp_t py, joy_fp_t vy, joy_fp_t ti
 
 /* SAT-based polygon-polygon overlap test */
 bool
-joy_collision_2df_check_polygons(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num)
+joy_collision_2df_check_polygons(const joy_vec2f_t* a_vertices, int a_num, const joy_vec2f_t* b_vertices, int b_num)
 {
-	joy_polygonf_t a = { a_vertices, a_num };
-	joy_polygonf_t b = { b_vertices, b_num };
-        joy_collision_find_min_separation_result_t ab = joy_collision_find_min_separation(a.vertices, a.num_vertices, b.vertices, b.num_vertices);
+        joy_collision_find_min_separation_result_t ab = joy_collision_find_min_separation(a_vertices, a_num, b_vertices, b_num);
         if (ab.separation >= fp_zero())
                 return false;
-        joy_collision_find_min_separation_result_t ba = joy_collision_find_min_separation(b.vertices, b.num_vertices, a.vertices, a.num_vertices);
+        joy_collision_find_min_separation_result_t ba = joy_collision_find_min_separation(b_vertices, b_num, a_vertices, a_num);
         if (ba.separation >= fp_zero())
                 return false;
         return true;
@@ -915,29 +913,27 @@ joy_collision_2df_get_rectangles(joy_rectanglef_t a, joy_fp_t a_angle,
 }
 
 
-static joy_vec2f_t edge_at(joy_polygonf_t poly, int index)
+static joy_vec2f_t edge_at(const joy_vec2f_t* vertices, int num_vertices, int index)
 {
         joy_vec2f_t next_vertex, curr_vertex;
-        curr_vertex = poly.vertices[index];
-        next_vertex = poly.vertices[(index + 1) % poly.num_vertices];
+        curr_vertex = vertices[index];
+        next_vertex = vertices[(index + 1) % num_vertices];
         return vec2f_sub(next_vertex, curr_vertex);
 }
 
 joy_collision_find_min_separation_result_t
-joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num)
+joy_collision_find_min_separation(const joy_vec2f_t* a_vertices, int a_num, const joy_vec2f_t* b_vertices, int b_num)
 {
         joy_collision_find_min_separation_result_t result = {0};
-	joy_polygonf_t a = { a_vertices, a_num };
-	joy_polygonf_t b = { b_vertices, b_num };
 	joy_fp_t separation, min_sep, proj;
         joy_vec2f_t va, vb, normal, min_vertex;
         separation = fp_min_value();
-        for (int i = 0; i < a.num_vertices; i++) {
-                va = a.vertices[i];
-                normal = vec2f_normal(edge_at(a, i));
+        for (int i = 0; i < a_num; i++) {
+                va = a_vertices[i];
+                normal = vec2f_normal(edge_at(a_vertices, a_num, i));
                 min_sep = fp_max_value();
-                for (int j = 0; j < b.num_vertices; j++) {
-                        vb = b.vertices[j];
+                for (int j = 0; j < b_num; j++) {
+                        vb = b_vertices[j];
                         proj = vec2f_dot(vec2f_sub(vb, va), normal);
                         if (proj < min_sep) {
                                 min_sep = proj;
@@ -946,7 +942,7 @@ joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_
                 }
                 if (min_sep > separation) {
                         separation = min_sep;
-                        joy_vec2f_t axis = edge_at(a, i);
+                        joy_vec2f_t axis = edge_at(a_vertices, a_num, i);
                         result.axis_x = axis.x;
                         result.axis_y = axis.y;
                         result.point_x = min_vertex.x;
@@ -958,16 +954,14 @@ joy_collision_find_min_separation(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_
 }
 
 joy_collision_2df_get_polygons_result_t
-joy_collision_2df_get_polygons(joy_vec2f_t* a_vertices, int a_num, joy_vec2f_t* b_vertices, int b_num)
+joy_collision_2df_get_polygons(const joy_vec2f_t* a_vertices, int a_num, const joy_vec2f_t* b_vertices, int b_num)
 {
         joy_collision_2df_get_polygons_result_t result = {0};
-	joy_polygonf_t a = { a_vertices, a_num };
-	joy_polygonf_t b = { b_vertices, b_num };
         joy_vec2f_t distance;
-        joy_collision_find_min_separation_result_t ab = joy_collision_find_min_separation(a.vertices, a.num_vertices, b.vertices, b.num_vertices);
+        joy_collision_find_min_separation_result_t ab = joy_collision_find_min_separation(a_vertices, a_num, b_vertices, b_num);
         if (ab.separation >= 0)
                 return result;
-        joy_collision_find_min_separation_result_t ba = joy_collision_find_min_separation(b.vertices, b.num_vertices, a.vertices, a.num_vertices);
+        joy_collision_find_min_separation_result_t ba = joy_collision_find_min_separation(b_vertices, b_num, a_vertices, a_num);
         if (ba.separation >= 0)
                 return result;
         if (ab.separation > ba.separation) {
@@ -1665,44 +1659,43 @@ bool joy_collision_2d_check_circle_rectangle(joy_circle_t a, joy_rectangle_t b)
 }
 
 /* ---- 辅助：获取多边形某条边 ---- */
-static joy_vec2_t poly_edge(joy_polygon_t poly, int index)
+static joy_vec2_t poly_edge(const joy_vec2_t* vertices, int num_vertices, int index)
 {
-        joy_vec2_t curr = poly.vertices[index];
-        joy_vec2_t next = poly.vertices[(index + 1) % poly.num_vertices];
+        joy_vec2_t curr = vertices[index];
+        joy_vec2_t next = vertices[(index + 1) % num_vertices];
         return vec2_sub(next, curr);
 }
 
 /* ---- 辅助：计算多边形间最小分离 ---- */
-static joy_ft_t poly_min_sep(joy_polygon_t a, joy_polygon_t b, joy_vec2_t* axis, joy_vec2_t* point)
+static joy_ft_t poly_min_sep(const joy_vec2_t* a_vertices, int a_num, const joy_vec2_t* b_vertices, int b_num,
+        joy_vec2_t* axis, joy_vec2_t* point)
 {
         joy_ft_t separation = -FLT_MAX;
-        for (int i = 0; i < a.num_vertices; i++) {
-                joy_vec2_t va = a.vertices[i];
-                joy_vec2_t normal = vec2_normal(poly_edge(a, i));
+        for (int i = 0; i < a_num; i++) {
+                joy_vec2_t va = a_vertices[i];
+                joy_vec2_t normal = vec2_normal(poly_edge(a_vertices, a_num, i));
                 joy_ft_t min_sep = FLT_MAX;
                 joy_vec2_t min_vertex = {0,0};
-                for (int j = 0; j < b.num_vertices; j++) {
-                        joy_vec2_t vb = b.vertices[j];
+                for (int j = 0; j < b_num; j++) {
+                        joy_vec2_t vb = b_vertices[j];
                         joy_ft_t proj = vec2_dot(vec2_sub(vb, va), normal);
                         if (proj < min_sep) { min_sep = proj; min_vertex = vb; }
                 }
                 if (min_sep > separation) {
                         separation = min_sep;
-                        *axis = poly_edge(a, i);
+                        *axis = poly_edge(a_vertices, a_num, i);
                         *point = min_vertex;
                 }
         }
         return separation;
 }
 
-bool joy_collision_2d_check_polygons(joy_vec2_t* a_vertices, int a_num, joy_vec2_t* b_vertices, int b_num)
+bool joy_collision_2d_check_polygons(const joy_vec2_t* a_vertices, int a_num, const joy_vec2_t* b_vertices, int b_num)
 {
-	joy_polygon_t a = { a_vertices, a_num };
-	joy_polygon_t b = { b_vertices, b_num };
 	joy_vec2_t axis, point;
-        joy_ft_t ab_sep = poly_min_sep(a, b, &axis, &point);
+        joy_ft_t ab_sep = poly_min_sep(a_vertices, a_num, b_vertices, b_num, &axis, &point);
         if (ab_sep >= 0) return false;
-        joy_ft_t ba_sep = poly_min_sep(b, a, &axis, &point);
+        joy_ft_t ba_sep = poly_min_sep(b_vertices, b_num, a_vertices, a_num, &axis, &point);
         if (ba_sep >= 0) return false;
         return true;
 }
@@ -1821,15 +1814,13 @@ joy_collision_2d_get_rectangles(joy_rectangle_t a, joy_ft_t a_angle,
 }
 
 joy_collision_2d_get_polygons_result_t
-joy_collision_2d_get_polygons(joy_vec2_t* a_vertices, int a_num, joy_vec2_t* b_vertices, int b_num)
+joy_collision_2d_get_polygons(const joy_vec2_t* a_vertices, int a_num, const joy_vec2_t* b_vertices, int b_num)
 {
         joy_collision_2d_get_polygons_result_t result = {0};
-	joy_polygon_t a = { a_vertices, a_num };
-	joy_polygon_t b = { b_vertices, b_num };
 	joy_vec2_t a_axis, b_axis, a_point, b_point, distance;
-        joy_ft_t ab_sep = poly_min_sep(a, b, &a_axis, &a_point);
+        joy_ft_t ab_sep = poly_min_sep(a_vertices, a_num, b_vertices, b_num, &a_axis, &a_point);
         if (ab_sep >= 0) return result;
-        joy_ft_t ba_sep = poly_min_sep(b, a, &b_axis, &b_point);
+        joy_ft_t ba_sep = poly_min_sep(b_vertices, b_num, a_vertices, a_num, &b_axis, &b_point);
         if (ba_sep >= 0) return result;
         if (ab_sep > ba_sep) {
                 joy_vec2_t normal = vec2_normal(a_axis);
