@@ -23,7 +23,7 @@ extern "C" {
         JOY_API joy_raw_p joy_r3d_create_pipeline(joy_raw_p device,
                 joy_raw_p vertex_shader, joy_raw_p fragment_shader,
                 int swapchain_format, int depth_format);
-        JOY_API joy_raw_p joy_r3d_upload_buffer(joy_raw_p device, joy_const_raw_p data, size_t size);
+        JOY_API joy_raw_p joy_r3d_upload_buffer(joy_raw_p device, joy_const_raw_p data, uint64_t size);
         JOY_API joy_raw_p joy_r3d_create_solid_texture(joy_raw_p device,
                 unsigned char r, unsigned char g, unsigned char b, unsigned char a);
         JOY_API joy_raw_p joy_r3d_create_depth_texture(joy_raw_p device, int width, int height);

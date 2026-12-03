@@ -774,16 +774,16 @@ int joy_sys_get_local_ip_count(void)
         return sys_collect_local_ips(ips, JOY_SYS_MAX_LOCAL_IPS);
 }
 
-int joy_sys_get_local_ip(int index, char* buf, int buf_capacity)
+int joy_sys_get_local_ip(int index, char* buf, int buf_cap)
 {
         char ips[JOY_SYS_MAX_LOCAL_IPS][JOY_MAX_IP];
         int count;
 
-        if (index < 0 || !buf || buf_capacity <= 0) return 0;
+        if (index < 0 || !buf || buf_cap <= 0) return 0;
         count = sys_collect_local_ips(ips, JOY_SYS_MAX_LOCAL_IPS);
         if (index >= count) return 0;
-        strncpy(buf, ips[index], (size_t)buf_capacity - 1);
-        buf[buf_capacity - 1] = '\0';
+        strncpy(buf, ips[index], (size_t)buf_cap - 1);
+        buf[buf_cap - 1] = '\0';
         return (int)strlen(buf);
 }
 

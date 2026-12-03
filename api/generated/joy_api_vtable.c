@@ -1616,9 +1616,9 @@ static void shim_joy_r2d_image_set_scale_mode(void* _jv_ctx, Image image, int ne
         return;
 }
 
-static Jtext shim_joy_r2d_text_createx(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static Jtext shim_joy_r2d_text_createx(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
-        joy_value_t _jv_args[8];
+        joy_value_t _jv_args[7];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         Jtext _jv_out;
@@ -1626,31 +1626,29 @@ static Jtext shim_joy_r2d_text_createx(void* _jv_ctx, Jr2d r2d, Font font, const
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_handle(font.h);
         _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_args[4] = joy_v_u32(color_r);
-        _jv_args[5] = joy_v_u32(color_g);
-        _jv_args[6] = joy_v_u32(color_b);
-        _jv_args[7] = joy_v_u32(color_a);
-        _jv_r = joy_api_call("joy_r2d_text_createx", _jv_args, 8, &_jv_st);
+        _jv_args[3] = joy_v_u32(color_r);
+        _jv_args[4] = joy_v_u32(color_g);
+        _jv_args[5] = joy_v_u32(color_b);
+        _jv_args[6] = joy_v_u32(color_a);
+        _jv_r = joy_api_call("joy_r2d_text_createx", _jv_args, 7, &_jv_st);
         _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
         return _jv_out;
 }
 
-static void shim_joy_r2d_text_updatex(void* _jv_ctx, Jtext text, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static void shim_joy_r2d_text_updatex(void* _jv_ctx, Jtext text, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
-        joy_value_t _jv_args[8];
+        joy_value_t _jv_args[7];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(text.h);
         _jv_args[1] = joy_v_handle(font.h);
         _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_args[4] = joy_v_u32(color_r);
-        _jv_args[5] = joy_v_u32(color_g);
-        _jv_args[6] = joy_v_u32(color_b);
-        _jv_args[7] = joy_v_u32(color_a);
-        _jv_r = joy_api_call("joy_r2d_text_updatex", _jv_args, 8, &_jv_st);
+        _jv_args[3] = joy_v_u32(color_r);
+        _jv_args[4] = joy_v_u32(color_g);
+        _jv_args[5] = joy_v_u32(color_b);
+        _jv_args[6] = joy_v_u32(color_a);
+        _jv_r = joy_api_call("joy_r2d_text_updatex", _jv_args, 7, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -1685,23 +1683,22 @@ static void shim_joy_r2d_text_print(void* _jv_ctx, Jr2d r2d, Jtext jtext_tex, fl
         return;
 }
 
-static void shim_joy_r2d_text_printx(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float x, float y)
+static void shim_joy_r2d_text_printx(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float x, float y)
 {
-        joy_value_t _jv_args[10];
+        joy_value_t _jv_args[9];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_handle(font.h);
         _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_args[4] = joy_v_u32(color_r);
-        _jv_args[5] = joy_v_u32(color_g);
-        _jv_args[6] = joy_v_u32(color_b);
-        _jv_args[7] = joy_v_u32(color_a);
-        _jv_args[8] = joy_v_f64(x);
-        _jv_args[9] = joy_v_f64(y);
-        _jv_r = joy_api_call("joy_r2d_text_printx", _jv_args, 10, &_jv_st);
+        _jv_args[3] = joy_v_u32(color_r);
+        _jv_args[4] = joy_v_u32(color_g);
+        _jv_args[5] = joy_v_u32(color_b);
+        _jv_args[6] = joy_v_u32(color_a);
+        _jv_args[7] = joy_v_f64(x);
+        _jv_args[8] = joy_v_f64(y);
+        _jv_r = joy_api_call("joy_r2d_text_printx", _jv_args, 9, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -1754,7 +1751,28 @@ static bool shim_joy_r2d_shape_draw_line_f(void* _jv_ctx, Jr2d r2d, float fx1, f
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_text_printf(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy)
+static void shim_joy_r2d_text_printf(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy)
+{
+        joy_value_t _jv_args[9];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(r2d.h);
+        _jv_args[1] = joy_v_handle(font.h);
+        _jv_args[2] = joy_v_str(str);
+        _jv_args[3] = joy_v_u32(color_r);
+        _jv_args[4] = joy_v_u32(color_g);
+        _jv_args[5] = joy_v_u32(color_b);
+        _jv_args[6] = joy_v_u32(color_a);
+        _jv_args[7] = joy_v_f64(fx);
+        _jv_args[8] = joy_v_f64(fy);
+        _jv_r = joy_api_call("joy_r2d_text_printf", _jv_args, 9, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r2d_text_printf_scaled(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy, float scale)
 {
         joy_value_t _jv_args[10];
         joy_value_t _jv_r;
@@ -1763,37 +1781,14 @@ static void shim_joy_r2d_text_printf(void* _jv_ctx, Jr2d r2d, Font font, const c
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_handle(font.h);
         _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_args[4] = joy_v_u32(color_r);
-        _jv_args[5] = joy_v_u32(color_g);
-        _jv_args[6] = joy_v_u32(color_b);
-        _jv_args[7] = joy_v_u32(color_a);
-        _jv_args[8] = joy_v_f64(fx);
-        _jv_args[9] = joy_v_f64(fy);
-        _jv_r = joy_api_call("joy_r2d_text_printf", _jv_args, 10, &_jv_st);
-        (void)_jv_r;
-        (void)_jv_st;
-        return;
-}
-
-static void shim_joy_r2d_text_printf_scaled(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy, float scale)
-{
-        joy_value_t _jv_args[11];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
-        (void)_jv_ctx;
-        _jv_args[0] = joy_v_handle(r2d.h);
-        _jv_args[1] = joy_v_handle(font.h);
-        _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_args[4] = joy_v_u32(color_r);
-        _jv_args[5] = joy_v_u32(color_g);
-        _jv_args[6] = joy_v_u32(color_b);
-        _jv_args[7] = joy_v_u32(color_a);
-        _jv_args[8] = joy_v_f64(fx);
-        _jv_args[9] = joy_v_f64(fy);
-        _jv_args[10] = joy_v_f64(scale);
-        _jv_r = joy_api_call("joy_r2d_text_printf_scaled", _jv_args, 11, &_jv_st);
+        _jv_args[3] = joy_v_u32(color_r);
+        _jv_args[4] = joy_v_u32(color_g);
+        _jv_args[5] = joy_v_u32(color_b);
+        _jv_args[6] = joy_v_u32(color_a);
+        _jv_args[7] = joy_v_f64(fx);
+        _jv_args[8] = joy_v_f64(fy);
+        _jv_args[9] = joy_v_f64(scale);
+        _jv_r = joy_api_call("joy_r2d_text_printf_scaled", _jv_args, 10, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -2047,7 +2042,7 @@ static JoyRaw shim_joy_r3d_create_pipeline(void* _jv_ctx, JoyRaw device, JoyRaw 
         return _jv_out;
 }
 
-static JoyRaw shim_joy_r3d_upload_buffer(void* _jv_ctx, JoyRaw device, JoyConstRaw data, size_t size)
+static JoyRaw shim_joy_r3d_upload_buffer(void* _jv_ctx, JoyRaw device, JoyConstRaw data, uint64_t size)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -5458,21 +5453,20 @@ static void shim_joy_r2d_button_set_pressed_image(void* _jv_ctx, Button btn, Ima
         return;
 }
 
-static void shim_joy_r2d_button_set_textx(void* _jv_ctx, Button btn, Font fontinfo, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static void shim_joy_r2d_button_set_textx(void* _jv_ctx, Button btn, Font fontinfo, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
-        joy_value_t _jv_args[8];
+        joy_value_t _jv_args[7];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(btn.h);
         _jv_args[1] = joy_v_handle(fontinfo.h);
         _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_args[4] = joy_v_u32(color_r);
-        _jv_args[5] = joy_v_u32(color_g);
-        _jv_args[6] = joy_v_u32(color_b);
-        _jv_args[7] = joy_v_u32(color_a);
-        _jv_r = joy_api_call("joy_r2d_button_set_textx", _jv_args, 8, &_jv_st);
+        _jv_args[3] = joy_v_u32(color_r);
+        _jv_args[4] = joy_v_u32(color_g);
+        _jv_args[5] = joy_v_u32(color_b);
+        _jv_args[6] = joy_v_u32(color_a);
+        _jv_r = joy_api_call("joy_r2d_button_set_textx", _jv_args, 7, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -5811,21 +5805,20 @@ static void shim_joy_r2d_combobox_destroy(void* _jv_ctx, Combobox combobox)
         return;
 }
 
-static void shim_joy_r2d_combobox_add_item(void* _jv_ctx, Combobox combobox, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static void shim_joy_r2d_combobox_add_item(void* _jv_ctx, Combobox combobox, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
-        joy_value_t _jv_args[8];
+        joy_value_t _jv_args[7];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(combobox.h);
         _jv_args[1] = joy_v_handle(font.h);
         _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_args[4] = joy_v_u32(color_r);
-        _jv_args[5] = joy_v_u32(color_g);
-        _jv_args[6] = joy_v_u32(color_b);
-        _jv_args[7] = joy_v_u32(color_a);
-        _jv_r = joy_api_call("joy_r2d_combobox_add_item", _jv_args, 8, &_jv_st);
+        _jv_args[3] = joy_v_u32(color_r);
+        _jv_args[4] = joy_v_u32(color_g);
+        _jv_args[5] = joy_v_u32(color_b);
+        _jv_args[6] = joy_v_u32(color_a);
+        _jv_r = joy_api_call("joy_r2d_combobox_add_item", _jv_args, 7, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -6010,16 +6003,15 @@ static void shim_joy_r2d_combobox_input_destroy(void* _jv_ctx, ComboboxInput ci)
         return;
 }
 
-static void shim_joy_r2d_combobox_input_add_item(void* _jv_ctx, ComboboxInput ci, const char* str, int len)
+static void shim_joy_r2d_combobox_input_add_item(void* _jv_ctx, ComboboxInput ci, const char* str)
 {
-        joy_value_t _jv_args[3];
+        joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(ci.h);
         _jv_args[1] = joy_v_str(str);
-        _jv_args[2] = joy_v_i32(len);
-        _jv_r = joy_api_call("joy_r2d_combobox_input_add_item", _jv_args, 3, &_jv_st);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_add_item", _jv_args, 2, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -6926,16 +6918,15 @@ static void shim_joy_r2d_inputbox_blur(void* _jv_ctx, Inputbox ti)
         return;
 }
 
-static void shim_joy_r2d_inputbox_insert(void* _jv_ctx, Inputbox ti, const char* s, int len)
+static void shim_joy_r2d_inputbox_insert(void* _jv_ctx, Inputbox ti, const char* s)
 {
-        joy_value_t _jv_args[3];
+        joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(ti.h);
         _jv_args[1] = joy_v_str(s);
-        _jv_args[2] = joy_v_i32(len);
-        _jv_r = joy_api_call("joy_r2d_inputbox_insert", _jv_args, 3, &_jv_st);
+        _jv_r = joy_api_call("joy_r2d_inputbox_insert", _jv_args, 2, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -7395,31 +7386,29 @@ static void shim_joy_r2d_popup_destroy(void* _jv_ctx, Popup p)
         return;
 }
 
-static void shim_joy_r2d_popup_set_title(void* _jv_ctx, Popup p, const char* text, int len)
+static void shim_joy_r2d_popup_set_title(void* _jv_ctx, Popup p, const char* text)
 {
-        joy_value_t _jv_args[3];
+        joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(p.h);
         _jv_args[1] = joy_v_str(text);
-        _jv_args[2] = joy_v_i32(len);
-        _jv_r = joy_api_call("joy_r2d_popup_set_title", _jv_args, 3, &_jv_st);
+        _jv_r = joy_api_call("joy_r2d_popup_set_title", _jv_args, 2, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
 }
 
-static void shim_joy_r2d_popup_set_content(void* _jv_ctx, Popup p, const char* text, int len)
+static void shim_joy_r2d_popup_set_content(void* _jv_ctx, Popup p, const char* text)
 {
-        joy_value_t _jv_args[3];
+        joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(p.h);
         _jv_args[1] = joy_v_str(text);
-        _jv_args[2] = joy_v_i32(len);
-        _jv_r = joy_api_call("joy_r2d_popup_set_content", _jv_args, 3, &_jv_st);
+        _jv_r = joy_api_call("joy_r2d_popup_set_content", _jv_args, 2, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -7554,17 +7543,16 @@ static void shim_joy_r2d_popup_process_event(void* _jv_ctx, Popup p, JoyConstRaw
         return;
 }
 
-static Tooltip shim_joy_r2d_tooltip_create(void* _jv_ctx, Jr2d r2d, const char* text, int len)
+static Tooltip shim_joy_r2d_tooltip_create(void* _jv_ctx, Jr2d r2d, const char* text)
 {
-        joy_value_t _jv_args[3];
+        joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         Tooltip _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_str(text);
-        _jv_args[2] = joy_v_i32(len);
-        _jv_r = joy_api_call("joy_r2d_tooltip_create", _jv_args, 3, &_jv_st);
+        _jv_r = joy_api_call("joy_r2d_tooltip_create", _jv_args, 2, &_jv_st);
         _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
         return _jv_out;
 }
@@ -7582,16 +7570,15 @@ static void shim_joy_r2d_tooltip_destroy(void* _jv_ctx, Tooltip t)
         return;
 }
 
-static void shim_joy_r2d_tooltip_set_text(void* _jv_ctx, Tooltip t, const char* text, int len)
+static void shim_joy_r2d_tooltip_set_text(void* _jv_ctx, Tooltip t, const char* text)
 {
-        joy_value_t _jv_args[3];
+        joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(t.h);
         _jv_args[1] = joy_v_str(text);
-        _jv_args[2] = joy_v_i32(len);
-        _jv_r = joy_api_call("joy_r2d_tooltip_set_text", _jv_args, 3, &_jv_st);
+        _jv_r = joy_api_call("joy_r2d_tooltip_set_text", _jv_args, 2, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -10503,7 +10490,7 @@ static int shim_joy_codec_msgpack_pack_nil(void* _jv_ctx, JoyMsgpackPacker pk)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_codec_msgpack_pack_array(void* _jv_ctx, JoyMsgpackPacker pk, size_t n)
+static int shim_joy_codec_msgpack_pack_array(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t n)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -10516,7 +10503,7 @@ static int shim_joy_codec_msgpack_pack_array(void* _jv_ctx, JoyMsgpackPacker pk,
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_codec_msgpack_pack_str(void* _jv_ctx, JoyMsgpackPacker pk, size_t l)
+static int shim_joy_codec_msgpack_pack_str(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t l)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -10529,7 +10516,7 @@ static int shim_joy_codec_msgpack_pack_str(void* _jv_ctx, JoyMsgpackPacker pk, s
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_codec_msgpack_pack_str_body(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, size_t l)
+static int shim_joy_codec_msgpack_pack_str_body(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, uint64_t l)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14308,32 +14295,30 @@ static void shim_joy_r2d_checkbox_draw_font(void* _jv_ctx, Checkbox cb, Jr2d r2d
         return;
 }
 
-static int shim_joy_r2d_text_measure_w(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len)
+static int shim_joy_r2d_text_measure_w(void* _jv_ctx, Jr2d r2d, Font font, const char* str)
 {
-        joy_value_t _jv_args[4];
+        joy_value_t _jv_args[3];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_handle(font.h);
         _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_r = joy_api_call("joy_r2d_text_measure_w", _jv_args, 4, &_jv_st);
+        _jv_r = joy_api_call("joy_r2d_text_measure_w", _jv_args, 3, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_r2d_text_measure_h(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len)
+static int shim_joy_r2d_text_measure_h(void* _jv_ctx, Jr2d r2d, Font font, const char* str)
 {
-        joy_value_t _jv_args[4];
+        joy_value_t _jv_args[3];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_handle(font.h);
         _jv_args[2] = joy_v_str(str);
-        _jv_args[3] = joy_v_i32(len);
-        _jv_r = joy_api_call("joy_r2d_text_measure_h", _jv_args, 4, &_jv_st);
+        _jv_r = joy_api_call("joy_r2d_text_measure_h", _jv_args, 3, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
         return (int) _jv_r.as.i32;
 }
@@ -14494,7 +14479,7 @@ static void shim_joy_codec_msgpack_packer_destroy(void* _jv_ctx, JoyMsgpackPacke
         return;
 }
 
-static size_t shim_joy_codec_msgpack_packer_size(void* _jv_ctx, JoyMsgpackPacker pk)
+static uint64_t shim_joy_codec_msgpack_packer_size(void* _jv_ctx, JoyMsgpackPacker pk)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -14502,11 +14487,11 @@ static size_t shim_joy_codec_msgpack_packer_size(void* _jv_ctx, JoyMsgpackPacker
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(pk.h);
         _jv_r = joy_api_call("joy_codec_msgpack_packer_size", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U64) return (size_t)0;
-        return (size_t) _jv_r.as.u64;
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U64) return (uint64_t)0;
+        return (uint64_t) _jv_r.as.u64;
 }
 
-static uint8_t shim_joy_codec_msgpack_packer_byte_at(void* _jv_ctx, JoyMsgpackPacker pk, size_t index)
+static uint8_t shim_joy_codec_msgpack_packer_byte_at(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t index)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14532,7 +14517,7 @@ static int shim_joy_codec_msgpack_pack_bool(void* _jv_ctx, JoyMsgpackPacker pk, 
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_codec_msgpack_pack_bin(void* _jv_ctx, JoyMsgpackPacker pk, size_t l)
+static int shim_joy_codec_msgpack_pack_bin(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t l)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14545,7 +14530,7 @@ static int shim_joy_codec_msgpack_pack_bin(void* _jv_ctx, JoyMsgpackPacker pk, s
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_codec_msgpack_pack_bin_body(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, size_t l)
+static int shim_joy_codec_msgpack_pack_bin_body(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, uint64_t l)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14584,7 +14569,7 @@ static JoyMsgpackUnpacked shim_joy_codec_msgpack_unpacked_create(void* _jv_ctx)
         return _jv_out;
 }
 
-static int shim_joy_codec_msgpack_unpacked_parse(void* _jv_ctx, JoyMsgpackUnpacked result, const char* data, size_t len)
+static int shim_joy_codec_msgpack_unpacked_parse(void* _jv_ctx, JoyMsgpackUnpacked result, const char* data, uint64_t len)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14788,6 +14773,61 @@ static uint32_t shim_joy_r2d_get_theme_u32(void* _jv_ctx, JuiCtx ctx, int field)
         _jv_r = joy_api_call("joy_r2d_get_theme_u32", _jv_args, 2, &_jv_st);
         if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_U32) return (uint32_t)0;
         return (uint32_t) _jv_r.as.u32;
+}
+
+static Jparticle shim_joy_r2d_particle_create_default(void* _jv_ctx)
+{
+        joy_value_t* _jv_args = NULL;
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        Jparticle _jv_out;
+        (void)_jv_ctx;
+        _jv_r = joy_api_call("joy_r2d_particle_create_default", _jv_args, 0, &_jv_st);
+        _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
+        return _jv_out;
+}
+
+static void shim_joy_r2d_particle_set_field(void* _jv_ctx, Jparticle p, int field, float value)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(p.h);
+        _jv_args[1] = joy_v_i32(field);
+        _jv_args[2] = joy_v_f64(value);
+        _jv_r = joy_api_call("joy_r2d_particle_set_field", _jv_args, 3, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r2d_particle_set_color_u32(void* _jv_ctx, Jparticle p, uint32_t rgba)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(p.h);
+        _jv_args[1] = joy_v_u32(rgba);
+        _jv_r = joy_api_call("joy_r2d_particle_set_color_u32", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r2d_particle_set_gravity(void* _jv_ctx, Jparticle p, bool gravity)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(p.h);
+        _jv_args[1] = joy_v_bool(gravity);
+        _jv_r = joy_api_call("joy_r2d_particle_set_gravity", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
 }
 
 int joy_api_vtable_init(JoyApi* api, void* ctx)
@@ -15820,6 +15860,10 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoySysGetLocalIpCount = shim_joy_sys_get_local_ip_count;
         api->JuiSetThemeColor = shim_joy_r2d_set_theme_u32;
         api->JuiGetThemeColor = shim_joy_r2d_get_theme_u32;
+        api->JparticleCreateDefault = shim_joy_r2d_particle_create_default;
+        api->JparticleSetField = shim_joy_r2d_particle_set_field;
+        api->JparticleSetColor = shim_joy_r2d_particle_set_color_u32;
+        api->JparticleSetGravity = shim_joy_r2d_particle_set_gravity;
         return 0;
 }
 

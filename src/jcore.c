@@ -711,7 +711,7 @@ int joy_core_game_timer_get_target_fps(const joy_game_timer_p timer)
 }
 
 /* ---- 剪贴板 ---- */
-char* joy_core_get_clipboard_text(size_t* out_len)
+char* joy_core_get_clipboard_text(uint64_t* out_len)
 {
 	const char* sdl_text = SDL_GetClipboardText();
 	if (out_len) *out_len = 0;
@@ -748,7 +748,7 @@ struct joy_random_num {
 
 
 char*
-joy_core_utils_strdup(const char* str, size_t* out_sz)
+joy_core_utils_strdup(const char* str, uint64_t* out_sz)
 {
 	size_t sz = strlen(str);
 	char* ret = (char*)malloc(sz + 1);
@@ -770,7 +770,7 @@ joy_core_utils_get_current_time(void)
 }
 
 void
-joy_core_utils_current_datetime(const char* fmt, char* buf, size_t buf_cap)
+joy_core_utils_current_datetime(const char* fmt, char* buf, uint64_t buf_cap)
 {
 	time_t t;
 	if (!fmt || !buf || buf_cap == 0) return;
@@ -786,7 +786,7 @@ joy_core_utils_current_datetime(const char* fmt, char* buf, size_t buf_cap)
  * 返回 SDL_malloc 出来的缓冲（末尾带 '\0'），调用方用 SDL_free 释放；
  * 失败返回 NULL 且 *sz 置 0。契约与改动前一致。 */
 char*
-joy_core_utils_read_file(const char* filename, size_t* sz)
+joy_core_utils_read_file(const char* filename, uint64_t* sz)
 {
 	size_t size = 0;
 	char* buf;
@@ -892,7 +892,7 @@ joy_core_utils_wait_delay(uint64_t time, uint64_t timeout, uint64_t current_time
 }
 
 int
-joy_core_utils_md5x(const char* input, size_t len, char* output, int output_cap)
+joy_core_utils_md5x(const char* input, uint64_t len, char* output, int output_cap)
 {
 	char value[16] = { 0 };
 	/* 32 个 hex 字符 + 结尾 '\0'，容量不足时一个字节都不写 */
@@ -988,7 +988,7 @@ joy_core_utils_aes_decrypt128(const char* input, size_t* out_len,
 
 char*
 joy_core_utils_des_crypt(const char* key, const char* text,
-	size_t textsz, size_t* out_len)
+	uint64_t textsz, uint64_t* out_len)
 {
 	uint32_t SK[32];
 	uint8_t* buf;
@@ -1025,7 +1025,7 @@ joy_core_utils_des_crypt(const char* key, const char* text,
 }
 
 char*
-joy_core_utils_des_decrypt(const char* key, const char* text, size_t textsz, size_t* out_len)
+joy_core_utils_des_decrypt(const char* key, const char* text, uint64_t textsz, uint64_t* out_len)
 {
 	uint32_t ESK[32];
 	uint32_t SK[32];
@@ -1076,7 +1076,7 @@ joy_core_utils_des_decrypt(const char* key, const char* text, size_t textsz, siz
 }
 
 char*
-joy_core_utils_read_script(const char* file, size_t* data_size)
+joy_core_utils_read_script(const char* file, uint64_t* data_size)
 {
 	size_t raw_data_size;
 	char* raw_data, * data;
@@ -1316,7 +1316,7 @@ static const uint32_t limits[] = {
     ~(uint32_t)0, 0x80, 0x800, 0x10000u, 0x200000u, 0x4000000u
 };
 
-joy_core_utf8_decode_result_t joy_core_utf8_decode(const char* s, size_t len)
+joy_core_utf8_decode_result_t joy_core_utf8_decode(const char* s, uint64_t len)
 {
 	joy_core_utf8_decode_result_t ret = { 0, 0 };
 	if (!s || len == 0) return ret;
@@ -1383,7 +1383,7 @@ joy_core_utf8_decode_result_t joy_core_utf8_decode(const char* s, size_t len)
 	return ret;
 }
 
-joy_core_utf8_next_result_t joy_core_utf8_next(const char* s, size_t len, size_t pos)
+joy_core_utf8_next_result_t joy_core_utf8_next(const char* s, uint64_t len, uint64_t pos)
 {
 	joy_core_utf8_next_result_t ret = { 0, pos, 0 };
 	if (!s || pos >= len) return ret;
@@ -1395,7 +1395,7 @@ joy_core_utf8_next_result_t joy_core_utf8_next(const char* s, size_t len, size_t
 	return ret;
 }
 
-size_t joy_core_utf8_decode_all(const char* s, size_t len, int32_t* out_codes, size_t out_capacity)
+uint64_t joy_core_utf8_decode_all(const char* s, uint64_t len, int32_t* out_codes, uint64_t out_capacity)
 {
 	size_t count = 0;
 	size_t pos = 0;
@@ -1425,35 +1425,35 @@ size_t joy_core_utf8_decode_all(const char* s, size_t len, int32_t* out_codes, s
 
 
 /* 写入调用方缓冲：cap 为缓冲区容量，越界返回 -1。 */
-int joy_core_pack_int8(char* buf, size_t buf_cap, int8_t value, int offset)
+int joy_core_pack_int8(char* buf, uint64_t buf_cap, int8_t value, int offset)
 {
 	int type_size = sizeof(int8_t);
 	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int16(char* buf, size_t buf_cap, int16_t value, int offset)
+int joy_core_pack_int16(char* buf, uint64_t buf_cap, int16_t value, int offset)
 {
 	int type_size = sizeof(int16_t);
 	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int32(char* buf, size_t buf_cap, int32_t value, int offset)
+int joy_core_pack_int32(char* buf, uint64_t buf_cap, int32_t value, int offset)
 {
 	int type_size = sizeof(int32_t);
 	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_uint32(char* buf, size_t buf_cap, uint32_t value, int offset)
+int joy_core_pack_uint32(char* buf, uint64_t buf_cap, uint32_t value, int offset)
 {
 	int type_size = sizeof(uint32_t);
 	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
 	SDL_memcpy(buf + offset, &value, type_size);
 	return offset + type_size;
 }
-int joy_core_pack_int64(char* buf, size_t buf_cap, int64_t value, int offset)
+int joy_core_pack_int64(char* buf, uint64_t buf_cap, int64_t value, int offset)
 {
 	int type_size = sizeof(int64_t);
 	if (!buf || offset < 0 || (size_t)offset + type_size > buf_cap) return -1;
@@ -1501,7 +1501,7 @@ joy_core_unpack_int64_result_t joy_core_unpack_int64(const char* buf, int offset
 	ret.offset = offset + (int)sizeof(int64_t);
 	return ret;
 }
-int joy_core_pack_string(char* buf, size_t buf_cap, const char* value, int type_size, int offset)
+int joy_core_pack_string(char* buf, uint64_t buf_cap, const char* value, int type_size, int offset)
 {
 	if (!buf || !value || type_size < 0 || offset < 0
 		|| (size_t)offset + (size_t)type_size > buf_cap) return -1;

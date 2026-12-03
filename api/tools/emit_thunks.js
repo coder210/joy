@@ -184,7 +184,7 @@ function rawArrayOk(e) {
       const lenp = (e.params || []).find(x => x.rawArrayLen && x.rawArrayOf === p.name)
         || (e.params || []).find(x => x.rawArrayLen);
       if (!lenp) return false;
-      if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(lenp.ctype)) return false;
+      if (!['int', 'int32_t', 'size_t', 'uint32_t', 'uint64_t'].includes(lenp.ctype)) return false;
     }
   }
   return true;
@@ -214,7 +214,13 @@ function emitCpConvert(L, e) {
   L.push('                }');
   L.push('        }');
 }
-function cpArg(p, i, byPtr) { return p.cpText ? 'cps, n_cps' : (byPtr ? '&p' : 'p') + i; }
+/* 调用真正 C API 时的实参：cpText 用转换后的码点缓冲；strLen 用 strlen 现场
+ * 补出被脚本隐藏的长度参数（ABI 不变，脚本签名少一个位置参数）。 */
+function cpArg(p, i, byPtr) {
+  if (p.cpText) return 'cps, n_cps';
+  if (p.strLen) return (byPtr ? '&p' : 'p') + i + ', (' + p.strLenCtype + ')strlen(p' + i + ')';
+  return (byPtr ? '&p' : 'p') + i;
+}
 
 function emitThunk(e, dtorName) {
   const L = [];
@@ -414,7 +420,7 @@ function outSlots(e, layouts) {
         cap = { literal: bo[1] };
       } else {
         const cp = e.params.find(x => x.name === bo[1]);
-        if (!cp || !['int', 'int32_t', 'size_t', 'uint32_t'].includes(cp.ctype)) return null;
+        if (!cp || !['int', 'int32_t', 'size_t', 'uint32_t', 'uint64_t'].includes(cp.ctype)) return null;
         cap = { param: cp.name };
       }
       slots.push({ kind: 'bytes', key: 'o' + i, ctype: 'char', param: p, index: i,
@@ -441,7 +447,7 @@ function outSlots(e, layouts) {
     if (isOpaque(base)) return null;
     if (hasCountAfter(e, i)) return null;                     // 数组形态
     if (typeInfo(base)) { slots.push({ kind: 'scalar', key: 'o' + i, ctype: base, param: p, index: i, inout: ino.has(p.name),
-      hidden: retBytes && base === 'size_t' }); continue; }
+      hidden: retBytes && (base === 'size_t' || base === 'uint64_t') }); continue; }
     const f = layouts.get(base);
     if (f && f.length) {
       if (!sout.has(p.name)) return null;
@@ -489,7 +495,7 @@ function inputParams(e, layouts) {
 
 function canOutThunk(e, slots, byName) {
   if (e.ret === 'char*' && !e.retBytes) return '字符串返回 + 出参暂不支持';
-  if (e.retBytes && !slots.some(s => s.kind === 'scalar' && s.ctype === 'size_t')) {
+  if (e.retBytes && !slots.some(s => s.kind === 'scalar' && (s.ctype === 'size_t' || s.ctype === 'uint64_t'))) {
     return 'retBytes 需要 size_t* 出参给出长度';
   }
   if (!isOpaque(e.ret) && e.ret !== 'void' && !typeInfo(e.ret) && !structRetOf(e)) {
@@ -678,7 +684,8 @@ function emitOutThunk(e, slots) {
       callArgs.push('&b->o' + i); continue;
     }
     const g = groups.find(x => x.p === p);
-    callArgs.push((g.byPtr ? '&p' : 'p') + g.start);
+    /* 与 emitThunk / emitL2Thunk 共用实参规则：strLen 在这里补 strlen。 */
+    callArgs.push(cpArg(p, g.start, g.byPtr));
   }
   const call = e.name + '(' + callArgs.join(', ') + ')';
   if (e.ret === 'void') {
@@ -696,7 +703,7 @@ function emitOutThunk(e, slots) {
     L.push('        b->ret = ' + call + ';');
   }
   if (e.retBytes) {
-    const sz = slots.find(s => s.kind === 'scalar' && s.ctype === 'size_t');
+    const sz = slots.find(s => s.kind === 'scalar' && (s.ctype === 'size_t' || s.ctype === 'uint64_t'));
     L.push('        b->ret_len = b->ret ? (int32_t)b->' + sz.key + ' : 0;');
   }
   /* 字符输出缓冲：容量已知，n 直接记为容量；text 模式由适配层读到 NUL 为止。 */
@@ -708,7 +715,7 @@ function emitOutThunk(e, slots) {
    * 调用方 GC 只减引用、不析构（节点归场景所有）。 */
   for (const s of arrays) {
     const nk = 'n' + s.key.slice(1);
-    const src = e.ret === 'int' || e.ret === 'int32_t' || e.ret === 'size_t' ? 'b->ret' : '0';
+    const src = e.ret === 'int' || e.ret === 'int32_t' || e.ret === 'size_t' || e.ret === 'uint64_t' ? 'b->ret' : '0';
     L.push('        b->' + nk + ' = (' + src + ');');
     L.push('        if (b->' + nk + ' > cap' + s.key.slice(1) + ') b->' + nk + ' = cap' + s.key.slice(1) + ';');
     L.push('        if (b->' + nk + ' < 0) b->' + nk + ' = 0;');

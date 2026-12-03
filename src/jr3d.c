@@ -461,7 +461,7 @@ void* joy_r3d_create_lighting_pipeline(void* device,
 	return (void*)SDL_CreateGPUGraphicsPipeline(dev, &ci);
 }
 
-void* joy_r3d_upload_buffer(void* device, const void* data, size_t size)
+void* joy_r3d_upload_buffer(void* device, const void* data, uint64_t size)
 {
 	SDL_GPUDevice* dev = (SDL_GPUDevice*)device;
 	SDL_GPUTransferBufferCreateInfo tb_ci = { 0 };
@@ -1209,7 +1209,7 @@ joy_render_mesh_p joy_r3d_mesh_custom(joy_r3d_p r, const void* verts, int vertex
 	(void)r;
 	m = r3d_mesh_alloc(r);
 	if (!m) return NULL;
-	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (size_t)vertex_count * 5 * sizeof(float));
+	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (uint64_t)vertex_count * 5 * sizeof(float));
 	if (!m->buffer) { SDL_free(m); return NULL; }
 	m->vertex_count = vertex_count;
 	return m;
@@ -1379,7 +1379,7 @@ static bool r3d_font_bake(joy_r3d_p r, const char* str)
 	size_t pos = 0;
 	int32_t code;
 	while (pos < (size_t)n) {
-		joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(str + pos, (size_t)n - pos);
+		joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(str + pos, (uint64_t)n - pos);
 		size_t consumed = dec.consumed;
 		code = dec.code;
 		if (consumed == 0) { code = '?'; consumed = 1; }   // 非法字节: 用 '?' 占位
@@ -2190,7 +2190,7 @@ static float r3d_font_measure(joy_r3d_p r, const char* str, int byte_len)
 	int pos = 0;
 	int32_t code;
 	while (pos < byte_len) {
-		joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(str + pos, (size_t)(byte_len - pos));
+		joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(str + pos, (uint64_t)(byte_len - pos));
 		size_t consumed = dec.consumed;
 		code = dec.code;
 		if (consumed == 0) break;
@@ -2217,7 +2217,7 @@ static int r3d_input_next_char(const char* s, int pos, int len)
 {
 	int p = pos;
 	if (p >= len) return len;
-	joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(s + p, (size_t)(len - p));
+	joy_core_utf8_decode_result_t dec = joy_core_utf8_decode(s + p, (uint64_t)(len - p));
 	size_t consumed = dec.consumed;
 	if (consumed == 0) return len;
 	return p + (int)consumed;
@@ -3394,7 +3394,7 @@ joy_render_mesh_p joy_r3d_mesh_sphere_wire(joy_r3d_p r, float radius, int slices
 
 	joy_render_mesh_p m = r3d_mesh_alloc(r);
 	if (!m) { SDL_free(verts); return NULL; }
-	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (size_t)total * 5 * sizeof(float));
+	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (uint64_t)total * 5 * sizeof(float));
 	SDL_free(verts);
 	if (!m->buffer) { SDL_free(m); return NULL; }
 	m->vertex_count = total;
@@ -3424,7 +3424,7 @@ joy_render_mesh_p joy_r3d_mesh_plane_wire(joy_r3d_p r, float w, float d, int seg
 
 	joy_render_mesh_p m = r3d_mesh_alloc(r);
 	if (!m) { SDL_free(verts); return NULL; }
-	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (size_t)total * 5 * sizeof(float));
+	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (uint64_t)total * 5 * sizeof(float));
 	SDL_free(verts);
 	if (!m->buffer) { SDL_free(m); return NULL; }
 	m->vertex_count = total;
@@ -3579,7 +3579,7 @@ joy_render_mesh_p joy_r3d_mesh_sphere_lit(joy_r3d_p r, float radius, int slices,
 	}
 	m = r3d_mesh_alloc(r);
 	if (!m) { SDL_free(verts); return NULL; }
-	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (size_t)vcount * 8 * sizeof(float));
+	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (uint64_t)vcount * 8 * sizeof(float));
 	SDL_free(verts);
 	if (!m->buffer) { SDL_free(m); return NULL; }
 	m->vertex_count = vcount;
@@ -3615,7 +3615,7 @@ joy_render_mesh_p joy_r3d_mesh_plane_lit(joy_r3d_p r, float w, float d, int segs
 	}
 	m = r3d_mesh_alloc(r);
 	if (!m) { SDL_free(verts); return NULL; }
-	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (size_t)vcount * 8 * sizeof(float));
+	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (uint64_t)vcount * 8 * sizeof(float));
 	SDL_free(verts);
 	if (!m->buffer) { SDL_free(m); return NULL; }
 	m->vertex_count = vcount;
@@ -3665,7 +3665,7 @@ joy_render_mesh_p joy_r3d_mesh_custom_lit(joy_r3d_p r, const void* verts, int ve
 	joy_render_mesh_p m;
 	m = r3d_mesh_alloc(r);
 	if (!m) return NULL;
-	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (size_t)vertex_count * 8 * sizeof(float));
+	m->buffer = (SDL_GPUBuffer*)joy_r3d_upload_buffer(r->dev, verts, (uint64_t)vertex_count * 8 * sizeof(float));
 	if (!m->buffer) { SDL_free(m); return NULL; }
 	m->vertex_count = vertex_count;
 	return m;

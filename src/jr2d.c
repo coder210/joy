@@ -2019,6 +2019,59 @@ joy_particle_p joy_r2d_particle_create(joy_particle_cfg_t cfg) {
     return p;
 }
 
+joy_particle_p joy_r2d_particle_create_default(void)
+{
+    return joy_r2d_particle_create(joy_r2d_particle_cfg_default());
+}
+
+/* 字段索引 → cfg 成员。用 switch 而不是把结构体当 float 数组转换，
+ * 以后加字段或改顺序时这里会直接编译不过，不会静默写错位置。 */
+static void* jp_field_slot(joy_particle_t* p, int field)
+{
+    joy_particle_cfg_t* c = &p->cfg;
+    switch (field) {
+    case JOY_PARTICLE_SPAWN_RADIUS: return &c->spawn_radius;
+    case JOY_PARTICLE_DIRECTION:    return &c->direction;
+    case JOY_PARTICLE_SPREAD:       return &c->spread;
+    case JOY_PARTICLE_SPEED_MIN:    return &c->speed_min;
+    case JOY_PARTICLE_SPEED_MAX:    return &c->speed_max;
+    case JOY_PARTICLE_LIFETIME_MIN: return &c->lifetime_min;
+    case JOY_PARTICLE_LIFETIME_MAX: return &c->lifetime_max;
+    case JOY_PARTICLE_SIZE_START:   return &c->size_start;
+    case JOY_PARTICLE_SIZE_END:     return &c->size_end;
+    case JOY_PARTICLE_FADEOUT:      return &c->fadeout;
+    case JOY_PARTICLE_BURST:        return &c->burst;
+    case JOY_PARTICLE_RATE:         return &c->rate;
+    case JOY_PARTICLE_GRAVITY_Y:    return &c->gravity_y;
+    default:                        return NULL;
+    }
+}
+
+void joy_r2d_particle_set_field(joy_particle_p p, int field, float value)
+{
+    void* slot;
+    if (!p) return;
+    slot = jp_field_slot(p, field);
+    if (!slot) return;
+    /* burst 在 cfg 里是 int，float 入参截断后夹到非负。 */
+    if (field == JOY_PARTICLE_BURST) *(int*)slot = value > 0.0f ? (int)value : 0;
+    else *(float*)slot = value;
+}
+
+void joy_r2d_particle_set_color_u32(joy_particle_p p, uint32_t rgba)
+{
+    if (!p) return;
+    p->cfg.r = (float)((rgba >> 24) & 0xFF);
+    p->cfg.g = (float)((rgba >> 16) & 0xFF);
+    p->cfg.b = (float)((rgba >> 8) & 0xFF);
+    p->cfg.a = (float)(rgba & 0xFF);
+}
+
+void joy_r2d_particle_set_gravity(joy_particle_p p, bool gravity)
+{
+    if (p) p->cfg.gravity = gravity;
+}
+
 void joy_r2d_particle_destroy(joy_particle_p p) {
     if (!p) return;
     kv_destroy(p->particles);

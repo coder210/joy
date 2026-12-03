@@ -54,7 +54,7 @@ const RENAME_MAP = path.join(JOY_API, 'idl', 'rename_map.json');
  * --scan、--enable/--disable 三条写路径都要先校验。orphan 由 mergeIdl 自动加。 */
 const IDL_KEYS = new Set([
   'name', 'domain', 'level', 'reason', 'status', 'owns', 'ret', 'params', 'source',
-  'note', 'borrowed', 'inout', 'textCodepoints', 'byteArrayIn', 'arrayIn',
+  'note', 'borrowed', 'inout', 'strLen', 'textCodepoints', 'byteArrayIn', 'arrayIn',
   'fixedArrayIn', 'byteArrayOut', 'retBytes', 'arrayOut', 'outArray', 'outStruct',
   'orphan',
 ]);
@@ -381,6 +381,8 @@ function mergeIdl(fresh) {
       outStruct: o.outStruct !== undefined ? o.outStruct : f.outStruct,
       /* textCodepoints 是人工签名标注：脚本侧传 UTF-8 字符串，thunk 转成码点。 */
       textCodepoints: o.textCodepoints !== undefined ? o.textCodepoints : f.textCodepoints,
+      /* strLen 是文本接口标注：脚本只传字符串，thunk 用 strlen 补回长度参数。 */
+      strLen: o.strLen !== undefined ? o.strLen : f.strLen,
       /* byteArrayIn 是人工签名标注：C# 侧收 byte[]，ABI 仍是 const char* + 长度。 */
       byteArrayIn: o.byteArrayIn !== undefined ? o.byteArrayIn : f.byteArrayIn,
       /* arrayIn / fixedArrayIn 是裸数组入参标注：脚本侧收一维数组，ABI 仍是 (T*, count)。 */
@@ -618,7 +620,7 @@ function check(entries) {
         errors.push('textCodepoints 指向不存在的参数: ' + e.name);
       } else if (!pa.isConst || !pa.ctype.endsWith('*')) {
         errors.push('textCodepoints 首参必须是 const 指针: ' + e.name + ' -> ' + an);
-      } else if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+      } else if (!['int', 'int32_t', 'size_t', 'uint32_t', 'uint64_t'].includes(pc.ctype)) {
         errors.push('textCodepoints 长度参数必须是整型: ' + e.name + ' -> ' + cn);
       }
     }
@@ -631,7 +633,7 @@ function check(entries) {
         errors.push('byteArrayIn 指向不存在的参数: ' + e.name);
       } else if (pa.ctype !== 'char*' || !pa.isConst) {
         errors.push('byteArrayIn 首参必须是 const char*: ' + e.name + ' -> ' + an + '(' + pa.ctype + ')');
-      } else if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+      } else if (!['int', 'int32_t', 'size_t', 'uint32_t', 'uint64_t'].includes(pc.ctype)) {
         errors.push('byteArrayIn 长度参数必须是整型: ' + e.name + ' -> ' + cn);
       }
     }
@@ -661,7 +663,7 @@ function check(entries) {
         } else {
           const pc = (e.params || []).find(x => x.name === spec[1]);
           if (!pc) { errors.push(key + ' 指向不存在的长度参数: ' + e.name); continue; }
-          if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+          if (!['int', 'int32_t', 'size_t', 'uint32_t', 'uint64_t'].includes(pc.ctype)) {
             errors.push(key + ' 长度参数必须是整型: ' + e.name + ' -> ' + spec[1]);
           }
         }
@@ -685,7 +687,7 @@ function check(entries) {
         } else {
           const pc = (e.params || []).find(x => x.name === sp[1]);
           if (!pc) { errors.push('byteArrayOut 指向不存在的容量参数: ' + e.name + ' -> ' + sp[1]); continue; }
-          if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+          if (!['int', 'int32_t', 'size_t', 'uint32_t', 'uint64_t'].includes(pc.ctype)) {
             errors.push('byteArrayOut 容量参数必须是整型: ' + e.name + ' -> ' + sp[1]);
           }
         }
@@ -705,8 +707,9 @@ function check(entries) {
       if (e.retBytes !== 'free' && e.retBytes !== 'SDL_free') {
         errors.push('retBytes 释放函数只能是 free / SDL_free: ' + e.name);
       }
-      const sz = (e.params || []).find(p => p.ctype === 'size_t*' && !p.isConst);
-      if (!sz) errors.push('retBytes 需要 size_t* 出参给出长度: ' + e.name);
+      const sz = (e.params || []).find(p =>
+        (p.ctype === 'size_t*' || p.ctype === 'uint64_t*') && !p.isConst);
+      if (!sz) errors.push('retBytes 需要 size_t*/uint64_t* 出参给出长度: ' + e.name);
     }
     /* arrayOut: [写回指针, 容量参数] —— 元素个数由容量参数给出，不能是定长数组。 */
     if (e.arrayOut) {
@@ -717,7 +720,7 @@ function check(entries) {
         errors.push('arrayOut 指向不存在的参数: ' + e.name);
       } else if (!pa.ctype.endsWith('*') || pa.isConst) {
         errors.push('arrayOut 首参必须是可写指针: ' + e.name + ' -> ' + an);
-      } else if (!['int', 'int32_t', 'size_t', 'uint32_t'].includes(pc.ctype)) {
+      } else if (!['int', 'int32_t', 'size_t', 'uint32_t', 'uint64_t'].includes(pc.ctype)) {
         errors.push('arrayOut 容量参数必须是整型: ' + e.name + ' -> ' + cn);
       }
     }

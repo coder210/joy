@@ -331,6 +331,34 @@ extern "C" {
         JOY_API joy_particle_p joy_r2d_particle_create(joy_particle_cfg_t cfg);
         JOY_API void joy_r2d_particle_destroy(joy_particle_p p);
         JOY_API void joy_r2d_particle_set_position(joy_particle_p p, float x, float y);
+
+        /* 脚本友好的粒子配置入口：joy_particle_cfg_t 有 20 个字段，按值展开后
+         * joy_r2d_particle_create 在脚本侧要传 20 个位置参数，读不懂也填不对。
+         * 下面几条用「默认配置 + 按字段改」覆盖同一批能力；C/C++ 原接口不变。
+         * field 取 joy_particle_field_t（0..12），单位与 cfg 同名字段一致；
+         * burst 是整数字段，写入时把 float 截断为 int 并夹到 >= 0。 */
+        typedef enum joy_particle_field {
+                JOY_PARTICLE_SPAWN_RADIUS = 0,
+                JOY_PARTICLE_DIRECTION,
+                JOY_PARTICLE_SPREAD,
+                JOY_PARTICLE_SPEED_MIN,
+                JOY_PARTICLE_SPEED_MAX,
+                JOY_PARTICLE_LIFETIME_MIN,
+                JOY_PARTICLE_LIFETIME_MAX,
+                JOY_PARTICLE_SIZE_START,
+                JOY_PARTICLE_SIZE_END,
+                JOY_PARTICLE_FADEOUT,
+                JOY_PARTICLE_BURST,
+                JOY_PARTICLE_RATE,
+                JOY_PARTICLE_GRAVITY_Y,
+                JOY_PARTICLE_FIELD_COUNT
+        } joy_particle_field_t;
+
+        JOY_API joy_particle_p joy_r2d_particle_create_default(void);
+        JOY_API void joy_r2d_particle_set_field(joy_particle_p p, int field, float value);
+        /* rgba 打包 0xRRGGBBAA；cfg 里颜色是 float 0..255，这里按字节转换。 */
+        JOY_API void joy_r2d_particle_set_color_u32(joy_particle_p p, uint32_t rgba);
+        JOY_API void joy_r2d_particle_set_gravity(joy_particle_p p, bool gravity);
         JOY_API void joy_r2d_particle_emit(joy_particle_p p);            /* 爆发一次 */
         JOY_API void joy_r2d_particle_clear(joy_particle_p p);            /* 清除所有粒子 */
         JOY_API void joy_r2d_particle_update(joy_particle_p p, float dt);

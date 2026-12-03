@@ -25,6 +25,16 @@ namespace JoyGame
             if (a == b) throw new InvalidOperationException("joy_core_lcg_random_next returned identical values");
         }
 
+        /* 粒子配置的脚本替代入口：不依赖 r2d/字体/窗口，dummy 驱动下也能跑通
+         * create_default + 三个 setter 的完整 thunk → C 实现链路。 */
+        private static void CreateParticleAndDrop()
+        {
+            var p = Joy.Api.Bindings.JparticleCreateDefault();
+            Joy.Api.Bindings.JparticleSetField(p, 1, 45f);          // direction
+            Joy.Api.Bindings.JparticleSetColor(p, 0xFF8800FFu);
+            Joy.Api.Bindings.JparticleSetGravity(p, true);
+        }
+
         /* 真正调用已开放的 L0 API 并校验返回值，而不只是「注册成功 + argc 守卫」。
          * 这些都是纯标量、无句柄、无窗口上下文，可在 dummy 驱动下稳定复现；
          * Jmath* 三条用于确认 jmath.h 的包装层确实能被脚本调用。 */
@@ -65,7 +75,13 @@ namespace JoyGame
             var md5 = Joy.Api.Bindings.JoyCoreUtilsMd5x("joy", 3UL, 33);
             bool structBufferOk = md5.Ret == 32 && md5.Output != null && md5.Output.Length == 32;
 
-            return seedOk && hashOk && vec2Ok && r3dOk && resultStructOk && structBufferOk;
+            // strLen 标注：脚本只传字符串，thunk 用 strlen 补 UTF-8 字节数。
+            // utf8_decode 只解首个码点，"中" 消耗 3 字节；若错按字符数传 len=2，
+            // 长度校验会失败并返回 consumed=0。
+            var dec = Joy.Api.Bindings.Utf8Decode("中文");
+            bool strLenOk = dec.Consumed == 3UL && dec.Code == 0x4E2D;
+
+            return seedOk && hashOk && vec2Ok && r3dOk && resultStructOk && structBufferOk && strLenOk;
         }
 
         /* P4 前置检查：新链路 public 入口不能把 IntPtr / 裸句柄暴露给业务层。 */
@@ -94,6 +110,7 @@ namespace JoyGame
                 int cached = Joy.Api.Bindings.JtextCacheGetCount();
 
                 CreateAndDrop(12345UL);
+                CreateParticleAndDrop();
                 uint liveAfter = Joy.Api.Diagnostics.LiveCount;
 
                 GC.Collect();
@@ -106,9 +123,9 @@ namespace JoyGame
                 bool realOk = CheckRealCalls();
                 bool opaqueOk = PublicApiHasNoRawPointers();
 
-                Passed = liveAfter == live0 + 1
+                Passed = liveAfter == live0 + 2
                       && liveNow == live0
-                      && deadNow == dead0 + 1
+                      && deadNow == dead0 + 2
                       && realOk
                       && opaqueOk;
                 Detail = "ticks=" + ticks + " cache=" + cached

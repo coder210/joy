@@ -1,5 +1,4 @@
 using System;
-using System.Text;
 using Joy.Api;
 
 namespace JoyGame
@@ -41,7 +40,6 @@ namespace JoyGame
         {
             if (app.Assets.FontSmall == null) return;
             Bindings.JtextPrintx(app.R2d, app.Assets.FontSmall, text,
-                                 Encoding.UTF8.GetByteCount(text),
                                  (uint)r, (uint)g, (uint)b, 255u, x, y);
         }
 
@@ -54,7 +52,6 @@ namespace JoyGame
             int size = big ? 22 : 12;
             float w = TextWidthEstimate(text, size);
             Bindings.JtextPrintx(app.R2d, font, text,
-                                 Encoding.UTF8.GetByteCount(text),
                                  (uint)r, (uint)g, (uint)b, 255u,
                                  cx - w * 0.5f, cy - size * 0.5f);
         }

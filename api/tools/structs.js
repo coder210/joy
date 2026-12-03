@@ -258,6 +258,23 @@ function effectiveEntry(e) {
     });
     if (found) return { ...e, params: bp };
   }
+  /* 字符串长度自动推导：ABI 仍是 (const char*, len)，但脚本只传字符串；
+   * len 从 e.params 移除，thunk 调用前用 strlen 补回（见 emit_thunks.callArg）。
+   * 适用于「len 恒等于整串 UTF-8 字节数」的文本接口；可能含 NUL 的二进制
+   * 数据、有意只取前缀的 hash 不带这个标注。 */
+  if (Array.isArray(e.strLen) && e.strLen.length === 2) {
+    const [str, len] = e.strLen;
+    const lp = (e.params || []).find(p => p.name === len);
+    const params = [];
+    let found = false;
+    for (const p of e.params || []) {
+      if (p.name === str) {
+        params.push({ ...p, strLen: true, strLenCtype: lp ? lp.ctype : 'int' });
+        found = true;
+      } else if (p.name !== len) params.push(p);
+    }
+    if (found) return { ...e, params };
+  }
   /* 裸数组入参：ABI 仍是 (T*, count) / (T*)，但 C# 侧收 T[]：
    * - arrayIn:[ptr,count] 长度由数组长度 / 每元素标量数推导，count 隐藏；
    * - fixedArrayIn:[ptr,N] 定长数组，没有长度参数。

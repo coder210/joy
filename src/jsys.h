@@ -18,7 +18,7 @@ extern "C" {
         JOY_API bool joy_sys_init_netenv(void);
         JOY_API bool joy_sys_release_netenv(void);
         JOY_API int joy_sys_get_local_ip_count(void);
-        JOY_API int joy_sys_get_local_ip(int index, char* buf, int buf_capacity);
+        JOY_API int joy_sys_get_local_ip(int index, char* buf, int buf_cap);
         JOY_API int joy_sys_anyaddr(void);
         JOY_API bool joy_sys_closesocket(int64_t sockfd);
         JOY_API int joy_sys_set_sock_sndtimeo(int64_t sockfd, int ms);

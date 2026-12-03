@@ -21,7 +21,7 @@
 /* ===== Packer ===== */
 
 /* 库自建 packer 的 write 回调：msgpack 每产出一段就追加到内部缓冲。 */
-static int packer_write(void* data, const char* buf, size_t len)
+static int packer_write(void* data, const char* buf, uint64_t len)
 {
     joy_msgpack_packer_p pk = (joy_msgpack_packer_p)data;
     if (!pk || len == 0) return 0;
@@ -67,12 +67,12 @@ void joy_codec_msgpack_packer_destroy(joy_msgpack_packer_p pk)
     free(pk);
 }
 
-size_t joy_codec_msgpack_packer_size(joy_msgpack_packer_p pk)
+uint64_t joy_codec_msgpack_packer_size(joy_msgpack_packer_p pk)
 {
     return pk ? pk->size : 0;
 }
 
-uint8_t joy_codec_msgpack_packer_byte_at(joy_msgpack_packer_p pk, size_t index)
+uint8_t joy_codec_msgpack_packer_byte_at(joy_msgpack_packer_p pk, uint64_t index)
 {
     if (!pk || !pk->buffer || index >= pk->size) return 0;
     return ((const uint8_t*)pk->buffer)[index];
@@ -116,32 +116,32 @@ int joy_codec_msgpack_pack_uint64(joy_msgpack_packer_p pk, uint64_t d)
     return pk ? msgpack_pack_uint64(&p, d) : -1;
 }
 
-int joy_codec_msgpack_pack_array(joy_msgpack_packer_p pk, size_t n)
+int joy_codec_msgpack_pack_array(joy_msgpack_packer_p pk, uint64_t n)
 {
     msgpack_packer p = as_msgpack_packer(pk);
     return pk ? msgpack_pack_array(&p, n) : -1;
 }
 
-int joy_codec_msgpack_pack_str(joy_msgpack_packer_p pk, size_t l)
+int joy_codec_msgpack_pack_str(joy_msgpack_packer_p pk, uint64_t l)
 {
     msgpack_packer p = as_msgpack_packer(pk);
     return pk ? msgpack_pack_str(&p, l) : -1;
 }
 
-int joy_codec_msgpack_pack_str_body(joy_msgpack_packer_p pk, const char* b, size_t l)
+int joy_codec_msgpack_pack_str_body(joy_msgpack_packer_p pk, const char* b, uint64_t l)
 {
     msgpack_packer p = as_msgpack_packer(pk);
     if (!pk || (l && !b)) return -1;
     return msgpack_pack_str_body(&p, b, l);
 }
 
-int joy_codec_msgpack_pack_bin(joy_msgpack_packer_p pk, size_t l)
+int joy_codec_msgpack_pack_bin(joy_msgpack_packer_p pk, uint64_t l)
 {
     msgpack_packer p = as_msgpack_packer(pk);
     return pk ? msgpack_pack_bin(&p, l) : -1;
 }
 
-int joy_codec_msgpack_pack_bin_body(joy_msgpack_packer_p pk, const char* b, size_t l)
+int joy_codec_msgpack_pack_bin_body(joy_msgpack_packer_p pk, const char* b, uint64_t l)
 {
     msgpack_packer p = as_msgpack_packer(pk);
     if (!pk || (l && !b)) return -1;
@@ -262,7 +262,7 @@ void joy_codec_msgpack_unpacked_destroy(joy_msgpack_unpacked_p result)
     free(result);
 }
 
-int joy_codec_msgpack_unpack_next(joy_msgpack_unpacked_p result, const char* data, size_t len, size_t* off)
+int joy_codec_msgpack_unpack_next(joy_msgpack_unpacked_p result, const char* data, uint64_t len, uint64_t* off)
 {
     msgpack_unpacked inner;
     msgpack_unpacked_init(&inner);
@@ -292,7 +292,7 @@ joy_msgpack_unpacked_p joy_codec_msgpack_unpacked_create(void)
     return u;
 }
 
-int joy_codec_msgpack_unpacked_parse(joy_msgpack_unpacked_p result, const char* data, size_t len)
+int joy_codec_msgpack_unpacked_parse(joy_msgpack_unpacked_p result, const char* data, uint64_t len)
 {
     size_t off = 0;
     if (!result || (len && !data)) return -1;

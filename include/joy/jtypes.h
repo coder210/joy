@@ -542,7 +542,7 @@ extern "C" {
 
 
         /* ===== 装箱回调类型 ===== */
-        typedef int (*joy_msgpack_write_fn)(void* data, const char* buf, size_t len);
+        typedef int (*joy_msgpack_write_fn)(void* data, const char* buf, uint64_t len);
 
         /* ===== 类型别名 ===== */
         /* ABI 不变（纯 typedef），只是让 *_p 命名进入 IDL 的强句柄通道，
@@ -552,8 +552,8 @@ extern "C" {
                 joy_msgpack_write_fn callback;
                 /* 库自建 packer 的内部输出缓冲；自建回调路径以外保持 NULL。 */
                 void* buffer;
-                size_t size;
-                size_t capacity;
+                uint64_t size;
+                uint64_t capacity;
         } joy_msgpack_packer_t, *joy_msgpack_packer_p;
 
         typedef struct joy_msgpack_zone joy_msgpack_zone_t;

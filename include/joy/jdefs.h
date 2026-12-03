@@ -110,13 +110,13 @@ typedef struct joy_core_utils_wait_delay_result {
 } joy_core_utils_wait_delay_result_t;
 
 typedef struct joy_core_utf8_decode_result {
-        size_t consumed;    /* 成功消耗的字节数，失败为 0 */
+        uint64_t consumed;    /* 成功消耗的字节数，失败为 0 */
         int32_t code;
 } joy_core_utf8_decode_result_t;
 
 typedef struct joy_core_utf8_next_result {
         int result;         /* 1=成功，0=结束或错误 */
-        size_t pos;         /* inout pos 的更新值 */
+        uint64_t pos;         /* inout pos 的更新值 */
         int32_t code;
 } joy_core_utf8_next_result_t;
 

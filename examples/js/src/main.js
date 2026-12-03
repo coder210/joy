@@ -123,7 +123,7 @@ function drawLine(x1, y1, x2, y2, r, g, b, a) {
 
 function text(s, x, y, r, g, b) {
     if (!hasFont) return;
-    B.JtextPrintx(ren, fontSmall, s, s.length,
+    B.JtextPrintx(ren, fontSmall, s,
                   r === undefined ? 232 : r,
                   g === undefined ? 236 : g,
                   b === undefined ? 245 : b, 255, x, y);
@@ -138,7 +138,7 @@ function textCenter(s, cx, cy, big, r, g, b) {
     var f = big ? fontBig : fontSmall;
     var size = big ? 22 : 12;
     var w = textWidth(s, size);
-    B.JtextPrintx(ren, f, s, s.length,
+    B.JtextPrintx(ren, f, s,
                   r === undefined ? 232 : r,
                   g === undefined ? 236 : g,
                   b === undefined ? 245 : b, 255,

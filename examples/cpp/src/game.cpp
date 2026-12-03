@@ -268,7 +268,7 @@ static void draw_text(const char* s, float x, float y,
 {
     if (!g_game->font_small.h) return;
     g_api->JtextPrintx(g_api->ctx, g_game->r2d, g_game->font_small,
-                       s, (int)strlen(s), (uint8_t)r, (uint8_t)gr,
+                       s, (uint8_t)r, (uint8_t)gr,
                        (uint8_t)b, (uint8_t)255, x, y);
 }
 
@@ -279,7 +279,7 @@ static void draw_text_center(const char* s, float cx, float cy, bool big = false
     if (!f.h) return;
     int size = big ? 22 : 12;
     float w = text_width_estimate(s, size);
-    g_api->JtextPrintx(g_api->ctx, g_game->r2d, f, s, (int)strlen(s),
+    g_api->JtextPrintx(g_api->ctx, g_game->r2d, f, s,
                        (uint8_t)r, (uint8_t)gr, (uint8_t)b, (uint8_t)255,
                        cx - w * 0.5f, cy - (float)size * 0.5f);
 }

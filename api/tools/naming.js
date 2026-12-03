@@ -503,6 +503,11 @@ const ALIASES = new Map([
   ['joy_r2d_particle_render', 'JparticleRender'],
   ['joy_r2d_particle_count', 'JparticleCount'],
   ['joy_r2d_particle_is_active', 'JparticleIsActive'],
+  /* 20 字段 cfg 的脚本替代入口：默认创建 + 按字段改，沿用 Jparticle 家族名。 */
+  ['joy_r2d_particle_create_default', 'JparticleCreateDefault'],
+  ['joy_r2d_particle_set_field', 'JparticleSetField'],
+  ['joy_r2d_particle_set_color_u32', 'JparticleSetColor'],
+  ['joy_r2d_particle_set_gravity', 'JparticleSetGravity'],
   /* P1 第十批：jspine → r2d（仍属 X 有意排除），jlight → r3d。 */
   ['joy_r2d_spine_asset_load', 'JspineAssetLoad'],
   ['joy_r2d_spine_asset_free', 'JspineAssetFree'],

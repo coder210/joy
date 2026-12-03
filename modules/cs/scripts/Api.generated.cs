@@ -46,9 +46,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<byte*, int, uint> s_JenkinsHash;
         private static delegate* unmanaged[Cdecl]<byte*, uint> s_Murmur3Hash;
         private static delegate* unmanaged[Cdecl]<byte*, int, uint> s_KrHash;
-        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_Utf8Decode;
-        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong> s_Utf8Next;
-        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong> s_Utf8DecodeAll;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong> s_Utf8Decode;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_Utf8Next;
+        private static delegate* unmanaged[Cdecl]<byte*, ulong, ulong> s_Utf8DecodeAll;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, ulong> s_PackInt8;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, ulong> s_PackInt16;
         private static delegate* unmanaged[Cdecl]<ulong, int, int, ulong> s_PackInt32;
@@ -180,28 +180,28 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_ImageGetSize;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, void> s_ImageUpdate;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_ImageSetScaleMode;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, ulong> s_TextCreatex;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, ulong> s_TextCreatex;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, ulong> s_TextCreate;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void> s_TextUpdatex;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_TextUpdatex;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_TextUpdate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_TextDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, void> s_JtextPrint;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, void> s_JtextPrintx;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, float, float, void> s_JtextPrintx;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong> s_R2dFrect;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong> s_R2dFpx;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_R2dDrawPointF;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, float, float, float, float, byte> s_ShapeDrawRectangleF;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, byte> s_ShapeDrawLineF;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, float, float, void> s_ImageDraw1F;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, void> s_JtextPrintf;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, float, void> s_JtextPrintfScaled;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, float, float, void> s_JtextPrintf;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, float, float, float, void> s_JtextPrintfScaled;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_TextGetWidth;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_TextGetHeight;
         private static delegate* unmanaged[Cdecl]<void> s_JtextCacheClear;
         private static delegate* unmanaged[Cdecl]<int, void> s_JtextCacheSetLimit;
         private static delegate* unmanaged[Cdecl]<int> s_JtextCacheGetCount;
         private static delegate* unmanaged[Cdecl]<int, void> s_JtextCacheSweep;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, ulong> s_JtextMeasurex;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, ulong> s_JtextMeasurex;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_AnimationCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_AnimationDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_AnimationReset;
@@ -485,7 +485,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, void> s_ButtonSetPressedColor;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ButtonSetImage;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ButtonSetPressedImage;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void> s_ButtonSetTextx;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_ButtonSetTextx;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_ButtonSetText;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_ButtonIsHovered;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_ButtonIsPressed;
@@ -512,7 +512,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong> s_ComboboxCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxDestroy;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_ComboboxSetText;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void> s_ComboboxAddItem;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_ComboboxAddItem;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void> s_ComboboxAddItemx;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_ComboboxIsPressed;
         private static delegate* unmanaged[Cdecl]<ulong, byte> s_ComboboxIsOpen;
@@ -531,7 +531,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, byte*, int, ulong> s_JlayoutGridButtonRow;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, ulong> s_ComboboxInputCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputDestroy;
-        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_ComboboxInputAddItem;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_ComboboxInputAddItem;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputClearItems;
         private static delegate* unmanaged[Cdecl]<ulong, byte*> s_ComboboxInputGetText;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_ComboboxInputSetText;
@@ -598,7 +598,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxFocus;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxDefocus;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxBlur;
-        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_InputboxInsert;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_InputboxInsert;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxBackspace;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxDelete;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_InputboxCursorLeft;
@@ -631,8 +631,8 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_SliderProcessEvent;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, ulong> s_PopupCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_PopupDestroy;
-        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_PopupSetTitle;
-        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_PopupSetContent;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_PopupSetTitle;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_PopupSetContent;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_PopupSetPosition;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_PopupSetVisible;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_PopupSetCloseable;
@@ -642,9 +642,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_PopupDragMove;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, byte> s_PopupIsInside;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_PopupProcessEvent;
-        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, ulong> s_TooltipCreate;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, ulong> s_TooltipCreate;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_TooltipDestroy;
-        private static delegate* unmanaged[Cdecl]<ulong, byte*, int, void> s_TooltipSetText;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_TooltipSetText;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, void> s_TooltipSetPosition;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_TooltipSetVisible;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_TooltipDraw;
@@ -1139,8 +1139,8 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dCheckboxGetStateInt;
         private static delegate* unmanaged[Cdecl]<ulong, int, void> s_JoyR2dCheckboxSetStateInt;
         private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong, void> s_JoyR2dCheckboxDrawFont;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int> s_JoyR2dTextMeasureW;
-        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int> s_JoyR2dTextMeasureH;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int> s_JoyR2dTextMeasureW;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int> s_JoyR2dTextMeasureH;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_JoyR2dGetImageSizeW;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_JoyR2dGetImageSizeH;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, void> s_JoyR2dImageDrawExScalar;
@@ -1178,6 +1178,10 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<int, int, ulong> s_JoySysGetLocalIp;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint, void> s_JuiSetThemeColor;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_JuiGetThemeColor;
+        private static delegate* unmanaged[Cdecl]<ulong> s_JparticleCreateDefault;
+        private static delegate* unmanaged[Cdecl]<ulong, int, float, void> s_JparticleSetField;
+        private static delegate* unmanaged[Cdecl]<ulong, uint, void> s_JparticleSetColor;
+        private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_JparticleSetGravity;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -1227,8 +1231,8 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_Utf8Next_ret_pos;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Utf8Next_ret_code;
         private static delegate* unmanaged[Cdecl]<ulong, ulong> s_Out_Utf8DecodeAll_ret;
-        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_Out_Utf8DecodeAll_o2;
-        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Utf8DecodeAll_n2;
+        private static delegate* unmanaged[Cdecl]<ulong, int, int> s_Out_Utf8DecodeAll_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_Utf8DecodeAll_n1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt8_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_PackInt8_o0;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_PackInt8_n0;
@@ -1638,9 +1642,9 @@ namespace Joy.Api
             s_JenkinsHash = (delegate* unmanaged[Cdecl]<byte*, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::JenkinsHash");
             s_Murmur3Hash = (delegate* unmanaged[Cdecl]<byte*, uint>)NativeFuncs.Lookup("Joy.Api.Native::Murmur3Hash");
             s_KrHash = (delegate* unmanaged[Cdecl]<byte*, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::KrHash");
-            s_Utf8Decode = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8Decode");
-            s_Utf8Next = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8Next");
-            s_Utf8DecodeAll = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8DecodeAll");
+            s_Utf8Decode = (delegate* unmanaged[Cdecl]<byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8Decode");
+            s_Utf8Next = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8Next");
+            s_Utf8DecodeAll = (delegate* unmanaged[Cdecl]<byte*, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Utf8DecodeAll");
             s_PackInt8 = (delegate* unmanaged[Cdecl]<ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackInt8");
             s_PackInt16 = (delegate* unmanaged[Cdecl]<ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackInt16");
             s_PackInt32 = (delegate* unmanaged[Cdecl]<ulong, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PackInt32");
@@ -1772,28 +1776,28 @@ namespace Joy.Api
             s_ImageGetSize = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ImageGetSize");
             s_ImageUpdate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageUpdate");
             s_ImageSetScaleMode = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageSetScaleMode");
-            s_TextCreatex = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::TextCreatex");
+            s_TextCreatex = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::TextCreatex");
             s_TextCreate = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::TextCreate");
-            s_TextUpdatex = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::TextUpdatex");
+            s_TextUpdatex = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::TextUpdatex");
             s_TextUpdate = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::TextUpdate");
             s_TextDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::TextDestroy");
             s_JtextPrint = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrint");
-            s_JtextPrintx = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintx");
+            s_JtextPrintx = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintx");
             s_R2dFrect = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R2dFrect");
             s_R2dFpx = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::R2dFpx");
             s_R2dDrawPointF = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::R2dDrawPointF");
             s_ShapeDrawRectangleF = (delegate* unmanaged[Cdecl]<ulong, byte*, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawRectangleF");
             s_ShapeDrawLineF = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ShapeDrawLineF");
             s_ImageDraw1F = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::ImageDraw1F");
-            s_JtextPrintf = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintf");
-            s_JtextPrintfScaled = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintfScaled");
+            s_JtextPrintf = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintf");
+            s_JtextPrintfScaled = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextPrintfScaled");
             s_TextGetWidth = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::TextGetWidth");
             s_TextGetHeight = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::TextGetHeight");
             s_JtextCacheClear = (delegate* unmanaged[Cdecl]<void>)NativeFuncs.Lookup("Joy.Api.Native::JtextCacheClear");
             s_JtextCacheSetLimit = (delegate* unmanaged[Cdecl]<int, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextCacheSetLimit");
             s_JtextCacheGetCount = (delegate* unmanaged[Cdecl]<int>)NativeFuncs.Lookup("Joy.Api.Native::JtextCacheGetCount");
             s_JtextCacheSweep = (delegate* unmanaged[Cdecl]<int, void>)NativeFuncs.Lookup("Joy.Api.Native::JtextCacheSweep");
-            s_JtextMeasurex = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JtextMeasurex");
+            s_JtextMeasurex = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JtextMeasurex");
             s_AnimationCreate = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::AnimationCreate");
             s_AnimationDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::AnimationDestroy");
             s_AnimationReset = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::AnimationReset");
@@ -2077,7 +2081,7 @@ namespace Joy.Api
             s_ButtonSetPressedColor = (delegate* unmanaged[Cdecl]<ulong, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetPressedColor");
             s_ButtonSetImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetImage");
             s_ButtonSetPressedImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetPressedImage");
-            s_ButtonSetTextx = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetTextx");
+            s_ButtonSetTextx = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetTextx");
             s_ButtonSetText = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonSetText");
             s_ButtonIsHovered = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ButtonIsHovered");
             s_ButtonIsPressed = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ButtonIsPressed");
@@ -2104,7 +2108,7 @@ namespace Joy.Api
             s_ComboboxCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxCreate");
             s_ComboboxDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxDestroy");
             s_ComboboxSetText = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxSetText");
-            s_ComboboxAddItem = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxAddItem");
+            s_ComboboxAddItem = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxAddItem");
             s_ComboboxAddItemx = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, uint, uint, uint, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxAddItemx");
             s_ComboboxIsPressed = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxIsPressed");
             s_ComboboxIsOpen = (delegate* unmanaged[Cdecl]<ulong, byte>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxIsOpen");
@@ -2123,7 +2127,7 @@ namespace Joy.Api
             s_JlayoutGridButtonRow = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JlayoutGridButtonRow");
             s_ComboboxInputCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputCreate");
             s_ComboboxInputDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputDestroy");
-            s_ComboboxInputAddItem = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputAddItem");
+            s_ComboboxInputAddItem = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputAddItem");
             s_ComboboxInputClearItems = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputClearItems");
             s_ComboboxInputGetText = (delegate* unmanaged[Cdecl]<ulong, byte*>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputGetText");
             s_ComboboxInputSetText = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::ComboboxInputSetText");
@@ -2190,7 +2194,7 @@ namespace Joy.Api
             s_InputboxFocus = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxFocus");
             s_InputboxDefocus = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxDefocus");
             s_InputboxBlur = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxBlur");
-            s_InputboxInsert = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxInsert");
+            s_InputboxInsert = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxInsert");
             s_InputboxBackspace = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxBackspace");
             s_InputboxDelete = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxDelete");
             s_InputboxCursorLeft = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::InputboxCursorLeft");
@@ -2223,8 +2227,8 @@ namespace Joy.Api
             s_SliderProcessEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::SliderProcessEvent");
             s_PopupCreate = (delegate* unmanaged[Cdecl]<ulong, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.Native::PopupCreate");
             s_PopupDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupDestroy");
-            s_PopupSetTitle = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupSetTitle");
-            s_PopupSetContent = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupSetContent");
+            s_PopupSetTitle = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupSetTitle");
+            s_PopupSetContent = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupSetContent");
             s_PopupSetPosition = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupSetPosition");
             s_PopupSetVisible = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupSetVisible");
             s_PopupSetCloseable = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupSetCloseable");
@@ -2234,9 +2238,9 @@ namespace Joy.Api
             s_PopupDragMove = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupDragMove");
             s_PopupIsInside = (delegate* unmanaged[Cdecl]<ulong, float, float, byte>)NativeFuncs.Lookup("Joy.Api.Native::PopupIsInside");
             s_PopupProcessEvent = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::PopupProcessEvent");
-            s_TooltipCreate = (delegate* unmanaged[Cdecl]<ulong, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::TooltipCreate");
+            s_TooltipCreate = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.Native::TooltipCreate");
             s_TooltipDestroy = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipDestroy");
-            s_TooltipSetText = (delegate* unmanaged[Cdecl]<ulong, byte*, int, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipSetText");
+            s_TooltipSetText = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipSetText");
             s_TooltipSetPosition = (delegate* unmanaged[Cdecl]<ulong, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipSetPosition");
             s_TooltipSetVisible = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipSetVisible");
             s_TooltipDraw = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::TooltipDraw");
@@ -2731,8 +2735,8 @@ namespace Joy.Api
             s_JoyR2dCheckboxGetStateInt = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dCheckboxGetStateInt");
             s_JoyR2dCheckboxSetStateInt = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dCheckboxSetStateInt");
             s_JoyR2dCheckboxDrawFont = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dCheckboxDrawFont");
-            s_JoyR2dTextMeasureW = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dTextMeasureW");
-            s_JoyR2dTextMeasureH = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dTextMeasureH");
+            s_JoyR2dTextMeasureW = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dTextMeasureW");
+            s_JoyR2dTextMeasureH = (delegate* unmanaged[Cdecl]<ulong, ulong, byte*, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dTextMeasureH");
             s_JoyR2dGetImageSizeW = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetImageSizeW");
             s_JoyR2dGetImageSizeH = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetImageSizeH");
             s_JoyR2dImageDrawExScalar = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dImageDrawExScalar");
@@ -2770,6 +2774,10 @@ namespace Joy.Api
             s_JoySysGetLocalIp = (delegate* unmanaged[Cdecl]<int, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoySysGetLocalIp");
             s_JuiSetThemeColor = (delegate* unmanaged[Cdecl]<ulong, int, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::JuiSetThemeColor");
             s_JuiGetThemeColor = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::JuiGetThemeColor");
+            s_JparticleCreateDefault = (delegate* unmanaged[Cdecl]<ulong>)NativeFuncs.Lookup("Joy.Api.Native::JparticleCreateDefault");
+            s_JparticleSetField = (delegate* unmanaged[Cdecl]<ulong, int, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JparticleSetField");
+            s_JparticleSetColor = (delegate* unmanaged[Cdecl]<ulong, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::JparticleSetColor");
+            s_JparticleSetGravity = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Joy.Api.Native::JparticleSetGravity");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
@@ -2819,8 +2827,8 @@ namespace Joy.Api
             s_Out_Utf8Next_ret_pos = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8Next_ret_pos");
             s_Out_Utf8Next_ret_code = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8Next_ret_code");
             s_Out_Utf8DecodeAll_ret = (delegate* unmanaged[Cdecl]<ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8DecodeAll_ret");
-            s_Out_Utf8DecodeAll_o2 = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8DecodeAll_o2");
-            s_Out_Utf8DecodeAll_n2 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8DecodeAll_n2");
+            s_Out_Utf8DecodeAll_o1 = (delegate* unmanaged[Cdecl]<ulong, int, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8DecodeAll_o1");
+            s_Out_Utf8DecodeAll_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_Utf8DecodeAll_n1");
             s_Out_PackInt8_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt8_ret");
             s_Out_PackInt8_o0 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt8_o0");
             s_Out_PackInt8_n0 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_PackInt8_n0");
@@ -3428,24 +3436,24 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong Utf8Decode(string s, ulong len)
+        internal static ulong Utf8Decode(string s)
         {
             byte* __p0 = NativeFuncs.Utf8(s);
-            try { return s_Utf8Decode(__p0, len); }
+            try { return s_Utf8Decode(__p0); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong Utf8Next(string s, ulong len, ulong pos)
+        internal static ulong Utf8Next(string s, ulong pos)
         {
             byte* __p0 = NativeFuncs.Utf8(s);
-            try { return s_Utf8Next(__p0, len, pos); }
+            try { return s_Utf8Next(__p0, pos); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
-        internal static ulong Utf8DecodeAll(string s, ulong len, ulong out_capacity)
+        internal static ulong Utf8DecodeAll(string s, ulong out_capacity)
         {
             byte* __p0 = NativeFuncs.Utf8(s);
-            try { return s_Utf8DecodeAll(__p0, len, out_capacity); }
+            try { return s_Utf8DecodeAll(__p0, out_capacity); }
             finally { NativeFuncs.FreeUtf8(__p0); }
         }
 
@@ -4160,10 +4168,10 @@ namespace Joy.Api
             s_ImageSetScaleMode(image, nearest);
         }
 
-        internal static ulong TextCreatex(ulong r2d, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        internal static ulong TextCreatex(ulong r2d, ulong font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { return s_TextCreatex(r2d, font, __p2, len, color_r, color_g, color_b, color_a); }
+            try { return s_TextCreatex(r2d, font, __p2, color_r, color_g, color_b, color_a); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -4174,10 +4182,10 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
-        internal static void TextUpdatex(ulong text, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        internal static void TextUpdatex(ulong text, ulong font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { s_TextUpdatex(text, font, __p2, len, color_r, color_g, color_b, color_a); }
+            try { s_TextUpdatex(text, font, __p2, color_r, color_g, color_b, color_a); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -4198,10 +4206,10 @@ namespace Joy.Api
             s_JtextPrint(r2d, jtext_tex, x, y);
         }
 
-        internal static void JtextPrintx(ulong r2d, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a, float x, float y)
+        internal static void JtextPrintx(ulong r2d, ulong font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float x, float y)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { s_JtextPrintx(r2d, font, __p2, len, color_r, color_g, color_b, color_a, x, y); }
+            try { s_JtextPrintx(r2d, font, __p2, color_r, color_g, color_b, color_a, x, y); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -4237,17 +4245,17 @@ namespace Joy.Api
             s_ImageDraw1F(r2d, image, srcrect_x, srcrect_y, srcrect_w, srcrect_h, fx, fy, fw, fh);
         }
 
-        internal static void JtextPrintf(ulong r2d, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy)
+        internal static void JtextPrintf(ulong r2d, ulong font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { s_JtextPrintf(r2d, font, __p2, len, color_r, color_g, color_b, color_a, fx, fy); }
+            try { s_JtextPrintf(r2d, font, __p2, color_r, color_g, color_b, color_a, fx, fy); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
-        internal static void JtextPrintfScaled(ulong r2d, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy, float scale)
+        internal static void JtextPrintfScaled(ulong r2d, ulong font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy, float scale)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { s_JtextPrintfScaled(r2d, font, __p2, len, color_r, color_g, color_b, color_a, fx, fy, scale); }
+            try { s_JtextPrintfScaled(r2d, font, __p2, color_r, color_g, color_b, color_a, fx, fy, scale); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -4281,10 +4289,10 @@ namespace Joy.Api
             s_JtextCacheSweep(max_idle_frames);
         }
 
-        internal static ulong JtextMeasurex(ulong r2d, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        internal static ulong JtextMeasurex(ulong r2d, ulong font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { return s_JtextMeasurex(r2d, font, __p2, len, color_r, color_g, color_b, color_a); }
+            try { return s_JtextMeasurex(r2d, font, __p2, color_r, color_g, color_b, color_a); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -5890,10 +5898,10 @@ namespace Joy.Api
             s_ButtonSetPressedImage(btn, image);
         }
 
-        internal static void ButtonSetTextx(ulong btn, ulong fontinfo, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        internal static void ButtonSetTextx(ulong btn, ulong fontinfo, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { s_ButtonSetTextx(btn, fontinfo, __p2, len, color_r, color_g, color_b, color_a); }
+            try { s_ButtonSetTextx(btn, fontinfo, __p2, color_r, color_g, color_b, color_a); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -6031,10 +6039,10 @@ namespace Joy.Api
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
-        internal static void ComboboxAddItem(ulong combobox, ulong font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        internal static void ComboboxAddItem(ulong combobox, ulong font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { s_ComboboxAddItem(combobox, font, __p2, len, color_r, color_g, color_b, color_a); }
+            try { s_ComboboxAddItem(combobox, font, __p2, color_r, color_g, color_b, color_a); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -6137,10 +6145,10 @@ namespace Joy.Api
             s_ComboboxInputDestroy(ci);
         }
 
-        internal static void ComboboxInputAddItem(ulong ci, string str, int len)
+        internal static void ComboboxInputAddItem(ulong ci, string str)
         {
             byte* __p1 = NativeFuncs.Utf8(str);
-            try { s_ComboboxInputAddItem(ci, __p1, len); }
+            try { s_ComboboxInputAddItem(ci, __p1); }
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
@@ -6496,10 +6504,10 @@ namespace Joy.Api
             s_InputboxBlur(ti);
         }
 
-        internal static void InputboxInsert(ulong ti, string s, int len)
+        internal static void InputboxInsert(ulong ti, string s)
         {
             byte* __p1 = NativeFuncs.Utf8(s);
-            try { s_InputboxInsert(ti, __p1, len); }
+            try { s_InputboxInsert(ti, __p1); }
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
@@ -6663,17 +6671,17 @@ namespace Joy.Api
             s_PopupDestroy(p);
         }
 
-        internal static void PopupSetTitle(ulong p, string text, int len)
+        internal static void PopupSetTitle(ulong p, string text)
         {
             byte* __p1 = NativeFuncs.Utf8(text);
-            try { s_PopupSetTitle(p, __p1, len); }
+            try { s_PopupSetTitle(p, __p1); }
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
-        internal static void PopupSetContent(ulong p, string text, int len)
+        internal static void PopupSetContent(ulong p, string text)
         {
             byte* __p1 = NativeFuncs.Utf8(text);
-            try { s_PopupSetContent(p, __p1, len); }
+            try { s_PopupSetContent(p, __p1); }
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
@@ -6722,10 +6730,10 @@ namespace Joy.Api
             s_PopupProcessEvent(p, @event);
         }
 
-        internal static ulong TooltipCreate(ulong r2d, string text, int len)
+        internal static ulong TooltipCreate(ulong r2d, string text)
         {
             byte* __p1 = NativeFuncs.Utf8(text);
-            try { return s_TooltipCreate(r2d, __p1, len); }
+            try { return s_TooltipCreate(r2d, __p1); }
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
@@ -6734,10 +6742,10 @@ namespace Joy.Api
             s_TooltipDestroy(t);
         }
 
-        internal static void TooltipSetText(ulong t, string text, int len)
+        internal static void TooltipSetText(ulong t, string text)
         {
             byte* __p1 = NativeFuncs.Utf8(text);
-            try { s_TooltipSetText(t, __p1, len); }
+            try { s_TooltipSetText(t, __p1); }
             finally { NativeFuncs.FreeUtf8(__p1); }
         }
 
@@ -9320,17 +9328,17 @@ namespace Joy.Api
             s_JoyR2dCheckboxDrawFont(cb, r2d, font);
         }
 
-        internal static int JoyR2dTextMeasureW(ulong r2d, ulong font, string str, int len)
+        internal static int JoyR2dTextMeasureW(ulong r2d, ulong font, string str)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { return s_JoyR2dTextMeasureW(r2d, font, __p2, len); }
+            try { return s_JoyR2dTextMeasureW(r2d, font, __p2); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
-        internal static int JoyR2dTextMeasureH(ulong r2d, ulong font, string str, int len)
+        internal static int JoyR2dTextMeasureH(ulong r2d, ulong font, string str)
         {
             byte* __p2 = NativeFuncs.Utf8(str);
-            try { return s_JoyR2dTextMeasureH(r2d, font, __p2, len); }
+            try { return s_JoyR2dTextMeasureH(r2d, font, __p2); }
             finally { NativeFuncs.FreeUtf8(__p2); }
         }
 
@@ -9516,9 +9524,9 @@ namespace Joy.Api
             return s_JoySysGetLocalIpCount();
         }
 
-        internal static ulong JoySysGetLocalIp(int index, int buf_capacity)
+        internal static ulong JoySysGetLocalIp(int index, int buf_cap)
         {
-            return s_JoySysGetLocalIp(index, buf_capacity);
+            return s_JoySysGetLocalIp(index, buf_cap);
         }
 
         internal static void JuiSetThemeColor(ulong ctx, int field, uint rgba)
@@ -9529,6 +9537,26 @@ namespace Joy.Api
         internal static uint JuiGetThemeColor(ulong ctx, int field)
         {
             return s_JuiGetThemeColor(ctx, field);
+        }
+
+        internal static ulong JparticleCreateDefault()
+        {
+            return s_JparticleCreateDefault();
+        }
+
+        internal static void JparticleSetField(ulong p, int field, float value)
+        {
+            s_JparticleSetField(p, field, value);
+        }
+
+        internal static void JparticleSetColor(ulong p, uint rgba)
+        {
+            s_JparticleSetColor(p, rgba);
+        }
+
+        internal static void JparticleSetGravity(ulong p, bool gravity)
+        {
+            s_JparticleSetGravity(p, (byte)(gravity ? 1 : 0));
         }
 
         internal static void Release(ulong handle)
@@ -9776,14 +9804,14 @@ namespace Joy.Api
             return s_Out_Utf8DecodeAll_ret(h);
         }
 
-        internal static int Out_Utf8DecodeAll_o2(ulong h, int idx)
+        internal static int Out_Utf8DecodeAll_o1(ulong h, int idx)
         {
-            return s_Out_Utf8DecodeAll_o2(h, idx);
+            return s_Out_Utf8DecodeAll_o1(h, idx);
         }
 
-        internal static int Out_Utf8DecodeAll_n2(ulong h)
+        internal static int Out_Utf8DecodeAll_n1(ulong h)
         {
-            return s_Out_Utf8DecodeAll_n2(h);
+            return s_Out_Utf8DecodeAll_n1(h);
         }
 
         internal static int Out_PackInt8_ret(ulong h)
@@ -14220,9 +14248,9 @@ namespace Joy.Api
         {
             return Native.KrHash(str, size);
         }
-        public static Utf8DecodeResult Utf8Decode(string s, ulong len)
+        public static Utf8DecodeResult Utf8Decode(string s)
         {
-            ulong __b = Native.Utf8Decode(s, len);
+            ulong __b = Native.Utf8Decode(s);
             ulong __v_ret_consumed;
             int __v_ret_code;
             __v_ret_consumed = Native.Out_Utf8Decode_ret_consumed(__b);
@@ -14230,9 +14258,9 @@ namespace Joy.Api
             Native.Release(__b);
             return new Utf8DecodeResult(__v_ret_consumed, __v_ret_code);
         }
-        public static Utf8NextResult Utf8Next(string s, ulong len, ulong pos)
+        public static Utf8NextResult Utf8Next(string s, ulong pos)
         {
-            ulong __b = Native.Utf8Next(s, len, pos);
+            ulong __b = Native.Utf8Next(s, pos);
             int __v_ret_result;
             ulong __v_ret_pos;
             int __v_ret_code;
@@ -14242,13 +14270,13 @@ namespace Joy.Api
             Native.Release(__b);
             return new Utf8NextResult(__v_ret_result, __v_ret_pos, __v_ret_code);
         }
-        public static int[] Utf8DecodeAll(string s, ulong len, ulong out_capacity)
+        public static int[] Utf8DecodeAll(string s, ulong out_capacity)
         {
-            ulong __b = Native.Utf8DecodeAll(s, len, out_capacity);
-            int __n = Native.Out_Utf8DecodeAll_n2(__b);
+            ulong __b = Native.Utf8DecodeAll(s, out_capacity);
+            int __n = Native.Out_Utf8DecodeAll_n1(__b);
             var __r = new int[(__n < 0 ? 0 : __n)];
             for (int __i = 0; __i < __n; ++__i)
-                __r[__i] = Native.Out_Utf8DecodeAll_o2(__b, __i);
+                __r[__i] = Native.Out_Utf8DecodeAll_o1(__b, __i);
             Native.Release(__b);
             return __r;
         }
@@ -15127,11 +15155,11 @@ namespace Joy.Api
             if (image == null) throw new ArgumentNullException(nameof(image));
             Native.ImageSetScaleMode(image.Handle, nearest);
         }
-        public static Jtext TextCreatex(Jr2d r2d, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static Jtext TextCreatex(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            ulong __h = Native.TextCreatex(r2d.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a);
+            ulong __h = Native.TextCreatex(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a);
             if (__h == 0) throw new InvalidOperationException("joy_r2d_text_createx failed");
             return new Jtext(__h);
         }
@@ -15143,11 +15171,11 @@ namespace Joy.Api
             if (__h == 0) throw new InvalidOperationException("joy_r2d_text_create failed");
             return new Jtext(__h);
         }
-        public static void TextUpdatex(Jtext text, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void TextUpdatex(Jtext text, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (text == null) throw new ArgumentNullException(nameof(text));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            Native.TextUpdatex(text.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a);
+            Native.TextUpdatex(text.Handle, font.Handle, str, color_r, color_g, color_b, color_a);
         }
         public static void TextUpdate(Jtext text, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
         {
@@ -15166,11 +15194,11 @@ namespace Joy.Api
             if (jtext_tex == null) throw new ArgumentNullException(nameof(jtext_tex));
             Native.JtextPrint(r2d.Handle, jtext_tex.Handle, x, y);
         }
-        public static void JtextPrintx(Jr2d r2d, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a, float x, float y)
+        public static void JtextPrintx(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float x, float y)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            Native.JtextPrintx(r2d.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a, x, y);
+            Native.JtextPrintx(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a, x, y);
         }
         public static R2dFrectResult R2dFrect(Jr2d r2d, float fx, float fy, float fw, float fh)
         {
@@ -15223,17 +15251,17 @@ namespace Joy.Api
             if (image == null) throw new ArgumentNullException(nameof(image));
             Native.ImageDraw1F(r2d.Handle, image.Handle, srcrect_x, srcrect_y, srcrect_w, srcrect_h, fx, fy, fw, fh);
         }
-        public static void JtextPrintf(Jr2d r2d, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy)
+        public static void JtextPrintf(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            Native.JtextPrintf(r2d.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a, fx, fy);
+            Native.JtextPrintf(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a, fx, fy);
         }
-        public static void JtextPrintfScaled(Jr2d r2d, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy, float scale)
+        public static void JtextPrintfScaled(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy, float scale)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            Native.JtextPrintfScaled(r2d.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a, fx, fy, scale);
+            Native.JtextPrintfScaled(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a, fx, fy, scale);
         }
         public static int TextGetWidth(Jtext jtext_tex)
         {
@@ -15261,11 +15289,11 @@ namespace Joy.Api
         {
             Native.JtextCacheSweep(max_idle_frames);
         }
-        public static JtextMeasurexResult JtextMeasurex(Jr2d r2d, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static JtextMeasurexResult JtextMeasurex(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            ulong __b = Native.JtextMeasurex(r2d.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a);
+            ulong __b = Native.JtextMeasurex(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a);
             bool __v_ret_ok;
             int __v_ret_w;
             int __v_ret_h;
@@ -17303,11 +17331,11 @@ namespace Joy.Api
             if (image == null) throw new ArgumentNullException(nameof(image));
             Native.ButtonSetPressedImage(btn.Handle, image.Handle);
         }
-        public static void ButtonSetTextx(Button btn, Font fontinfo, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void ButtonSetTextx(Button btn, Font fontinfo, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             if (fontinfo == null) throw new ArgumentNullException(nameof(fontinfo));
-            Native.ButtonSetTextx(btn.Handle, fontinfo.Handle, str, len, color_r, color_g, color_b, color_a);
+            Native.ButtonSetTextx(btn.Handle, fontinfo.Handle, str, color_r, color_g, color_b, color_a);
         }
         public static void ButtonSetText(Button btn, Font fontinfo, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
         {
@@ -17447,11 +17475,11 @@ namespace Joy.Api
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.ComboboxSetText(combobox.Handle, font.Handle, text_utf8, color_r, color_g, color_b, color_a);
         }
-        public static void ComboboxAddItem(Combobox combobox, Font font, string str, int len, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void ComboboxAddItem(Combobox combobox, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (combobox == null) throw new ArgumentNullException(nameof(combobox));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            Native.ComboboxAddItem(combobox.Handle, font.Handle, str, len, color_r, color_g, color_b, color_a);
+            Native.ComboboxAddItem(combobox.Handle, font.Handle, str, color_r, color_g, color_b, color_a);
         }
         public static void ComboboxAddItemx(Combobox combobox, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
         {
@@ -17581,10 +17609,10 @@ namespace Joy.Api
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.ComboboxInputDestroy(ci.Handle);
         }
-        public static void ComboboxInputAddItem(ComboboxInput ci, string str, int len)
+        public static void ComboboxInputAddItem(ComboboxInput ci, string str)
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
-            Native.ComboboxInputAddItem(ci.Handle, str, len);
+            Native.ComboboxInputAddItem(ci.Handle, str);
         }
         public static void ComboboxInputClearItems(ComboboxInput ci)
         {
@@ -17942,10 +17970,10 @@ namespace Joy.Api
             if (ti == null) throw new ArgumentNullException(nameof(ti));
             Native.InputboxBlur(ti.Handle);
         }
-        public static void InputboxInsert(Inputbox ti, string s, int len)
+        public static void InputboxInsert(Inputbox ti, string s)
         {
             if (ti == null) throw new ArgumentNullException(nameof(ti));
-            Native.InputboxInsert(ti.Handle, s, len);
+            Native.InputboxInsert(ti.Handle, s);
         }
         public static void InputboxBackspace(Inputbox ti)
         {
@@ -18113,15 +18141,15 @@ namespace Joy.Api
             if (p == null) throw new ArgumentNullException(nameof(p));
             Native.PopupDestroy(p.Handle);
         }
-        public static void PopupSetTitle(Popup p, string text, int len)
+        public static void PopupSetTitle(Popup p, string text)
         {
             if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.PopupSetTitle(p.Handle, text, len);
+            Native.PopupSetTitle(p.Handle, text);
         }
-        public static void PopupSetContent(Popup p, string text, int len)
+        public static void PopupSetContent(Popup p, string text)
         {
             if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.PopupSetContent(p.Handle, text, len);
+            Native.PopupSetContent(p.Handle, text);
         }
         public static void PopupSetPosition(Popup p, float x, float y)
         {
@@ -18171,10 +18199,10 @@ namespace Joy.Api
             if (@event == null) throw new ArgumentNullException(nameof(@event));
             Native.PopupProcessEvent(p.Handle, @event.Handle);
         }
-        public static Tooltip TooltipCreate(Jr2d r2d, string text, int len)
+        public static Tooltip TooltipCreate(Jr2d r2d, string text)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __h = Native.TooltipCreate(r2d.Handle, text, len);
+            ulong __h = Native.TooltipCreate(r2d.Handle, text);
             if (__h == 0) throw new InvalidOperationException("joy_r2d_tooltip_create failed");
             return new Tooltip(__h);
         }
@@ -18183,10 +18211,10 @@ namespace Joy.Api
             if (t == null) throw new ArgumentNullException(nameof(t));
             Native.TooltipDestroy(t.Handle);
         }
-        public static void TooltipSetText(Tooltip t, string text, int len)
+        public static void TooltipSetText(Tooltip t, string text)
         {
             if (t == null) throw new ArgumentNullException(nameof(t));
-            Native.TooltipSetText(t.Handle, text, len);
+            Native.TooltipSetText(t.Handle, text);
         }
         public static void TooltipSetPosition(Tooltip t, float x, float y)
         {
@@ -20647,17 +20675,17 @@ namespace Joy.Api
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.JoyR2dCheckboxDrawFont(cb.Handle, r2d.Handle, font.Handle);
         }
-        public static int JoyR2dTextMeasureW(Jr2d r2d, Font font, string str, int len)
+        public static int JoyR2dTextMeasureW(Jr2d r2d, Font font, string str)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            return Native.JoyR2dTextMeasureW(r2d.Handle, font.Handle, str, len);
+            return Native.JoyR2dTextMeasureW(r2d.Handle, font.Handle, str);
         }
-        public static int JoyR2dTextMeasureH(Jr2d r2d, Font font, string str, int len)
+        public static int JoyR2dTextMeasureH(Jr2d r2d, Font font, string str)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
-            return Native.JoyR2dTextMeasureH(r2d.Handle, font.Handle, str, len);
+            return Native.JoyR2dTextMeasureH(r2d.Handle, font.Handle, str);
         }
         public static float JoyR2dGetImageSizeW(Image image)
         {
@@ -20838,9 +20866,9 @@ namespace Joy.Api
         {
             return Native.JoySysGetLocalIpCount();
         }
-        public static JoySysGetLocalIpResult JoySysGetLocalIp(int index, int buf_capacity)
+        public static JoySysGetLocalIpResult JoySysGetLocalIp(int index, int buf_cap)
         {
-            ulong __b = Native.JoySysGetLocalIp(index, buf_capacity);
+            ulong __b = Native.JoySysGetLocalIp(index, buf_cap);
             int __v_ret;
             string __v_o1;
             __v_ret = Native.Out_JoySysGetLocalIp_ret(__b);
@@ -20867,6 +20895,27 @@ namespace Joy.Api
         {
             if (ctx == null) throw new ArgumentNullException(nameof(ctx));
             return Native.JuiGetThemeColor(ctx.Handle, field);
+        }
+        public static Jparticle JparticleCreateDefault()
+        {
+            ulong __h = Native.JparticleCreateDefault();
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_particle_create_default failed");
+            return new Jparticle(__h);
+        }
+        public static void JparticleSetField(Jparticle p, int field, float value)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleSetField(p.Handle, field, value);
+        }
+        public static void JparticleSetColor(Jparticle p, uint rgba)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleSetColor(p.Handle, rgba);
+        }
+        public static void JparticleSetGravity(Jparticle p, bool gravity)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleSetGravity(p.Handle, gravity);
         }
     }
 }

@@ -301,16 +301,16 @@ typedef struct JoyApi {
         void (*ImageSetAlpha)(void* _jv_ctx, Image image, uint8_t alpha);
         void (*ImageSetBlendMode)(void* _jv_ctx, Image image, int mode);
         void (*ImageSetScaleMode)(void* _jv_ctx, Image image, int nearest);
-        Jtext (*TextCreatex)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
-        void (*TextUpdatex)(void* _jv_ctx, Jtext text, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
+        Jtext (*TextCreatex)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
+        void (*TextUpdatex)(void* _jv_ctx, Jtext text, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
         void (*TextDestroy)(void* _jv_ctx, Jtext jtext_tex);
         void (*JtextPrint)(void* _jv_ctx, Jr2d r2d, Jtext jtext_tex, float x, float y);
-        void (*JtextPrintx)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float x, float y);
+        void (*JtextPrintx)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float x, float y);
         bool (*R2dDrawPointF)(void* _jv_ctx, Jr2d r2d, float fx, float fy);
         bool (*ShapeDrawRectangleF)(void* _jv_ctx, Jr2d r2d, const char* mode, float fx, float fy, float fw, float fh);
         bool (*ShapeDrawLineF)(void* _jv_ctx, Jr2d r2d, float fx1, float fy1, float fx2, float fy2);
-        void (*JtextPrintf)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy);
-        void (*JtextPrintfScaled)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy, float scale);
+        void (*JtextPrintf)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy);
+        void (*JtextPrintfScaled)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy, float scale);
         int (*TextGetWidth)(void* _jv_ctx, Jtext jtext_tex);
         int (*TextGetHeight)(void* _jv_ctx, Jtext jtext_tex);
         void (*JtextCacheClear)(void* _jv_ctx);
@@ -329,7 +329,7 @@ typedef struct JoyApi {
         void (*AnimationDraw)(void* _jv_ctx, Animation animation);
         JoyRaw (*R3dLoadShader)(void* _jv_ctx, JoyRaw device, const char* filename, int stage, int sampler_num, int uniform_buffer_num);
         JoyRaw (*R3dCreatePipeline)(void* _jv_ctx, JoyRaw device, JoyRaw vertex_shader, JoyRaw fragment_shader, int swapchain_format, int depth_format);
-        JoyRaw (*R3dUploadBuffer)(void* _jv_ctx, JoyRaw device, JoyConstRaw data, size_t size);
+        JoyRaw (*R3dUploadBuffer)(void* _jv_ctx, JoyRaw device, JoyConstRaw data, uint64_t size);
         JoyRaw (*R3dCreateSolidTexture)(void* _jv_ctx, JoyRaw device, unsigned char r, unsigned char g, unsigned char b, unsigned char a);
         JoyRaw (*R3dCreateDepthTexture)(void* _jv_ctx, JoyRaw device, int width, int height);
         JoyRaw (*R3dCreateSampler)(void* _jv_ctx, JoyRaw device);
@@ -541,7 +541,7 @@ typedef struct JoyApi {
         void (*ButtonSetPressedColor)(void* _jv_ctx, Button btn, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
         void (*ButtonSetImage)(void* _jv_ctx, Button btn, Image image);
         void (*ButtonSetPressedImage)(void* _jv_ctx, Button btn, Image image);
-        void (*ButtonSetTextx)(void* _jv_ctx, Button btn, Font fontinfo, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
+        void (*ButtonSetTextx)(void* _jv_ctx, Button btn, Font fontinfo, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
         bool (*ButtonIsHovered)(void* _jv_ctx, Button btn, float x, float y);
         bool (*ButtonIsPressed)(void* _jv_ctx, Button btn, float x, float y);
         void (*ButtonSetHovered)(void* _jv_ctx, Button btn, bool v);
@@ -566,7 +566,7 @@ typedef struct JoyApi {
         bool (*ScrollviewProcessEvent)(void* _jv_ctx, Scrollview v, JoyConstRaw event);
         Combobox (*ComboboxCreate)(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh);
         void (*ComboboxDestroy)(void* _jv_ctx, Combobox combobox);
-        void (*ComboboxAddItem)(void* _jv_ctx, Combobox combobox, Font font, const char* str, int len, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
+        void (*ComboboxAddItem)(void* _jv_ctx, Combobox combobox, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a);
         bool (*ComboboxIsPressed)(void* _jv_ctx, Combobox combobox, float x, float y);
         bool (*ComboboxIsOpen)(void* _jv_ctx, Combobox combobox);
         void (*ComboboxSetOpen)(void* _jv_ctx, Combobox combobox, bool v);
@@ -580,7 +580,7 @@ typedef struct JoyApi {
         void (*JlayoutGridSetRow)(void* _jv_ctx, JoyLayoutGrid g, int row);
         ComboboxInput (*ComboboxInputCreate)(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, Font font, int buf_len);
         void (*ComboboxInputDestroy)(void* _jv_ctx, ComboboxInput ci);
-        void (*ComboboxInputAddItem)(void* _jv_ctx, ComboboxInput ci, const char* str, int len);
+        void (*ComboboxInputAddItem)(void* _jv_ctx, ComboboxInput ci, const char* str);
         void (*ComboboxInputClearItems)(void* _jv_ctx, ComboboxInput ci);
         void (*ComboboxInputSetText)(void* _jv_ctx, ComboboxInput ci, const char* str);
         void (*ComboboxInputDraw)(void* _jv_ctx, ComboboxInput ci);
@@ -644,7 +644,7 @@ typedef struct JoyApi {
         void (*InputboxFocus)(void* _jv_ctx, Inputbox ti);
         void (*InputboxDefocus)(void* _jv_ctx, Inputbox ti);
         void (*InputboxBlur)(void* _jv_ctx, Inputbox ti);
-        void (*InputboxInsert)(void* _jv_ctx, Inputbox ti, const char* s, int len);
+        void (*InputboxInsert)(void* _jv_ctx, Inputbox ti, const char* s);
         void (*InputboxBackspace)(void* _jv_ctx, Inputbox ti);
         void (*InputboxDelete)(void* _jv_ctx, Inputbox ti);
         void (*InputboxCursorLeft)(void* _jv_ctx, Inputbox ti);
@@ -677,8 +677,8 @@ typedef struct JoyApi {
         void (*SliderProcessEvent)(void* _jv_ctx, Slider s, JoyConstRaw event);
         Popup (*PopupCreate)(void* _jv_ctx, Jr2d r2d, float fw, float fh);
         void (*PopupDestroy)(void* _jv_ctx, Popup p);
-        void (*PopupSetTitle)(void* _jv_ctx, Popup p, const char* text, int len);
-        void (*PopupSetContent)(void* _jv_ctx, Popup p, const char* text, int len);
+        void (*PopupSetTitle)(void* _jv_ctx, Popup p, const char* text);
+        void (*PopupSetContent)(void* _jv_ctx, Popup p, const char* text);
         void (*PopupSetPosition)(void* _jv_ctx, Popup p, float x, float y);
         void (*PopupSetVisible)(void* _jv_ctx, Popup p, bool v);
         void (*PopupSetCloseable)(void* _jv_ctx, Popup p, bool v);
@@ -688,9 +688,9 @@ typedef struct JoyApi {
         void (*PopupDragMove)(void* _jv_ctx, Popup p, float mx, float my);
         bool (*PopupIsInside)(void* _jv_ctx, Popup p, float mx, float my);
         void (*PopupProcessEvent)(void* _jv_ctx, Popup p, JoyConstRaw event);
-        Tooltip (*TooltipCreate)(void* _jv_ctx, Jr2d r2d, const char* text, int len);
+        Tooltip (*TooltipCreate)(void* _jv_ctx, Jr2d r2d, const char* text);
         void (*TooltipDestroy)(void* _jv_ctx, Tooltip t);
-        void (*TooltipSetText)(void* _jv_ctx, Tooltip t, const char* text, int len);
+        void (*TooltipSetText)(void* _jv_ctx, Tooltip t, const char* text);
         void (*TooltipSetPosition)(void* _jv_ctx, Tooltip t, float x, float y);
         void (*TooltipSetVisible)(void* _jv_ctx, Tooltip t, bool v);
         void (*TooltipDraw)(void* _jv_ctx, Tooltip t, Font font);
@@ -898,9 +898,9 @@ typedef struct JoyApi {
         int (*JoyCodecMsgpackPackInt64)(void* _jv_ctx, JoyMsgpackPacker pk, int64_t d);
         int (*JoyCodecMsgpackPackUint64)(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t d);
         int (*JoyCodecMsgpackPackNil)(void* _jv_ctx, JoyMsgpackPacker pk);
-        int (*JoyCodecMsgpackPackArray)(void* _jv_ctx, JoyMsgpackPacker pk, size_t n);
-        int (*JoyCodecMsgpackPackStr)(void* _jv_ctx, JoyMsgpackPacker pk, size_t l);
-        int (*JoyCodecMsgpackPackStrBody)(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, size_t l);
+        int (*JoyCodecMsgpackPackArray)(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t n);
+        int (*JoyCodecMsgpackPackStr)(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t l);
+        int (*JoyCodecMsgpackPackStrBody)(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, uint64_t l);
         void (*JoyCodecMsgpackUnpackedDestroy)(void* _jv_ctx, JoyMsgpackUnpacked result);
         JoyMsgpackConstObject (*JoyCodecMsgpackUnpackedData)(void* _jv_ctx, JoyMsgpackUnpacked u);
         int32_t (*JoyCodecMsgpackObjectType)(void* _jv_ctx, JoyMsgpackConstObject o);
@@ -1167,8 +1167,8 @@ typedef struct JoyApi {
         int (*JoyR2dCheckboxGetStateInt)(void* _jv_ctx, Checkbox checkbox);
         void (*JoyR2dCheckboxSetStateInt)(void* _jv_ctx, Checkbox checkbox, int state);
         void (*JoyR2dCheckboxDrawFont)(void* _jv_ctx, Checkbox cb, Jr2d r2d, Font font);
-        int (*JoyR2dTextMeasureW)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len);
-        int (*JoyR2dTextMeasureH)(void* _jv_ctx, Jr2d r2d, Font font, const char* str, int len);
+        int (*JoyR2dTextMeasureW)(void* _jv_ctx, Jr2d r2d, Font font, const char* str);
+        int (*JoyR2dTextMeasureH)(void* _jv_ctx, Jr2d r2d, Font font, const char* str);
         float (*JoyR2dGetImageSizeW)(void* _jv_ctx, Image image);
         float (*JoyR2dGetImageSizeH)(void* _jv_ctx, Image image);
         void (*JoyR2dImageDrawExScalar)(void* _jv_ctx, Image image, float sx, float sy, float sw, float sh, float px, float py, float rotation, float scale_x, float scale_y, float ox, float oy);
@@ -1180,14 +1180,14 @@ typedef struct JoyApi {
         void (*JoyR3dReleaseBuffer)(void* _jv_ctx, JoyRaw device, JoyRaw buffer);
         JoyMsgpackPacker (*JoyCodecMsgpackPackerCreate)(void* _jv_ctx);
         void (*JoyCodecMsgpackPackerDestroy)(void* _jv_ctx, JoyMsgpackPacker pk);
-        size_t (*JoyCodecMsgpackPackerSize)(void* _jv_ctx, JoyMsgpackPacker pk);
-        uint8_t (*JoyCodecMsgpackPackerByteAt)(void* _jv_ctx, JoyMsgpackPacker pk, size_t index);
+        uint64_t (*JoyCodecMsgpackPackerSize)(void* _jv_ctx, JoyMsgpackPacker pk);
+        uint8_t (*JoyCodecMsgpackPackerByteAt)(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t index);
         int (*JoyCodecMsgpackPackBool)(void* _jv_ctx, JoyMsgpackPacker pk, int value);
-        int (*JoyCodecMsgpackPackBin)(void* _jv_ctx, JoyMsgpackPacker pk, size_t l);
-        int (*JoyCodecMsgpackPackBinBody)(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, size_t l);
+        int (*JoyCodecMsgpackPackBin)(void* _jv_ctx, JoyMsgpackPacker pk, uint64_t l);
+        int (*JoyCodecMsgpackPackBinBody)(void* _jv_ctx, JoyMsgpackPacker pk, const char* b, uint64_t l);
         int (*JoyCodecMsgpackPackF64)(void* _jv_ctx, JoyMsgpackPacker pk, double d);
         JoyMsgpackUnpacked (*JoyCodecMsgpackUnpackedCreate)(void* _jv_ctx);
-        int (*JoyCodecMsgpackUnpackedParse)(void* _jv_ctx, JoyMsgpackUnpacked result, const char* data, size_t len);
+        int (*JoyCodecMsgpackUnpackedParse)(void* _jv_ctx, JoyMsgpackUnpacked result, const char* data, uint64_t len);
         uint32_t (*JoyCodecMsgpackObjectMapSize)(void* _jv_ctx, JoyMsgpackConstObject o);
         JoyMsgpackConstObject (*JoyCodecMsgpackObjectMapKeyAt)(void* _jv_ctx, JoyMsgpackConstObject o, uint32_t i);
         JoyMsgpackConstObject (*JoyCodecMsgpackObjectMapValueAt)(void* _jv_ctx, JoyMsgpackConstObject o, uint32_t i);
@@ -1203,6 +1203,10 @@ typedef struct JoyApi {
         int (*JoySysGetLocalIpCount)(void* _jv_ctx);
         void (*JuiSetThemeColor)(void* _jv_ctx, JuiCtx ctx, int field, uint32_t rgba);
         uint32_t (*JuiGetThemeColor)(void* _jv_ctx, JuiCtx ctx, int field);
+        Jparticle (*JparticleCreateDefault)(void* _jv_ctx);
+        void (*JparticleSetField)(void* _jv_ctx, Jparticle p, int field, float value);
+        void (*JparticleSetColor)(void* _jv_ctx, Jparticle p, uint32_t rgba);
+        void (*JparticleSetGravity)(void* _jv_ctx, Jparticle p, bool gravity);
 } JoyApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

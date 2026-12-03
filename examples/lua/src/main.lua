@@ -136,7 +136,7 @@ end
 
 local function text(s, x, y, r, g, b)
     if not has_font then return end
-    B.JtextPrintx(ren, font_small, s, #s, r or 232, g or 236, b or 245, 255, x, y)
+    B.JtextPrintx(ren, font_small, s, r or 232, g or 236, b or 245, 255, x, y)
 end
 
 -- 生成链路里 joy_r2d_text_measurex 是 L3（int* 输出参数）尚未开放，
@@ -151,7 +151,7 @@ local function text_center(s, cx, cy, big, r, g, b)
     local f = big and font_big or font_small
     local size = big and 22 or 12
     local w = text_width(s, size)
-    B.JtextPrintx(ren, f, s, #s, r or 232, g or 236, b or 245, 255,
+    B.JtextPrintx(ren, f, s, r or 232, g or 236, b or 245, 255,
                   cx - w * 0.5, cy - size * 0.5)
 end
 

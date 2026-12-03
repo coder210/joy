@@ -5,7 +5,7 @@
 
 > **边界**：本目录只产出契约、报告，以及可被三后端共用的 C 运行层 / 薄适配生成物。
 > 旧的手写胶水 `modules/*/bindings/legacy/` 已整体删除，脚本层只剩这里生成的入口；
-> 哪些 API 真正开放由 `joy.idl` 的 `status: on` 决定（当前 1170 / 1183，含 L2 试点、
+> 哪些 API 真正开放由 `joy.idl` 的 `status: on` 决定（当前 1174 / 1187，含 L2 试点、
 > jmath 包装 220 条）。**开放 ≠ 业务已调用**。
 > 所有生成物都提交进仓，`git diff` 随时能看清改了什么。
 
@@ -148,14 +148,14 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
 ### 门禁与生成链路
 
 - `--check` 做**全量**命名校验：每个 `JOY_API` 必须匹配 `joy_<白名单域>_`，否则报错。
-  豁免基线 `idl/legacy_names.txt` 已删除（1183 条存量全部合规）。
+  豁免基线 `idl/legacy_names.txt` 已删除（1187 条存量全部合规）。
 - `--check` 同时校验 `joy.idl` 的标注键白名单：顶层或参数里出现未登记键（例如把
   `byteArrayOut` 拼错）直接报错，避免 `--scan` 把这些标注静默丢掉。
 - 展开后的脚本参数个数按 Lua `LUAX_MAX_ARGS`、JS `JSAPI_MAX_ARGS` 与
   `emit_thunks.js` 的 `THUNK_MAX_ARGS` 三者最小值卡（当前三者都是 32）；任一端宏
   读不到也会报错。现网最大展开值是 `joy_r2d_particle_create` 的 20。
 - `domainOf()` 对三段式名字取第二段；非三段式名字仍走 `GENERIC_FIRST` 旧分词兜底。
-  当前 1183 条全部命中白名单域，兜底分支已不触发。
+  当前 1187 条全部命中白名单域，兜底分支已不触发。
 - 不再有排除清单：历史 `SKIP_PREFIXES` / `SKIP_DOMAINS` / `SKIP_NAMES` 已删除，每个声明都按真实签名分级。
 - 迁移改名时在 `naming.js` 的 `ALIASES` 登记 `新C名 → 旧PascalCase名`，使
   三端方法名与 `api->R2dCreate` 保持冻结；不能用「剥掉 `joy_<域>`」自动推导
@@ -359,10 +359,10 @@ node third_party/joy/api/tools/gen_bindings.js --check    # 只校验不写文�
 | `status` | **人工** | `off` / `on`。可手改，也可用 `--enable` / `--disable` 批量改 |
 | `owns` | **人工** | 配对析构函数名。`--scan` 首次会推断填充，之后永不覆盖；推断错的会进「所有权待裁决」清单 |
 | `borrowed` | **人工** | `true` = 返回值是借用：句柄时 thunk 用 `dtor=NULL` 注册，`joy_obj_release` 只减引用、不释放底层对象；`char*` 时表示字符串归库方所有，C# 侧立即拷贝。与 `owns` 互斥，`--scan` 不覆盖 |
-| `textCodepoints` / `byteArrayIn` | **人工** | 入参形态标注：前者把 `const int*+count` 收成 UTF-8 `string`，后者把 `const char*+len` 收成 `byte[]`；ABI 不变，`--scan` 不覆盖 |
+| `textCodepoints` / `byteArrayIn` / `strLen` | **人工** | 入参形态标注：前者把 `const int*+count` 收成 UTF-8 `string`，`byteArrayIn` 把 `const char*+len` 收成 `byte[]`，`strLen` 把文本接口的 `len` 收成脚本不可见的派生参数（thunk 内 `strlen`）；C ABI 不变，`--scan` 不覆盖 |
 | `note` | **人工** | 备注，永不覆盖 |
 
-`--scan` 按 `name` 合并：自动字段刷新，`status` / `owns` / `borrowed` / `textCodepoints` / `byteArrayIn` / `note` 原样保留。
+`--scan` 按 `name` 合并：自动字段刷新，`status` / `owns` / `borrowed` / `textCodepoints` / `byteArrayIn` / `strLen` / `note` 原样保留。
 
 ### 借用句柄（`borrowed`）
 
@@ -450,7 +450,7 @@ SDL GPU 对象（`load_shader` / `create_pipeline` / `create_*_texture` / `creat
                     joy_obj（句柄 / refcount / dtor）→ 真正的 joy C API
 ```
 
-**1170 条 `status:on`**（`joy.idl` 共 1183 条，`--scan` 的 `open` 即 on 的条数）：
+**1174 条 `status:on`**（`joy.idl` 共 1187 条，`--scan` 的 `open` 即 on 的条数）：
 每条都逐条过闸生成，剩下 13 条 `off` 见「P2 收尾」。分级与计数以
 `api/generated/coverage.md` 为准，本段不再列举逐批累计数，避免文档随接口增长漂移。
 
@@ -506,7 +506,7 @@ GC 后 live 归零且 destroyed +1。
 `jmath.h` 的 134 个数学函数里 114 个经 `jmath_wrap.js` 生成 220 条全标量包装
 （结构体入参展开、结构体返回拆分量），声明与实现都在 `generated/`，主头
 `joy.h` 只留一行 include；20 个 mat44 函数因 16 分量超限未接。
-三端都能调用这 1170 条（`joy.idl` 共 1183 条，13 条 `status:off` 见下节），
+三端都能调用这 1174 条（`joy.idl` 共 1187 条，13 条 `status:off` 见下节），
 主仓业务代码已通过 `Joy.Api.Bindings.*` 接入其中一部分（含 codec 域）。
 
 ### P2 收尾：定宽返回 / 参数上限 / 主题 / 自检
@@ -530,6 +530,30 @@ GC 后 live 归零且 destroyed +1。
 - **Lua/JS 自检进 CI**：`luax_api_selftest()` / `jsopen_api_selftest()` 此前没有调用方，
   现在由 `examples/{lua,js}` 的 `--smoke` 分支在建主 VM 之前各跑一次（连同 C 层的
   `joy_api_selftest()`），失败即 `SDL_APP_FAILURE`，ctest 因此覆盖绑定层。
+
+### ABI 复核（P2 之后的一轮）
+
+- **粒子配置按字段改**：`joy_particle_cfg_t` 的 20 个字段展开成 20 个位置参数，
+  `joy_r2d_particle_create` 仍是全仓最大的脚本签名。C/C++ 原接口保留，新增
+  `joy_r2d_particle_create_default()` 与 `set_field(int field, float value)` /
+  `set_color_u32(p, 0xRRGGBBAA)` / `set_gravity(p, bool)`；字段索引取
+  `joy_particle_field_t`（0..12），位置仍走原有的 `set_position`。C# 冒烟用这四条
+  走一遍完整 thunk 链路，句柄计数配平。
+- **容量命名收尾**：`joy_sys_get_local_ip` 的 `buf_capacity` 改 `buf_cap`，
+  `byteArrayOut` 引用同步改名；改参数名后必须同时改 IDL 标注引用，否则
+  `hasOutBundle()` 判定失效，C# glue 生成会报「仅 L0/L1」。
+- **文本长度不再手传**：新增 `"strLen":[str, len]` 标注（19 条文本/UTF-8 接口），
+  `effectiveEntry` 把 `len` 从脚本签名里移除，thunk 在调用 C API 前用 `strlen`
+  补回（C ABI 不变）；thunk / vtable / C# glue 三端共用同一份 effective 参数，
+  `JtextPrintx` 的脚本 argc 从 10 降到 9，四份示例调用点同步去掉长度参数。
+  其余 `const char*+len` 有意保留：二进制数据可能含 NUL、hash 允许只取前缀、
+  `font_create(filename, fontsize)` 的第二个参数根本不是长度。
+- **公开 ABI 去掉 `size_t`**：`src/*.h` 的 25 处声明、`include/joy/jdefs.h` 的
+  `joy_core_utf8_{decode,next}_result_t` 字段、`jtypes.h` 的 `joy_msgpack_packer_t`
+  与 `joy_msgpack_write_fn`，全部改为定宽 `uint64_t`；`size_t` 只留在 `.c` 内部。
+  两个类型在生成表里都映射 `JOY_V_U64` / C# `ulong`，所以脚本签名不变；生成器里
+  按长度/容量和 `retBytes` 判定类型的白名单同步加上 `uint64_t`。现在 32/64 位
+  构建公开签名与结构体布局一致。
 
 ## 分级
 
@@ -579,7 +603,7 @@ node third_party/joy/api/tools/gen_bindings.js --check
 
 `--check` 不写文件，会校验：IDL 字段完整、无重复 `name`、`owns` 指向存在、
 **开放条目的 `owns` 类型严格匹配**、只有 L0/L1、可展开的 L2 及可打包出参 / 结构体
-按值返回的 L3 被开放、`inout` / `outArray` / `outStruct` / `textCodepoints` / `byteArrayIn` 标注指向真实参数、11 个契约头
+按值返回的 L3 被开放、`inout` / `outArray` / `outStruct` / `textCodepoints` / `byteArrayIn` / `strLen` 标注指向真实参数、11 个契约头
 （`include/joy/jdefs.h` + 9 个 `src/j<域>.h` + `generated/jmath_wrappers.h`）与 IDL 同步，且 `coverage.md`、
 `thunks_generated.c`、`modules/cs/bindings/api/api_generated.c`、
 `modules/cs/scripts/Api.generated.cs` 四个生成物，以及
@@ -623,7 +647,13 @@ node third_party/joy/api/tools/gen_bindings.js --check
 - 文本码点入参用 `"textCodepoints":[codepoints, count]` 标注：脚本侧只传 UTF-8
   字符串，thunk 用库自己的 `joy_core_utf8_decode_all` 两遍转换（先查长度再填充），
   不改库函数行为；无效 UTF-8 直接报 `JOY_ERR_TYPE`。
-- 二进制入参用 `"byteArrayIn":[data, len]` 标注：ABI 仍是 `const char* + size_t`，
+- 文本长度用 `"strLen":[str, len]` 标注：ABI 仍是 `const char* + len`，脚本侧只传
+  字符串；`effectiveEntry` 把 `len` 从参数表移除，`emit_thunks` 的三种 thunk
+  （L0/L1、L2 展开、出参 bundle）统一在调用 C API 前插入 `(len类型)strlen(str)`。
+  vtable 与 C# glue 也走同一份 effective 参数，四端签名同步缩短；新标注必须同时
+  登记到 `IDL_KEYS`、`mergeIdl` 保留字段表和 `emit_vtable.buildVtable`，否则
+  `--scan` 会把它静默丢掉。
+- 二进制入参用 `"byteArrayIn":[data, len]` 标注：ABI 仍是 `const char* + uint64_t`，
   C# 侧收 `byte[]` 并由生成器注入长度，Lua/JS 侧仍传可含 NUL 的字符串；codec 域的
   `pack_str_body` / `pack_bin_body` / `unpacked_parse` 走这条路径。二进制出参仍用
   标量 byte accessor 逐字节取回，不引入可写的 `char*` 缓冲。

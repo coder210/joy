@@ -22,7 +22,7 @@
  */
 const { SCALAR } = require('./emit_thunks');
 const { isOpaque, methodName, handleClass } = require('./naming');
-const { collectStructs, canExpand, expandParams } = require('./structs');
+const { collectStructs, canExpand, expandParams, effectiveEntry } = require('./structs');
 const LAYOUTS = collectStructs();
 
 /* 运行时自检只跑确定性、无副作用的纯函数。放开白名单后数百条 API 里
@@ -292,7 +292,10 @@ function buildVtableC(entries) {
 }
 
 function buildVtable(entries) {
-  return { h: buildVtableHeader(entries), c: buildVtableC(entries) };
+  /* 与 thunk / cs 一致走 effectiveEntry：strLen 等标注会把长度参数从脚本签名里
+   * 拿掉，vtable 的强签名必须同步，否则 shim 打包的 argc 会与注册表不符。 */
+  const effective = entries.map(effectiveEntry);
+  return { h: buildVtableHeader(effective), c: buildVtableC(effective) };
 }
 
 module.exports = { buildVtable, canVtable };
