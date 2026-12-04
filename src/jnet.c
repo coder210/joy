@@ -2083,6 +2083,16 @@ int joy_net_netmessage_get_len(joy_net_message_p msg)
         return msg ? msg->len : 0;
 }
 
+int joy_net_netmessage_copy_data(joy_net_message_p msg, char* buf, uint64_t buf_cap)
+{
+        if (!msg || !buf || buf_cap == 0) return -1;
+        uint64_t n = msg->len > 0 ? (uint64_t)msg->len : 0;
+        if (n > buf_cap) n = buf_cap;
+        if (n > 0) memcpy(buf, msg->data, (size_t)n);
+        return (int)n;
+}
+
+/* 兼容旧调用方；生成链统一走 joy_net_netmessage_copy_data。 */
 const char* joy_net_netmessage_get_data(joy_net_message_p msg)
 {
         return msg ? msg->data : NULL;

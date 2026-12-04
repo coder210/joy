@@ -14,7 +14,7 @@
 | `joy.h` 中值类型 `typedef struct` | 110 |
 | IDL 条目 | 1191 |
 | 已开放（`status: on`） | 1178 |
-| 借用句柄（`borrowed`，不注册析构） | 48（已开放 48） |
+| 借用句柄（`borrowed`，不注册析构） | 47（已开放 47） |
 | 待人工确认 `owns` | 0 |
 | 所有权待裁决（类型不匹配 / 缺 `owns`） | 0 |
 | orphan（`joy.h` 中已消失） | 0 |
@@ -22,9 +22,9 @@
 | 级别 | 含义 | 数量 |
 |---|---|---|
 | L0 | 纯标量 + const char*，可直接生成 | 296 |
-| L1 | 不透明指针 → 句柄，需所有权测试 | 666 |
+| L1 | 不透明指针 → 句柄，需所有权测试 | 665 |
 | L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 93 |
-| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 136 |
+| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 137 |
 | X | 历史级别：早期有意排除，现已取消（不再产生） | 0 |
 
 开放由 `joy.idl` 的 `status` 控制。`--enable` 只放行通过类型、所有权与
@@ -39,7 +39,7 @@
 | collision | 0 | 9 | 42 | 38 | 0 | 89 |
 | core | 33 | 44 | 0 | 30 | 0 | 107 |
 | math | 232 | 0 | 0 | 0 | 0 | 232 |
-| net | 0 | 64 | 0 | 0 | 0 | 64 |
+| net | 0 | 63 | 0 | 1 | 0 | 64 |
 | r2d | 4 | 282 | 35 | 38 | 0 | 359 |
 | r3d | 0 | 126 | 14 | 15 | 0 | 155 |
 | scene | 1 | 94 | 2 | 11 | 0 | 108 |
@@ -198,6 +198,7 @@
 | `joy_scene_find_nodes_by_tag` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:141 |
 | `joy_scene_find_nodes_by_tag_deep` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:142 |
 | `joy_r2d_particle_cfg_default` | 结构体按值返回 | src/jr2d.h:330 |
+| `joy_net_netmessage_copy_data` | 非 const char* 输出缓冲 | src/jnet.h:88 |
 | `joy_sys_get_local_ip` | 非 const char* 输出缓冲 | src/jsys.h:21 |
 | `joy_collision_3d_get_ray_quad_from_points` | 结构体按值返回 | src/jcollision.h:86 |
 | `joy_collision_3df_get_ray_quad_from_points` | 结构体按值返回 | src/jcollision.h:221 |

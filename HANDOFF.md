@@ -25,7 +25,7 @@ joy 是一个 C 引擎（`src/` + `include/joy/`），用 `api/tools/gen_binding
 | L2 | 值类型结构体按字段展开 | 能，需 `structs.js` 认得字段类型 |
 | L3 | 结构体指针 / 出参 / 回调 / 可变参 | 不能，`status:off`，消费方退化 |
 
-当前：**1159 条 IDL，739 条 `status:on`，vtable 739 个强签名**（其中 7 条是
+当前：**1191 条 IDL，1178 条 `status:on`，vtable 1029 个强签名**（其中 7 条是
 `borrowed` 借用句柄见 §3 的 14，13 条 3D mesh 靠单参数 dtor 开放见 §3 的 15；
 较收口时 IDL +13 条（§3 的 22 新增 11 条输入 API、§3 的 23 新增 2 条边沿
 API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类后开放的
@@ -39,7 +39,7 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
 - **`compat.h` 与 `jcont.h` 已删除**（2026-11-11）：前者是空兼容层、后者是仅被
   `src/jutils.c` 死引用且从未使用符号的 900 行孤岛容器头；已移除 `joy.h` 与
   `jutils.c` 两处 include，删除后全量构建 0 错误。
-- **公开 API 命名迁移 P1 已完成**：1159 条收敛为 `joy_<域>_<动作>`，声明 / 定义 /
+- **公开 API 命名迁移 P1 已完成**：当时的 1159 条收敛为 `joy_<域>_<动作>`，声明 / 定义 /
   调用点 / 生成物四处 C 符号一致。原 6 条例外（4 个 `joy_fov_*` +
   `joy_tilemap_sweep_x|y`）已按域改名归位：`joy_r2d_fov_draw_2d`、`joy_r3d_fov_*`、
   `joy_collision_tilemap_sweep_x|y`，全部落在白名单域内，不再依赖豁免；
@@ -627,8 +627,8 @@ Get-ChildItem build-android/_monovm -Recurse -File     # Android 解包暂存：
 ### 交付范围（已完成）
 生成链路（IDL → thunk / vtable / C# / 四语言示例）、公开 API 命名统一、
 `borrowed` 借用语义、单参数 mesh dtor、四平台 CLR 运行时入库、Android 4 个
-APK、Web Pages 部署、桌面 / Android / Web 三套 CI。当前 **1159 条 IDL，
-739 条 `status:on`**；验收结果见 §10。
+APK、Web Pages 部署、桌面 / Android / Web 三套 CI。当前 **1191 条 IDL，
+1178 条 `status:on`**；验收结果见 §10。
 
 ### 已完成，不要当待办
 Android CI + 4 个 APK、Web Pages 部署、P1 命名统一、两轮改名收尾、根 CMake

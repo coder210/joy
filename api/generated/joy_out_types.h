@@ -475,6 +475,12 @@ typedef struct joy_out_joy_r2d_particle_cfg_default_t {
         joy_particle_cfg_t ret;
 } joy_out_joy_r2d_particle_cfg_default_t;
 
+typedef struct joy_out_joy_net_netmessage_copy_data_t {
+        int ret;
+        char* o1;
+        int32_t n1;
+} joy_out_joy_net_netmessage_copy_data_t;
+
 typedef struct joy_out_joy_sys_get_local_ip_t {
         int ret;
         char* o1;

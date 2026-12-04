@@ -84,7 +84,10 @@ extern "C" {
         JOY_API int joy_net_netmessage_get_type(joy_net_message_p msg);
         JOY_API int joy_net_netmessage_get_conv(joy_net_message_p msg);
         JOY_API int joy_net_netmessage_get_len(joy_net_message_p msg);
-        JOY_API const char* joy_net_netmessage_get_data(joy_net_message_p msg);
+        /* 二进制消息拷贝：写进调用方缓冲，返回实际拷贝字节数（容量不足时截断）。 */
+        JOY_API int joy_net_netmessage_copy_data(joy_net_message_p msg, char* buf, uint64_t buf_cap);
+        /* 兼容旧调用方：仅返回借用指针，不进 IDL / 生成链。 */
+        const char* joy_net_netmessage_get_data(joy_net_message_p msg);
         JOY_API void joy_net_netmessage_free_data(joy_net_message_p msg);
 
 #ifdef __cplusplus

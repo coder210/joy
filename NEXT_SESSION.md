@@ -340,10 +340,10 @@ OS 适配，两个抽象层次、平台条件编译密度完全不同，没有�
 | 项 | 值 |
 |---|---|
 | HEAD / 远端 | 见 `git log -1`；工作区干净，`main` 与 `origin/main` 同步 |
-| IDL | 1159 条，`status:on` 739 条，vtable 739；`--scan` 幂等、orphan 0；域分布 `sys` 23 / `net` 64 / `codec` 22 |
+| IDL | 1191 条，`status:on` 1178 条，vtable 1029；`--scan` 幂等、orphan 0；域分布 `sys` 24 / `net` 64 / `codec` 33 |
 | 域布局 | `src/` **10 个 `.c`（9 手写域实现 + 1 数据分片）/ 10 个 `.h` / 1002 条函数定义 / 混域 0 / 违规 0**；另有生成物域 `math`（220 条定义，在 `api/generated/`） |
 | 契约源 | `DECL_SOURCES` 11 个：`jdefs.h` + 9 个手写域头 + `jmath_wrappers.h` |
-| `--check` | OK：1159 entries，report/thunks/vtable/cs glue/jmath 全部最新 |
+| `--check` | OK：1191 entries，report/thunks/vtable/cs glue/jmath 全部最新 |
 | 全量 Debug 构建 | 0 错误；spine 无条件编译、`example_cpp` 实建 0 错误，`ctest` 4/4 |
 | `ctest` | 4/4（`--timeout 25`） |
 | CI | 截至 `d1952d19`：Desktop #87 / Android #90 / Web #71 **3/3 success**（Actions API 核实）；更早的 `a37ed53b` / `d46d05ed` / `e4e0d272` / `82030b54` / `35fa0ea1` 同为 3/3（历史，§3.0 T5）。纯文档提交也会触发三条，按 §6 仍需确认，但不影响代码结论 |

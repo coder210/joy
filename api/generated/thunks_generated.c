@@ -2003,7 +2003,7 @@ static joy_value_t t_joy_sys_recvfrom(joy_value_t* a, int n, joy_status_t* st)
         if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_sys_recvfrom");
         memset(b, 0, sizeof *b);
         b->o1 = (char*)(b + 1);
-        b->o3 = (char*)(((b + 1) + cap1));
+        b->o3 = (char*)((char*)(b + 1) + cap1);
         b->ret = joy_sys_recvfrom(p0, b->o1, p1, b->o3, p2, &b->o5);
         b->n1 = cap1;
         b->n3 = cap3;
@@ -20962,16 +20962,32 @@ static joy_value_t t_joy_net_netmessage_get_len(joy_value_t* a, int n, joy_statu
         return joy_v_i32((int)_r);
 }
 
-static joy_value_t t_joy_net_netmessage_get_data(joy_value_t* a, int n, joy_status_t* st)
+static void dtor_out_joy_net_netmessage_copy_data(void* p) { free(p); }
+
+static joy_value_t t_joy_net_netmessage_copy_data(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_net_message_p p0;
-        const char* _r;
-        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netmessage_get_data");
-        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netmessage_get_data.arg0");
+        uint64_t p1;
+        joy_out_joy_net_netmessage_copy_data_t* b;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_net_netmessage_copy_data");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netmessage_copy_data.arg0");
         p0 = (joy_net_message_p)joy_obj_deref(a[0].as.handle, "joy_net_message_p", st);
-        if (!p0) return joy_v_err(st, *st, "joy_net_netmessage_get_data.arg0");
-        _r = joy_net_netmessage_get_data(p0);
-        return joy_v_str((const char*)_r);
+        if (!p0) return joy_v_err(st, *st, "joy_net_netmessage_copy_data.arg0");
+        if (a[1].kind != JOY_V_U64) return joy_v_err(st, JOY_ERR_TYPE, "joy_net_netmessage_copy_data.arg1");
+        p1 = (uint64_t)a[1].as.u64;
+        int32_t cap1 = (int32_t)p1;
+        if (cap1 < 0) cap1 = 0;
+        b = (joy_out_joy_net_netmessage_copy_data_t*)malloc(sizeof *b + (size_t)cap1);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_net_netmessage_copy_data");
+        memset(b, 0, sizeof *b);
+        b->o1 = (char*)(b + 1);
+        b->ret = joy_net_netmessage_copy_data(p0, b->o1, p1);
+        b->n1 = cap1;
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_net_netmessage_copy_data_t", dtor_out_joy_net_netmessage_copy_data, "joy_net_netmessage_copy_data");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_net_netmessage_copy_data"); }
+                return joy_v_handle(_h);
+        }
 }
 
 static joy_value_t t_joy_r2d_get_size_w(joy_value_t* a, int n, joy_status_t* st)
@@ -22977,7 +22993,7 @@ static const joy_value_kind k_joy_net_netmessage_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_net_netmessage_get_type[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_net_netmessage_get_conv[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_net_netmessage_get_len[] = { JOY_V_HANDLE };
-static const joy_value_kind k_joy_net_netmessage_get_data[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_net_netmessage_copy_data[] = { JOY_V_HANDLE, JOY_V_U64 };
 static const joy_value_kind k_joy_r2d_get_size_w[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_get_size_h[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_get_logical_w[] = { JOY_V_HANDLE };
@@ -24153,7 +24169,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "net", "joy_net_netmessage_get_type", "NetmessageGetType", t_joy_net_netmessage_get_type, 1, k_joy_net_netmessage_get_type, JOY_V_I32 },
         { "net", "joy_net_netmessage_get_conv", "NetmessageGetConv", t_joy_net_netmessage_get_conv, 1, k_joy_net_netmessage_get_conv, JOY_V_I32 },
         { "net", "joy_net_netmessage_get_len", "NetmessageGetLen", t_joy_net_netmessage_get_len, 1, k_joy_net_netmessage_get_len, JOY_V_I32 },
-        { "net", "joy_net_netmessage_get_data", "NetmessageGetData", t_joy_net_netmessage_get_data, 1, k_joy_net_netmessage_get_data, JOY_V_STR },
+        { "net", "joy_net_netmessage_copy_data", "NetmessageCopyData", t_joy_net_netmessage_copy_data, 2, k_joy_net_netmessage_copy_data, JOY_V_HANDLE },
         { "r2d", "joy_r2d_get_size_w", "JoyR2dGetSizeW", t_joy_r2d_get_size_w, 1, k_joy_r2d_get_size_w, JOY_V_I32 },
         { "r2d", "joy_r2d_get_size_h", "JoyR2dGetSizeH", t_joy_r2d_get_size_h, 1, k_joy_r2d_get_size_h, JOY_V_I32 },
         { "r2d", "joy_r2d_get_logical_w", "JoyR2dGetLogicalW", t_joy_r2d_get_logical_w, 1, k_joy_r2d_get_logical_w, JOY_V_I32 },
@@ -27586,8 +27602,8 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_net_netmessage_get_len", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_net_netmessage_get_len";
         st = JOY_OK;
-        joy_api_call("joy_net_netmessage_get_data", NULL, 2, &st);
-        if (st != JOY_ERR_ARGC) return "registry/joy_net_netmessage_get_data";
+        joy_api_call("joy_net_netmessage_copy_data", NULL, 4, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_net_netmessage_copy_data";
         st = JOY_OK;
         joy_api_call("joy_r2d_get_size_w", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_get_size_w";
@@ -31031,6 +31047,28 @@ static int o_joy_r2d_particle_cfg_default(uint64_t h, int idx, joy_out_field_t* 
         return 0;
 }
 
+static int o_joy_net_netmessage_copy_data(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_net_netmessage_copy_data_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_net_netmessage_copy_data_t*)joy_obj_deref(h, "joy_out_joy_net_netmessage_copy_data_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "ret";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret);
+                return 1;
+        case 1:
+                out->name = "buf";
+                out->kind = JOY_OUT_FIELD_BYTES;
+                out->bytes = (const void*)b->o1;
+                out->len = (int)b->n1;
+                return 1;
+        }
+        return 0;
+}
+
 static int o_joy_sys_get_local_ip(uint64_t h, int idx, joy_out_field_t* out)
 {
         joy_out_joy_sys_get_local_ip_t* b;
@@ -31256,6 +31294,7 @@ static const joy_out_field_probe s_out_probes[] = {
         o_joy_scene_find_nodes_by_tag,
         o_joy_scene_find_nodes_by_tag_deep,
         o_joy_r2d_particle_cfg_default,
+        o_joy_net_netmessage_copy_data,
         o_joy_sys_get_local_ip,
         o_joy_collision_3d_get_ray_quad_from_points,
         o_joy_collision_3df_get_ray_quad_from_points,

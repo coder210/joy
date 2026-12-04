@@ -17617,18 +17617,19 @@ static int32_t icall_NetmessageGetLen(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static const char* icall_NetmessageGetData(uint64_t p0)
+static uint64_t icall_NetmessageCopyData(uint64_t p0, uint64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
-        joy_value_t args[1];
+        joy_value_t args[2];
         args[0] = joy_v_handle((uint64_t)p0);
-        r = joy_api_call("joy_net_netmessage_get_data", args, 1, &st);
+        args[1] = joy_v_u64((uint64_t)p1);
+        r = joy_api_call("joy_net_netmessage_copy_data", args, 2, &st);
         if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netmessage_get_data", joy_status_name(st), joy_last_error_where());
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_net_netmessage_copy_data", joy_status_name(st), joy_last_error_where());
                 return 0;
         }
-        return (const char*)r.as.str;
+        return (uint64_t)r.as.handle;
 }
 
 static int32_t icall_JoyR2dGetSizeW(uint64_t p0)
@@ -23088,6 +23089,40 @@ static float icall_out_JparticleCfgDefault_ret_gravity_y(uint64_t h)
         return (float)(b->ret.gravity_y);
 }
 
+static int32_t icall_out_NetmessageCopyData_ret(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_net_netmessage_copy_data_t* b = (joy_out_joy_net_netmessage_copy_data_t*)joy_obj_deref(h, "joy_out_joy_net_netmessage_copy_data_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_net_netmessage_copy_data", joy_status_name(st), joy_last_error_where());
+                return (int32_t)0;
+        }
+        return (int32_t)(b->ret);
+}
+
+static uint32_t icall_out_NetmessageCopyData_o1(uint64_t h, int32_t idx)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_net_netmessage_copy_data_t* b = (joy_out_joy_net_netmessage_copy_data_t*)joy_obj_deref(h, "joy_out_joy_net_netmessage_copy_data_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_net_netmessage_copy_data", joy_status_name(st), joy_last_error_where());
+                return (uint32_t)0;
+        }
+        if (idx < 0 || idx >= b->n1) return (uint32_t)0;
+        return (uint32_t)(b->o1[idx]);
+}
+
+static int32_t icall_out_NetmessageCopyData_n1(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_net_netmessage_copy_data_t* b = (joy_out_joy_net_netmessage_copy_data_t*)joy_obj_deref(h, "joy_out_joy_net_netmessage_copy_data_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_net_netmessage_copy_data", joy_status_name(st), joy_last_error_where());
+                return (int32_t)0;
+        }
+        return (int32_t)(b->n1);
+}
+
 static int32_t icall_out_JoySysGetLocalIp_ret(uint64_t h)
 {
         joy_status_t st = JOY_OK;
@@ -24422,7 +24457,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::NetmessageGetType", (const void*)icall_NetmessageGetType);
         csx_register_internal_call("Joy.Api.Native::NetmessageGetConv", (const void*)icall_NetmessageGetConv);
         csx_register_internal_call("Joy.Api.Native::NetmessageGetLen", (const void*)icall_NetmessageGetLen);
-        csx_register_internal_call("Joy.Api.Native::NetmessageGetData", (const void*)icall_NetmessageGetData);
+        csx_register_internal_call("Joy.Api.Native::NetmessageCopyData", (const void*)icall_NetmessageCopyData);
         csx_register_internal_call("Joy.Api.Native::JoyR2dGetSizeW", (const void*)icall_JoyR2dGetSizeW);
         csx_register_internal_call("Joy.Api.Native::JoyR2dGetSizeH", (const void*)icall_JoyR2dGetSizeH);
         csx_register_internal_call("Joy.Api.Native::JoyR2dGetLogicalW", (const void*)icall_JoyR2dGetLogicalW);
@@ -24896,6 +24931,9 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::Out_JparticleCfgDefault_ret_rate", (const void*)icall_out_JparticleCfgDefault_ret_rate);
         csx_register_internal_call("Joy.Api.Native::Out_JparticleCfgDefault_ret_gravity", (const void*)icall_out_JparticleCfgDefault_ret_gravity);
         csx_register_internal_call("Joy.Api.Native::Out_JparticleCfgDefault_ret_gravity_y", (const void*)icall_out_JparticleCfgDefault_ret_gravity_y);
+        csx_register_internal_call("Joy.Api.Native::Out_NetmessageCopyData_ret", (const void*)icall_out_NetmessageCopyData_ret);
+        csx_register_internal_call("Joy.Api.Native::Out_NetmessageCopyData_o1", (const void*)icall_out_NetmessageCopyData_o1);
+        csx_register_internal_call("Joy.Api.Native::Out_NetmessageCopyData_n1", (const void*)icall_out_NetmessageCopyData_n1);
         csx_register_internal_call("Joy.Api.Native::Out_JoySysGetLocalIp_ret", (const void*)icall_out_JoySysGetLocalIp_ret);
         csx_register_internal_call("Joy.Api.Native::Out_JoySysGetLocalIp_o1", (const void*)icall_out_JoySysGetLocalIp_o1);
         csx_register_internal_call("Joy.Api.Native::Out_JoySysGetLocalIp_n1", (const void*)icall_out_JoySysGetLocalIp_n1);

@@ -197,7 +197,7 @@ const ALIASES = new Map([
   ['joy_net_netmessage_get_type', 'NetmessageGetType'],
   ['joy_net_netmessage_get_conv', 'NetmessageGetConv'],
   ['joy_net_netmessage_get_len', 'NetmessageGetLen'],
-  ['joy_net_netmessage_get_data', 'NetmessageGetData'],
+  ['joy_net_netmessage_copy_data', 'NetmessageCopyData'],
   /* P1 第五批：ui-A1，即时模式 UI（jui）与栅格布局（jlayout）并入 ui 域。 */
   ['joy_r2d_layout_grid_create', 'JlayoutGridCreate'],
   ['joy_r2d_layout_grid_destroy', 'JlayoutGridDestroy'],

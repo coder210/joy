@@ -224,10 +224,10 @@ joy_scene_node_p joy_scene_find_node_by_name(joy_scene_node_p root, const char* 
 }
 
 /* 从 root 开始 DFS，收集所有 tag 匹配的节点句柄到 out 数组 */
-static int find_tag_r(joy_scene_node_p root, const char* tag, uint64_t* out, int max, int count) {
+static int find_tag_r(joy_scene_node_p root, const char* tag, joy_scene_node_p* out, int max, int count) {
     if (!root || !tag) return count;
     if (SDL_strcmp(root->tag, tag) == 0 && count < max) {
-        out[count++] = (uint64_t)(uintptr_t)root;
+        out[count++] = root;
     }
     joy_scene_node_p child = root->first_child;
     while (child) {

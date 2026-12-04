@@ -4,10 +4,10 @@ using System.Runtime.InteropServices;
 namespace Joy.Api
 {
     /// <summary>
-    /// sys 域 L3 适配：带输出缓冲 / 出参的 socket API（joy_sys_recv /
-    /// joy_sys_recvfrom / joy_sys_accept / joy_sys_get_local_ips）无法用
-    /// joy_value thunk 表达，IDL 里保持 status:off。这组 internal call
-    /// （C 侧见 csclib_sys.c）让 C# 用 byte[] + out 参数调用同一套 joy sys API。
+    /// sys 域 socket API 现已通过 IDL byteArrayOut 开放（Bindings.SysRecvfrom 等），
+    /// 但生成包装每次都会返回新的 byte[] / string。这组 internal call
+    /// （C 侧见 csclib_sys.c）保留调用方缓冲路径，供 LanDiscovery 这类每帧轮询
+    /// 避免分配；调用的是同一套 joy sys API。
     /// </summary>
     public static unsafe class SysExt
     {

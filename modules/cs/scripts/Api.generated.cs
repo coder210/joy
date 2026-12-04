@@ -1125,7 +1125,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_NetmessageGetType;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_NetmessageGetConv;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_NetmessageGetLen;
-        private static delegate* unmanaged[Cdecl]<ulong, byte*> s_NetmessageGetData;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, ulong> s_NetmessageCopyData;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dGetSizeW;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dGetSizeH;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JoyR2dGetLogicalW;
@@ -1602,6 +1602,9 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JparticleCfgDefault_ret_rate;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JparticleCfgDefault_ret_gravity;
         private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JparticleCfgDefault_ret_gravity_y;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_NetmessageCopyData_ret;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_NetmessageCopyData_o1;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_NetmessageCopyData_n1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoySysGetLocalIp_ret;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint> s_Out_JoySysGetLocalIp_o1;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoySysGetLocalIp_n1;
@@ -2741,7 +2744,7 @@ namespace Joy.Api
             s_NetmessageGetType = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageGetType");
             s_NetmessageGetConv = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageGetConv");
             s_NetmessageGetLen = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageGetLen");
-            s_NetmessageGetData = (delegate* unmanaged[Cdecl]<ulong, byte*>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageGetData");
+            s_NetmessageCopyData = (delegate* unmanaged[Cdecl]<ulong, ulong, ulong>)NativeFuncs.Lookup("Joy.Api.Native::NetmessageCopyData");
             s_JoyR2dGetSizeW = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetSizeW");
             s_JoyR2dGetSizeH = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetSizeH");
             s_JoyR2dGetLogicalW = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoyR2dGetLogicalW");
@@ -3218,6 +3221,9 @@ namespace Joy.Api
             s_Out_JparticleCfgDefault_ret_rate = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_rate");
             s_Out_JparticleCfgDefault_ret_gravity = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_gravity");
             s_Out_JparticleCfgDefault_ret_gravity_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JparticleCfgDefault_ret_gravity_y");
+            s_Out_NetmessageCopyData_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_NetmessageCopyData_ret");
+            s_Out_NetmessageCopyData_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_NetmessageCopyData_o1");
+            s_Out_NetmessageCopyData_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_NetmessageCopyData_n1");
             s_Out_JoySysGetLocalIp_ret = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySysGetLocalIp_ret");
             s_Out_JoySysGetLocalIp_o1 = (delegate* unmanaged[Cdecl]<ulong, int, uint>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySysGetLocalIp_o1");
             s_Out_JoySysGetLocalIp_n1 = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySysGetLocalIp_n1");
@@ -7130,18 +7136,20 @@ namespace Joy.Api
             return s_KcpserverDestroy(ks);
         }
 
-        internal static void KcpserverSend(ulong ks, int conv, string data, int len)
+        internal static void KcpserverSend(ulong ks, int conv, byte[] data)
         {
-            byte* __p2 = NativeFuncs.Utf8(data);
-            try { s_KcpserverSend(ks, conv, __p2, len); }
-            finally { NativeFuncs.FreeUtf8(__p2); }
+            fixed (byte* __p2 = data)
+            {
+                s_KcpserverSend(ks, conv, __p2, (int)(data == null ? 0 : data.Length));
+            }
         }
 
-        internal static void KcpserverBroadcast(ulong ks, string data, int len)
+        internal static void KcpserverBroadcast(ulong ks, byte[] data)
         {
-            byte* __p1 = NativeFuncs.Utf8(data);
-            try { s_KcpserverBroadcast(ks, __p1, len); }
-            finally { NativeFuncs.FreeUtf8(__p1); }
+            fixed (byte* __p1 = data)
+            {
+                s_KcpserverBroadcast(ks, __p1, (int)(data == null ? 0 : data.Length));
+            }
         }
 
         internal static void KcpserverOffline(ulong ks, int conv)
@@ -7176,11 +7184,12 @@ namespace Joy.Api
             s_KcpclientDestroy(kc);
         }
 
-        internal static int KcpclientSend(ulong kc, string data, int len)
+        internal static int KcpclientSend(ulong kc, byte[] data)
         {
-            byte* __p1 = NativeFuncs.Utf8(data);
-            try { return s_KcpclientSend(kc, __p1, len); }
-            finally { NativeFuncs.FreeUtf8(__p1); }
+            fixed (byte* __p1 = data)
+            {
+                return s_KcpclientSend(kc, __p1, (int)(data == null ? 0 : data.Length));
+            }
         }
 
         internal static void KcpclientUpdate(ulong kc)
@@ -7205,18 +7214,20 @@ namespace Joy.Api
             return s_TcpserverDestroy(tcpserver);
         }
 
-        internal static void TcpserverSend(ulong tcpserver, int conv, string data, int len)
+        internal static void TcpserverSend(ulong tcpserver, int conv, byte[] data)
         {
-            byte* __p2 = NativeFuncs.Utf8(data);
-            try { s_TcpserverSend(tcpserver, conv, __p2, len); }
-            finally { NativeFuncs.FreeUtf8(__p2); }
+            fixed (byte* __p2 = data)
+            {
+                s_TcpserverSend(tcpserver, conv, __p2, (int)(data == null ? 0 : data.Length));
+            }
         }
 
-        internal static void TcpserverBroadcast(ulong tcpserver, string data, int len)
+        internal static void TcpserverBroadcast(ulong tcpserver, byte[] data)
         {
-            byte* __p1 = NativeFuncs.Utf8(data);
-            try { s_TcpserverBroadcast(tcpserver, __p1, len); }
-            finally { NativeFuncs.FreeUtf8(__p1); }
+            fixed (byte* __p1 = data)
+            {
+                s_TcpserverBroadcast(tcpserver, __p1, (int)(data == null ? 0 : data.Length));
+            }
         }
 
         internal static void TcpserverOffline(ulong tcpserver, int conv)
@@ -7251,11 +7262,12 @@ namespace Joy.Api
             s_TcpclientDestroy(tcpclient);
         }
 
-        internal static int TcpclientSend(ulong tcpclient, string data, int len)
+        internal static int TcpclientSend(ulong tcpclient, byte[] data)
         {
-            byte* __p1 = NativeFuncs.Utf8(data);
-            try { return s_TcpclientSend(tcpclient, __p1, len); }
-            finally { NativeFuncs.FreeUtf8(__p1); }
+            fixed (byte* __p1 = data)
+            {
+                return s_TcpclientSend(tcpclient, __p1, (int)(data == null ? 0 : data.Length));
+            }
         }
 
         internal static void TcpclientUpdate(ulong tcpclient)
@@ -7280,18 +7292,20 @@ namespace Joy.Api
             return s_WsnetserverDestroy(ws);
         }
 
-        internal static void WsnetserverSend(ulong ws, int conv, string data, int len)
+        internal static void WsnetserverSend(ulong ws, int conv, byte[] data)
         {
-            byte* __p2 = NativeFuncs.Utf8(data);
-            try { s_WsnetserverSend(ws, conv, __p2, len); }
-            finally { NativeFuncs.FreeUtf8(__p2); }
+            fixed (byte* __p2 = data)
+            {
+                s_WsnetserverSend(ws, conv, __p2, (int)(data == null ? 0 : data.Length));
+            }
         }
 
-        internal static void WsnetserverBroadcast(ulong ws, string data, int len)
+        internal static void WsnetserverBroadcast(ulong ws, byte[] data)
         {
-            byte* __p1 = NativeFuncs.Utf8(data);
-            try { s_WsnetserverBroadcast(ws, __p1, len); }
-            finally { NativeFuncs.FreeUtf8(__p1); }
+            fixed (byte* __p1 = data)
+            {
+                s_WsnetserverBroadcast(ws, __p1, (int)(data == null ? 0 : data.Length));
+            }
         }
 
         internal static void WsnetserverOffline(ulong ws, int conv)
@@ -7326,11 +7340,12 @@ namespace Joy.Api
             s_WsnetclientDestroy(wc);
         }
 
-        internal static int WsnetclientSend(ulong wc, string data, int len)
+        internal static int WsnetclientSend(ulong wc, byte[] data)
         {
-            byte* __p1 = NativeFuncs.Utf8(data);
-            try { return s_WsnetclientSend(wc, __p1, len); }
-            finally { NativeFuncs.FreeUtf8(__p1); }
+            fixed (byte* __p1 = data)
+            {
+                return s_WsnetclientSend(wc, __p1, (int)(data == null ? 0 : data.Length));
+            }
         }
 
         internal static void WsnetclientUpdate(ulong wc)
@@ -7355,11 +7370,12 @@ namespace Joy.Api
             s_NetclientDestroy(nc);
         }
 
-        internal static int NetclientSend(ulong nc, string data, int len)
+        internal static int NetclientSend(ulong nc, byte[] data)
         {
-            byte* __p1 = NativeFuncs.Utf8(data);
-            try { return s_NetclientSend(nc, __p1, len); }
-            finally { NativeFuncs.FreeUtf8(__p1); }
+            fixed (byte* __p1 = data)
+            {
+                return s_NetclientSend(nc, __p1, (int)(data == null ? 0 : data.Length));
+            }
         }
 
         internal static void NetclientUpdate(ulong nc)
@@ -7389,18 +7405,20 @@ namespace Joy.Api
             s_NetserverDestroy(ns);
         }
 
-        internal static void NetserverSend(ulong ns, int conv, string data, int len)
+        internal static void NetserverSend(ulong ns, int conv, byte[] data)
         {
-            byte* __p2 = NativeFuncs.Utf8(data);
-            try { s_NetserverSend(ns, conv, __p2, len); }
-            finally { NativeFuncs.FreeUtf8(__p2); }
+            fixed (byte* __p2 = data)
+            {
+                s_NetserverSend(ns, conv, __p2, (int)(data == null ? 0 : data.Length));
+            }
         }
 
-        internal static void NetserverBroadcast(ulong ns, string data, int len)
+        internal static void NetserverBroadcast(ulong ns, byte[] data)
         {
-            byte* __p1 = NativeFuncs.Utf8(data);
-            try { s_NetserverBroadcast(ns, __p1, len); }
-            finally { NativeFuncs.FreeUtf8(__p1); }
+            fixed (byte* __p1 = data)
+            {
+                s_NetserverBroadcast(ns, __p1, (int)(data == null ? 0 : data.Length));
+            }
         }
 
         internal static void NetserverOffline(ulong ns, int conv)
@@ -9298,9 +9316,9 @@ namespace Joy.Api
             return s_NetmessageGetLen(msg);
         }
 
-        internal static string NetmessageGetData(ulong msg)
+        internal static ulong NetmessageCopyData(ulong msg, ulong buf_cap)
         {
-            { byte* __s = s_NetmessageGetData(msg); return __s == null ? null : Marshal.PtrToStringUTF8((IntPtr)__s); }
+            return s_NetmessageCopyData(msg, buf_cap);
         }
 
         internal static int JoyR2dGetSizeW(ulong r2d)
@@ -11703,6 +11721,21 @@ namespace Joy.Api
         internal static float Out_JparticleCfgDefault_ret_gravity_y(ulong h)
         {
             return s_Out_JparticleCfgDefault_ret_gravity_y(h);
+        }
+
+        internal static int Out_NetmessageCopyData_ret(ulong h)
+        {
+            return s_Out_NetmessageCopyData_ret(h);
+        }
+
+        internal static uint Out_NetmessageCopyData_o1(ulong h, int idx)
+        {
+            return s_Out_NetmessageCopyData_o1(h, idx);
+        }
+
+        internal static int Out_NetmessageCopyData_n1(ulong h)
+        {
+            return s_Out_NetmessageCopyData_n1(h);
         }
 
         internal static int Out_JoySysGetLocalIp_ret(ulong h)
@@ -14195,6 +14228,18 @@ namespace Joy.Api
             Rate = rate;
             Gravity = gravity;
             GravityY = gravityY;
+        }
+    }
+
+    /// <summary>joy_net_netmessage_copy_data 的多值返回。</summary>
+    public readonly struct NetmessageCopyDataResult
+    {
+        public readonly int Ret;
+        public readonly byte[] Buf;
+        public NetmessageCopyDataResult(int ret, byte[] buf)
+        {
+            Ret = ret;
+            Buf = buf;
         }
     }
 
@@ -18904,15 +18949,15 @@ namespace Joy.Api
             if (ks == null) throw new ArgumentNullException(nameof(ks));
             return Native.KcpserverDestroy(ks.Handle);
         }
-        public static void KcpserverSend(Kcpserver ks, int conv, string data, int len)
+        public static void KcpserverSend(Kcpserver ks, int conv, byte[] data)
         {
             if (ks == null) throw new ArgumentNullException(nameof(ks));
-            Native.KcpserverSend(ks.Handle, conv, data, len);
+            Native.KcpserverSend(ks.Handle, conv, data);
         }
-        public static void KcpserverBroadcast(Kcpserver ks, string data, int len)
+        public static void KcpserverBroadcast(Kcpserver ks, byte[] data)
         {
             if (ks == null) throw new ArgumentNullException(nameof(ks));
-            Native.KcpserverBroadcast(ks.Handle, data, len);
+            Native.KcpserverBroadcast(ks.Handle, data);
         }
         public static void KcpserverOffline(Kcpserver ks, int conv)
         {
@@ -18946,10 +18991,10 @@ namespace Joy.Api
             if (kc == null) throw new ArgumentNullException(nameof(kc));
             Native.KcpclientDestroy(kc.Handle);
         }
-        public static int KcpclientSend(Kcpclient kc, string data, int len)
+        public static int KcpclientSend(Kcpclient kc, byte[] data)
         {
             if (kc == null) throw new ArgumentNullException(nameof(kc));
-            return Native.KcpclientSend(kc.Handle, data, len);
+            return Native.KcpclientSend(kc.Handle, data);
         }
         public static void KcpclientUpdate(Kcpclient kc)
         {
@@ -18973,15 +19018,15 @@ namespace Joy.Api
             if (tcpserver == null) throw new ArgumentNullException(nameof(tcpserver));
             return Native.TcpserverDestroy(tcpserver.Handle);
         }
-        public static void TcpserverSend(Tcpserver tcpserver, int conv, string data, int len)
+        public static void TcpserverSend(Tcpserver tcpserver, int conv, byte[] data)
         {
             if (tcpserver == null) throw new ArgumentNullException(nameof(tcpserver));
-            Native.TcpserverSend(tcpserver.Handle, conv, data, len);
+            Native.TcpserverSend(tcpserver.Handle, conv, data);
         }
-        public static void TcpserverBroadcast(Tcpserver tcpserver, string data, int len)
+        public static void TcpserverBroadcast(Tcpserver tcpserver, byte[] data)
         {
             if (tcpserver == null) throw new ArgumentNullException(nameof(tcpserver));
-            Native.TcpserverBroadcast(tcpserver.Handle, data, len);
+            Native.TcpserverBroadcast(tcpserver.Handle, data);
         }
         public static void TcpserverOffline(Tcpserver tcpserver, int conv)
         {
@@ -19015,10 +19060,10 @@ namespace Joy.Api
             if (tcpclient == null) throw new ArgumentNullException(nameof(tcpclient));
             Native.TcpclientDestroy(tcpclient.Handle);
         }
-        public static int TcpclientSend(Tcpclient tcpclient, string data, int len)
+        public static int TcpclientSend(Tcpclient tcpclient, byte[] data)
         {
             if (tcpclient == null) throw new ArgumentNullException(nameof(tcpclient));
-            return Native.TcpclientSend(tcpclient.Handle, data, len);
+            return Native.TcpclientSend(tcpclient.Handle, data);
         }
         public static void TcpclientUpdate(Tcpclient tcpclient)
         {
@@ -19042,15 +19087,15 @@ namespace Joy.Api
             if (ws == null) throw new ArgumentNullException(nameof(ws));
             return Native.WsnetserverDestroy(ws.Handle);
         }
-        public static void WsnetserverSend(Wsnetserver ws, int conv, string data, int len)
+        public static void WsnetserverSend(Wsnetserver ws, int conv, byte[] data)
         {
             if (ws == null) throw new ArgumentNullException(nameof(ws));
-            Native.WsnetserverSend(ws.Handle, conv, data, len);
+            Native.WsnetserverSend(ws.Handle, conv, data);
         }
-        public static void WsnetserverBroadcast(Wsnetserver ws, string data, int len)
+        public static void WsnetserverBroadcast(Wsnetserver ws, byte[] data)
         {
             if (ws == null) throw new ArgumentNullException(nameof(ws));
-            Native.WsnetserverBroadcast(ws.Handle, data, len);
+            Native.WsnetserverBroadcast(ws.Handle, data);
         }
         public static void WsnetserverOffline(Wsnetserver ws, int conv)
         {
@@ -19084,10 +19129,10 @@ namespace Joy.Api
             if (wc == null) throw new ArgumentNullException(nameof(wc));
             Native.WsnetclientDestroy(wc.Handle);
         }
-        public static int WsnetclientSend(Wsnetclient wc, string data, int len)
+        public static int WsnetclientSend(Wsnetclient wc, byte[] data)
         {
             if (wc == null) throw new ArgumentNullException(nameof(wc));
-            return Native.WsnetclientSend(wc.Handle, data, len);
+            return Native.WsnetclientSend(wc.Handle, data);
         }
         public static void WsnetclientUpdate(Wsnetclient wc)
         {
@@ -19111,10 +19156,10 @@ namespace Joy.Api
             if (nc == null) throw new ArgumentNullException(nameof(nc));
             Native.NetclientDestroy(nc.Handle);
         }
-        public static int NetclientSend(Netclient nc, string data, int len)
+        public static int NetclientSend(Netclient nc, byte[] data)
         {
             if (nc == null) throw new ArgumentNullException(nameof(nc));
-            return Native.NetclientSend(nc.Handle, data, len);
+            return Native.NetclientSend(nc.Handle, data);
         }
         public static void NetclientUpdate(Netclient nc)
         {
@@ -19143,15 +19188,15 @@ namespace Joy.Api
             if (ns == null) throw new ArgumentNullException(nameof(ns));
             Native.NetserverDestroy(ns.Handle);
         }
-        public static void NetserverSend(Netserver ns, int conv, string data, int len)
+        public static void NetserverSend(Netserver ns, int conv, byte[] data)
         {
             if (ns == null) throw new ArgumentNullException(nameof(ns));
-            Native.NetserverSend(ns.Handle, conv, data, len);
+            Native.NetserverSend(ns.Handle, conv, data);
         }
-        public static void NetserverBroadcast(Netserver ns, string data, int len)
+        public static void NetserverBroadcast(Netserver ns, byte[] data)
         {
             if (ns == null) throw new ArgumentNullException(nameof(ns));
-            Native.NetserverBroadcast(ns.Handle, data, len);
+            Native.NetserverBroadcast(ns.Handle, data);
         }
         public static void NetserverOffline(Netserver ns, int conv)
         {
@@ -20905,10 +20950,23 @@ namespace Joy.Api
             if (msg == null) throw new ArgumentNullException(nameof(msg));
             return Native.NetmessageGetLen(msg.Handle);
         }
-        public static string NetmessageGetData(NetMessage msg)
+        public static NetmessageCopyDataResult NetmessageCopyData(NetMessage msg, ulong buf_cap)
         {
             if (msg == null) throw new ArgumentNullException(nameof(msg));
-            return Native.NetmessageGetData(msg.Handle);
+            ulong __b = Native.NetmessageCopyData(msg.Handle, buf_cap);
+            int __ret = Native.Out_NetmessageCopyData_ret(__b);
+            int __v_ret;
+            byte[] __v_o1;
+            __v_ret = __ret;
+            int __n_o1 = Native.Out_NetmessageCopyData_n1(__b);
+            if (__n_o1 < 0) __n_o1 = 0;
+            if (__ret >= 0 && __ret < __n_o1) __n_o1 = __ret;
+            var __a_o1 = new byte[__n_o1];
+            for (int __i = 0; __i < __n_o1; ++__i)
+                __a_o1[__i] = (byte)Native.Out_NetmessageCopyData_o1(__b, __i);
+            __v_o1 = __a_o1;
+            Native.Release(__b);
+            return new NetmessageCopyDataResult(__v_ret, __v_o1);
         }
         public static int JoyR2dGetSizeW(Jr2d r2d)
         {

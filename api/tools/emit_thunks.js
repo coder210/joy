@@ -661,12 +661,13 @@ function emitOutThunk(e, slots) {
     const k = s.key.slice(1);
     if (s.kind === 'bytes') {
       L.push('        b->' + s.key + ' = (char*)(' + cursor + ');');
-      cursor = '((' + cursor + ') + cap' + k + ')';
+      /* 字节缓冲必须按 char* 推进；否则 b+1 的结构体指针会按 sizeof(*b) 缩放。 */
+      cursor = '(char*)(' + cursor + ') + cap' + k;
       continue;
     }
     const et = s.handle ? 'uint64_t' : s.ctype;
     L.push('        b->' + s.key + ' = (' + et + '*)(' + cursor + ');');
-    cursor = '((' + cursor + ') + cap' + k + ')';
+    cursor = '((' + et + '*)(' + cursor + ')) + cap' + k;
   }
   for (const s of slots) {
     if (!s.inout) continue;
