@@ -18514,6 +18514,35 @@ static void icall_R3dSliderSetColorU32(uint64_t p0, int32_t p1, uint32_t p2)
         return;
 }
 
+static int32_t icall_JoySceneTilemapObjectLayerGetCount(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_scene_tilemap_object_layer_get_count", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get_count", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static uint64_t icall_JoySceneTilemapObjectLayerGet(uint64_t p0, int32_t p1)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[2];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        r = joy_api_call("joy_scene_tilemap_object_layer_get", args, 2, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
 static int32_t icall_out_JoyCoreUtilsRandomGetState_ret(uint64_t h)
 {
         joy_status_t st = JOY_OK;
@@ -23333,6 +23362,94 @@ static int64_t icall_out_Collision3dfGetRayQuadFromPoints_ret_normal_z(uint64_t 
         return (int64_t)(b->ret.normal.z);
 }
 
+static int32_t icall_out_JoySceneTilemapObjectLayerGet_ret_found(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return (int32_t)0;
+        }
+        return (int32_t)(b->ret.found);
+}
+
+static int32_t icall_out_JoySceneTilemapObjectLayerGet_ret_id(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return (int32_t)0;
+        }
+        return (int32_t)(b->ret.id);
+}
+
+static int32_t icall_out_JoySceneTilemapObjectLayerGet_ret_shape(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return (int32_t)0;
+        }
+        return (int32_t)(b->ret.shape);
+}
+
+static float icall_out_JoySceneTilemapObjectLayerGet_ret_x(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return (float)0;
+        }
+        return (float)(b->ret.x);
+}
+
+static float icall_out_JoySceneTilemapObjectLayerGet_ret_y(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return (float)0;
+        }
+        return (float)(b->ret.y);
+}
+
+static float icall_out_JoySceneTilemapObjectLayerGet_ret_width(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return (float)0;
+        }
+        return (float)(b->ret.width);
+}
+
+static float icall_out_JoySceneTilemapObjectLayerGet_ret_height(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return (float)0;
+        }
+        return (float)(b->ret.height);
+}
+
+static float icall_out_JoySceneTilemapObjectLayerGet_ret_rotation(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_scene_tilemap_object_layer_get", joy_status_name(st), joy_last_error_where());
+                return (float)0;
+        }
+        return (float)(b->ret.rotation);
+}
+
 /* 句柄对象被 GC 时由 C# finalizer 调这里；计数仅供自检。 */
 static void icall_release(uint64_t h) { joy_obj_release((uint64_t)h); }
 static uint32_t icall_live_count(void) { return joy_obj_live_count(); }
@@ -24518,6 +24635,8 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::Collision3dfGetRayQuadFromPoints", (const void*)icall_Collision3dfGetRayQuadFromPoints);
         csx_register_internal_call("Joy.Api.Native::SliderSetColorU32", (const void*)icall_SliderSetColorU32);
         csx_register_internal_call("Joy.Api.Native::R3dSliderSetColorU32", (const void*)icall_R3dSliderSetColorU32);
+        csx_register_internal_call("Joy.Api.Native::JoySceneTilemapObjectLayerGetCount", (const void*)icall_JoySceneTilemapObjectLayerGetCount);
+        csx_register_internal_call("Joy.Api.Native::JoySceneTilemapObjectLayerGet", (const void*)icall_JoySceneTilemapObjectLayerGet);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_ret", (const void*)icall_out_JoyCoreUtilsRandomGetState_ret);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_o1", (const void*)icall_out_JoyCoreUtilsRandomGetState_o1);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_n1", (const void*)icall_out_JoyCoreUtilsRandomGetState_n1);
@@ -24953,6 +25072,14 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_x", (const void*)icall_out_Collision3dfGetRayQuadFromPoints_ret_normal_x);
         csx_register_internal_call("Joy.Api.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_y", (const void*)icall_out_Collision3dfGetRayQuadFromPoints_ret_normal_y);
         csx_register_internal_call("Joy.Api.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_z", (const void*)icall_out_Collision3dfGetRayQuadFromPoints_ret_normal_z);
+        csx_register_internal_call("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_found", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_found);
+        csx_register_internal_call("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_id", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_id);
+        csx_register_internal_call("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_shape", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_shape);
+        csx_register_internal_call("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_x", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_x);
+        csx_register_internal_call("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_y", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_y);
+        csx_register_internal_call("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_width", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_width);
+        csx_register_internal_call("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_height", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_height);
+        csx_register_internal_call("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_rotation", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_rotation);
         csx_register_internal_call("Joy.Api.Native::Release", (const void*)icall_release);
         csx_register_internal_call("Joy.Api.Native::DebugLiveCount", (const void*)icall_live_count);
         csx_register_internal_call("Joy.Api.Native::DebugDestroyCount", (const void*)icall_destroy_count);

@@ -495,4 +495,8 @@ typedef struct joy_out_joy_collision_3df_get_ray_quad_from_points_t {
         joy_ray3d_collisionf_t ret;
 } joy_out_joy_collision_3df_get_ray_quad_from_points_t;
 
+typedef struct joy_out_joy_scene_tilemap_object_layer_get_t {
+        joy_scene_tilemap_object_layer_get_result_t ret;
+} joy_out_joy_scene_tilemap_object_layer_get_t;
+
 #endif /* JOY_OUT_TYPES_H */

@@ -21916,6 +21916,42 @@ static joy_value_t t_joy_r3d_slider_set_color_u32(joy_value_t* a, int n, joy_sta
         return joy_v_null();
 }
 
+static joy_value_t t_joy_scene_tilemap_object_layer_get_count(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_tilemap_object_layer_p p0;
+        int _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_tilemap_object_layer_get_count");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_tilemap_object_layer_get_count.arg0");
+        p0 = (joy_tilemap_object_layer_p)joy_obj_deref(a[0].as.handle, "joy_tilemap_object_layer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_scene_tilemap_object_layer_get_count.arg0");
+        _r = joy_scene_tilemap_object_layer_get_count(p0);
+        return joy_v_i32((int)_r);
+}
+
+static void dtor_out_joy_scene_tilemap_object_layer_get(void* p) { free(p); }
+
+static joy_value_t t_joy_scene_tilemap_object_layer_get(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_tilemap_object_layer_p p0;
+        int p1;
+        joy_out_joy_scene_tilemap_object_layer_get_t* b;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_scene_tilemap_object_layer_get");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_tilemap_object_layer_get.arg0");
+        p0 = (joy_tilemap_object_layer_p)joy_obj_deref(a[0].as.handle, "joy_tilemap_object_layer_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_scene_tilemap_object_layer_get.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_scene_tilemap_object_layer_get.arg1");
+        p1 = (int)a[1].as.i32;
+        b = (joy_out_joy_scene_tilemap_object_layer_get_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_tilemap_object_layer_get");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_scene_tilemap_object_layer_get(p0, p1);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_scene_tilemap_object_layer_get_t", dtor_out_joy_scene_tilemap_object_layer_get, "joy_scene_tilemap_object_layer_get");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_scene_tilemap_object_layer_get"); }
+                return joy_v_handle(_h);
+        }
+}
+
 static const joy_value_kind k_joy_core_utils_random_create[] = { JOY_V_U32 };
 static const joy_value_kind k_joy_core_utils_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_utils_random_next[] = { JOY_V_HANDLE };
@@ -23050,6 +23086,8 @@ static const joy_value_kind k_joy_collision_3d_get_ray_quad_from_points[] = { JO
 static const joy_value_kind k_joy_collision_3df_get_ray_quad_from_points[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_r2d_slider_set_color_u32[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_U32 };
 static const joy_value_kind k_joy_r3d_slider_set_color_u32[] = { JOY_V_HANDLE, JOY_V_I32, JOY_V_U32 };
+static const joy_value_kind k_joy_scene_tilemap_object_layer_get_count[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_scene_tilemap_object_layer_get[] = { JOY_V_HANDLE, JOY_V_I32 };
 
 static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_utils_random_create", "JoyCoreUtilsRandomCreate", t_joy_core_utils_random_create, 1, k_joy_core_utils_random_create, JOY_V_HANDLE },
@@ -24230,6 +24268,8 @@ static const joy_thunk_entry s_thunks[] = {
         { "collision", "joy_collision_3df_get_ray_quad_from_points", "Collision3dfGetRayQuadFromPoints", t_joy_collision_3df_get_ray_quad_from_points, 8, k_joy_collision_3df_get_ray_quad_from_points, JOY_V_HANDLE },
         { "r2d", "joy_r2d_slider_set_color_u32", "SliderSetColorU32", t_joy_r2d_slider_set_color_u32, 3, k_joy_r2d_slider_set_color_u32, JOY_V_NULL },
         { "r3d", "joy_r3d_slider_set_color_u32", "R3dSliderSetColorU32", t_joy_r3d_slider_set_color_u32, 3, k_joy_r3d_slider_set_color_u32, JOY_V_NULL },
+        { "scene", "joy_scene_tilemap_object_layer_get_count", "JoySceneTilemapObjectLayerGetCount", t_joy_scene_tilemap_object_layer_get_count, 1, k_joy_scene_tilemap_object_layer_get_count, JOY_V_I32 },
+        { "scene", "joy_scene_tilemap_object_layer_get", "JoySceneTilemapObjectLayerGet", t_joy_scene_tilemap_object_layer_get, 2, k_joy_scene_tilemap_object_layer_get, JOY_V_HANDLE },
 };
 
 const joy_thunk_entry* joy_thunks_table(int* count)
@@ -27784,6 +27824,12 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r3d_slider_set_color_u32", NULL, 4, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r3d_slider_set_color_u32";
+        st = JOY_OK;
+        joy_api_call("joy_scene_tilemap_object_layer_get_count", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_scene_tilemap_object_layer_get_count";
+        st = JOY_OK;
+        joy_api_call("joy_scene_tilemap_object_layer_get", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_scene_tilemap_object_layer_get";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 joy 业务函数。 */
@@ -31193,6 +31239,57 @@ static int o_joy_collision_3df_get_ray_quad_from_points(uint64_t h, int idx, joy
         return 0;
 }
 
+static int o_joy_scene_tilemap_object_layer_get(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_scene_tilemap_object_layer_get_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_scene_tilemap_object_layer_get_t*)joy_obj_deref(h, "joy_out_joy_scene_tilemap_object_layer_get_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "found";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.found);
+                return 1;
+        case 1:
+                out->name = "id";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.id);
+                return 1;
+        case 2:
+                out->name = "shape";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i32((int)b->ret.shape);
+                return 1;
+        case 3:
+                out->name = "x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.x);
+                return 1;
+        case 4:
+                out->name = "y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.y);
+                return 1;
+        case 5:
+                out->name = "width";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.width);
+                return 1;
+        case 6:
+                out->name = "height";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.height);
+                return 1;
+        case 7:
+                out->name = "rotation";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_f64((float)b->ret.rotation);
+                return 1;
+        }
+        return 0;
+}
+
 static const joy_out_field_probe s_out_probes[] = {
         o_joy_core_utils_random_get_state,
         o_joy_scene_procmap_rasterize,
@@ -31298,6 +31395,7 @@ static const joy_out_field_probe s_out_probes[] = {
         o_joy_sys_get_local_ip,
         o_joy_collision_3d_get_ray_quad_from_points,
         o_joy_collision_3df_get_ray_quad_from_points,
+        o_joy_scene_tilemap_object_layer_get,
 };
 
 int joy_api_out_field_get(uint64_t h, int idx, joy_out_field_t* out)

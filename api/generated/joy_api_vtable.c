@@ -14860,6 +14860,18 @@ static void shim_joy_r3d_slider_set_color_u32(void* _jv_ctx, Jr3dSlider s, int s
         return;
 }
 
+static int shim_joy_scene_tilemap_object_layer_get_count(void* _jv_ctx, JtilemapObjectLayer ol)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ol.h);
+        _jv_r = joy_api_call("joy_scene_tilemap_object_layer_get_count", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -15896,6 +15908,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JparticleSetGravity = shim_joy_r2d_particle_set_gravity;
         api->SliderSetColorU32 = shim_joy_r2d_slider_set_color_u32;
         api->R3dSliderSetColorU32 = shim_joy_r3d_slider_set_color_u32;
+        api->JoySceneTilemapObjectLayerGetCount = shim_joy_scene_tilemap_object_layer_get_count;
         return 0;
 }
 

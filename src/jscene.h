@@ -24,6 +24,19 @@ extern "C" {
                 int h;
         } joy_scene_tilemap_get_tile_def_size_result_t;
 
+        /* 对象层按序号取单个对象的结果。name/type 是 char*，不进按值结构体
+         * （生成器只展开标量）；调用方按需另加借用字符串 getter。 */
+        typedef struct joy_scene_tilemap_object_layer_get_result_t {
+                bool found;
+                int id;
+                int shape;              /* JTILEMAP_SHAPE_* */
+                float x;
+                float y;
+                float width;
+                float height;
+                float rotation;
+        } joy_scene_tilemap_object_layer_get_result_t;
+
         typedef struct joy_scene_node_get_position_result_t {
                 float x;
                 float y;
@@ -88,6 +101,12 @@ extern "C" {
         JOY_API joy_tilemap_tile_layer_p joy_scene_tilemap_find_tile_layer(const joy_tilemap_p tm,
                 const char* name);
         JOY_API joy_tilemap_object_layer_p joy_scene_tilemap_find_object_layer(const joy_tilemap_p tm, const char* name);
+        /* 对象层逐对象访问：供值语义绑定（C#/Lua 等）遍历全部对象，
+         * 与 joy_scene_tilemap_object_layer_foreach(_all) 的 C 回调版并存。
+         * index 越界或 ol 为空时 found=false，其余字段为 0。 */
+        JOY_API int joy_scene_tilemap_object_layer_get_count(const joy_tilemap_object_layer_p ol);
+        JOY_API joy_scene_tilemap_object_layer_get_result_t
+        joy_scene_tilemap_object_layer_get(const joy_tilemap_object_layer_p ol, int index);
         JOY_API int joy_scene_tilemap_get_tile(const joy_tilemap_tile_layer_p layer,
                 int tx, int ty);
         /* remap_from/remap_to 非空时做前缀替换；否则沿用默认的清理 './' 前缀行为。 */

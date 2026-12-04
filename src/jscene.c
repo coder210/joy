@@ -1986,6 +1986,31 @@ void joy_scene_tilemap_object_layer_foreach_all(joy_tilemap_object_layer_p ol, v
     }
 }
 
+int joy_scene_tilemap_object_layer_get_count(const joy_tilemap_object_layer_p ol)
+{
+    if (!ol) return 0;
+    return (int)kv_size(ol->objects);
+}
+
+joy_scene_tilemap_object_layer_get_result_t
+joy_scene_tilemap_object_layer_get(const joy_tilemap_object_layer_p ol, int index)
+{
+    joy_scene_tilemap_object_layer_get_result_t r;
+    memset(&r, 0, sizeof(r));
+    if (!ol || index < 0 || (size_t)index >= kv_size(ol->objects)) return r;
+
+    const joy_tilemap_object_t* obj = &kv_A(ol->objects, index);
+    r.found = true;
+    r.id = obj->id;
+    r.shape = obj->shape;
+    r.x = obj->x;
+    r.y = obj->y;
+    r.width = obj->width;
+    r.height = obj->height;
+    r.rotation = obj->rotation;
+    return r;
+}
+
 int joy_scene_tilemap_get_tile(const joy_tilemap_tile_layer_p layer, int tx, int ty)
 {
     if (!layer || !layer->data) return 0;

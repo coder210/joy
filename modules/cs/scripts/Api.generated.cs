@@ -1186,6 +1186,8 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, byte*, int, ulong> s_Collision3dfGetRayQuadFromPoints;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint, void> s_SliderSetColorU32;
         private static delegate* unmanaged[Cdecl]<ulong, int, uint, void> s_R3dSliderSetColorU32;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_JoySceneTilemapObjectLayerGetCount;
+        private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_JoySceneTilemapObjectLayerGet;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -1624,6 +1626,14 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision3dfGetRayQuadFromPoints_ret_normal_x;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision3dfGetRayQuadFromPoints_ret_normal_y;
         private static delegate* unmanaged[Cdecl]<ulong, long> s_Out_Collision3dfGetRayQuadFromPoints_ret_normal_z;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoySceneTilemapObjectLayerGet_ret_found;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoySceneTilemapObjectLayerGet_ret_id;
+        private static delegate* unmanaged[Cdecl]<ulong, int> s_Out_JoySceneTilemapObjectLayerGet_ret_shape;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JoySceneTilemapObjectLayerGet_ret_x;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JoySceneTilemapObjectLayerGet_ret_y;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JoySceneTilemapObjectLayerGet_ret_width;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JoySceneTilemapObjectLayerGet_ret_height;
+        private static delegate* unmanaged[Cdecl]<ulong, float> s_Out_JoySceneTilemapObjectLayerGet_ret_rotation;
 
         internal static void Init()
         {
@@ -2805,6 +2815,8 @@ namespace Joy.Api
             s_Collision3dfGetRayQuadFromPoints = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, byte*, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::Collision3dfGetRayQuadFromPoints");
             s_SliderSetColorU32 = (delegate* unmanaged[Cdecl]<ulong, int, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::SliderSetColorU32");
             s_R3dSliderSetColorU32 = (delegate* unmanaged[Cdecl]<ulong, int, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dSliderSetColorU32");
+            s_JoySceneTilemapObjectLayerGetCount = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoySceneTilemapObjectLayerGetCount");
+            s_JoySceneTilemapObjectLayerGet = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoySceneTilemapObjectLayerGet");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
@@ -3243,6 +3255,14 @@ namespace Joy.Api
             s_Out_Collision3dfGetRayQuadFromPoints_ret_normal_x = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_x");
             s_Out_Collision3dfGetRayQuadFromPoints_ret_normal_y = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_y");
             s_Out_Collision3dfGetRayQuadFromPoints_ret_normal_z = (delegate* unmanaged[Cdecl]<ulong, long>)NativeFuncs.Lookup("Joy.Api.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_z");
+            s_Out_JoySceneTilemapObjectLayerGet_ret_found = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_found");
+            s_Out_JoySceneTilemapObjectLayerGet_ret_id = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_id");
+            s_Out_JoySceneTilemapObjectLayerGet_ret_shape = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_shape");
+            s_Out_JoySceneTilemapObjectLayerGet_ret_x = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_x");
+            s_Out_JoySceneTilemapObjectLayerGet_ret_y = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_y");
+            s_Out_JoySceneTilemapObjectLayerGet_ret_width = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_width");
+            s_Out_JoySceneTilemapObjectLayerGet_ret_height = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_height");
+            s_Out_JoySceneTilemapObjectLayerGet_ret_rotation = (delegate* unmanaged[Cdecl]<ulong, float>)NativeFuncs.Lookup("Joy.Api.Native::Out_JoySceneTilemapObjectLayerGet_ret_rotation");
         }
 
         internal static ulong JoyCoreUtilsRandomCreate(uint seed)
@@ -9643,6 +9663,16 @@ namespace Joy.Api
             s_R3dSliderSetColorU32(s, slot, rgba);
         }
 
+        internal static int JoySceneTilemapObjectLayerGetCount(ulong ol)
+        {
+            return s_JoySceneTilemapObjectLayerGetCount(ol);
+        }
+
+        internal static ulong JoySceneTilemapObjectLayerGet(ulong ol, int index)
+        {
+            return s_JoySceneTilemapObjectLayerGet(ol, index);
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -11831,6 +11861,46 @@ namespace Joy.Api
         internal static long Out_Collision3dfGetRayQuadFromPoints_ret_normal_z(ulong h)
         {
             return s_Out_Collision3dfGetRayQuadFromPoints_ret_normal_z(h);
+        }
+
+        internal static int Out_JoySceneTilemapObjectLayerGet_ret_found(ulong h)
+        {
+            return s_Out_JoySceneTilemapObjectLayerGet_ret_found(h);
+        }
+
+        internal static int Out_JoySceneTilemapObjectLayerGet_ret_id(ulong h)
+        {
+            return s_Out_JoySceneTilemapObjectLayerGet_ret_id(h);
+        }
+
+        internal static int Out_JoySceneTilemapObjectLayerGet_ret_shape(ulong h)
+        {
+            return s_Out_JoySceneTilemapObjectLayerGet_ret_shape(h);
+        }
+
+        internal static float Out_JoySceneTilemapObjectLayerGet_ret_x(ulong h)
+        {
+            return s_Out_JoySceneTilemapObjectLayerGet_ret_x(h);
+        }
+
+        internal static float Out_JoySceneTilemapObjectLayerGet_ret_y(ulong h)
+        {
+            return s_Out_JoySceneTilemapObjectLayerGet_ret_y(h);
+        }
+
+        internal static float Out_JoySceneTilemapObjectLayerGet_ret_width(ulong h)
+        {
+            return s_Out_JoySceneTilemapObjectLayerGet_ret_width(h);
+        }
+
+        internal static float Out_JoySceneTilemapObjectLayerGet_ret_height(ulong h)
+        {
+            return s_Out_JoySceneTilemapObjectLayerGet_ret_height(h);
+        }
+
+        internal static float Out_JoySceneTilemapObjectLayerGet_ret_rotation(ulong h)
+        {
+            return s_Out_JoySceneTilemapObjectLayerGet_ret_rotation(h);
         }
 
     }
@@ -14300,6 +14370,30 @@ namespace Joy.Api
             NormalX = normalX;
             NormalY = normalY;
             NormalZ = normalZ;
+        }
+    }
+
+    /// <summary>joy_scene_tilemap_object_layer_get 的多值返回。</summary>
+    public readonly struct JoySceneTilemapObjectLayerGetResult
+    {
+        public readonly bool Found;
+        public readonly int Id;
+        public readonly int Shape;
+        public readonly float X;
+        public readonly float Y;
+        public readonly float Width;
+        public readonly float Height;
+        public readonly float Rotation;
+        public JoySceneTilemapObjectLayerGetResult(bool found, int id, int shape, float x, float y, float width, float height, float rotation)
+        {
+            Found = found;
+            Id = id;
+            Shape = shape;
+            X = x;
+            Y = y;
+            Width = width;
+            Height = height;
+            Rotation = rotation;
         }
     }
 
@@ -21330,6 +21424,34 @@ namespace Joy.Api
         {
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderSetColorU32(s.Handle, slot, rgba);
+        }
+        public static int JoySceneTilemapObjectLayerGetCount(JtilemapObjectLayer ol)
+        {
+            if (ol == null) throw new ArgumentNullException(nameof(ol));
+            return Native.JoySceneTilemapObjectLayerGetCount(ol.Handle);
+        }
+        public static JoySceneTilemapObjectLayerGetResult JoySceneTilemapObjectLayerGet(JtilemapObjectLayer ol, int index)
+        {
+            if (ol == null) throw new ArgumentNullException(nameof(ol));
+            ulong __b = Native.JoySceneTilemapObjectLayerGet(ol.Handle, index);
+            bool __v_ret_found;
+            int __v_ret_id;
+            int __v_ret_shape;
+            float __v_ret_x;
+            float __v_ret_y;
+            float __v_ret_width;
+            float __v_ret_height;
+            float __v_ret_rotation;
+            __v_ret_found = Native.Out_JoySceneTilemapObjectLayerGet_ret_found(__b) != 0;
+            __v_ret_id = Native.Out_JoySceneTilemapObjectLayerGet_ret_id(__b);
+            __v_ret_shape = Native.Out_JoySceneTilemapObjectLayerGet_ret_shape(__b);
+            __v_ret_x = Native.Out_JoySceneTilemapObjectLayerGet_ret_x(__b);
+            __v_ret_y = Native.Out_JoySceneTilemapObjectLayerGet_ret_y(__b);
+            __v_ret_width = Native.Out_JoySceneTilemapObjectLayerGet_ret_width(__b);
+            __v_ret_height = Native.Out_JoySceneTilemapObjectLayerGet_ret_height(__b);
+            __v_ret_rotation = Native.Out_JoySceneTilemapObjectLayerGet_ret_rotation(__b);
+            Native.Release(__b);
+            return new JoySceneTilemapObjectLayerGetResult(__v_ret_found, __v_ret_id, __v_ret_shape, __v_ret_x, __v_ret_y, __v_ret_width, __v_ret_height, __v_ret_rotation);
         }
     }
 }
