@@ -3,6 +3,7 @@
  * joy.idl 里 status:on 的 L0/L1，以及可展开的 L2 试点条目会出现在这里。
  * ============================================================ */
 #include <joy/joy.h>
+#include <SDL3/SDL_stdinc.h>
 #include <stdlib.h>
 #include <string.h>
 #include "joy_api.h"

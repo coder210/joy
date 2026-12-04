@@ -60,11 +60,12 @@ extern "C" {
         JOY_API double joy_codec_msgpack_object_f64(joy_msgpack_const_object_p o);
 
         /* C-only 兼容入口：回调式 packer / 流式 unpack_next 不适合脚本绑定，
-         * 不进 IDL；保留给需要自带写回调或流式解析的 C/C++ 调用方。 */
+         * 不进 IDL；保留给需要自带写回调或流式解析的 C/C++ 调用方。
+         * 签名跟随 vendored msgpack（size_t），不套用 IDL 侧的 uint64_t 定宽规则。 */
         void joy_codec_msgpack_packer_init(joy_msgpack_packer_p pk, void* data, joy_msgpack_write_fn cb);
         void joy_codec_msgpack_unpacked_init(joy_msgpack_unpacked_p result);
         int joy_codec_msgpack_unpack_next(joy_msgpack_unpacked_p result,
-                                          const char* data, uint64_t len, uint64_t* off);
+                                          const char* data, size_t len, size_t* off);
 
 #ifdef __cplusplus
 }

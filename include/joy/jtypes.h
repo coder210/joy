@@ -555,7 +555,9 @@ extern "C" {
 
 
         /* ===== 装箱回调类型 ===== */
-        typedef int (*joy_msgpack_write_fn)(void* data, const char* buf, uint64_t len);
+        /* C-only：不进 IDL，必须与 vendored msgpack 的 msgpack_packer_write 同签名。
+         * 这里保留 size_t，避免 macOS/Clang 把 uint64_t 与 size_t 视为不同函数指针类型而报错。 */
+        typedef int (*joy_msgpack_write_fn)(void* data, const char* buf, size_t len);
 
         /* ===== 类型别名 ===== */
         /* ABI 不变（纯 typedef），只是让 *_p 命名进入 IDL 的强句柄通道，

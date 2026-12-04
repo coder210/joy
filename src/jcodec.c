@@ -20,30 +20,37 @@
 
 /* ===== Packer ===== */
 
-/* 库自建 packer 的 write 回调：msgpack 每产出一段就追加到内部缓冲。 */
-static int packer_write(void* data, const char* buf, uint64_t len)
+/* 库自建 packer 的 write 回调：msgpack 每产出一段就追加到内部缓冲。
+ * 签名必须与 msgpack_packer_write 一致（size_t），这是 C-only 回调，不进 IDL。 */
+static int packer_write(void* data, const char* buf, size_t len)
 {
     joy_msgpack_packer_p pk = (joy_msgpack_packer_p)data;
     if (!pk || len == 0) return 0;
     if (!buf) return -1;
-    if (pk->size + len > pk->capacity) {
-        size_t need = pk->size + len;
-        size_t cap = pk->capacity ? pk->capacity : 64;
-        while (cap < need) cap *= 2;
-        void* nb = realloc(pk->buffer, cap);
-        if (!nb) return -1;
-        pk->buffer = nb;
-        pk->capacity = cap;
+    if ((uint64_t)len > UINT64_MAX - pk->size) return -1;
+    uint64_t need64 = pk->size + (uint64_t)len;
+    if (need64 > (uint64_t)SIZE_MAX) return -1;
+    size_t need = (size_t)need64;
+    uint64_t cap64 = pk->capacity ? pk->capacity : 64;
+    if (cap64 > (uint64_t)SIZE_MAX) return -1;
+    size_t cap = (size_t)cap64;
+    while (cap < need) {
+        if (cap > SIZE_MAX / 2) { cap = need; break; }
+        cap *= 2;
     }
-    memcpy((char*)pk->buffer + pk->size, buf, len);
-    pk->size += len;
+    void* nb = realloc(pk->buffer, cap);
+    if (!nb) return -1;
+    pk->buffer = nb;
+    pk->capacity = (uint64_t)cap;
+    memcpy((char*)pk->buffer + (size_t)pk->size, buf, len);
+    pk->size = need64;
     return 0;
 }
 
 void joy_codec_msgpack_packer_init(joy_msgpack_packer_p pk, void* data, joy_msgpack_write_fn cb)
 {
     msgpack_packer p;
-    msgpack_packer_init(&p, data, (msgpack_packer_write)cb);
+    msgpack_packer_init(&p, data, cb);
     pk->data = p.data;
     pk->callback = p.callback;
     /* 调用方自带回调时不接管缓冲；这三个字段只由 packer_create 使用。 */
@@ -82,7 +89,7 @@ static msgpack_packer as_msgpack_packer(joy_msgpack_packer_p pk)
 {
     msgpack_packer p;
     p.data = pk ? pk->data : NULL;
-    p.callback = pk ? (msgpack_packer_write)pk->callback : NULL;
+    p.callback = pk ? pk->callback : NULL;
     return p;
 }
 
@@ -262,7 +269,8 @@ void joy_codec_msgpack_unpacked_destroy(joy_msgpack_unpacked_p result)
     free(result);
 }
 
-int joy_codec_msgpack_unpack_next(joy_msgpack_unpacked_p result, const char* data, uint64_t len, uint64_t* off)
+/* C-only 流式入口：签名跟随 msgpack_unpack_next 的 size_t，不进 IDL。 */
+int joy_codec_msgpack_unpack_next(joy_msgpack_unpacked_p result, const char* data, size_t len, size_t* off)
 {
     msgpack_unpacked inner;
     msgpack_unpacked_init(&inner);
@@ -296,13 +304,14 @@ int joy_codec_msgpack_unpacked_parse(joy_msgpack_unpacked_p result, const char* 
 {
     size_t off = 0;
     if (!result || (len && !data)) return -1;
+    if (len > (uint64_t)SIZE_MAX) return -1;  /* IDL 侧定宽长度在此收口到库用的 size_t */
     /* 同一个 unpacked 可重复 parse：先释放上一份 zone，避免泄漏。 */
     if (result->zone) {
         msgpack_zone_free((msgpack_zone*)result->zone);
         result->zone = NULL;
         result->data = NULL;
     }
-    return joy_codec_msgpack_unpack_next(result, data, len, &off);
+    return joy_codec_msgpack_unpack_next(result, data, (size_t)len, &off);
 }
 
 joy_msgpack_const_object_p joy_codec_msgpack_unpacked_data(joy_msgpack_unpacked_p u)

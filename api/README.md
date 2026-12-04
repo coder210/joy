@@ -549,11 +549,15 @@ GC 后 live 归零且 destroyed +1。
   其余 `const char*+len` 有意保留：二进制数据可能含 NUL、hash 允许只取前缀、
   `font_create(filename, fontsize)` 的第二个参数根本不是长度。
 - **公开 ABI 去掉 `size_t`**：`src/*.h` 的 25 处声明、`include/joy/jdefs.h` 的
-  `joy_core_utf8_{decode,next}_result_t` 字段、`jtypes.h` 的 `joy_msgpack_packer_t`
-  与 `joy_msgpack_write_fn`，全部改为定宽 `uint64_t`；`size_t` 只留在 `.c` 内部。
-  两个类型在生成表里都映射 `JOY_V_U64` / C# `ulong`，所以脚本签名不变；生成器里
-  按长度/容量和 `retBytes` 判定类型的白名单同步加上 `uint64_t`。现在 32/64 位
-  构建公开签名与结构体布局一致。
+  `joy_core_utf8_{decode,next}_result_t` 字段，以及 `jtypes.h` 里
+  `joy_msgpack_packer_t` 的数据字段，全部改为定宽 `uint64_t`；两个类型在生成表里
+  都映射 `JOY_V_U64` / C# `ulong`，所以脚本签名不变；生成器里按长度/容量和
+  `retBytes` 判定类型的白名单同步加上 `uint64_t`。现在 32/64 位构建的 IDL 可见
+  签名与结构体布局一致。
+  例外：`joy_msgpack_write_fn` 与 C-only 的 `joy_codec_msgpack_unpack_next` 必须保留
+  `size_t`——它们直接对接 vendored msgpack 的函数指针 / 偏移量，macOS Clang 会把
+  `uint64_t` 与 `size_t` 的回调签名判为不兼容（构建错误）。这两条不进 IDL，
+  脚本侧见不到，因此不套用定宽规则。
 
 ### ABI 复核（容量 / 替代入口 / 分类型句柄）
 

@@ -1009,6 +1009,9 @@ function buildThunks(entries) {
   L.push(' * joy.idl 里 status:on 的 L0/L1，以及可展开的 L2 试点条目会出现在这里。');
   L.push(' * ============================================================ */');
   L.push('#include <joy/joy.h>');
+  /* retBytes: SDL_free 的 dtor 在这里释放 C API 返回的缓冲；
+   * 公共头不再间接带 SDL 声明，Android Clang 下会报隐式函数声明。 */
+  L.push('#include <SDL3/SDL_stdinc.h>');
   L.push('#include <stdlib.h>');
   L.push('#include <string.h>');
   L.push('#include "joy_api.h"');
