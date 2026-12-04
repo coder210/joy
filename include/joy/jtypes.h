@@ -17,6 +17,19 @@ extern "C" {
         typedef void*       joy_raw_p;
         typedef const void* joy_const_raw_p;
 
+        /* 分类型裸句柄：底层仍是 void* / const void*，只为生成链区分语义，避免
+         * device / shader / texture / event 等互相误传。C ABI 与调用点不变；
+         * 像素缓冲、userdata、legacy widget、渲染上下文继续用 joy_raw[_const]_p。 */
+        typedef void*       joy_sdl_window_p;
+        typedef void*       joy_sdl_renderer_p;
+        typedef const void* joy_sdl_event_p;
+        typedef void*       joy_gpu_device_p;
+        typedef void*       joy_gpu_shader_p;
+        typedef void*       joy_gpu_pipeline_p;
+        typedef void*       joy_gpu_texture_p;
+        typedef void*       joy_gpu_sampler_p;
+        typedef void*       joy_gpu_buffer_p;
+
         /* ---------- MVP 结构（无 SDL 依赖） ---------- */
         typedef struct joy_render_mvp {
                 float viewProj[16];

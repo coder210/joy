@@ -82,6 +82,8 @@ extern "C" {
                 const joy_vec2_t* b_vertices, int b_num);
         JOY_API joy_ray3d_collision_t joy_collision_3d_get_ray_triangle(joy_ray3d_t ray, joy_vec3_t p1, joy_vec3_t p2, joy_vec3_t p3);
         JOY_API joy_ray3d_collision_t joy_collision_3d_get_ray_quad(joy_ray3d_t ray, joy_vec3_t p1, joy_vec3_t p2, joy_vec3_t p3, joy_vec3_t p4);
+        /* points 按 p1,p2,p3,p4 顺序传入；少于 4 点返回未命中结果。 */
+        JOY_API joy_ray3d_collision_t joy_collision_3d_get_ray_quad_from_points(joy_ray3d_t ray, const joy_vec3_t* points, int point_count);
         JOY_API joy_ray3d_collision_t joy_collision_3d_get_ray_sphere(joy_ray3d_t ray, joy_sphere_t sphere);
         JOY_API joy_ray3d_collision_t joy_collision_3d_get_ray_box(joy_ray3d_t ray, joy_bounding_box_t box);
         JOY_API bool joy_collision_3d_check_spheres(joy_sphere_t a, joy_sphere_t b);
@@ -186,7 +188,7 @@ extern "C" {
         /* out_xy 按 (x,y) 成对写入（调用方按 cap 分配），返回实际写入的 joy_fp_t 个数。 */
         JOY_API int joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
                 joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy,
-                joy_fp_t* out_xy, int cap);
+                joy_fp_t* out_xy, uint64_t cap);
 
         /* ---- 瓦片地图扫掠碰撞（定点数，帧同步确定）----
          * solid 是按行主序的布尔网格（solid[row * cols + col] != 0 表示不可通行），
@@ -215,6 +217,8 @@ extern "C" {
                 joy_vec3f_t p1, joy_vec3f_t p2, joy_vec3f_t p3);
         JOY_API joy_ray3d_collisionf_t joy_collision_3df_get_ray_quad(joy_ray3df_t ray,
                 joy_vec3f_t p1, joy_vec3f_t p2, joy_vec3f_t p3, joy_vec3f_t p4);
+        /* points 按 p1,p2,p3,p4 顺序传入；少于 4 点返回未命中结果。 */
+        JOY_API joy_ray3d_collisionf_t joy_collision_3df_get_ray_quad_from_points(joy_ray3df_t ray, const joy_vec3f_t* points, int point_count);
         JOY_API joy_ray3d_collisionf_t joy_collision_3df_get_ray_sphere(joy_ray3df_t ray,
                 joy_spheref_t sphere);
         JOY_API joy_ray3d_collisionf_t joy_collision_3df_get_ray_box(joy_ray3df_t ray,

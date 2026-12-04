@@ -392,9 +392,9 @@ bool joy_core_push_quit_event(void)
 	return SDL_PushEvent(&e);
 }
 
-bool joy_core_should_close(void* ev)
+bool joy_core_should_close(joy_sdl_event_p ev)
 {
-	SDL_Event* e = (SDL_Event*)ev;
+	const SDL_Event* e = (const SDL_Event*)ev;
 	return (e->type == SDL_EVENT_QUIT);
 }
 
@@ -842,7 +842,7 @@ joy_core_utils_bit2short(const char* buf, int buf_len)
 
 /* 写入调用方缓冲；cap 为缓冲区容量，越界返回 -1。 */
 int
-joy_core_utils_short2bit(char* buf, int buf_cap, short value)
+joy_core_utils_short2bit(char* buf, uint64_t buf_cap, short value)
 {
 	if (!buf || buf_cap < 2) return -1;
 	buf[0] = (value >> 8) & 0xff;
@@ -870,7 +870,7 @@ joy_core_utils_bit2int(const char* buf, int buf_len)
 * c# = BitConverter.ToUInt32
 */
 int
-joy_core_utils_int2bit(char* buf, int buf_cap, int value)
+joy_core_utils_int2bit(char* buf, uint64_t buf_cap, int value)
 {
 	if (!buf || buf_cap < 4) return -1;
 	buf[3] = ((0xff000000 & value) >> 24);
@@ -892,7 +892,7 @@ joy_core_utils_wait_delay(uint64_t time, uint64_t timeout, uint64_t current_time
 }
 
 int
-joy_core_utils_md5x(const char* input, uint64_t len, char* output, int output_cap)
+joy_core_utils_md5x(const char* input, uint64_t len, char* output, uint64_t output_cap)
 {
 	char value[16] = { 0 };
 	/* 32 个 hex 字符 + 结尾 '\0'，容量不足时一个字节都不写 */

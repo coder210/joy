@@ -603,7 +603,7 @@ joy_collision_2df_check_polygons(const joy_vec2f_t* a_vertices, int a_num, const
 int
 joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
 	joy_fp_t half_long, joy_fp_t half_short, joy_fp_t dx, joy_fp_t dy,
-	joy_fp_t* out_xy, int cap)
+	joy_fp_t* out_xy, uint64_t cap)
 {
         if (!out_xy || cap < 4) return 0;
         const joy_fp_t one = fp_one();
@@ -682,7 +682,7 @@ joy_collision_2df_swept_obb(joy_vec2f_t center, joy_vec2f_t axis,
                 }
         }
 
-	if (n * 2 > cap) n = cap / 2;
+	if ((uint64_t)n * 2 > cap) n = (int)(cap / 2);
 	for (int i = 0; i < n; i++) {
 		out_xy[i * 2] = h[i].x;
 		out_xy[i * 2 + 1] = h[i].y;
@@ -1062,6 +1062,14 @@ joy_collision_3df_get_ray_quad(joy_ray3df_t ray, joy_vec3f_t p1, joy_vec3f_t p2,
         if (!result.hit)
                 result = joy_collision_3df_get_ray_triangle(ray, p2, p3, p4);
         return result;
+}
+
+joy_ray3d_collisionf_t
+joy_collision_3df_get_ray_quad_from_points(joy_ray3df_t ray, const joy_vec3f_t* points, int point_count)
+{
+        joy_ray3d_collisionf_t result = {0};
+        if (!points || point_count < 4) return result;
+        return joy_collision_3df_get_ray_quad(ray, points[0], points[1], points[2], points[3]);
 }
 
 joy_ray3d_collisionf_t
@@ -1882,6 +1890,14 @@ joy_collision_3d_get_ray_quad(joy_ray3d_t ray, joy_vec3_t p1, joy_vec3_t p2, joy
         joy_ray3d_collision_t result = joy_collision_3d_get_ray_triangle(ray, p1, p2, p4);
         if (!result.hit) result = joy_collision_3d_get_ray_triangle(ray, p2, p3, p4);
         return result;
+}
+
+joy_ray3d_collision_t
+joy_collision_3d_get_ray_quad_from_points(joy_ray3d_t ray, const joy_vec3_t* points, int point_count)
+{
+        joy_ray3d_collision_t result = {0};
+        if (!points || point_count < 4) return result;
+        return joy_collision_3d_get_ray_quad(ray, points[0], points[1], points[2], points[3]);
 }
 
 joy_ray3d_collision_t

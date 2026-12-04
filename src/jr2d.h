@@ -32,9 +32,9 @@ extern "C" {
         ///////////////////////////////////////////////////////////////////////
 
         JOY_API joy_r2d_p joy_r2d_create(joy_window_p win);
-        JOY_API joy_r2d_p joy_r2d_wrap(joy_raw_p sdl_renderer);
+        JOY_API joy_r2d_p joy_r2d_wrap(joy_sdl_renderer_p sdl_renderer);
         JOY_API void joy_r2d_destroy(joy_r2d_p r2d);
-        JOY_API joy_raw_p joy_r2d_unwrap(joy_r2d_p r2d);
+        JOY_API joy_sdl_renderer_p joy_r2d_unwrap(joy_r2d_p r2d);
         JOY_API joy_vec2_t joy_r2d_coordinates_from_window(joy_r2d_p r2d, float x, float y);
 
         /* 颜色/状态 */
@@ -386,7 +386,7 @@ extern "C" {
         JOY_API void joy_r2d_label_destroy(joy_label_p label);
         JOY_API void joy_r2d_label_set_text(joy_label_p label, joy_font_p fontinfo, const int* codepoints, int len, joy_color_t color);
         JOY_API void joy_r2d_label_draw(joy_label_p label);
-        JOY_API void joy_r2d_label_process_event(joy_label_p label, joy_const_raw_p event);
+        JOY_API void joy_r2d_label_process_event(joy_label_p label, joy_sdl_event_p event);
         JOY_API joy_button_p joy_r2d_button_create(joy_r2d_p r2d, float cx, float cy, float wf, float hf);
         JOY_API void joy_r2d_button_destroy(joy_button_p btn);
         JOY_API void joy_r2d_button_set_position(joy_button_p btn, float x, float y);
@@ -407,7 +407,7 @@ extern "C" {
         JOY_API bool joy_r2d_button_get_pressed(joy_button_p btn);
         JOY_API void joy_r2d_button_set_text_offset(joy_button_p btn, float x, float y);
         JOY_API void joy_r2d_button_draw(joy_button_p btn);
-        JOY_API void joy_r2d_button_process_event(joy_button_p btn, joy_const_raw_p event);
+        JOY_API void joy_r2d_button_process_event(joy_button_p btn, joy_sdl_event_p event);
 
         /* ============ 滚动层 scrollview（可拖拽滚动的容器）============
          * 横向 + 纵向滚动；鼠标拖拽 / 触摸滑动 / 滚轮都支持（触摸在 SDL 里也走鼠标事件）。
@@ -446,7 +446,7 @@ extern "C" {
         JOY_API void  joy_r2d_scrollview_begin(joy_scrollview_p v);
         JOY_API void  joy_r2d_scrollview_end(joy_scrollview_p v);
         /* 返回 true = 该事件已被滚动层消费（拖拽中/滑动结束/滚轮），调用方不要再当点击 */
-        JOY_API bool  joy_r2d_scrollview_process_event(joy_scrollview_p v, joy_const_raw_p event);
+        JOY_API bool  joy_r2d_scrollview_process_event(joy_scrollview_p v, joy_sdl_event_p event);
         JOY_API joy_combobox_p joy_r2d_combobox_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh);
         JOY_API void joy_r2d_combobox_destroy(joy_combobox_p combobox);
         JOY_API void joy_r2d_combobox_set_text(joy_combobox_p combobox, joy_font_p font,
@@ -463,7 +463,7 @@ extern "C" {
         JOY_API void joy_r2d_combobox_set_selected(joy_combobox_p combobox, int index);
         JOY_API int joy_r2d_combobox_get_selected(joy_combobox_p combobox);
         JOY_API void joy_r2d_combobox_draw(joy_combobox_p combobox);
-        JOY_API void joy_r2d_combobox_process_event(joy_combobox_p cb, joy_const_raw_p event);
+        JOY_API void joy_r2d_combobox_process_event(joy_combobox_p cb, joy_sdl_event_p event);
 
         /* ===== 栅格布局 jlayout（纯几何计算 + 可选标签绘制，不持有任何控件） =====
          * 场景按“逻辑像素”创建栅格：ox/oy/width 由逻辑宽计算，row_h 由高度基准 s 计算。
@@ -513,7 +513,7 @@ extern "C" {
         JOY_API void joy_r2d_combobox_input_draw_dropdown(joy_combobox_input_p ci);
         JOY_API bool joy_r2d_combobox_input_is_open(joy_combobox_input_p ci);
         JOY_API void joy_r2d_combobox_input_set_popup_node(joy_combobox_input_p ci, joy_scene_node_p node);
-        JOY_API void joy_r2d_combobox_input_process_event(joy_combobox_input_p ci, joy_const_raw_p ev);
+        JOY_API void joy_r2d_combobox_input_process_event(joy_combobox_input_p ci, joy_sdl_event_p ev);
         JOY_API int joy_r2d_combobox_input_hit_item(joy_combobox_input_p ci, float x, float y);
         /* 主动展开/收起下拉列表（原来只有 is_open，选中某项后无法收起）。 */
         JOY_API void joy_r2d_combobox_input_set_open(joy_combobox_input_p ci, bool v);
@@ -529,12 +529,12 @@ extern "C" {
         JOY_API int joy_r2d_datagrid_hit_row(joy_datagrid_p grid, float x, float y);
         JOY_API void joy_r2d_datagrid_scroll(joy_datagrid_p grid, int lines);
         JOY_API void joy_r2d_datagrid_set_selected_row(joy_datagrid_p grid, int row);
-        JOY_API void joy_r2d_datagrid_process_event(joy_datagrid_p dg, joy_const_raw_p event);
+        JOY_API void joy_r2d_datagrid_process_event(joy_datagrid_p dg, joy_sdl_event_p event);
         JOY_API joy_radio_p joy_r2d_radio_create(float fx, float fy, float size_frac, const char* label, int group_id);
         JOY_API void joy_r2d_radio_destroy(joy_radio_p radio);
         JOY_API bool joy_r2d_radio_is_pressed(joy_radio_p radio, float x, float y);
         JOY_API void joy_r2d_radio_set_hovered(joy_radio_p radio, bool v);
-        JOY_API void joy_r2d_radio_process_event(joy_radio_p rb, joy_const_raw_p event);
+        JOY_API void joy_r2d_radio_process_event(joy_radio_p rb, joy_sdl_event_p event);
         JOY_API joy_checkbox_p joy_r2d_checkbox_create(float fx, float fy, float size_frac, const char* label);
         JOY_API void joy_r2d_checkbox_destroy(joy_checkbox_p checkbox);
         JOY_API void joy_r2d_checkbox_set_state(joy_checkbox_p checkbox, joy_checkbox_state_t state);
@@ -548,7 +548,7 @@ extern "C" {
         JOY_API bool joy_r2d_checkbox_is_pressed(joy_checkbox_p cb, float x, float y);
         JOY_API void joy_r2d_checkbox_set_hovered(joy_checkbox_p cb, bool v);
         JOY_API void joy_r2d_checkbox_draw(joy_checkbox_p cb, joy_r2d_p r2d, joy_font_p font);
-        JOY_API void joy_r2d_checkbox_process_event(joy_checkbox_p cb, joy_const_raw_p event);
+        JOY_API void joy_r2d_checkbox_process_event(joy_checkbox_p cb, joy_sdl_event_p event);
         JOY_API joy_joystick_p joy_r2d_joystick_create(joy_r2d_p r2d, float cx, float cy, float radius_frac);
         // 摇杆方向模式：约束/量化 joy_r2d_joystick_get_direction 输出的方向
         typedef enum {
@@ -575,7 +575,7 @@ extern "C" {
         JOY_API void joy_r2d_joystick_touch_up(joy_joystick_p joystick);
         JOY_API joy_vec2_t joy_r2d_joystick_get_direction(joy_joystick_p joystick);
         JOY_API float joy_r2d_joystick_get_magnitude(joy_joystick_p joystick);
-        JOY_API void joy_r2d_joystick_process_event(joy_joystick_p js, joy_const_raw_p event);
+        JOY_API void joy_r2d_joystick_process_event(joy_joystick_p js, joy_sdl_event_p event);
         JOY_API joy_inputbox_p joy_r2d_inputbox_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, joy_font_p font);
         JOY_API void joy_r2d_inputbox_destroy(joy_inputbox_p ti);
         JOY_API void joy_r2d_inputbox_set_text(joy_inputbox_p ti, const char* text);
@@ -604,12 +604,14 @@ extern "C" {
         JOY_API void joy_r2d_inputbox_copy(joy_inputbox_p ti);
         JOY_API void joy_r2d_inputbox_cut(joy_inputbox_p ti);
         JOY_API bool joy_r2d_inputbox_is_focused(joy_inputbox_p ti);
-        JOY_API void joy_r2d_inputbox_process_event(joy_inputbox_p ti, joy_const_raw_p event);
+        JOY_API void joy_r2d_inputbox_process_event(joy_inputbox_p ti, joy_sdl_event_p event);
         JOY_API joy_slider_p joy_r2d_slider_create(joy_r2d_p r2d, float fx, float fy, float fw, float fh, float min, float max, float initial);
         JOY_API void joy_r2d_slider_destroy(joy_slider_p s);
         JOY_API void joy_r2d_slider_set_value(joy_slider_p s, float v);
         JOY_API float joy_r2d_slider_get_value(joy_slider_p s);
         JOY_API void joy_r2d_slider_set_colors(joy_slider_p s, joy_color_t track, joy_color_t fill, joy_color_t thumb, joy_color_t thumb_hover);
+        /* 单槽配色替代入口：slot 0=track,1=fill,2=thumb,3=thumb_hover；rgba=0xRRGGBBAA；越界忽略。 */
+        JOY_API void joy_r2d_slider_set_color_u32(joy_slider_p s, int slot, uint32_t rgba);
         /* 布局需要：移动/缩放滑轨（旧 API 只能在 create 时定位置与尺寸） */
         JOY_API void joy_r2d_slider_set_rect(joy_slider_p s, float x, float y, float w, float h);
         JOY_API void joy_r2d_slider_set_range(joy_slider_p s, float min, float max);
@@ -619,7 +621,7 @@ extern "C" {
         JOY_API void joy_r2d_slider_drag_move(joy_slider_p s, float x, float y);
         JOY_API bool joy_r2d_slider_is_hovered(joy_slider_p s, float x, float y);
         JOY_API void joy_r2d_slider_set_hovered(joy_slider_p s, bool v);
-        JOY_API void joy_r2d_slider_process_event(joy_slider_p s, joy_const_raw_p event);
+        JOY_API void joy_r2d_slider_process_event(joy_slider_p s, joy_sdl_event_p event);
         JOY_API joy_popup_p joy_r2d_popup_create(joy_r2d_p r2d, float fw, float fh);
         JOY_API void joy_r2d_popup_destroy(joy_popup_p p);
         JOY_API void joy_r2d_popup_set_title(joy_popup_p p, const char* text, int len);
@@ -632,16 +634,16 @@ extern "C" {
         JOY_API bool joy_r2d_popup_is_title_clicked(joy_popup_p p, float mx, float my);
         JOY_API void joy_r2d_popup_drag_move(joy_popup_p p, float mx, float my);
         JOY_API bool joy_r2d_popup_is_inside(joy_popup_p p, float mx, float my);
-        JOY_API void joy_r2d_popup_process_event(joy_popup_p p, joy_const_raw_p event);
+        JOY_API void joy_r2d_popup_process_event(joy_popup_p p, joy_sdl_event_p event);
         JOY_API joy_tooltip_p joy_r2d_tooltip_create(joy_r2d_p r2d, const char* text, int len);
         JOY_API void joy_r2d_tooltip_destroy(joy_tooltip_p t);
         JOY_API void joy_r2d_tooltip_set_text(joy_tooltip_p t, const char* text, int len);
         JOY_API void joy_r2d_tooltip_set_position(joy_tooltip_p t, float x, float y);
         JOY_API void joy_r2d_tooltip_set_visible(joy_tooltip_p t, bool v);
         JOY_API void joy_r2d_tooltip_draw(joy_tooltip_p t, joy_font_p font);
-        JOY_API void joy_r2d_tooltip_process_event(joy_tooltip_p t, joy_const_raw_p event);
+        JOY_API void joy_r2d_tooltip_process_event(joy_tooltip_p t, joy_sdl_event_p event);
         /* 单控件事件路由入口（旧数组形态实际不分发任何事件，保持原语义）。 */
-        JOY_API void joy_r2d_process_widget_event(joy_raw_p widget, joy_const_raw_p event);
+        JOY_API void joy_r2d_process_widget_event(joy_raw_p widget, joy_sdl_event_p event);
 
         /* ======================================================================
          * 即时模式 UI 层（jui_im）

@@ -333,7 +333,7 @@ void joy_net_kcpserver_update(joy_kcpserver_p ks)
         joy_net_message_t msg;
 
         current_time = joy_sys_current_time();
-        len = joy_sys_recvfrom(ks->sockfd, buf, (int)sizeof(buf), ip, (int)sizeof(ip), &port);
+        len = joy_sys_recvfrom(ks->sockfd, buf, (uint64_t)sizeof(buf), ip, (uint64_t)sizeof(ip), &port);
         if (len > 0)
         {
                 kcpserver_input(ks, buf, len, ip, port);
@@ -539,7 +539,7 @@ void joy_net_kcpclient_update(joy_kcpclient_p kc)
         int port, len;
 
         current_time = joy_sys_current_time();
-        len = joy_sys_recvfrom(kc->sockfd, buf, (int)sizeof(buf), ip, (int)sizeof(ip), &port);
+        len = joy_sys_recvfrom(kc->sockfd, buf, (uint64_t)sizeof(buf), ip, (uint64_t)sizeof(ip), &port);
 
         if (len > 0) {
                 kcpclient_input(kc, buf, len);
@@ -776,7 +776,7 @@ void joy_net_tcpserver_update(joy_tcpserver_p tcpserver)
         joy_net_message_t msg;
 
         current_time = joy_sys_current_time();
-        sockfd = joy_sys_accept(tcpserver->sockfd, ip, (int)sizeof(ip), &port);
+        sockfd = joy_sys_accept(tcpserver->sockfd, ip, (uint64_t)sizeof(ip), &port);
         if (sockfd > 0)
         {
                 tcpserver_accpet(tcpserver, sockfd, ip, port);
@@ -788,7 +788,7 @@ void joy_net_tcpserver_update(joy_tcpserver_p tcpserver)
                 {
                         conv = kh_key(tcpserver->conns, p);
                         conn = kh_val(tcpserver->conns, p);
-                        len = joy_sys_recv(conn->sockfd, buf, (int)sizeof(buf));
+                        len = joy_sys_recv(conn->sockfd, buf, (uint64_t)sizeof(buf));
                         if (len > 0)
                         {
                                 msg.type = NET_TYPE_MESSAGE;
@@ -889,7 +889,7 @@ void joy_net_tcpclient_update(joy_tcpclient_p tcpclient)
         current_time = joy_sys_current_time();
         if (tcpclient->connected)
         {
-                len = joy_sys_recv(tcpclient->sockfd, buf, (int)sizeof(buf));
+                len = joy_sys_recv(tcpclient->sockfd, buf, (uint64_t)sizeof(buf));
                 if (len > 0)
                 {
                         msg.type = NET_TYPE_MESSAGE;

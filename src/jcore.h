@@ -25,13 +25,13 @@ extern "C" {
         JOY_API void joy_core_utils_append_file(const char* filename, const char* data);
         JOY_API char* joy_core_utils_read_script(const char* file, uint64_t* data_size);
         JOY_API short joy_core_utils_bit2short(const char* buf, int buf_len);
-        JOY_API int joy_core_utils_short2bit(char* buf, int buf_cap, short value);
+        JOY_API int joy_core_utils_short2bit(char* buf, uint64_t buf_cap, short value);
         /* c# = BitConverter.FromUInt32 */
         JOY_API int joy_core_utils_bit2int(const char* buf, int buf_len);
         /* c# = BitConverter.ToUInt32 */
-        JOY_API int joy_core_utils_int2bit(char* buf, int buf_cap, int value);
+        JOY_API int joy_core_utils_int2bit(char* buf, uint64_t buf_cap, int value);
         JOY_API joy_core_utils_wait_delay_result_t joy_core_utils_wait_delay(uint64_t time, uint64_t timeout, uint64_t current_time);
-        JOY_API int joy_core_utils_md5x(const char* input, uint64_t len, char* output, int output_cap);
+        JOY_API int joy_core_utils_md5x(const char* input, uint64_t len, char* output, uint64_t output_cap);
         JOY_API char* joy_core_utils_des_crypt(const char* key, const char* text, uint64_t textsz, uint64_t* out_len);
         JOY_API char* joy_core_utils_des_decrypt(const char* key, const char* text, uint64_t textsz, uint64_t* out_len);
 
@@ -99,13 +99,13 @@ extern "C" {
         JOY_API uint64_t joy_core_get_ticks(void);
 
         /** 从鼠标事件中提取坐标（x/y 随结果结构体返回） */
-        JOY_API joy_core_get_mouse_pos_result_t joy_core_get_mouse_pos(joy_const_raw_p event);
+        JOY_API joy_core_get_mouse_pos_result_t joy_core_get_mouse_pos(joy_sdl_event_p event);
         /** 从鼠标事件中提取按钮（1=左, 2=中, 3=右） */
-        JOY_API int  joy_core_get_mouse_button(joy_const_raw_p event);
+        JOY_API int  joy_core_get_mouse_button(joy_sdl_event_p event);
 
         JOY_API joy_window_p joy_core_create_window(const char* title, int w, int h);
         JOY_API void joy_core_destroy_window(joy_window_p win);
-        JOY_API joy_raw_p joy_core_get_raw_window(joy_window_p win);
+        JOY_API joy_sdl_window_p joy_core_get_raw_window(joy_window_p win);
         JOY_API void joy_core_window_set_fullscreen(joy_window_p win, bool fullscreen);
         JOY_API bool joy_core_window_get_fullscreen(joy_window_p win);
         JOY_API void joy_core_window_set_icon(joy_window_p win, const char* png_path);
@@ -120,12 +120,12 @@ extern "C" {
         JOY_API joy_raw_p joy_core_lib_symbol(joy_lib_p lib, const char* name);
         JOY_API void joy_core_lib_unload(joy_lib_p lib);
 
-        JOY_API int  joy_core_get_event_type(joy_const_raw_p event);
-        JOY_API int  joy_core_get_event_code(joy_const_raw_p event);
-        JOY_API bool joy_core_is_user_event(joy_const_raw_p event, int type);
+        JOY_API int  joy_core_get_event_type(joy_sdl_event_p event);
+        JOY_API int  joy_core_get_event_code(joy_sdl_event_p event);
+        JOY_API bool joy_core_is_user_event(joy_sdl_event_p event, int type);
         JOY_API bool joy_core_push_user_event(int type, int code);
         JOY_API bool joy_core_push_quit_event(void);
-        JOY_API bool joy_core_should_close(joy_raw_p ev);
+        JOY_API bool joy_core_should_close(joy_sdl_event_p ev);
         /* 脚本侧只传一整条消息，避免可变参数；C 侧的 printf 风格入口在 joy_internal.h。 */
         JOY_API int joy_core_log_info_text(const char* msg);
         JOY_API int joy_core_log_debug_text(const char* msg);

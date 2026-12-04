@@ -140,7 +140,7 @@ extern "C" {
         JOY_API joy_scene_node_p joy_scene_find_node_by_name_deep(joy_scene_p scene, const char* name);
         JOY_API int  joy_scene_find_nodes_by_tag(joy_scene_node_p root, const char* tag, joy_scene_node_p* out, int max);
         JOY_API int  joy_scene_find_nodes_by_tag_deep(joy_scene_p scene, const char* tag, joy_scene_node_p* out, int max);
-        JOY_API void joy_scene_node_handle_event(joy_scene_node_p node, joy_const_raw_p e);
+        JOY_API void joy_scene_node_handle_event(joy_scene_node_p node, joy_sdl_event_p e);
         JOY_API void joy_scene_node_update(joy_scene_node_p node, float delta_time);
         JOY_API void joy_scene_node_render(joy_scene_node_p node, joy_const_raw_p arg);
         JOY_API joy_scene_p joy_scene_create(const char* name);
@@ -151,7 +151,7 @@ extern "C" {
         JOY_API joy_scene_node_p joy_scene_get_root_at(joy_scene_p scene, int index);
         JOY_API void joy_scene_update(joy_scene_p scene, float delta_time);
         JOY_API void joy_scene_render(joy_scene_p scene, joy_const_raw_p arg);
-        JOY_API void joy_scene_handle_event(joy_scene_p scene, joy_const_raw_p e);
+        JOY_API void joy_scene_handle_event(joy_scene_p scene, joy_sdl_event_p e);
         JOY_API void joy_scene_set_popup_node(joy_scene_p scene, joy_scene_node_p node);
         JOY_API joy_scene_node_p joy_scene_get_popup_node(joy_scene_p scene);
         JOY_API void joy_scene_set_userdata(joy_scene_p scene, joy_raw_p ud);
@@ -164,7 +164,7 @@ extern "C" {
         JOY_API void joy_scene_manager_pop(joy_scene_manager_p mgr);
         JOY_API void joy_scene_manager_update(joy_scene_manager_p mgr, float delta_time);
         JOY_API void joy_scene_manager_render(joy_scene_manager_p mgr, joy_const_raw_p arg);
-        JOY_API void joy_scene_manager_handle_event(joy_scene_manager_p mgr, joy_const_raw_p e);
+        JOY_API void joy_scene_manager_handle_event(joy_scene_manager_p mgr, joy_sdl_event_p e);
         JOY_API joy_scene_p joy_scene_manager_get_current(joy_scene_manager_p mgr);
         JOY_API int joy_scene_manager_get_count(joy_scene_manager_p mgr);
 

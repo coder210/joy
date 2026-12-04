@@ -5,7 +5,7 @@
 
 > **边界**：本目录只产出契约、报告，以及可被三后端共用的 C 运行层 / 薄适配生成物。
 > 旧的手写胶水 `modules/*/bindings/legacy/` 已整体删除，脚本层只剩这里生成的入口；
-> 哪些 API 真正开放由 `joy.idl` 的 `status: on` 决定（当前 1174 / 1187，含 L2 试点、
+> 哪些 API 真正开放由 `joy.idl` 的 `status: on` 决定（当前 1178 / 1191，含 L2 试点、
 > jmath 包装 220 条）。**开放 ≠ 业务已调用**。
 > 所有生成物都提交进仓，`git diff` 随时能看清改了什么。
 
@@ -148,14 +148,14 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
 ### 门禁与生成链路
 
 - `--check` 做**全量**命名校验：每个 `JOY_API` 必须匹配 `joy_<白名单域>_`，否则报错。
-  豁免基线 `idl/legacy_names.txt` 已删除（1187 条存量全部合规）。
+  豁免基线 `idl/legacy_names.txt` 已删除（1191 条存量全部合规）。
 - `--check` 同时校验 `joy.idl` 的标注键白名单：顶层或参数里出现未登记键（例如把
   `byteArrayOut` 拼错）直接报错，避免 `--scan` 把这些标注静默丢掉。
 - 展开后的脚本参数个数按 Lua `LUAX_MAX_ARGS`、JS `JSAPI_MAX_ARGS` 与
   `emit_thunks.js` 的 `THUNK_MAX_ARGS` 三者最小值卡（当前三者都是 32）；任一端宏
   读不到也会报错。现网最大展开值是 `joy_r2d_particle_create` 的 20。
 - `domainOf()` 对三段式名字取第二段；非三段式名字仍走 `GENERIC_FIRST` 旧分词兜底。
-  当前 1187 条全部命中白名单域，兜底分支已不触发。
+  当前 1191 条全部命中白名单域，兜底分支已不触发。
 - 不再有排除清单：历史 `SKIP_PREFIXES` / `SKIP_DOMAINS` / `SKIP_NAMES` 已删除，每个声明都按真实签名分级。
 - 迁移改名时在 `naming.js` 的 `ALIASES` 登记 `新C名 → 旧PascalCase名`，使
   三端方法名与 `api->R2dCreate` 保持冻结；不能用「剥掉 `joy_<域>`」自动推导
@@ -450,7 +450,7 @@ SDL GPU 对象（`load_shader` / `create_pipeline` / `create_*_texture` / `creat
                     joy_obj（句柄 / refcount / dtor）→ 真正的 joy C API
 ```
 
-**1174 条 `status:on`**（`joy.idl` 共 1187 条，`--scan` 的 `open` 即 on 的条数）：
+**1178 条 `status:on`**（`joy.idl` 共 1191 条，`--scan` 的 `open` 即 on 的条数）：
 每条都逐条过闸生成，剩下 13 条 `off` 见「P2 收尾」。分级与计数以
 `api/generated/coverage.md` 为准，本段不再列举逐批累计数，避免文档随接口增长漂移。
 
@@ -506,7 +506,7 @@ GC 后 live 归零且 destroyed +1。
 `jmath.h` 的 134 个数学函数里 114 个经 `jmath_wrap.js` 生成 220 条全标量包装
 （结构体入参展开、结构体返回拆分量），声明与实现都在 `generated/`，主头
 `joy.h` 只留一行 include；20 个 mat44 函数因 16 分量超限未接。
-三端都能调用这 1174 条（`joy.idl` 共 1187 条，13 条 `status:off` 见下节），
+三端都能调用这 1178 条（`joy.idl` 共 1191 条，13 条 `status:off` 见下节），
 主仓业务代码已通过 `Joy.Api.Bindings.*` 接入其中一部分（含 codec 域）。
 
 ### P2 收尾：定宽返回 / 参数上限 / 主题 / 自检
@@ -554,6 +554,25 @@ GC 后 live 归零且 destroyed +1。
   两个类型在生成表里都映射 `JOY_V_U64` / C# `ulong`，所以脚本签名不变；生成器里
   按长度/容量和 `retBytes` 判定类型的白名单同步加上 `uint64_t`。现在 32/64 位
   构建公开签名与结构体布局一致。
+
+### ABI 复核（容量 / 替代入口 / 分类型句柄）
+
+- **容量参数定宽**：`short2bit` / `int2bit` / `md5x` / `sys_accept` / `sys_recv` /
+  `sys_recvfrom`（buf 与 ip 两个）/ `collision_2df_swept_obb` / `sys_get_local_ip`
+  共 9 个容量参数从 `int` 改 `uint64_t`，脚本类型由 `JOY_V_I32` 变 `JOY_V_U64`、
+  C# 由 `int` 变 `ulong`；`byteArrayOut` / `arrayOut` 按参数名引用，不受影响。
+  `recv` / `recvfrom` 内部把容量夹到 `INT_MAX` 后再传给 socket API，避免 64 位容量
+  被截断；`strncpy` 的目标下标统一按 `size_t` 计算。
+- **超大签名替代入口**：新增 `joy_collision_{3d,3df}_get_ray_quad_from_points`
+  （4 个点走 `arrayIn`，脚本签名 18 → 7；少于 4 点返回未命中结果）与
+  `joy_r2d_slider_set_color_u32` / `joy_r3d_slider_set_color_u32`
+  （`slot` 0..3 对应 track/fill/thumb/hover，脚本签名 17 → 3）；原 18/17 参数
+  C 接口保留，脚本新增 `Collision3dGetRayQuadFromPoints` / `SliderSetColorU32` 等名字。
+- **分类型裸句柄**：`jtypes.h` 新增 9 个纯 typedef（`gpu_device/shader/pipeline/
+  texture/sampler/buffer`、`sdl_event/window/renderer`），IDL 共 97 处参数/返回
+  改用具名句柄，生成类名见 `handle_aliases.json`。底层仍是 `void*` / `const void*`，
+  C ABI 与现有调用点不变。像素缓冲、userdata、legacy widget 与渲染上下文仍保留
+  `JoyRaw` / `JoyConstRaw`（12 处）。
 
 ## 分级
 

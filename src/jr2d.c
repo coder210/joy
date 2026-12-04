@@ -5612,6 +5612,23 @@ void joy_r2d_slider_set_colors(joy_slider_p s, joy_color_t track, joy_color_t fi
         s->thumb_hover_color = thumb_hover;
 }
 
+void joy_r2d_slider_set_color_u32(joy_slider_p s, int slot, uint32_t rgba)
+{
+        joy_color_t* c;
+        if (!s) return;
+        switch (slot) {
+        case 0: c = &s->track_color; break;
+        case 1: c = &s->fill_color; break;
+        case 2: c = &s->thumb_color; break;
+        case 3: c = &s->thumb_hover_color; break;
+        default: return;
+        }
+        c->r = (uint8_t)((rgba >> 24) & 0xFF);
+        c->g = (uint8_t)((rgba >> 16) & 0xFF);
+        c->b = (uint8_t)((rgba >> 8) & 0xFF);
+        c->a = (uint8_t)(rgba & 0xFF);
+}
+
 void joy_r2d_slider_set_rect(joy_slider_p s, float x, float y, float w, float h)
 {
         if (!s) return;

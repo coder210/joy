@@ -414,7 +414,7 @@ static uint64_t shim_joy_core_get_ticks(void* _jv_ctx)
         return (uint64_t) _jv_r.as.u64;
 }
 
-static int shim_joy_core_get_mouse_button(void* _jv_ctx, JoyConstRaw event)
+static int shim_joy_core_get_mouse_button(void* _jv_ctx, SdlEvent event)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -454,12 +454,12 @@ static void shim_joy_core_destroy_window(void* _jv_ctx, Jwindow win)
         return;
 }
 
-static JoyRaw shim_joy_core_get_raw_window(void* _jv_ctx, Jwindow win)
+static SdlWindow shim_joy_core_get_raw_window(void* _jv_ctx, Jwindow win)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        SdlWindow _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(win.h);
         _jv_r = joy_api_call("joy_core_get_raw_window", _jv_args, 1, &_jv_st);
@@ -507,7 +507,7 @@ static void shim_joy_core_window_set_icon(void* _jv_ctx, Jwindow win, const char
         return;
 }
 
-static int shim_joy_core_get_event_type(void* _jv_ctx, JoyConstRaw event)
+static int shim_joy_core_get_event_type(void* _jv_ctx, SdlEvent event)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -519,7 +519,7 @@ static int shim_joy_core_get_event_type(void* _jv_ctx, JoyConstRaw event)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_core_get_event_code(void* _jv_ctx, JoyConstRaw event)
+static int shim_joy_core_get_event_code(void* _jv_ctx, SdlEvent event)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -531,7 +531,7 @@ static int shim_joy_core_get_event_code(void* _jv_ctx, JoyConstRaw event)
         return (int) _jv_r.as.i32;
 }
 
-static bool shim_joy_core_is_user_event(void* _jv_ctx, JoyConstRaw event, int type)
+static bool shim_joy_core_is_user_event(void* _jv_ctx, SdlEvent event, int type)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -568,7 +568,7 @@ static bool shim_joy_core_push_quit_event(void* _jv_ctx)
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_core_should_close(void* _jv_ctx, JoyRaw ev)
+static bool shim_joy_core_should_close(void* _jv_ctx, SdlEvent ev)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1151,7 +1151,7 @@ static Jr2d shim_joy_r2d_create(void* _jv_ctx, Jwindow win)
         return _jv_out;
 }
 
-static Jr2d shim_joy_r2d_wrap(void* _jv_ctx, JoyRaw sdl_renderer)
+static Jr2d shim_joy_r2d_wrap(void* _jv_ctx, SdlRenderer sdl_renderer)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1177,12 +1177,12 @@ static void shim_joy_r2d_destroy(void* _jv_ctx, Jr2d r2d)
         return;
 }
 
-static JoyRaw shim_joy_r2d_unwrap(void* _jv_ctx, Jr2d r2d)
+static SdlRenderer shim_joy_r2d_unwrap(void* _jv_ctx, Jr2d r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        SdlRenderer _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_r = joy_api_call("joy_r2d_unwrap", _jv_args, 1, &_jv_st);
@@ -2008,12 +2008,12 @@ static void shim_joy_r2d_animation_draw(void* _jv_ctx, Animation animation)
         return;
 }
 
-static JoyRaw shim_joy_r3d_load_shader(void* _jv_ctx, JoyRaw device, const char* filename, int stage, int sampler_num, int uniform_buffer_num)
+static GpuShader shim_joy_r3d_load_shader(void* _jv_ctx, GpuDevice device, const char* filename, int stage, int sampler_num, int uniform_buffer_num)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuShader _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(device.h);
         _jv_args[1] = joy_v_str(filename);
@@ -2025,12 +2025,12 @@ static JoyRaw shim_joy_r3d_load_shader(void* _jv_ctx, JoyRaw device, const char*
         return _jv_out;
 }
 
-static JoyRaw shim_joy_r3d_create_pipeline(void* _jv_ctx, JoyRaw device, JoyRaw vertex_shader, JoyRaw fragment_shader, int swapchain_format, int depth_format)
+static GpuPipeline shim_joy_r3d_create_pipeline(void* _jv_ctx, GpuDevice device, GpuShader vertex_shader, GpuShader fragment_shader, int swapchain_format, int depth_format)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuPipeline _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(device.h);
         _jv_args[1] = joy_v_handle(vertex_shader.h);
@@ -2042,12 +2042,12 @@ static JoyRaw shim_joy_r3d_create_pipeline(void* _jv_ctx, JoyRaw device, JoyRaw 
         return _jv_out;
 }
 
-static JoyRaw shim_joy_r3d_upload_buffer(void* _jv_ctx, JoyRaw device, JoyConstRaw data, uint64_t size)
+static GpuBuffer shim_joy_r3d_upload_buffer(void* _jv_ctx, GpuDevice device, JoyConstRaw data, uint64_t size)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuBuffer _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(device.h);
         _jv_args[1] = joy_v_handle(data.h);
@@ -2057,12 +2057,12 @@ static JoyRaw shim_joy_r3d_upload_buffer(void* _jv_ctx, JoyRaw device, JoyConstR
         return _jv_out;
 }
 
-static JoyRaw shim_joy_r3d_create_solid_texture(void* _jv_ctx, JoyRaw device, unsigned char r, unsigned char g, unsigned char b, unsigned char a)
+static GpuTexture shim_joy_r3d_create_solid_texture(void* _jv_ctx, GpuDevice device, unsigned char r, unsigned char g, unsigned char b, unsigned char a)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuTexture _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(device.h);
         _jv_args[1] = joy_v_u32(r);
@@ -2074,12 +2074,12 @@ static JoyRaw shim_joy_r3d_create_solid_texture(void* _jv_ctx, JoyRaw device, un
         return _jv_out;
 }
 
-static JoyRaw shim_joy_r3d_create_depth_texture(void* _jv_ctx, JoyRaw device, int width, int height)
+static GpuTexture shim_joy_r3d_create_depth_texture(void* _jv_ctx, GpuDevice device, int width, int height)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuTexture _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(device.h);
         _jv_args[1] = joy_v_i32(width);
@@ -2089,12 +2089,12 @@ static JoyRaw shim_joy_r3d_create_depth_texture(void* _jv_ctx, JoyRaw device, in
         return _jv_out;
 }
 
-static JoyRaw shim_joy_r3d_create_sampler(void* _jv_ctx, JoyRaw device)
+static GpuSampler shim_joy_r3d_create_sampler(void* _jv_ctx, GpuDevice device)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuSampler _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(device.h);
         _jv_r = joy_api_call("joy_r3d_create_sampler", _jv_args, 1, &_jv_st);
@@ -2129,12 +2129,12 @@ static void shim_joy_r3d_destroy(void* _jv_ctx, Jr3d r)
         return;
 }
 
-static JoyRaw shim_joy_r3d_get_device(void* _jv_ctx, Jr3d r)
+static GpuDevice shim_joy_r3d_get_device(void* _jv_ctx, Jr3d r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuDevice _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r.h);
         _jv_r = joy_api_call("joy_r3d_get_device", _jv_args, 1, &_jv_st);
@@ -2407,12 +2407,12 @@ static void shim_joy_r3d_mesh_destroy(void* _jv_ctx, Jr3d r, RenderMesh m)
         return;
 }
 
-static JoyRaw shim_joy_r3d_create_texture(void* _jv_ctx, Jr3d r, int w, int h, JoyConstRaw rgba32, int flip)
+static GpuTexture shim_joy_r3d_create_texture(void* _jv_ctx, Jr3d r, int w, int h, JoyConstRaw rgba32, int flip)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuTexture _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r.h);
         _jv_args[1] = joy_v_i32(w);
@@ -2424,12 +2424,12 @@ static JoyRaw shim_joy_r3d_create_texture(void* _jv_ctx, Jr3d r, int w, int h, J
         return _jv_out;
 }
 
-static JoyRaw shim_joy_r3d_gen_checkerboard(void* _jv_ctx, Jr3d r, int tile_size, int tile_count)
+static GpuTexture shim_joy_r3d_gen_checkerboard(void* _jv_ctx, Jr3d r, int tile_size, int tile_count)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuTexture _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r.h);
         _jv_args[1] = joy_v_i32(tile_size);
@@ -2839,7 +2839,7 @@ static void shim_joy_r3d_draw_mesh_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float
         return;
 }
 
-static void shim_joy_r3d_draw_tex_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float x, float y, float w, float h, JoyRaw tex, float winW, float winH)
+static void shim_joy_r3d_draw_tex_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float x, float y, float w, float h, GpuTexture tex, float winW, float winH)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -3168,7 +3168,7 @@ static void shim_joy_r3d_input_click(void* _jv_ctx, Jr3d r, Jr3dInput inp, float
         return;
 }
 
-static bool shim_joy_r3d_input_handle_event(void* _jv_ctx, Jr3d r, Jr3dInput inp, JoyConstRaw event)
+static bool shim_joy_r3d_input_handle_event(void* _jv_ctx, Jr3d r, Jr3dInput inp, SdlEvent event)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -3314,7 +3314,7 @@ static int shim_joy_r3d_combobox_input_hit_item(void* _jv_ctx, Jr3dComboboxInput
         return (int) _jv_r.as.i32;
 }
 
-static bool shim_joy_r3d_combobox_input_handle_event(void* _jv_ctx, Jr3d r, Jr3dComboboxInput ci, JoyConstRaw event)
+static bool shim_joy_r3d_combobox_input_handle_event(void* _jv_ctx, Jr3d r, Jr3dComboboxInput ci, SdlEvent event)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -3718,7 +3718,7 @@ static void shim_joy_r3d_draw_mesh(void* _jv_ctx, Jr3d r, RenderMesh m, float po
         return;
 }
 
-static void shim_joy_r3d_draw_mesh_tex(void* _jv_ctx, Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, JoyRaw tex)
+static void shim_joy_r3d_draw_mesh_tex(void* _jv_ctx, Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, GpuTexture tex)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -3739,7 +3739,7 @@ static void shim_joy_r3d_draw_mesh_tex(void* _jv_ctx, Jr3d r, RenderMesh m, floa
         return;
 }
 
-static void shim_joy_r3d_draw_mesh_tex_basis(void* _jv_ctx, Jr3d r, RenderMesh m, float center_x, float center_y, float center_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size, JoyRaw tex)
+static void shim_joy_r3d_draw_mesh_tex_basis(void* _jv_ctx, Jr3d r, RenderMesh m, float center_x, float center_y, float center_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size, GpuTexture tex)
 {
         joy_value_t _jv_args[13];
         joy_value_t _jv_r;
@@ -3828,12 +3828,12 @@ static void shim_joy_r3d_draw_wire(void* _jv_ctx, Jr3d r, RenderMesh m, float po
         return;
 }
 
-static JoyRaw shim_joy_r3d_create_line_pipeline(void* _jv_ctx, JoyRaw device, JoyRaw vertex_shader, JoyRaw fragment_shader, int swapchain_format, int depth_format)
+static GpuPipeline shim_joy_r3d_create_line_pipeline(void* _jv_ctx, GpuDevice device, GpuShader vertex_shader, GpuShader fragment_shader, int swapchain_format, int depth_format)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuPipeline _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(device.h);
         _jv_args[1] = joy_v_handle(vertex_shader.h);
@@ -3845,12 +3845,12 @@ static JoyRaw shim_joy_r3d_create_line_pipeline(void* _jv_ctx, JoyRaw device, Jo
         return _jv_out;
 }
 
-static JoyRaw shim_joy_r3d_create_lighting_pipeline(void* _jv_ctx, JoyRaw device, JoyRaw vertex_shader, JoyRaw fragment_shader, int swapchain_format, int depth_format)
+static GpuPipeline shim_joy_r3d_create_lighting_pipeline(void* _jv_ctx, GpuDevice device, GpuShader vertex_shader, GpuShader fragment_shader, int swapchain_format, int depth_format)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JoyRaw _jv_out;
+        GpuPipeline _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(device.h);
         _jv_args[1] = joy_v_handle(vertex_shader.h);
@@ -5300,7 +5300,7 @@ static void shim_joy_r2d_label_draw(void* _jv_ctx, Label label)
         return;
 }
 
-static void shim_joy_r2d_label_process_event(void* _jv_ctx, Label label, JoyConstRaw event)
+static void shim_joy_r2d_label_process_event(void* _jv_ctx, Label label, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5568,7 +5568,7 @@ static void shim_joy_r2d_button_draw(void* _jv_ctx, Button btn)
         return;
 }
 
-static void shim_joy_r2d_button_process_event(void* _jv_ctx, Button btn, JoyConstRaw event)
+static void shim_joy_r2d_button_process_event(void* _jv_ctx, Button btn, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5762,7 +5762,7 @@ static void shim_joy_r2d_scrollview_end(void* _jv_ctx, Scrollview v)
         return;
 }
 
-static bool shim_joy_r2d_scrollview_process_event(void* _jv_ctx, Scrollview v, JoyConstRaw event)
+static bool shim_joy_r2d_scrollview_process_event(void* _jv_ctx, Scrollview v, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5917,7 +5917,7 @@ static void shim_joy_r2d_combobox_draw(void* _jv_ctx, Combobox combobox)
         return;
 }
 
-static void shim_joy_r2d_combobox_process_event(void* _jv_ctx, Combobox cb, JoyConstRaw event)
+static void shim_joy_r2d_combobox_process_event(void* _jv_ctx, Combobox cb, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -6096,7 +6096,7 @@ static void shim_joy_r2d_combobox_input_set_popup_node(void* _jv_ctx, ComboboxIn
         return;
 }
 
-static void shim_joy_r2d_combobox_input_process_event(void* _jv_ctx, ComboboxInput ci, JoyConstRaw ev)
+static void shim_joy_r2d_combobox_input_process_event(void* _jv_ctx, ComboboxInput ci, SdlEvent ev)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -6286,7 +6286,7 @@ static void shim_joy_r2d_datagrid_set_selected_row(void* _jv_ctx, Datagrid grid,
         return;
 }
 
-static void shim_joy_r2d_datagrid_process_event(void* _jv_ctx, Datagrid dg, JoyConstRaw event)
+static void shim_joy_r2d_datagrid_process_event(void* _jv_ctx, Datagrid dg, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -6358,7 +6358,7 @@ static void shim_joy_r2d_radio_set_hovered(void* _jv_ctx, Radio radio, bool v)
         return;
 }
 
-static void shim_joy_r2d_radio_process_event(void* _jv_ctx, Radio rb, JoyConstRaw event)
+static void shim_joy_r2d_radio_process_event(void* _jv_ctx, Radio rb, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -6554,7 +6554,7 @@ static void shim_joy_r2d_checkbox_draw(void* _jv_ctx, Checkbox cb, Jr2d r2d, Fon
         return;
 }
 
-static void shim_joy_r2d_checkbox_process_event(void* _jv_ctx, Checkbox cb, JoyConstRaw event)
+static void shim_joy_r2d_checkbox_process_event(void* _jv_ctx, Checkbox cb, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -6779,7 +6779,7 @@ static float shim_joy_r2d_joystick_get_magnitude(void* _jv_ctx, Joystick joystic
         return (float) _jv_r.as.f64;
 }
 
-static void shim_joy_r2d_joystick_process_event(void* _jv_ctx, Joystick js, JoyConstRaw event)
+static void shim_joy_r2d_joystick_process_event(void* _jv_ctx, Joystick js, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7126,7 +7126,7 @@ static bool shim_joy_r2d_inputbox_is_focused(void* _jv_ctx, Inputbox ti)
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_inputbox_process_event(void* _jv_ctx, Inputbox ti, JoyConstRaw event)
+static void shim_joy_r2d_inputbox_process_event(void* _jv_ctx, Inputbox ti, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7344,7 +7344,7 @@ static void shim_joy_r2d_slider_set_hovered(void* _jv_ctx, Slider s, bool v)
         return;
 }
 
-static void shim_joy_r2d_slider_process_event(void* _jv_ctx, Slider s, JoyConstRaw event)
+static void shim_joy_r2d_slider_process_event(void* _jv_ctx, Slider s, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7529,7 +7529,7 @@ static bool shim_joy_r2d_popup_is_inside(void* _jv_ctx, Popup p, float mx, float
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_popup_process_event(void* _jv_ctx, Popup p, JoyConstRaw event)
+static void shim_joy_r2d_popup_process_event(void* _jv_ctx, Popup p, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7627,7 +7627,7 @@ static void shim_joy_r2d_tooltip_draw(void* _jv_ctx, Tooltip t, Font font)
         return;
 }
 
-static void shim_joy_r2d_tooltip_process_event(void* _jv_ctx, Tooltip t, JoyConstRaw event)
+static void shim_joy_r2d_tooltip_process_event(void* _jv_ctx, Tooltip t, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7641,7 +7641,7 @@ static void shim_joy_r2d_tooltip_process_event(void* _jv_ctx, Tooltip t, JoyCons
         return;
 }
 
-static void shim_joy_r2d_process_widget_event(void* _jv_ctx, JoyRaw widget, JoyConstRaw event)
+static void shim_joy_r2d_process_widget_event(void* _jv_ctx, JoyRaw widget, SdlEvent event)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -9398,7 +9398,7 @@ static SceneNode shim_joy_scene_find_node_by_name_deep(void* _jv_ctx, Scene scen
         return _jv_out;
 }
 
-static void shim_joy_scene_node_handle_event(void* _jv_ctx, SceneNode node, JoyConstRaw e)
+static void shim_joy_scene_node_handle_event(void* _jv_ctx, SceneNode node, SdlEvent e)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -9548,7 +9548,7 @@ static void shim_joy_scene_render(void* _jv_ctx, Scene scene, JoyConstRaw arg)
         return;
 }
 
-static void shim_joy_scene_handle_event(void* _jv_ctx, Scene scene, JoyConstRaw e)
+static void shim_joy_scene_handle_event(void* _jv_ctx, Scene scene, SdlEvent e)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -9710,7 +9710,7 @@ static void shim_joy_scene_manager_render(void* _jv_ctx, SceneManager mgr, JoyCo
         return;
 }
 
-static void shim_joy_scene_manager_handle_event(void* _jv_ctx, SceneManager mgr, JoyConstRaw e)
+static void shim_joy_scene_manager_handle_event(void* _jv_ctx, SceneManager mgr, SdlEvent e)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14384,7 +14384,7 @@ static JoyR2dSpineSkeletonData shim_joy_r2d_spine_asset_data(void* _jv_ctx, Jspi
         return _jv_out;
 }
 
-static void shim_joy_r3d_release_shader(void* _jv_ctx, JoyRaw device, JoyRaw shader)
+static void shim_joy_r3d_release_shader(void* _jv_ctx, GpuDevice device, GpuShader shader)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14398,7 +14398,7 @@ static void shim_joy_r3d_release_shader(void* _jv_ctx, JoyRaw device, JoyRaw sha
         return;
 }
 
-static void shim_joy_r3d_release_pipeline(void* _jv_ctx, JoyRaw device, JoyRaw pipeline)
+static void shim_joy_r3d_release_pipeline(void* _jv_ctx, GpuDevice device, GpuPipeline pipeline)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14412,7 +14412,7 @@ static void shim_joy_r3d_release_pipeline(void* _jv_ctx, JoyRaw device, JoyRaw p
         return;
 }
 
-static void shim_joy_r3d_release_texture(void* _jv_ctx, JoyRaw device, JoyRaw texture)
+static void shim_joy_r3d_release_texture(void* _jv_ctx, GpuDevice device, GpuTexture texture)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14426,7 +14426,7 @@ static void shim_joy_r3d_release_texture(void* _jv_ctx, JoyRaw device, JoyRaw te
         return;
 }
 
-static void shim_joy_r3d_release_sampler(void* _jv_ctx, JoyRaw device, JoyRaw sampler)
+static void shim_joy_r3d_release_sampler(void* _jv_ctx, GpuDevice device, GpuSampler sampler)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14440,7 +14440,7 @@ static void shim_joy_r3d_release_sampler(void* _jv_ctx, JoyRaw device, JoyRaw sa
         return;
 }
 
-static void shim_joy_r3d_release_buffer(void* _jv_ctx, JoyRaw device, JoyRaw buffer)
+static void shim_joy_r3d_release_buffer(void* _jv_ctx, GpuDevice device, GpuBuffer buffer)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14825,6 +14825,36 @@ static void shim_joy_r2d_particle_set_gravity(void* _jv_ctx, Jparticle p, bool g
         _jv_args[0] = joy_v_handle(p.h);
         _jv_args[1] = joy_v_bool(gravity);
         _jv_r = joy_api_call("joy_r2d_particle_set_gravity", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r2d_slider_set_color_u32(void* _jv_ctx, Slider s, int slot, uint32_t rgba)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(s.h);
+        _jv_args[1] = joy_v_i32(slot);
+        _jv_args[2] = joy_v_u32(rgba);
+        _jv_r = joy_api_call("joy_r2d_slider_set_color_u32", _jv_args, 3, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r3d_slider_set_color_u32(void* _jv_ctx, Jr3dSlider s, int slot, uint32_t rgba)
+{
+        joy_value_t _jv_args[3];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(s.h);
+        _jv_args[1] = joy_v_i32(slot);
+        _jv_args[2] = joy_v_u32(rgba);
+        _jv_r = joy_api_call("joy_r3d_slider_set_color_u32", _jv_args, 3, &_jv_st);
         (void)_jv_r;
         (void)_jv_st;
         return;
@@ -15864,6 +15894,8 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JparticleSetField = shim_joy_r2d_particle_set_field;
         api->JparticleSetColor = shim_joy_r2d_particle_set_color_u32;
         api->JparticleSetGravity = shim_joy_r2d_particle_set_gravity;
+        api->SliderSetColorU32 = shim_joy_r2d_slider_set_color_u32;
+        api->R3dSliderSetColorU32 = shim_joy_r3d_slider_set_color_u32;
         return 0;
 }
 

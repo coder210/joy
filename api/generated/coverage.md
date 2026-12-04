@@ -10,10 +10,10 @@
 
 | 项 | 数量 |
 |---|---|
-| `joy.h` 中 `JOY_API` 声明 | 1187 |
+| `joy.h` 中 `JOY_API` 声明 | 1191 |
 | `joy.h` 中值类型 `typedef struct` | 110 |
-| IDL 条目 | 1187 |
-| 已开放（`status: on`） | 1174 |
+| IDL 条目 | 1191 |
+| 已开放（`status: on`） | 1178 |
 | 借用句柄（`borrowed`，不注册析构） | 48（已开放 48） |
 | 待人工确认 `owns` | 0 |
 | 所有权待裁决（类型不匹配 / 缺 `owns`） | 0 |
@@ -22,9 +22,9 @@
 | 级别 | 含义 | 数量 |
 |---|---|---|
 | L0 | 纯标量 + const char*，可直接生成 | 296 |
-| L1 | 不透明指针 → 句柄，需所有权测试 | 664 |
+| L1 | 不透明指针 → 句柄，需所有权测试 | 666 |
 | L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 93 |
-| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 134 |
+| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 136 |
 | X | 历史级别：早期有意排除，现已取消（不再产生） | 0 |
 
 开放由 `joy.idl` 的 `status` 控制。`--enable` 只放行通过类型、所有权与
@@ -36,12 +36,12 @@
 |---|---|---|---|---|---|---|
 | audio | 6 | 14 | 0 | 0 | 0 | 20 |
 | codec | 0 | 33 | 0 | 0 | 0 | 33 |
-| collision | 0 | 9 | 42 | 36 | 0 | 87 |
+| collision | 0 | 9 | 42 | 38 | 0 | 89 |
 | core | 33 | 44 | 0 | 30 | 0 | 107 |
 | math | 232 | 0 | 0 | 0 | 0 | 232 |
 | net | 0 | 64 | 0 | 0 | 0 | 64 |
-| r2d | 4 | 281 | 35 | 38 | 0 | 358 |
-| r3d | 0 | 125 | 14 | 15 | 0 | 154 |
+| r2d | 4 | 282 | 35 | 38 | 0 | 359 |
+| r3d | 0 | 126 | 14 | 15 | 0 | 155 |
 | scene | 1 | 94 | 2 | 11 | 0 | 108 |
 | sys | 20 | 0 | 0 | 4 | 0 | 24 |
 
@@ -127,14 +127,14 @@
 | `joy_r3d_get_logical_presentation` | 结构体按值返回 | src/jr3d.h:166 |
 | `joy_r3d_window_to_logical` | 结构体按值返回 | src/jr3d.h:173 |
 | `joy_r3d_logical_to_window` | 结构体按值返回 | src/jr3d.h:180 |
-| `joy_r3d_draw_mesh_solid_basis` | 结构体指针参数 | src/jr3d.h:444 |
-| `joy_r3d_draw_wire_basis` | 结构体指针参数 | src/jr3d.h:450 |
-| `joy_r3d_set_light_block` | 非不透明指针 / 输出参数：float* | src/jr3d.h:470 |
-| `joy_r3d_draw_mesh_lit` | 结构体指针参数 | src/jr3d.h:472 |
-| `joy_r3d_draw_mesh_lit_color` | 结构体指针参数 | src/jr3d.h:473 |
-| `joy_r3d_fov_ray_dist` | 结构体指针参数 | src/jr3d.h:486 |
-| `joy_r3d_fov_compute_radii` | 结构体指针参数 | src/jr3d.h:490 |
-| `joy_r3d_fov_draw` | 非不透明指针 / 输出参数：float* | src/jr3d.h:496 |
+| `joy_r3d_draw_mesh_solid_basis` | 结构体指针参数 | src/jr3d.h:446 |
+| `joy_r3d_draw_wire_basis` | 结构体指针参数 | src/jr3d.h:452 |
+| `joy_r3d_set_light_block` | 非不透明指针 / 输出参数：float* | src/jr3d.h:472 |
+| `joy_r3d_draw_mesh_lit` | 结构体指针参数 | src/jr3d.h:474 |
+| `joy_r3d_draw_mesh_lit_color` | 结构体指针参数 | src/jr3d.h:475 |
+| `joy_r3d_fov_ray_dist` | 结构体指针参数 | src/jr3d.h:488 |
+| `joy_r3d_fov_compute_radii` | 结构体指针参数 | src/jr3d.h:492 |
+| `joy_r3d_fov_draw` | 非不透明指针 / 输出参数：float* | src/jr3d.h:498 |
 | `joy_r2d_fov_draw_2d` | 非不透明指针 / 输出参数：float* | src/jr2d.h:247 |
 | `joy_collision_2d_get_ray_circle` | 结构体按值返回 | src/jcollision.h:24 |
 | `joy_collision_2d_get_ray_rectangle` | 结构体按值返回 | src/jcollision.h:25 |
@@ -148,30 +148,30 @@
 | `joy_collision_2d_get_polygons` | 结构体按值返回 | src/jcollision.h:81 |
 | `joy_collision_3d_get_ray_triangle` | 结构体按值返回 | src/jcollision.h:83 |
 | `joy_collision_3d_get_ray_quad` | 结构体按值返回 | src/jcollision.h:84 |
-| `joy_collision_3d_get_ray_sphere` | 结构体按值返回 | src/jcollision.h:85 |
-| `joy_collision_3d_get_ray_box` | 结构体按值返回 | src/jcollision.h:86 |
-| `joy_collision_2df_get_ray_circle` | 结构体按值返回 | src/jcollision.h:91 |
-| `joy_collision_2df_get_ray_rectangle` | 结构体按值返回 | src/jcollision.h:93 |
-| `joy_collision_2df_get_ray_rectanglex` | 结构体按值返回 | src/jcollision.h:95 |
-| `joy_collision_2df_get_ray_polygon` | 结构体按值返回 | src/jcollision.h:97 |
-| `joy_collision_2df_check_lines` | 结构体按值返回 | src/jcollision.h:111 |
-| `joy_collision_2df_check_polygons` | 结构体指针参数 | src/jcollision.h:117 |
-| `joy_collision_2df_check_circle_polygon` | 结构体指针参数 | src/jcollision.h:120 |
-| `joy_collision_2df_get_circles` | 结构体按值返回 | src/jcollision.h:133 |
-| `joy_collision_2df_get_rectangles` | 结构体按值返回 | src/jcollision.h:144 |
-| `joy_collision_find_min_separation` | 结构体按值返回 | src/jcollision.h:154 |
-| `joy_collision_2df_get_polygons` | 结构体按值返回 | src/jcollision.h:166 |
-| `joy_collision_2df_swept_obb` | 非不透明指针 / 输出参数：joy_fp_t* | src/jcollision.h:187 |
-| `joy_collision_tilemap_sweep_x` | 结构体按值返回 | src/jcollision.h:203 |
-| `joy_collision_tilemap_sweep_y` | 结构体按值返回 | src/jcollision.h:211 |
-| `joy_collision_3df_get_ray_triangle` | 结构体按值返回 | src/jcollision.h:214 |
-| `joy_collision_3df_get_ray_quad` | 结构体按值返回 | src/jcollision.h:216 |
-| `joy_collision_3df_get_ray_sphere` | 结构体按值返回 | src/jcollision.h:218 |
-| `joy_collision_3df_get_ray_box` | 结构体按值返回 | src/jcollision.h:220 |
-| `joy_collision_3df_get_ray_obb` | 结构体按值返回 | src/jcollision.h:223 |
-| `joy_collision_gjk2d_init_polygon` | 结构体指针参数 | src/jcollision.h:238 |
-| `joy_collision_gjk3df_init_mesh` | 结构体指针参数 | src/jcollision.h:250 |
-| `joy_collision_gjk3d_init_mesh` | 结构体指针参数 | src/jcollision.h:263 |
+| `joy_collision_3d_get_ray_sphere` | 结构体按值返回 | src/jcollision.h:87 |
+| `joy_collision_3d_get_ray_box` | 结构体按值返回 | src/jcollision.h:88 |
+| `joy_collision_2df_get_ray_circle` | 结构体按值返回 | src/jcollision.h:93 |
+| `joy_collision_2df_get_ray_rectangle` | 结构体按值返回 | src/jcollision.h:95 |
+| `joy_collision_2df_get_ray_rectanglex` | 结构体按值返回 | src/jcollision.h:97 |
+| `joy_collision_2df_get_ray_polygon` | 结构体按值返回 | src/jcollision.h:99 |
+| `joy_collision_2df_check_lines` | 结构体按值返回 | src/jcollision.h:113 |
+| `joy_collision_2df_check_polygons` | 结构体指针参数 | src/jcollision.h:119 |
+| `joy_collision_2df_check_circle_polygon` | 结构体指针参数 | src/jcollision.h:122 |
+| `joy_collision_2df_get_circles` | 结构体按值返回 | src/jcollision.h:135 |
+| `joy_collision_2df_get_rectangles` | 结构体按值返回 | src/jcollision.h:146 |
+| `joy_collision_find_min_separation` | 结构体按值返回 | src/jcollision.h:156 |
+| `joy_collision_2df_get_polygons` | 结构体按值返回 | src/jcollision.h:168 |
+| `joy_collision_2df_swept_obb` | 非不透明指针 / 输出参数：joy_fp_t* | src/jcollision.h:189 |
+| `joy_collision_tilemap_sweep_x` | 结构体按值返回 | src/jcollision.h:205 |
+| `joy_collision_tilemap_sweep_y` | 结构体按值返回 | src/jcollision.h:213 |
+| `joy_collision_3df_get_ray_triangle` | 结构体按值返回 | src/jcollision.h:216 |
+| `joy_collision_3df_get_ray_quad` | 结构体按值返回 | src/jcollision.h:218 |
+| `joy_collision_3df_get_ray_sphere` | 结构体按值返回 | src/jcollision.h:222 |
+| `joy_collision_3df_get_ray_box` | 结构体按值返回 | src/jcollision.h:224 |
+| `joy_collision_3df_get_ray_obb` | 结构体按值返回 | src/jcollision.h:227 |
+| `joy_collision_gjk2d_init_polygon` | 结构体指针参数 | src/jcollision.h:242 |
+| `joy_collision_gjk3df_init_mesh` | 结构体指针参数 | src/jcollision.h:254 |
+| `joy_collision_gjk3d_init_mesh` | 结构体指针参数 | src/jcollision.h:267 |
 | `joy_r2d_spine_instance_bounds` | 结构体按值返回 | src/jr2d.h:326 |
 | `joy_r2d_label_create` | 非不透明指针 / 输出参数：int* | src/jr2d.h:385 |
 | `joy_r2d_label_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:387 |
@@ -184,11 +184,11 @@
 | `joy_r2d_layout_grid_label` | 结构体按值返回 | src/jr2d.h:496 |
 | `joy_r2d_layout_grid_button_row` | 非不透明指针 / 输出参数：joy_button_p* | src/jr2d.h:502 |
 | `joy_r2d_joystick_get_direction` | 结构体按值返回 | src/jr2d.h:576 |
-| `joy_r2d_set_theme` | 结构体指针参数 | src/jr2d.h:699 |
-| `joy_r2d_get_mouse` | 结构体按值返回 | src/jr2d.h:723 |
-| `joy_r2d_text_measure` | 结构体按值返回 | src/jr2d.h:750 |
-| `joy_r2d_checkbox` | 结构体按值返回 | src/jr2d.h:774 |
-| `joy_r2d_slider` | 结构体按值返回 | src/jr2d.h:784 |
+| `joy_r2d_set_theme` | 结构体指针参数 | src/jr2d.h:701 |
+| `joy_r2d_get_mouse` | 结构体按值返回 | src/jr2d.h:725 |
+| `joy_r2d_text_measure` | 结构体按值返回 | src/jr2d.h:752 |
+| `joy_r2d_checkbox` | 结构体按值返回 | src/jr2d.h:776 |
+| `joy_r2d_slider` | 结构体按值返回 | src/jr2d.h:786 |
 | `joy_scene_tilemap_resolve_gid` | 非不透明指针 / 输出参数：int* | src/jscene.h:78 |
 | `joy_scene_tilemap_get_tile_def_size` | 结构体按值返回 | src/jscene.h:81 |
 | `joy_scene_tilemap_get_tile_uv` | 非不透明指针 / 输出参数：float* | src/jscene.h:84 |
@@ -199,6 +199,8 @@
 | `joy_scene_find_nodes_by_tag_deep` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:142 |
 | `joy_r2d_particle_cfg_default` | 结构体按值返回 | src/jr2d.h:330 |
 | `joy_sys_get_local_ip` | 非 const char* 输出缓冲 | src/jsys.h:21 |
+| `joy_collision_3d_get_ray_quad_from_points` | 结构体按值返回 | src/jcollision.h:86 |
+| `joy_collision_3df_get_ray_quad_from_points` | 结构体按值返回 | src/jcollision.h:221 |
 
 ## `jmath.h`
 

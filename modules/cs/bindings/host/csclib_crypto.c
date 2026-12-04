@@ -29,7 +29,7 @@ static const char* w_md5_hex(const char* input)
 
         memset(out, 0, sizeof(out));
         memset(digest, 0, sizeof(digest));
-        int n = (int)joy_core_utils_md5x(input, len, digest, (int)sizeof(digest));
+        int n = (int)joy_core_utils_md5x(input, len, digest, (uint64_t)sizeof(digest));
         if (n < 0) n = 0;
         if (n > 32) n = 32;
         memcpy(out, digest, (size_t)n);

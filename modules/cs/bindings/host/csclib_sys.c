@@ -1,7 +1,7 @@
 /* C# -> joy glue: hand-written sys socket adapters.
  *
  * joy.idl keeps joy_sys_accept / joy_sys_recv / joy_sys_recvfrom status:on and
- * generates Joy.Api.Sys.Sys* wrappers, but those take a capacity int and hand
+ * generates Joy.Api.Sys.Sys* wrappers, but those take a capacity ulong and hand
  * back a result bundle. Managed network code instead needs to pass its own
  * byte[] buffer plus out params, so the adapters below stay hand-written and
  * call the same joy sys API with explicit capacities, following the
@@ -29,7 +29,7 @@ static void copy_text(uint8_t* out, int32_t cap, const char* src)
 static int32_t w_recv(int64_t sockfd, uint8_t* out, int32_t cap)
 {
         char buf[JOY_MAX_BUFFER];
-        int32_t n = (int32_t)joy_sys_recv(sockfd, buf, (int)sizeof(buf));
+        int32_t n = (int32_t)joy_sys_recv(sockfd, buf, (uint64_t)sizeof(buf));
         if (n <= 0) return n;
         if (n > (int32_t)sizeof(buf)) n = (int32_t)sizeof(buf);
         if (out && cap > 0) {
@@ -45,8 +45,8 @@ static int32_t w_recvfrom(int64_t sockfd, uint8_t* out, int32_t cap,
         char buf[JOY_MAX_BUFFER];
         char ipbuf[JOY_MAX_IP];
         int peer_port = 0;
-        int32_t n = (int32_t)joy_sys_recvfrom(sockfd, buf, (int)sizeof(buf),
-                                              ipbuf, (int)sizeof(ipbuf), &peer_port);
+        int32_t n = (int32_t)joy_sys_recvfrom(sockfd, buf, (uint64_t)sizeof(buf),
+                                              ipbuf, (uint64_t)sizeof(ipbuf), &peer_port);
 
         if (port) *port = 0;
         if (n < 0) return n;
@@ -64,7 +64,7 @@ static int64_t w_accept(int64_t sockfd, uint8_t* ip, int32_t ipcap, int32_t* por
 {
         char ipbuf[JOY_MAX_IP];
         int peer_port = 0;
-        int64_t fd = joy_sys_accept(sockfd, ipbuf, (int)sizeof(ipbuf), &peer_port);
+        int64_t fd = joy_sys_accept(sockfd, ipbuf, (uint64_t)sizeof(ipbuf), &peer_port);
 
         if (port) *port = 0;
         /* joy_sys_accept fills ip only when accept() succeeds. */
@@ -88,7 +88,7 @@ static int32_t w_copy_local_ip(int32_t index, uint8_t* out, int32_t cap)
         char buf[JOY_MAX_IP];
         int32_t n;
         if (index < 0 || !out || cap <= 0) return 0;
-        n = (int32_t)joy_sys_get_local_ip(index, buf, (int)sizeof(buf));
+        n = (int32_t)joy_sys_get_local_ip(index, buf, (uint64_t)sizeof(buf));
         if (n <= 0) { out[0] = 0; return 0; }
         if (n > cap - 1) n = cap - 1;
         memcpy(out, buf, (size_t)n);

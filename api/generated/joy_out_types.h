@@ -481,4 +481,12 @@ typedef struct joy_out_joy_sys_get_local_ip_t {
         int32_t n1;
 } joy_out_joy_sys_get_local_ip_t;
 
+typedef struct joy_out_joy_collision_3d_get_ray_quad_from_points_t {
+        joy_ray3d_collision_t ret;
+} joy_out_joy_collision_3d_get_ray_quad_from_points_t;
+
+typedef struct joy_out_joy_collision_3df_get_ray_quad_from_points_t {
+        joy_ray3d_collisionf_t ret;
+} joy_out_joy_collision_3df_get_ray_quad_from_points_t;
+
 #endif /* JOY_OUT_TYPES_H */
