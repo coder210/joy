@@ -2284,23 +2284,28 @@ void joy_scene_tilemap_render_set_tile_px(joy_tilemap_render_p r, float px)
         if (r) r->tile_px = px;
 }
 
+/* 把渲染器缓存的可视尺寸同步到当前逻辑分辨率：瓦片层按 (camera, view) 做裁剪，
+ * view 过小会在右边/下边漏画。三个绘制入口都必须先调它。 */
+static void tilemap_render_sync_view(joy_tilemap_render_p r)
+{
+        joy_r2d_get_logical_presentation_result_t pres =
+                joy_r2d_get_logical_presentation(r->r2d);
+        int vp_w = pres.w, vp_h = pres.h;
+        if (vp_w <= 0 || vp_h <= 0) {
+                joy_r2d_get_size_result_t sz = joy_r2d_get_size(r->r2d);
+                vp_w = sz.w; vp_h = sz.h;
+        }
+        r->view_w = (float)vp_w;
+        r->view_h = (float)vp_h;
+}
+
 void joy_scene_tilemap_render_all(joy_tilemap_render_p r, joy_tilemap_p tm,
         float camera_x, float camera_y,
         uint32_t time_ms)
 {
         if (!r || !tm || !r->r2d) return;
 
-        {
-                joy_r2d_get_logical_presentation_result_t pres =
-                        joy_r2d_get_logical_presentation(r->r2d);
-                int vp_w = pres.w, vp_h = pres.h;
-                if (vp_w <= 0 || vp_h <= 0) {
-                        joy_r2d_get_size_result_t sz = joy_r2d_get_size(r->r2d);
-                        vp_w = sz.w; vp_h = sz.h;
-                }
-                r->view_w = (float)vp_w;
-                r->view_h = (float)vp_h;
-        }
+        tilemap_render_sync_view(r);
 
         for (size_t i = 0; i < kv_size(tm->layers); i++) {
                 joy_tilemap_layer_p base = (joy_tilemap_layer_p)kv_A(tm->layers, i);
@@ -2326,17 +2331,7 @@ void joy_scene_tilemap_render_tiles(joy_tilemap_render_p r, joy_tilemap_p tm,
 {
         if (!r || !tm || !r->r2d) return;
 
-        {
-                joy_r2d_get_logical_presentation_result_t pres =
-                        joy_r2d_get_logical_presentation(r->r2d);
-                int vp_w = pres.w, vp_h = pres.h;
-                if (vp_w <= 0 || vp_h <= 0) {
-                        joy_r2d_get_size_result_t sz = joy_r2d_get_size(r->r2d);
-                        vp_w = sz.w; vp_h = sz.h;
-                }
-                r->view_w = (float)vp_w;
-                r->view_h = (float)vp_h;
-        }
+        tilemap_render_sync_view(r);
 
         for (size_t i = 0; i < kv_size(tm->layers); i++) {
                 joy_tilemap_layer_p base = (joy_tilemap_layer_p)kv_A(tm->layers, i);
@@ -2351,6 +2346,8 @@ bool joy_scene_tilemap_render_layer(joy_tilemap_render_p r, joy_tilemap_p tm,
         uint32_t time_ms)
 {
         if (!r || !tm || !r->r2d || !layer_name) return false;
+
+        tilemap_render_sync_view(r);
 
         for (size_t i = 0; i < kv_size(tm->layers); i++) {
                 joy_tilemap_layer_p base = (joy_tilemap_layer_p)kv_A(tm->layers, i);
