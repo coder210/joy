@@ -52,9 +52,19 @@ function(joy_deploy_selfcontained _target _csproj _cs_out _runtime_dir _config)
             "--ignore-failed-sources")
     endif()
 
+    # 调用方可设置 JOY_DOTNET_UI_LANGUAGE（如 en）让 dotnet 用该语言输出：
+    # VS 的 .NET Framework MSBuild 按系统 ANSI 代码页解码子进程 stdout，中文环境下
+    # dotnet 的 UTF-8 中文会显示成乱码；传 en 即得到纯 ASCII 日志。未设置时行为不变。
+    if(JOY_DOTNET_UI_LANGUAGE)
+        set(_dotnet_cmd
+            "${CMAKE_COMMAND}" -E env "DOTNET_CLI_UI_LANGUAGE=${JOY_DOTNET_UI_LANGUAGE}" dotnet)
+    else()
+        set(_dotnet_cmd dotnet)
+    endif()
+
     add_custom_target(${_target}_sc_publish
         COMMAND ${CMAKE_COMMAND} -E make_directory "${_publish_dir}"
-        COMMAND dotnet publish "${_csproj}"
+        COMMAND ${_dotnet_cmd} publish "${_csproj}"
                 -c ${_config}
                 -r "${_rid}" --self-contained true -o "${_publish_dir}"
                 # 不下载 AspNetCore/WindowsDesktop 的 runtime pack：本项目只用到
