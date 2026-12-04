@@ -16,6 +16,9 @@ namespace Joy
         private static delegate* unmanaged[Cdecl]<int, byte> s_mouse_button;
         private static delegate* unmanaged[Cdecl]<float> s_mouse_x;
         private static delegate* unmanaged[Cdecl]<float> s_mouse_y;
+        private static delegate* unmanaged[Cdecl]<byte*> s_text_input;
+        private static delegate* unmanaged[Cdecl]<void> s_start_text_input;
+        private static delegate* unmanaged[Cdecl]<void> s_stop_text_input;
 
         internal static void Init()
         {
@@ -23,12 +26,28 @@ namespace Joy
             s_mouse_button = (delegate* unmanaged[Cdecl]<int, byte>)NativeFuncs.Lookup("Joy.Input::mouse_button");
             s_mouse_x = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Input::mouse_x");
             s_mouse_y = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Input::mouse_y");
+            s_text_input = (delegate* unmanaged[Cdecl]<byte*>)NativeFuncs.Lookup("Joy.Input::text_input");
+            s_start_text_input = (delegate* unmanaged[Cdecl]<void>)NativeFuncs.Lookup("Joy.Input::start_text_input");
+            s_stop_text_input = (delegate* unmanaged[Cdecl]<void>)NativeFuncs.Lookup("Joy.Input::stop_text_input");
         }
 
         public static bool key_down(int scancode) => s_key_down(scancode) != 0;
         public static bool mouse_button(int button) => s_mouse_button(button) != 0;
         public static float mouse_x() => s_mouse_x();
         public static float mouse_y() => s_mouse_y();
+
+        /// <summary>本帧 IME/软键盘提交的文字（C 侧静态缓冲，已拷贝）；无输入时返回空串。</summary>
+        public static string text_input()
+        {
+            byte* p = s_text_input();
+            return p == null ? string.Empty : (Marshal.PtrToStringUTF8((IntPtr)p) ?? string.Empty);
+        }
+
+        /// <summary>拉起软键盘 / IME（Android 必须调用才会弹出输入法）。</summary>
+        public static void start_text_input() => s_start_text_input();
+
+        /// <summary>收起软键盘 / IME。</summary>
+        public static void stop_text_input() => s_stop_text_input();
     }
 
     public static unsafe class Host

@@ -76,6 +76,7 @@ void csx_input_key(int scancode, bool down);
 void csx_input_mouse_move(float x, float y);
 void csx_input_mouse_button(int button, bool down);
 void csx_input_wheel(float dy);
+void csx_input_text(const char* utf8); /* IME/软键盘本帧提交的文字（UTF-8） */
 void csx_input_end_frame(void);       /* 每帧末尾清一次性状态 */
 
 /* ---- 宿主状态 ---- */

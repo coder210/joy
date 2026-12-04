@@ -178,6 +178,14 @@ extern "C" {
         /* 帧级边沿：本帧是否刚按下 / 抬起，由 end_frame 清零 */
         JOY_API bool  joy_core_input_was_key_pressed(int scancode);
         JOY_API bool  joy_core_input_was_key_released(int scancode);
+        /* 文本输入（本轮 IME/软键盘提交的 UTF-8 文字，end_frame 清空）。
+         * 安卓软键盘的字符是同一帧内的 down+up 合成事件，轮询按键状态看不到，
+         * 编辑文本时必须读这里。 */
+        JOY_API void  joy_core_input_feed_text(const char* utf8);
+        JOY_API const char* joy_core_input_get_text(void);
+        /* 显式拉起 / 收起软键盘（Android 不调用就不会弹输入法） */
+        JOY_API void  joy_core_input_start_text_input(void);
+        JOY_API void  joy_core_input_stop_text_input(void);
 
 #ifdef __cplusplus
 }

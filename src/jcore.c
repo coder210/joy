@@ -1640,6 +1640,13 @@ static float s_mouse_x;
 static float s_mouse_y;
 static float s_wheel;
 
+/* 本帧 IME/软键盘提交的文字（UTF-8）。安卓软键盘不产生可轮询的按键持续状态：
+ * 每个字符都是同一帧内的 down+up 合成事件，轮询 is_key_down 永远看不到，
+ * 因此文字单独攒一个每帧清空的缓冲，消费方只在"正在编辑文本"时读取。 */
+#define JOY_INPUT_TEXT_CAP 1024
+static char s_text_utf8[JOY_INPUT_TEXT_CAP];
+static int  s_text_len;
+
 void joy_core_input_feed_key(int scancode, bool down)
 {
 	if (scancode < 0 || scancode >= JOY_INPUT_KEY_COUNT) return;
@@ -1666,11 +1673,60 @@ void joy_core_input_feed_wheel(float dy)
 	s_wheel += dy;
 }
 
+void joy_core_input_feed_text(const char* utf8)
+{
+	if (!utf8 || !utf8[0]) return;
+	int n = (int)strlen(utf8);
+	int room = (int)sizeof(s_text_utf8) - 1 - s_text_len;
+	if (n > room) {
+		n = room;
+		/* 截断点落在多字节序列中间时回退到字符起点，避免半个汉字 */
+		while (n > 0 && (((unsigned char)utf8[n]) & 0xC0) == 0x80) n--;
+	}
+	if (n <= 0) return;
+	memcpy(s_text_utf8 + s_text_len, utf8, (size_t)n);
+	s_text_len += n;
+	s_text_utf8[s_text_len] = '\0';
+}
+
+const char* joy_core_input_get_text(void)
+{
+	return s_text_utf8;
+}
+
+/* 软键盘 / IME：Android 上没有实体键盘，不显式 StartTextInput 就不会弹输入法
+ * （SDL 也就不会创建 InputConnection，连合成按键事件都没有）。
+ * 优先用键盘焦点窗口，没有时退回进程内第一个窗口（joy 是单窗口模型）。 */
+static SDL_Window* input_text_window(void)
+{
+	SDL_Window* win = SDL_GetKeyboardFocus();
+	if (win) return win;
+	int count = 0;
+	SDL_Window** wins = SDL_GetWindows(&count);
+	win = (wins && count > 0) ? wins[0] : NULL;
+	SDL_free(wins);
+	return win;
+}
+
+void joy_core_input_start_text_input(void)
+{
+	SDL_Window* win = input_text_window();
+	if (win) SDL_StartTextInput(win);
+}
+
+void joy_core_input_stop_text_input(void)
+{
+	SDL_Window* win = input_text_window();
+	if (win) SDL_StopTextInput(win);
+}
+
 /* 每帧末清掉滚轮增量与按键边沿：它们是"本帧事件量"，不是持续状态。
  * 四端宿主都必须在 SDL_AppIterate 末尾调用一次。 */
 void joy_core_input_end_frame(void)
 {
 	s_wheel = 0.0f;
+	s_text_len = 0;
+	s_text_utf8[0] = '\0';
 	memset(s_key_pressed, 0, sizeof(s_key_pressed));
 	memset(s_key_released, 0, sizeof(s_key_released));
 }
@@ -1684,6 +1740,8 @@ void joy_core_input_reset(void)
 	s_mouse_x = 0.0f;
 	s_mouse_y = 0.0f;
 	s_wheel = 0.0f;
+	s_text_len = 0;
+	s_text_utf8[0] = '\0';
 }
 
 bool joy_core_input_is_key_down(int scancode)
@@ -1717,5 +1775,6 @@ float joy_core_input_get_wheel(void)   { return s_wheel; }
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */
 #undef JOY_INPUT_KEY_COUNT
 #undef JOY_INPUT_MOUSE_BUTTON_COUNT
+#undef JOY_INPUT_TEXT_CAP
 
 /* ==================== 结束 src/joy_input.c ==================== */
