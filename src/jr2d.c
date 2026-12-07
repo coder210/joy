@@ -3223,18 +3223,24 @@ void joy_r2d_button_draw(joy_button_p btn)
         rect.h = btn->height;
 
         r2d = btn->r2d;
-        joy_r2d_set_color(r2d, btn->display_color.r, btn->display_color.g, btn->display_color.b, btn->display_color.a);
-        joy_r2d_shape_draw_rectangle(r2d, "fill", rect);
-        joy_r2d_set_color(r2d, 0, 0, 0, 255);
-        joy_r2d_shape_draw_rectangle(r2d, "line", rect);
-        /* 加粗边框：内缩 1 逻辑像素再描一圈，形成约 2px 黑框（窗口缩小时仍可见） */
-        inner = rect;
-        inner.x += 1;
-        inner.y += 1;
-        inner.w -= 2;
-        inner.h -= 2;
-        if (inner.w > 0 && inner.h > 0) {
-                joy_r2d_shape_draw_rectangle(r2d, "line", inner);
+
+        /* 有贴图时只画贴图：贴图按钮（圆形摇杆旁攻击/暂停键）自带外形与透明边，
+         * 再叠白底 + 黑色方框会露出矩形描边。纯文字按钮仍走矩形底色 + 边框。 */
+        bool has_image = (btn->is_pressed && btn->pressed_image) || btn->image;
+        if (!has_image) {
+                joy_r2d_set_color(r2d, btn->display_color.r, btn->display_color.g, btn->display_color.b, btn->display_color.a);
+                joy_r2d_shape_draw_rectangle(r2d, "fill", rect);
+                joy_r2d_set_color(r2d, 0, 0, 0, 255);
+                joy_r2d_shape_draw_rectangle(r2d, "line", rect);
+                /* 加粗边框：内缩 1 逻辑像素再描一圈，形成约 2px 黑框（窗口缩小时仍可见） */
+                inner = rect;
+                inner.x += 1;
+                inner.y += 1;
+                inner.w -= 2;
+                inner.h -= 2;
+                if (inner.w > 0 && inner.h > 0) {
+                        joy_r2d_shape_draw_rectangle(r2d, "line", inner);
+                }
         }
 
         if (btn->is_pressed && btn->pressed_image) {
