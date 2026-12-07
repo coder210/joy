@@ -1188,6 +1188,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int, uint, void> s_R3dSliderSetColorU32;
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JoySceneTilemapObjectLayerGetCount;
         private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_JoySceneTilemapObjectLayerGet;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, void> s_JanimatorDrawEx;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -2817,6 +2818,7 @@ namespace Joy.Api
             s_R3dSliderSetColorU32 = (delegate* unmanaged[Cdecl]<ulong, int, uint, void>)NativeFuncs.Lookup("Joy.Api.Native::R3dSliderSetColorU32");
             s_JoySceneTilemapObjectLayerGetCount = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoySceneTilemapObjectLayerGetCount");
             s_JoySceneTilemapObjectLayerGet = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoySceneTilemapObjectLayerGet");
+            s_JanimatorDrawEx = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JanimatorDrawEx");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
@@ -9671,6 +9673,11 @@ namespace Joy.Api
         internal static ulong JoySceneTilemapObjectLayerGet(ulong ol, int index)
         {
             return s_JoySceneTilemapObjectLayerGet(ol, index);
+        }
+
+        internal static void JanimatorDrawEx(ulong anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y)
+        {
+            s_JanimatorDrawEx(anim, x, y, scale_x, scale_y, origin_x, origin_y);
         }
 
         internal static void Release(ulong handle)
@@ -21452,6 +21459,11 @@ namespace Joy.Api
             __v_ret_rotation = Native.Out_JoySceneTilemapObjectLayerGet_ret_rotation(__b);
             Native.Release(__b);
             return new JoySceneTilemapObjectLayerGetResult(__v_ret_found, __v_ret_id, __v_ret_shape, __v_ret_x, __v_ret_y, __v_ret_width, __v_ret_height, __v_ret_rotation);
+        }
+        public static void JanimatorDrawEx(Janimator anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorDrawEx(anim.Handle, x, y, scale_x, scale_y, origin_x, origin_y);
         }
     }
 }

@@ -719,6 +719,7 @@ const ALIASES = new Map([
   ['joy_scene_animator_transition_set_exit_time', 'JanimatorTransitionSetExitTime'],
   ['joy_scene_animator_update', 'JanimatorUpdate'],
   ['joy_scene_animator_draw', 'JanimatorDraw'],
+  ['joy_scene_animator_draw_ex', 'JanimatorDrawEx'],
   ['joy_scene_animator_set_flip_h', 'JanimatorSetFlipH'],
   ['joy_scene_animator_current_state', 'JanimatorCurrentState'],
   ['joy_scene_animator_set_on_enter', 'JanimatorSetOnEnter'],

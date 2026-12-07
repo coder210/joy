@@ -638,6 +638,7 @@
   "janimator_transition_set_exit_time": "joy_scene_animator_transition_set_exit_time",
   "janimator_update": "joy_scene_animator_update",
   "janimator_draw": "joy_scene_animator_draw",
+  "janimator_draw_ex": "joy_scene_animator_draw_ex",
   "janimator_set_flip_h": "joy_scene_animator_set_flip_h",
   "janimator_current_state": "joy_scene_animator_current_state",
   "janimator_set_on_enter": "joy_scene_animator_set_on_enter",

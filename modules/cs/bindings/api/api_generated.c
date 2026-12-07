@@ -18543,6 +18543,25 @@ static uint64_t icall_JoySceneTilemapObjectLayerGet(uint64_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
+static void icall_JanimatorDrawEx(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[7];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_f64((double)p1);
+        args[2] = joy_v_f64((double)p2);
+        args[3] = joy_v_f64((double)p3);
+        args[4] = joy_v_f64((double)p4);
+        args[5] = joy_v_f64((double)p5);
+        args[6] = joy_v_f64((double)p6);
+        (void)joy_api_call("joy_scene_animator_draw_ex", args, 7, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_scene_animator_draw_ex", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
 static int32_t icall_out_JoyCoreUtilsRandomGetState_ret(uint64_t h)
 {
         joy_status_t st = JOY_OK;
@@ -24637,6 +24656,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::R3dSliderSetColorU32", (const void*)icall_R3dSliderSetColorU32);
         csx_register_internal_call("Joy.Api.Native::JoySceneTilemapObjectLayerGetCount", (const void*)icall_JoySceneTilemapObjectLayerGetCount);
         csx_register_internal_call("Joy.Api.Native::JoySceneTilemapObjectLayerGet", (const void*)icall_JoySceneTilemapObjectLayerGet);
+        csx_register_internal_call("Joy.Api.Native::JanimatorDrawEx", (const void*)icall_JanimatorDrawEx);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_ret", (const void*)icall_out_JoyCoreUtilsRandomGetState_ret);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_o1", (const void*)icall_out_JoyCoreUtilsRandomGetState_o1);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_n1", (const void*)icall_out_JoyCoreUtilsRandomGetState_n1);

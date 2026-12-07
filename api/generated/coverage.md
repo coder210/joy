@@ -10,10 +10,10 @@
 
 | 项 | 数量 |
 |---|---|
-| `joy.h` 中 `JOY_API` 声明 | 1197 |
+| `joy.h` 中 `JOY_API` 声明 | 1198 |
 | `joy.h` 中值类型 `typedef struct` | 111 |
-| IDL 条目 | 1197 |
-| 已开放（`status: on`） | 1180 |
+| IDL 条目 | 1198 |
+| 已开放（`status: on`） | 1181 |
 | 借用句柄（`borrowed`，不注册析构） | 47（已开放 47） |
 | 待人工确认 `owns` | 0 |
 | 所有权待裁决（类型不匹配 / 缺 `owns`） | 0 |
@@ -22,7 +22,7 @@
 | 级别 | 含义 | 数量 |
 |---|---|---|
 | L0 | 纯标量 + const char*，可直接生成 | 300 |
-| L1 | 不透明指针 → 句柄，需所有权测试 | 666 |
+| L1 | 不透明指针 → 句柄，需所有权测试 | 667 |
 | L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 93 |
 | L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 138 |
 | X | 历史级别：早期有意排除，现已取消（不再产生） | 0 |
@@ -42,7 +42,7 @@
 | net | 0 | 63 | 0 | 1 | 0 | 64 |
 | r2d | 4 | 282 | 35 | 38 | 0 | 359 |
 | r3d | 0 | 126 | 14 | 15 | 0 | 155 |
-| scene | 1 | 95 | 2 | 12 | 0 | 110 |
+| scene | 1 | 96 | 2 | 12 | 0 | 111 |
 | sys | 20 | 0 | 0 | 4 | 0 | 24 |
 
 ## 待办：返回句柄但缺 `owns`
@@ -189,20 +189,20 @@
 | `joy_r2d_text_measure` | 结构体按值返回 | src/jr2d.h:752 |
 | `joy_r2d_checkbox` | 结构体按值返回 | src/jr2d.h:776 |
 | `joy_r2d_slider` | 结构体按值返回 | src/jr2d.h:786 |
-| `joy_scene_tilemap_resolve_gid` | 非不透明指针 / 输出参数：int* | src/jscene.h:91 |
-| `joy_scene_tilemap_get_tile_def_size` | 结构体按值返回 | src/jscene.h:94 |
-| `joy_scene_tilemap_get_tile_uv` | 非不透明指针 / 输出参数：float* | src/jscene.h:97 |
-| `joy_scene_node_get_position` | 结构体按值返回 | src/jscene.h:143 |
-| `joy_scene_node_get_world_position` | 结构体按值返回 | src/jscene.h:145 |
-| `joy_scene_node_get_scale` | 结构体按值返回 | src/jscene.h:149 |
-| `joy_scene_find_nodes_by_tag` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:160 |
-| `joy_scene_find_nodes_by_tag_deep` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:161 |
+| `joy_scene_tilemap_resolve_gid` | 非不透明指针 / 输出参数：int* | src/jscene.h:95 |
+| `joy_scene_tilemap_get_tile_def_size` | 结构体按值返回 | src/jscene.h:98 |
+| `joy_scene_tilemap_get_tile_uv` | 非不透明指针 / 输出参数：float* | src/jscene.h:101 |
+| `joy_scene_node_get_position` | 结构体按值返回 | src/jscene.h:147 |
+| `joy_scene_node_get_world_position` | 结构体按值返回 | src/jscene.h:149 |
+| `joy_scene_node_get_scale` | 结构体按值返回 | src/jscene.h:153 |
+| `joy_scene_find_nodes_by_tag` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:164 |
+| `joy_scene_find_nodes_by_tag_deep` | 非不透明指针 / 输出参数：joy_scene_node_p* | src/jscene.h:165 |
 | `joy_r2d_particle_cfg_default` | 结构体按值返回 | src/jr2d.h:330 |
 | `joy_net_netmessage_copy_data` | 非 const char* 输出缓冲 | src/jnet.h:88 |
 | `joy_sys_get_local_ip` | 非 const char* 输出缓冲 | src/jsys.h:21 |
 | `joy_collision_3d_get_ray_quad_from_points` | 结构体按值返回 | src/jcollision.h:86 |
 | `joy_collision_3df_get_ray_quad_from_points` | 结构体按值返回 | src/jcollision.h:221 |
-| `joy_scene_tilemap_object_layer_get` | 结构体按值返回 | src/jscene.h:108 |
+| `joy_scene_tilemap_object_layer_get` | 结构体按值返回 | src/jscene.h:112 |
 
 ## `jmath.h`
 

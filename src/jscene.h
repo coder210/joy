@@ -79,6 +79,10 @@ extern "C" {
         JOY_API void joy_scene_animator_transition_set_exit_time(joy_animator_p anim, int trans_idx, float seconds);
         JOY_API void joy_scene_animator_update(joy_animator_p anim, float dt);
         JOY_API void joy_scene_animator_draw(joy_animator_p anim, float x, float y);
+        /* 与 draw 相同的当前帧，但可按缩放/原点绘制（精灵表按格缩放、绕帧中心对齐用）。
+         * 水平翻转仍由 set_flip_h 决定，会乘到 scale_x 上。 */
+        JOY_API void joy_scene_animator_draw_ex(joy_animator_p anim, float x, float y,
+                float scale_x, float scale_y, float origin_x, float origin_y);
         JOY_API void joy_scene_animator_set_flip_h(joy_animator_p anim, bool flip);
         JOY_API const char* joy_scene_animator_current_state(joy_animator_p anim);
         JOY_API joy_tilemap_p joy_scene_tilemap_load_file_json(const char* filename);

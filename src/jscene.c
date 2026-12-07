@@ -1093,7 +1093,8 @@ after_transition:
 
 /* ========== Draw ========== */
 
-void joy_scene_animator_draw(joy_animator_p anim, float x, float y)
+static void animator_draw_internal(joy_animator_p anim, float x, float y,
+        float scale_x, float scale_y, float origin_x, float origin_y)
 {
     if (!anim) return;
     if (anim->current_state < 0 || (unsigned)anim->current_state >= kv_size(anim->states))
@@ -1114,9 +1115,10 @@ void joy_scene_animator_draw(joy_animator_p anim, float x, float y)
         joy_r2d_set_color(anim->renderer, m->color_r, m->color_g, m->color_b, m->color_a);
         joy_r2d_shape_draw_rectangle(anim->renderer, "fill", r);
     } else if (m->image) {
-        float sx = anim->flip_h ? -1.0f : 1.0f;
+        /* flip_h 是动画器自身的状态；调用者只需给正的 scale_x 即可。 */
+        float sx = anim->flip_h ? -scale_x : scale_x;
         joy_r2d_image_draw_ex(m->image, &m->src_rect, (joy_vec2_t){x, y}, 0.0f,
-            (joy_vec2_t){sx, 1.0f}, (joy_vec2_t){0.0f, 0.0f});
+            (joy_vec2_t){sx, scale_y}, (joy_vec2_t){origin_x, origin_y});
     } else {
         joy_rect_t r = { x, y, m->src_rect.w, m->src_rect.h };
         joy_r2d_set_color(anim->renderer, 80, 80, 80, 255);
@@ -1124,6 +1126,17 @@ void joy_scene_animator_draw(joy_animator_p anim, float x, float y)
         joy_r2d_set_color(anim->renderer, 120, 120, 120, 255);
         joy_r2d_shape_draw_rectangle(anim->renderer, "line", r);
     }
+}
+
+void joy_scene_animator_draw(joy_animator_p anim, float x, float y)
+{
+    animator_draw_internal(anim, x, y, 1.0f, 1.0f, 0.0f, 0.0f);
+}
+
+void joy_scene_animator_draw_ex(joy_animator_p anim, float x, float y,
+        float scale_x, float scale_y, float origin_x, float origin_y)
+{
+    animator_draw_internal(anim, x, y, scale_x, scale_y, origin_x, origin_y);
 }
 
 void joy_scene_animator_set_flip_h(joy_animator_p anim, bool flip)

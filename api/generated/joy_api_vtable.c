@@ -14872,6 +14872,25 @@ static int shim_joy_scene_tilemap_object_layer_get_count(void* _jv_ctx, Jtilemap
         return (int) _jv_r.as.i32;
 }
 
+static void shim_joy_scene_animator_draw_ex(void* _jv_ctx, Janimator anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y)
+{
+        joy_value_t _jv_args[7];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(anim.h);
+        _jv_args[1] = joy_v_f64(x);
+        _jv_args[2] = joy_v_f64(y);
+        _jv_args[3] = joy_v_f64(scale_x);
+        _jv_args[4] = joy_v_f64(scale_y);
+        _jv_args[5] = joy_v_f64(origin_x);
+        _jv_args[6] = joy_v_f64(origin_y);
+        _jv_r = joy_api_call("joy_scene_animator_draw_ex", _jv_args, 7, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -15909,6 +15928,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->SliderSetColorU32 = shim_joy_r2d_slider_set_color_u32;
         api->R3dSliderSetColorU32 = shim_joy_r3d_slider_set_color_u32;
         api->JoySceneTilemapObjectLayerGetCount = shim_joy_scene_tilemap_object_layer_get_count;
+        api->JanimatorDrawEx = shim_joy_scene_animator_draw_ex;
         return 0;
 }
 
