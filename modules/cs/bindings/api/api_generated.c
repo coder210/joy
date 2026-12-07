@@ -18562,6 +18562,19 @@ static void icall_JanimatorDrawEx(uint64_t p0, float p1, float p2, float p3, flo
         return;
 }
 
+static void icall_ButtonClearImages(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        (void)joy_api_call("joy_r2d_button_clear_images", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_button_clear_images", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
 static int32_t icall_out_JoyCoreUtilsRandomGetState_ret(uint64_t h)
 {
         joy_status_t st = JOY_OK;
@@ -24657,6 +24670,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Api.Native::JoySceneTilemapObjectLayerGetCount", (const void*)icall_JoySceneTilemapObjectLayerGetCount);
         csx_register_internal_call("Joy.Api.Native::JoySceneTilemapObjectLayerGet", (const void*)icall_JoySceneTilemapObjectLayerGet);
         csx_register_internal_call("Joy.Api.Native::JanimatorDrawEx", (const void*)icall_JanimatorDrawEx);
+        csx_register_internal_call("Joy.Api.Native::ButtonClearImages", (const void*)icall_ButtonClearImages);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_ret", (const void*)icall_out_JoyCoreUtilsRandomGetState_ret);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_o1", (const void*)icall_out_JoyCoreUtilsRandomGetState_o1);
         csx_register_internal_call("Joy.Api.Native::Out_JoyCoreUtilsRandomGetState_n1", (const void*)icall_out_JoyCoreUtilsRandomGetState_n1);

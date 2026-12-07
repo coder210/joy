@@ -286,6 +286,7 @@ const ALIASES = new Map([
   ['joy_r2d_button_set_pressed_color', 'ButtonSetPressedColor'],
   ['joy_r2d_button_set_image', 'ButtonSetImage'],
   ['joy_r2d_button_set_pressed_image', 'ButtonSetPressedImage'],
+  ['joy_r2d_button_clear_images', 'ButtonClearImages'],
   ['joy_r2d_button_set_textx', 'ButtonSetTextx'],
   ['joy_r2d_button_set_text', 'ButtonSetText'],
   ['joy_r2d_button_is_hovered', 'ButtonIsHovered'],

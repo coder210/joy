@@ -398,6 +398,8 @@ extern "C" {
         JOY_API void joy_r2d_button_set_pressed_color(joy_button_p btn, joy_color_t color);
         JOY_API void joy_r2d_button_set_image(joy_button_p btn, joy_image_p image);
         JOY_API void joy_r2d_button_set_pressed_image(joy_button_p btn, joy_image_p image);
+        /* 解绑贴图但不释放：调用方自己管理 Image 生命周期时，先解绑再销毁 Button。 */
+        JOY_API void joy_r2d_button_clear_images(joy_button_p btn);
         JOY_API void joy_r2d_button_set_textx(joy_button_p btn, joy_font_p fontinfo, const char* str, int len, joy_color_t color);
         JOY_API void joy_r2d_button_set_text(joy_button_p btn, joy_font_p fontinfo, const int* codepoints, int len, joy_color_t color);
         JOY_API bool joy_r2d_button_is_hovered(joy_button_p btn, float x, float y);

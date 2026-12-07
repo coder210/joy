@@ -21981,6 +21981,17 @@ static joy_value_t t_joy_scene_animator_draw_ex(joy_value_t* a, int n, joy_statu
         return joy_v_null();
 }
 
+static joy_value_t t_joy_r2d_button_clear_images(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_button_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_button_clear_images");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_button_clear_images.arg0");
+        p0 = (joy_button_p)joy_obj_deref(a[0].as.handle, "joy_button_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_button_clear_images.arg0");
+        joy_r2d_button_clear_images(p0);
+        return joy_v_null();
+}
+
 static const joy_value_kind k_joy_core_utils_random_create[] = { JOY_V_U32 };
 static const joy_value_kind k_joy_core_utils_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_utils_random_next[] = { JOY_V_HANDLE };
@@ -23118,6 +23129,7 @@ static const joy_value_kind k_joy_r3d_slider_set_color_u32[] = { JOY_V_HANDLE, J
 static const joy_value_kind k_joy_scene_tilemap_object_layer_get_count[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_scene_tilemap_object_layer_get[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_animator_draw_ex[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
+static const joy_value_kind k_joy_r2d_button_clear_images[] = { JOY_V_HANDLE };
 
 static const joy_thunk_entry s_thunks[] = {
         { "core", "joy_core_utils_random_create", "JoyCoreUtilsRandomCreate", t_joy_core_utils_random_create, 1, k_joy_core_utils_random_create, JOY_V_HANDLE },
@@ -24301,6 +24313,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "scene", "joy_scene_tilemap_object_layer_get_count", "JoySceneTilemapObjectLayerGetCount", t_joy_scene_tilemap_object_layer_get_count, 1, k_joy_scene_tilemap_object_layer_get_count, JOY_V_I32 },
         { "scene", "joy_scene_tilemap_object_layer_get", "JoySceneTilemapObjectLayerGet", t_joy_scene_tilemap_object_layer_get, 2, k_joy_scene_tilemap_object_layer_get, JOY_V_HANDLE },
         { "scene", "joy_scene_animator_draw_ex", "JanimatorDrawEx", t_joy_scene_animator_draw_ex, 7, k_joy_scene_animator_draw_ex, JOY_V_NULL },
+        { "r2d", "joy_r2d_button_clear_images", "ButtonClearImages", t_joy_r2d_button_clear_images, 1, k_joy_r2d_button_clear_images, JOY_V_NULL },
 };
 
 const joy_thunk_entry* joy_thunks_table(int* count)
@@ -27864,6 +27877,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_scene_animator_draw_ex", NULL, 8, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_scene_animator_draw_ex";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_button_clear_images", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_button_clear_images";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 joy 业务函数。 */

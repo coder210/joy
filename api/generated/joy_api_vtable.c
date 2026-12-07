@@ -14891,6 +14891,19 @@ static void shim_joy_scene_animator_draw_ex(void* _jv_ctx, Janimator anim, float
         return;
 }
 
+static void shim_joy_r2d_button_clear_images(void* _jv_ctx, Button btn)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(btn.h);
+        _jv_r = joy_api_call("joy_r2d_button_clear_images", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -15929,6 +15942,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->R3dSliderSetColorU32 = shim_joy_r3d_slider_set_color_u32;
         api->JoySceneTilemapObjectLayerGetCount = shim_joy_scene_tilemap_object_layer_get_count;
         api->JanimatorDrawEx = shim_joy_scene_animator_draw_ex;
+        api->ButtonClearImages = shim_joy_r2d_button_clear_images;
         return 0;
 }
 

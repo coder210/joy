@@ -3087,6 +3087,13 @@ void joy_r2d_button_set_pressed_image(joy_button_p btn, joy_image_p image)
         btn->pressed_image = image;
 }
 
+void joy_r2d_button_clear_images(joy_button_p btn)
+{
+        if (!btn) return;
+        btn->image = NULL;
+        btn->pressed_image = NULL;
+}
+
 
 
 void joy_r2d_button_set_textx(joy_button_p btn, joy_font_p font,

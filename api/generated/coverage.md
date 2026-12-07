@@ -10,10 +10,10 @@
 
 | 项 | 数量 |
 |---|---|
-| `joy.h` 中 `JOY_API` 声明 | 1198 |
+| `joy.h` 中 `JOY_API` 声明 | 1199 |
 | `joy.h` 中值类型 `typedef struct` | 111 |
-| IDL 条目 | 1198 |
-| 已开放（`status: on`） | 1181 |
+| IDL 条目 | 1199 |
+| 已开放（`status: on`） | 1182 |
 | 借用句柄（`borrowed`，不注册析构） | 47（已开放 47） |
 | 待人工确认 `owns` | 0 |
 | 所有权待裁决（类型不匹配 / 缺 `owns`） | 0 |
@@ -22,7 +22,7 @@
 | 级别 | 含义 | 数量 |
 |---|---|---|
 | L0 | 纯标量 + const char*，可直接生成 | 300 |
-| L1 | 不透明指针 → 句柄，需所有权测试 | 667 |
+| L1 | 不透明指针 → 句柄，需所有权测试 | 668 |
 | L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 93 |
 | L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 138 |
 | X | 历史级别：早期有意排除，现已取消（不再产生） | 0 |
@@ -40,7 +40,7 @@
 | core | 37 | 44 | 0 | 30 | 0 | 111 |
 | math | 232 | 0 | 0 | 0 | 0 | 232 |
 | net | 0 | 63 | 0 | 1 | 0 | 64 |
-| r2d | 4 | 282 | 35 | 38 | 0 | 359 |
+| r2d | 4 | 283 | 35 | 38 | 0 | 360 |
 | r3d | 0 | 126 | 14 | 15 | 0 | 155 |
 | scene | 1 | 96 | 2 | 12 | 0 | 111 |
 | sys | 20 | 0 | 0 | 4 | 0 | 24 |
@@ -176,19 +176,19 @@
 | `joy_r2d_label_create` | 非不透明指针 / 输出参数：int* | src/jr2d.h:385 |
 | `joy_r2d_label_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:387 |
 | `joy_r2d_button_get_position` | 结构体按值返回 | src/jr2d.h:393 |
-| `joy_r2d_button_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:402 |
-| `joy_r2d_combobox_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:452 |
-| `joy_r2d_combobox_add_itemx` | 非不透明指针 / 输出参数：int* | src/jr2d.h:456 |
-| `joy_r2d_layout_grid_create` | 非不透明指针 / 输出参数：float* | src/jr2d.h:473 |
-| `joy_r2d_layout_grid_cell` | 结构体按值返回 | src/jr2d.h:486 |
-| `joy_r2d_layout_grid_label` | 结构体按值返回 | src/jr2d.h:496 |
-| `joy_r2d_layout_grid_button_row` | 非不透明指针 / 输出参数：joy_button_p* | src/jr2d.h:502 |
-| `joy_r2d_joystick_get_direction` | 结构体按值返回 | src/jr2d.h:576 |
-| `joy_r2d_set_theme` | 结构体指针参数 | src/jr2d.h:701 |
-| `joy_r2d_get_mouse` | 结构体按值返回 | src/jr2d.h:725 |
-| `joy_r2d_text_measure` | 结构体按值返回 | src/jr2d.h:752 |
-| `joy_r2d_checkbox` | 结构体按值返回 | src/jr2d.h:776 |
-| `joy_r2d_slider` | 结构体按值返回 | src/jr2d.h:786 |
+| `joy_r2d_button_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:404 |
+| `joy_r2d_combobox_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:454 |
+| `joy_r2d_combobox_add_itemx` | 非不透明指针 / 输出参数：int* | src/jr2d.h:458 |
+| `joy_r2d_layout_grid_create` | 非不透明指针 / 输出参数：float* | src/jr2d.h:475 |
+| `joy_r2d_layout_grid_cell` | 结构体按值返回 | src/jr2d.h:488 |
+| `joy_r2d_layout_grid_label` | 结构体按值返回 | src/jr2d.h:498 |
+| `joy_r2d_layout_grid_button_row` | 非不透明指针 / 输出参数：joy_button_p* | src/jr2d.h:504 |
+| `joy_r2d_joystick_get_direction` | 结构体按值返回 | src/jr2d.h:578 |
+| `joy_r2d_set_theme` | 结构体指针参数 | src/jr2d.h:703 |
+| `joy_r2d_get_mouse` | 结构体按值返回 | src/jr2d.h:727 |
+| `joy_r2d_text_measure` | 结构体按值返回 | src/jr2d.h:754 |
+| `joy_r2d_checkbox` | 结构体按值返回 | src/jr2d.h:778 |
+| `joy_r2d_slider` | 结构体按值返回 | src/jr2d.h:788 |
 | `joy_scene_tilemap_resolve_gid` | 非不透明指针 / 输出参数：int* | src/jscene.h:95 |
 | `joy_scene_tilemap_get_tile_def_size` | 结构体按值返回 | src/jscene.h:98 |
 | `joy_scene_tilemap_get_tile_uv` | 非不透明指针 / 输出参数：float* | src/jscene.h:101 |

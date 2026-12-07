@@ -1189,6 +1189,7 @@ namespace Joy.Api
         private static delegate* unmanaged[Cdecl]<ulong, int> s_JoySceneTilemapObjectLayerGetCount;
         private static delegate* unmanaged[Cdecl]<ulong, int, ulong> s_JoySceneTilemapObjectLayerGet;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, void> s_JanimatorDrawEx;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_ButtonClearImages;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -2819,6 +2820,7 @@ namespace Joy.Api
             s_JoySceneTilemapObjectLayerGetCount = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.Native::JoySceneTilemapObjectLayerGetCount");
             s_JoySceneTilemapObjectLayerGet = (delegate* unmanaged[Cdecl]<ulong, int, ulong>)NativeFuncs.Lookup("Joy.Api.Native::JoySceneTilemapObjectLayerGet");
             s_JanimatorDrawEx = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Joy.Api.Native::JanimatorDrawEx");
+            s_ButtonClearImages = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::ButtonClearImages");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Api.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Api.Native::DebugDestroyCount");
@@ -9678,6 +9680,11 @@ namespace Joy.Api
         internal static void JanimatorDrawEx(ulong anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y)
         {
             s_JanimatorDrawEx(anim, x, y, scale_x, scale_y, origin_x, origin_y);
+        }
+
+        internal static void ButtonClearImages(ulong btn)
+        {
+            s_ButtonClearImages(btn);
         }
 
         internal static void Release(ulong handle)
@@ -21464,6 +21471,11 @@ namespace Joy.Api
         {
             if (anim == null) throw new ArgumentNullException(nameof(anim));
             Native.JanimatorDrawEx(anim.Handle, x, y, scale_x, scale_y, origin_x, origin_y);
+        }
+        public static void ButtonClearImages(Button btn)
+        {
+            if (btn == null) throw new ArgumentNullException(nameof(btn));
+            Native.ButtonClearImages(btn.Handle);
         }
     }
 }

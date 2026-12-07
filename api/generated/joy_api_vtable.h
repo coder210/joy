@@ -1229,6 +1229,7 @@ typedef struct JoyApi {
         void (*R3dSliderSetColorU32)(void* _jv_ctx, Jr3dSlider s, int slot, uint32_t rgba);
         int (*JoySceneTilemapObjectLayerGetCount)(void* _jv_ctx, JtilemapObjectLayer ol);
         void (*JanimatorDrawEx)(void* _jv_ctx, Janimator anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y);
+        void (*ButtonClearImages)(void* _jv_ctx, Button btn);
 } JoyApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

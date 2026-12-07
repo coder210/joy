@@ -219,6 +219,7 @@
   "button_set_pressed_color": "joy_ui_button_set_pressed_color",
   "button_set_image": "joy_ui_button_set_image",
   "button_set_pressed_image": "joy_ui_button_set_pressed_image",
+  "button_clear_images": "joy_r2d_button_clear_images",
   "button_set_textx": "joy_ui_button_set_textx",
   "button_set_text": "joy_ui_button_set_text",
   "button_is_hovered": "joy_ui_button_is_hovered",
