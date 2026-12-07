@@ -46,7 +46,7 @@ const MAP = {
                      wrap: 'joy_v_str', cast: '(const char*)', str: true },
 };
 
-const { isOpaque, methodName, handleClass } = require('./naming');
+const { isOpaque, methodName, handleClass, nsOf } = require('./naming');
 const { collectStructs, canExpand, expandParams, effectiveEntry, arrayElemInfo,
   structTopLayout, arrayCountFieldOf } = require('./structs');
 const { outSlots, inputParams, outBundleName, structRetOf, hasOutBundle, structSigOk, rawArrayOk } = require('./emit_thunks');
@@ -416,7 +416,7 @@ function buildC(open) {
   L.push('void csopen_api(void)');
   L.push('{');
   for (const e of open) {
-    L.push('        csx_register_internal_call(' + q('Joy.Api.Native::' + methodName(e.name))
+    L.push('        csx_register_internal_call(' + q('Joy.Internal.Native::' + methodName(e.name))
       + ', (const void*)icall_' + methodName(e.name) + ');');
   }
   for (const e of open) {
@@ -424,13 +424,13 @@ function buildC(open) {
     const mn = methodName(e.name);
     for (const f of outFields(e)) {
       L.push('        csx_register_internal_call('
-        + q('Joy.Api.Native::Out_' + mn + '_' + f.key)
+        + q('Joy.Internal.Native::Out_' + mn + '_' + f.key)
         + ', (const void*)icall_out_' + mn + '_' + f.key + ');');
     }
   }
-  L.push('        csx_register_internal_call("Joy.Api.Native::Release", (const void*)icall_release);');
-  L.push('        csx_register_internal_call("Joy.Api.Native::DebugLiveCount", (const void*)icall_live_count);');
-  L.push('        csx_register_internal_call("Joy.Api.Native::DebugDestroyCount", (const void*)icall_destroy_count);');
+  L.push('        csx_register_internal_call("Joy.Internal.Native::Release", (const void*)icall_release);');
+  L.push('        csx_register_internal_call("Joy.Internal.Native::DebugLiveCount", (const void*)icall_live_count);');
+  L.push('        csx_register_internal_call("Joy.Internal.Native::DebugDestroyCount", (const void*)icall_destroy_count);');
   L.push('}');
   L.push('');
   return L.join('\n');
@@ -442,7 +442,7 @@ function buildC(open) {
  * 出参在 public 签名里表现为标准 out 参数（结构体按叶子展开）。 */
 /* 数组出参：C# 侧收一个 T[] / 强句柄数组，而不是一堆 out 参数。
  * 元素句柄为借用语义（归库方所有），注册失败返回 0 的元素直接跳过。 */
-function emitArrayOutBinding(e, mn, ins, ret, arr) {
+function emitArrayOutBinding(e, mn, ins, ret, arr, pubName = mn) {
   const L = [];
   const elem = arr.handle ? handleClass(arr.elemType) : infoOf(arr.elemType).cs;
   const inDecl = ins.map((p, i) => {
@@ -451,7 +451,7 @@ function emitArrayOutBinding(e, mn, ins, ret, arr) {
     const ti = infoOf(p.ctype);
     return (ti.handle ? ti.cls : ti.cs) + ' ' + csIdent(p, i);
   });
-  L.push('        public static ' + elem + '[] ' + mn + '(' + inDecl.join(', ') + ')');
+  L.push('        public static ' + elem + '[] ' + pubName + '(' + inDecl.join(', ') + ')');
   L.push('        {');
   ins.forEach((p, i) => {
     if (isOpaque(p.ctype)) {
@@ -540,14 +540,14 @@ function emitResultStruct(e, info) {
   return L.join('\n');
 }
 
-function emitOutBinding(e, mn) {
+function emitOutBinding(e, mn, pubName = mn) {
   const L = [];
   const ins = inputParams(e, LAYOUTS).filter(p => !p.byteBlobLen && !p.rawArrayLen);
   const info = outBindingInfo(e);
   const { arrays, ret, outs, sfields, structMode, sname, fastArray } = info;
   const targetOf = f => structMode ? '__v_' + f.key : csIdent({ name: f.name }, 0);
   if (fastArray) {
-    return emitArrayOutBinding(e, mn, ins, ret, arrays[0]);
+    return emitArrayOutBinding(e, mn, ins, ret, arrays[0], pubName);
   }
 
   const inDecl = ins.map((p, i) => {
@@ -573,7 +573,7 @@ function emitOutBinding(e, mn) {
           : (ret.ctype === 'bool' ? 'bool' : infoOf(ret.ctype).cs);
 
   const decls = structMode ? inDecl : inDecl.concat(outDecl);
-  L.push('        public static ' + pubRet + ' ' + mn + '(' + decls.join(', ') + ')');
+  L.push('        public static ' + pubRet + ' ' + pubName + '(' + decls.join(', ') + ')');
   L.push('        {');
   ins.forEach((p, i) => {
     if (isOpaque(p.ctype)) {
@@ -683,6 +683,81 @@ function emitOutBinding(e, mn) {
   return L.join('\n');
 }
 
+/* ----------------------------------------------------------------- 公开外观 */
+/* 域 → 次级命名空间映射与 Lua/JS 共用 naming.js 的 NAMESPACES。 */
+function csNsOf(e) { return nsOf(e.domain); }
+/* class / method 是 joy.idl 里手工冻结的分组字段。生成器不做字符串切分推导：
+ * 历史名（JmathFpOne、ImageDrawEx）边界不统一，切出来必然有歧义。 */
+function csClsOf(e) { return e.class || 'App'; }
+function csMethodOf(e) { return e.method || methodName(e.name); }
+
+/* 句柄类的命名空间：优先「创建/加载它的 API」所在域，否则取出现次数最多的域。 */
+function handleNsMap(open) {
+  const info = new Map();
+  const bump = (h, domain, isCreator) => {
+    let x = info.get(h);
+    if (!x) { x = { count: {}, creator: null }; info.set(h, x); }
+    x.count[domain] = (x.count[domain] || 0) + 1;
+    if (isCreator && !x.creator) x.creator = domain;
+  };
+  for (const e of open) {
+    const creator = /(create|load|init|new|wrap|open|make)$/.test(e.name);
+    if (isOpaque(e.ret)) bump(e.ret, e.domain, creator);
+    for (const p of e.params) if (isOpaque(p.ctype)) bump(p.ctype, e.domain, false);
+  }
+  const out = new Map();
+  for (const [h, x] of info) {
+    const domain = x.creator
+      || Object.keys(x.count).sort((a, b) => x.count[b] - x.count[a])[0];
+    out.set(h, nsOf(domain));
+  }
+  return out;
+}
+
+/* 一条普通（非出参 bundle）公开方法。Native 侧仍用全局唯一的历史名，
+ * 公开侧用域.类.短方法名；两者必须分开，否则 Native 方法会撞名。 */
+function emitPublicMethod(e) {
+  const nat = methodName(e.name);
+  const pub = csMethodOf(e);
+  const L = [];
+  const retHandle = isOpaque(e.ret);
+  const pubRet = retHandle ? handleClass(e.ret) : (e.ret === 'void' ? 'void' : infoOf(e.ret).cs);
+  const visible = paramsOf(e).filter(p => !p.byteBlobLen && !p.rawArrayLen);
+  const pubParams = visible.map((p, i) => {
+    const nm = csIdent(p, i);
+    if (p.byteBlob) return 'byte[] ' + nm;
+    if (p.rawArray) return arrayCsElem(p) + '[] ' + nm;
+    const ti = infoOf(p.ctype);
+    const cs = ti.handle ? ti.cls : ti.cs;
+    return cs + ' ' + nm;
+  }).join(', ');
+  L.push('        public static ' + pubRet + ' ' + pub + '(' + pubParams + ')');
+  L.push('        {');
+  visible.forEach((p, i) => {
+    if (isOpaque(p.ctype)) {
+      const nm = csIdent(p, i);
+      L.push('            if (' + nm + ' == null)'
+        + ' throw new ArgumentNullException(nameof(' + nm + '));');
+    }
+  });
+  const callArgs = visible.map((p, i) => {
+    const nm = csIdent(p, i);
+    return isOpaque(p.ctype) ? nm + '.Handle' : nm;
+  }).join(', ');
+  const call = 'Native.' + nat + '(' + callArgs + ')';
+  if (e.ret === 'void') {
+    L.push('            ' + call + ';');
+  } else if (retHandle) {
+    L.push('            ulong __h = ' + call + ';');
+    L.push('            if (__h == 0) throw new InvalidOperationException(' + q(e.name + ' failed') + ');');
+    L.push('            return new ' + handleClass(e.ret) + '(__h);');
+  } else {
+    L.push('            return ' + call + ';');
+  }
+  L.push('        }');
+  return L.join('\n');
+}
+
 function buildCs(open) {
   const handles = new Set();
   for (const e of open) {
@@ -697,13 +772,19 @@ function buildCs(open) {
   L.push('using System.Runtime.CompilerServices;');
   /* borrowed char* 返回需要 Marshal.PtrToStringUTF8 拷成托管字符串。 */
   if (open.some(e => e.ret === 'char*')) L.push('using System.Runtime.InteropServices;');
+  /* 公开 API 分散在 Joy.<域> 命名空间；句柄/结果结构体可能跨域引用，统一引入。
+   * 各域的类型名互不重复（r3d 控件统一 R3d 前缀），不存在二义性。 */
+  for (const ns of ['Core', 'Jmath', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
+    L.push('using Joy.' + ns + ';');
+  }
+  L.push('using Joy.Internal;');
   L.push('');
   /* 汇总所有 internal call：生成 API + 3 个辅助（Release / Debug*）。
    * 每项保留展开后的参数列表，供函数指针签名与包装体共用。 */
   const calls = open.map(e => {
     const bundle = hasOutBundle(e);
     return {
-      reg: 'Joy.Api.Native::' + methodName(e.name),
+      reg: 'Joy.Internal.Native::' + methodName(e.name),
       mn: methodName(e.name),
       ret: e.ret,
       out: bundle,
@@ -711,23 +792,24 @@ function buildCs(open) {
       entry: e,
     };
   });
-  calls.push({ reg: 'Joy.Api.Native::Release', mn: 'Release', ret: 'void',
+  calls.push({ reg: 'Joy.Internal.Native::Release', mn: 'Release', ret: 'void',
     params: [{ ctype: 'uint64_t', name: 'handle' }] });
-  calls.push({ reg: 'Joy.Api.Native::DebugLiveCount', mn: 'DebugLiveCount', ret: 'uint32_t', params: [] });
-  calls.push({ reg: 'Joy.Api.Native::DebugDestroyCount', mn: 'DebugDestroyCount', ret: 'uint32_t', params: [] });
+  calls.push({ reg: 'Joy.Internal.Native::DebugLiveCount', mn: 'DebugLiveCount', ret: 'uint32_t', params: [] });
+  calls.push({ reg: 'Joy.Internal.Native::DebugDestroyCount', mn: 'DebugDestroyCount', ret: 'uint32_t', params: [] });
 
   /* 出参 accessor：bundle 句柄 → 单个字段。 */
   const accs = [];
   for (const c of calls) {
     if (!c.out) continue;
     for (const f of outFields(c.entry)) {
-      accs.push({ reg: 'Joy.Api.Native::Out_' + c.mn + '_' + f.key,
+      accs.push({ reg: 'Joy.Internal.Native::Out_' + c.mn + '_' + f.key,
         mn: 'Out_' + c.mn + '_' + f.key, ctype: f.ctype, bulk: !!f.bulk,
         indexed: !!f.array && !f.bulk });
     }
   }
 
-  L.push('namespace Joy.Api');
+  /* 内部 icall 跳板：仅同程序集可见，不再对外暴露 Joy.Api / Bindings。 */
+  L.push('namespace Joy.Internal');
   L.push('{');
   L.push('    internal static unsafe class Native');
   L.push('    {');
@@ -843,84 +925,73 @@ function buildCs(open) {
     L.push('');
   }
   L.push('    }');
+  L.push('}');
   L.push('');
+  /* 调试计数放在 Joy 根命名空间，替代原来的 Joy.Api.Diagnostics。 */
+  L.push('namespace Joy');
+  L.push('{');
   L.push('    public static class Diagnostics');
   L.push('    {');
   L.push('        public static uint LiveCount { get { return Native.DebugLiveCount(); } }');
   L.push('        public static uint DestroyCount { get { return Native.DebugDestroyCount(); } }');
   L.push('    }');
-  L.push('');
-  for (const h of [...handles].sort()) {
-    const cls = handleClass(h);
-    L.push('    public sealed class ' + cls);
-    L.push('    {');
-    L.push('        internal ulong Handle { get; private set; }');
-    L.push('        internal ' + cls + '(ulong handle) { Handle = handle; }');
-    L.push('        ~' + cls + '()');
-    L.push('        {');
-    L.push('            ulong h = Handle;');
-    L.push('            Handle = 0;');
-    L.push('            if (h != 0) Native.Release(h);');
-    L.push('        }');
-    L.push('    }');
-    L.push('');
-  }
-  for (const e of open) {
-    if (!hasOutBundle(e)) continue;
-    const info = outBindingInfo(e);
-    if (!info.structMode) continue;
-    L.push(emitResultStruct(e, info));
-    L.push('');
-  }
-  L.push('    public static class Bindings');
-  L.push('    {');
-  for (const e of open) {
-    const mn = methodName(e.name);
-    if (hasOutBundle(e)) {
-      L.push(emitOutBinding(e, mn));
-      continue;
-    }
-    const retHandle = isOpaque(e.ret);
-    const pubRet = retHandle ? handleClass(e.ret) : (e.ret === 'void' ? 'void' : infoOf(e.ret).cs);
-    const visible = paramsOf(e).filter(p => !p.byteBlobLen && !p.rawArrayLen);
-    const pubParams = visible.map((p, i) => {
-      const nm = csIdent(p, i);
-      if (p.byteBlob) return 'byte[] ' + nm;
-      if (p.rawArray) return arrayCsElem(p) + '[] ' + nm;
-      const ti = infoOf(p.ctype);
-      const cs = ti.handle ? ti.cls : ti.cs;
-      return cs + ' ' + nm;
-    }).join(', ');
-    L.push('        public static ' + pubRet + ' ' + mn + '(' + pubParams + ')');
-    L.push('        {');
-    visible.forEach((p, i) => {
-      if (isOpaque(p.ctype)) {
-        const nm = csIdent(p, i);
-        L.push('            if (' + nm + ' == null)'
-          + ' throw new ArgumentNullException(nameof(' + nm + '));');
-      }
-    });
-    const callArgs = visible.map((p, i) => {
-      const nm = csIdent(p, i);
-      return isOpaque(p.ctype) ? nm + '.Handle' : nm;
-    }).join(', ');
-    const call = 'Native.' + mn + '(' + callArgs + ')';
-    if (e.ret === 'void') {
-      L.push('            ' + call + ';');
-    } else if (retHandle) {
-      /* 局部名用 __h 而不是 h：参数名可能与 h 撞车（joy_core_create_window 的高度就是 h），
-       * 否则生成的代码报 CS0136「无法在此范围中声明名为 h 的局部变量」。 */
-      L.push('            ulong __h = ' + call + ';');
-      L.push('            if (__h == 0) throw new InvalidOperationException(' + q(e.name + ' failed') + ');');
-      L.push('            return new ' + handleClass(e.ret) + '(__h);');
-    } else {
-      L.push('            return ' + call + ';');
-    }
-    L.push('        }');
-  }
-  L.push('    }');
   L.push('}');
   L.push('');
+  /* 按 Joy.<域> 分组输出。同一域内 class 名与句柄类名相同的合并成一个类：
+   * 句柄实例成员 + 静态方法（Joy.R2d.Image.DrawEx 与 new Image(h) 共存）。 */
+  const handleNs = handleNsMap(open);
+  const groups = new Map();       // 'Core.Window' -> entries[]
+  for (const e of open) {
+    const key = csNsOf(e) + '.' + csClsOf(e);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  }
+  const handleByKey = new Map();  // 'R2d.Image' -> ctype
+  for (const h of handles) {
+    handleByKey.set((handleNs.get(h) || 'Core') + '.' + handleClass(h), h);
+  }
+  for (const ns of ['Core', 'Jmath', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
+    const keys = new Set();
+    for (const k of groups.keys()) if (k.slice(0, k.indexOf('.')) === ns) keys.add(k);
+    for (const k of handleByKey.keys()) if (k.slice(0, k.indexOf('.')) === ns) keys.add(k);
+    if (!keys.size) continue;
+    L.push('namespace Joy.' + ns);
+    L.push('{');
+    /* 出参 bundle 的结果结构体放本域，名字仍用全局唯一的旧方法名 + Result。 */
+    for (const e of open) {
+      if (csNsOf(e) !== ns || !hasOutBundle(e)) continue;
+      const info = outBindingInfo(e);
+      if (!info.structMode) continue;
+      L.push(emitResultStruct(e, info));
+      L.push('');
+    }
+    for (const key of [...keys].sort()) {
+      const cls = key.slice(key.indexOf('.') + 1);
+      const hasHandle = handleByKey.has(key);
+      const errs = groups.get(key) || [];
+      L.push('    public ' + (hasHandle ? 'sealed' : 'static') + ' class ' + cls);
+      L.push('    {');
+      if (hasHandle) {
+        L.push('        internal ulong Handle { get; private set; }');
+        L.push('        internal ' + cls + '(ulong handle) { Handle = handle; }');
+        L.push('        ~' + cls + '()');
+        L.push('        {');
+        L.push('            ulong h = Handle;');
+        L.push('            Handle = 0;');
+        L.push('            if (h != 0) Native.Release(h);');
+        L.push('        }');
+        if (errs.length) L.push('');
+      }
+      for (const e of errs) {
+        const nat = methodName(e.name);
+        L.push(hasOutBundle(e) ? emitOutBinding(e, nat, csMethodOf(e)) : emitPublicMethod(e));
+      }
+      L.push('    }');
+      L.push('');
+    }
+    L.push('}');
+    L.push('');
+  }
   return L.join('\n');
 }
 

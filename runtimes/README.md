@@ -56,7 +56,7 @@ BCL 不能跨平台共用：`System.Private.CoreLib.dll` 按 RID 构建，Androi
 
 CI 的 macOS job 必须固定 `-DCMAKE_OSX_ARCHITECTURES=arm64`。
 
-**为什么 Android 白名单是 31 个而不是 4 个**：`Joy.Bindings.dll` 会解析
+**为什么 Android 白名单是 31 个而不是 4 个**：`Joy.dll` 会解析
 `Marshal` / 反射 / LINQ / `StringBuilder` 等类型，实测只放 4 个核心程序集时
 `BootstrapMono` 抛 `FileNotFoundException`（Android 上表现为 P9-FAIL）。
 再减体积只能靠 IL trimming 或重建 CoreLib。

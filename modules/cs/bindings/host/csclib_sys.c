@@ -1,7 +1,7 @@
 /* C# -> joy glue: hand-written sys socket adapters.
  *
  * joy.idl keeps joy_sys_accept / joy_sys_recv / joy_sys_recvfrom status:on and
- * generates Joy.Api.Sys.Sys* wrappers, but those take a capacity ulong and hand
+ * generates Joy.Sys.Sys* wrappers, but those take a capacity ulong and hand
  * back a result bundle. Managed network code instead needs to pass its own
  * byte[] buffer plus out params, so the adapters below stay hand-written and
  * call the same joy sys API with explicit capacities, following the

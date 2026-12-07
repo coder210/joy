@@ -1,5 +1,6 @@
 using System;
-using Joy.Api;
+using Jwindow = Joy.Core.Jwindow;
+using Jr2d = Joy.R2d.Jr2d;
 
 namespace JoyGame
 {
@@ -7,7 +8,7 @@ namespace JoyGame
     /// 应用外壳：持有窗口/渲染句柄、资源、输入快照与当前场景。
     /// 每帧由宿主的 C# 入口 JoyEntry.OnFrame 驱动 Tick。
     ///
-    /// 窗口与渲染器由本类自己通过生成链路（Joy.Api.Bindings）创建，
+    /// 窗口与渲染器由本类自己通过生成链路（Joy.<域>.<类>.<方法>）创建，
     /// 宿主不再建——生成链路用句柄表管理对象，宿主的裸指针不在表里。
     /// </summary>
     internal sealed class GameApp
@@ -34,13 +35,13 @@ namespace JoyGame
             Height = height;
             SmokeFrames = smokeFrames;
 
-            Window = Bindings.CreateWindow("Joy C# Topdown", width, height);
-            R2d = Bindings.R2dCreate(Window);
+            Window = Joy.Core.Window.Create("Joy C# Topdown", width, height);
+            R2d = Joy.R2d.Jr2d.Create(Window);
             // 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
             // joy_r2d_create 默认用窗口物理尺寸 + STRETCH，Android 全屏下 480x320 只占一角；
             // 覆盖为固定设计分辨率 + LETTERBOX（等比缩放居中、不拉伸）。
             // 2 == JOY_LOGICAL_PRESENTATION_LETTERBOX（见 include/joy/jdefs.h）
-            Bindings.R2dSetLogicalPresentationMode(R2d, width, height, 2);
+            Joy.R2d.Jr2d.SetLogicalPresentationMode(R2d, width, height, 2);
         }
 
         public void Start()
@@ -64,11 +65,11 @@ namespace JoyGame
             Input.BeginFrame();
             Scene.Update(dt);
 
-            // R2dBegin 用当前颜色清屏，先铺底色再让场景自己画满
-            Bindings.R2dSetColorf(R2d, 0.06f, 0.07f, 0.10f, 1f);
-            Bindings.R2dBegin(R2d);
+            // Joy.R2d.Jr2d.Begin 用当前颜色清屏，先铺底色再让场景自己画满
+            Joy.R2d.Jr2d.SetColorf(R2d, 0.06f, 0.07f, 0.10f, 1f);
+            Joy.R2d.Jr2d.Begin(R2d);
             Scene.Render();
-            Bindings.R2dEnd(R2d);
+            Joy.R2d.Jr2d.End(R2d);
         }
     }
 }

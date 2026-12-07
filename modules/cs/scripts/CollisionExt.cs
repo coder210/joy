@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Joy.Api
+namespace Joy.Collision
 {
     /// <summary>
     /// GJK 3D 碰撞桥：委托 joy_collision_gjk3df_*（与 C++ 帧同步碰撞同一实现）。
@@ -37,17 +37,17 @@ namespace Joy.Api
                 long, long, long, long, long, long,
                 long, long, long, long, long, long,
                 long, long, long,
-                long*, long*, long*, long*, byte>)NativeFuncs.Lookup("Joy.Api.CollisionExt::gjk_box_box");
+                long*, long*, long*, long*, byte>)NativeFuncs.Lookup("Joy.Collision.CollisionExt::gjk_box_box");
             s_gjk_mesh_box = (delegate* unmanaged[Cdecl]<
                 long*, int,
                 long, long, long, long, long, long,
                 long, long, long,
-                long*, long*, long*, long*, byte>)NativeFuncs.Lookup("Joy.Api.CollisionExt::gjk_mesh_box");
+                long*, long*, long*, long*, byte>)NativeFuncs.Lookup("Joy.Collision.CollisionExt::gjk_mesh_box");
             s_ray_obb = (delegate* unmanaged[Cdecl]<
                 long, long, long, long, long, long,
                 long, long, long, long, long, long,
                 long, long, long,
-                long*, byte>)NativeFuncs.Lookup("Joy.Api.CollisionExt::ray_obb");
+                long*, byte>)NativeFuncs.Lookup("Joy.Collision.CollisionExt::ray_obb");
         }
 
         public static bool BoxBox(

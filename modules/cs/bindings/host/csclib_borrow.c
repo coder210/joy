@@ -1,6 +1,6 @@
 /* C# → joy 桥：宿主自建对象的「借用句柄」。
  *
- * 生成链路（Joy.Api.Bindings）只认 joy_obj 句柄表里的条目，而窗口 / 渲染器
+ * 生成链路（Joy.<域>.<类>.<方法>）只认 joy_obj 句柄表里的条目，而窗口 / 渲染器
  * 由 C 宿主创建（examples/csharp_host/src/main.cpp 调
  * joy_core_create_window + joy_r2d_create），脚本层通过 JoyEntry.OnInit
  * 拿到的只是裸地址，不在表里。
@@ -31,8 +31,8 @@ static uint64_t w_borrow_image(intptr_t p)  { return borrow(p, "image_p"); }
 
 void csopen_borrow(void)
 {
-        csx_register_internal_call("Joy.Api.HostHandles::borrow_r2d", (const void*)w_borrow_r2d);
-        csx_register_internal_call("Joy.Api.HostHandles::borrow_window", (const void*)w_borrow_window);
-        csx_register_internal_call("Joy.Api.HostHandles::borrow_font", (const void*)w_borrow_font);
-        csx_register_internal_call("Joy.Api.HostHandles::borrow_image", (const void*)w_borrow_image);
+        csx_register_internal_call("Joy.HostHandles::borrow_r2d", (const void*)w_borrow_r2d);
+        csx_register_internal_call("Joy.HostHandles::borrow_window", (const void*)w_borrow_window);
+        csx_register_internal_call("Joy.HostHandles::borrow_font", (const void*)w_borrow_font);
+        csx_register_internal_call("Joy.HostHandles::borrow_image", (const void*)w_borrow_image);
 }

@@ -53,7 +53,7 @@ set(JOY_BCL_KEEP
     # Console 的依赖：Unix 的 ConsolePal.EnsureInitializedCore 会加载它。
     # 少了它在桌面 Linux 上直接 FileNotFoundException（CI 实测）。
     Microsoft.Win32.Primitives.dll
-    # 业务程序集的实际引用闭包（由 JoyGame.dll / Joy.Bindings.dll 的 AssemblyRef
+    # 业务程序集的实际引用闭包（由 JoyGame.dll / Joy.dll 的 AssemblyRef
     # 传递展开得到，见 tools 记录）。缺任一项都会在第一次 JIT 到对应类型时抛
     # FileNotFoundException / TypeLoadException —— 在 MonoVM 宿主里没人接这个异常，
     # 进程直接 abort，表现就是"点某个按钮就闪退"。桌面部署完整运行时不受影响。

@@ -53,7 +53,7 @@ const RENAME_MAP = path.join(JOY_API, 'idl', 'rename_map.json');
  * 下一次 --scan 里被静默丢掉（安全标注失效且没有任何报错），所以 --check、
  * --scan、--enable/--disable 三条写路径都要先校验。orphan 由 mergeIdl 自动加。 */
 const IDL_KEYS = new Set([
-  'name', 'domain', 'level', 'reason', 'status', 'owns', 'ret', 'params', 'source',
+  'name', 'domain', 'class', 'method', 'level', 'reason', 'status', 'owns', 'ret', 'params', 'source',
   'note', 'borrowed', 'inout', 'strLen', 'textCodepoints', 'byteArrayIn', 'arrayIn',
   'fixedArrayIn', 'byteArrayOut', 'retBytes', 'arrayOut', 'outArray', 'outStruct',
   'orphan',
@@ -369,6 +369,10 @@ function mergeIdl(fresh) {
     const owns = o.owns !== undefined ? o.owns : f.owns;
     return {
       ...f,
+      /* class / method 是公开 API 分组（域内类 + 短方法名），人工冻结：
+       * 改动即改变 C# 外观，--scan 必须沿用旧值而不是按签名重推。 */
+      class: o.class !== undefined ? o.class : f.class,
+      method: o.method !== undefined ? o.method : f.method,
       owns: owns && renames.has(owns) ? renames.get(owns) : owns,
       /* borrowed 是人工字段：--scan 不许覆盖，随改名继承（未标记时为 undefined，
        * JSON.stringify 会省略，不产生整文件 diff）。 */

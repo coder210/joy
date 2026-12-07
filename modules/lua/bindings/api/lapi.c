@@ -1,8 +1,9 @@
 /*
  * Lua 后端薄适配（IDL 驱动）。
  *
- * 遍历 joy_thunks_table()，把每条开放 API 注册成全局
- * `Joy.Api.Bindings.<PascalName>`，与 cs / js 端同名、同参数顺序、同句柄语义。
+ * 遍历 joy_thunks_table()，把每条开放 API 注册成嵌套表
+ * `Joy.<Ns>.<Cls>.<Method>`（如 Joy.Jmath.Fp.One / Joy.R2d.Image.DrawEx），
+ * 与 cs / js 端同名、同参数顺序、同句柄语义。
  *
  * 唯一和 Lua 相关的只有三件事：
  *   1. joy_value <-> Lua 值转换（按注册表里的 arg_kinds / ret_kind）
@@ -116,15 +117,15 @@ static int luax_api_dispatch(lua_State* L)
         joy_value_t r;
         joy_status_t st;
 
-        if (!e) return luaL_error(L, "Joy.Api.Bindings: binding #%d not registered", (int)idx);
+        if (!e) return luaL_error(L, "Joy: binding #%d not registered", (int)idx);
 
         n = lua_gettop(L);
         if (n != e->argc) {
-                return luaL_error(L, "Joy.Api.Bindings.%s expects %d argument(s), got %d",
-                        e->script_name, e->argc, n);
+                return luaL_error(L, "Joy.%s.%s.%s expects %d argument(s), got %d",
+                        e->ns, e->cls, e->method, e->argc, n);
         }
         if (n > LUAX_MAX_ARGS) {
-                return luaL_error(L, "Joy.Api.Bindings.%s: too many arguments", e->script_name);
+                return luaL_error(L, "Joy.%s.%s.%s: too many arguments", e->ns, e->cls, e->method);
         }
 
         for (i = 0; i < n; i++) {
@@ -142,16 +143,16 @@ static int luax_api_dispatch(lua_State* L)
                         break;
                 }
                 default:
-                        return luaL_error(L, "Joy.Api.Bindings.%s: unsupported argument #%d",
-                                e->script_name, i + 1);
+                        return luaL_error(L, "Joy.%s.%s.%s: unsupported argument #%d",
+                                e->ns, e->cls, e->method, i + 1);
                 }
         }
 
         st = JOY_OK;
         r = e->fn(args, n, &st);
         if (st != JOY_OK) {
-                return luaL_error(L, "Joy.Api.Bindings.%s failed: %s (%s)",
-                        e->script_name, joy_status_name(st), luax_where());
+                return luaL_error(L, "Joy.%s.%s.%s failed: %s (%s)",
+                        e->ns, e->cls, e->method, joy_status_name(st), luax_where());
         }
 
         switch (e->ret_kind) {
@@ -166,6 +167,30 @@ static int luax_api_dispatch(lua_State* L)
         case JOY_V_HANDLE: luax_push_handle(L, r.as.handle); return 1;
         default:           lua_pushnil(L); return 1;
         }
+}
+
+/* 把一条绑定挂到 Joy.<ns>.<cls>.<method>。层级表按需创建。 */
+static void luax_set_nested(lua_State* L, int joyIdx, const char* ns,
+                            const char* cls, const char* method, int idx)
+{
+        lua_getfield(L, joyIdx, ns);
+        if (lua_isnil(L, -1)) {
+                lua_pop(L, 1);
+                lua_newtable(L);
+                lua_pushvalue(L, -1);
+                lua_setfield(L, joyIdx, ns);
+        }
+        lua_getfield(L, -1, cls);
+        if (lua_isnil(L, -1)) {
+                lua_pop(L, 1);
+                lua_newtable(L);
+                lua_pushvalue(L, -1);
+                lua_setfield(L, -3, cls);
+        }
+        lua_pushinteger(L, (lua_Integer)idx);
+        lua_pushcclosure(L, luax_api_dispatch, 1);
+        lua_setfield(L, -2, method);
+        lua_pop(L, 2);
 }
 
 void luax_open_api(void* Lv)
@@ -186,15 +211,11 @@ void luax_open_api(void* Lv)
         lua_pop(L, 1);
 
         lua_newtable(L);  /* Joy */
-        lua_newtable(L);  /* Joy.Api */
-        lua_newtable(L);  /* Joy.Api.Bindings */
-        for (i = 0; i < count; i++) {
-                lua_pushinteger(L, (lua_Integer)i);
-                lua_pushcclosure(L, luax_api_dispatch, 1);
-                lua_setfield(L, -2, tab[i].script_name);
+        {
+                int joyIdx = lua_gettop(L);
+                for (i = 0; i < count; i++)
+                        luax_set_nested(L, joyIdx, tab[i].ns, tab[i].cls, tab[i].method, i);
         }
-        lua_setfield(L, -2, "Bindings");
-        lua_setfield(L, -2, "Api");
         lua_setglobal(L, "Joy");
 }
 
@@ -209,28 +230,28 @@ const char* luax_api_selftest(void)
         luaL_openlibs(L);
         luax_open_api(L);
         if (luaL_dostring(L,
-                "local t = Joy.Api.Bindings.GetTicks()\n"
+                "local t = Joy.Core.App.GetTicks()\n"
                 "assert(type(t) == 'number' and t >= 0, 'ticks')\n"
-                "local c = Joy.Api.Bindings.JtextCacheGetCount()\n"
+                "local c = Joy.R2d.Text.CacheGetCount()\n"
                 "assert(type(c) == 'number', 'cache')\n"
-                "local r = Joy.Api.Bindings.LcgRandomCreate(12345)\n"
-                "local a = Joy.Api.Bindings.LcgRandomNext(r)\n"
-                "local b = Joy.Api.Bindings.LcgRandomNext(r)\n"
+                "local r = Joy.Core.Lcg.RandomCreate(12345)\n"
+                "local a = Joy.Core.Lcg.RandomNext(r)\n"
+                "local b = Joy.Core.Lcg.RandomNext(r)\n"
                 "assert(a ~= b, 'lcg')\n"
-                "local ok = pcall(Joy.Api.Bindings.LcgRandomNext, 1)\n"
+                "local ok = pcall(Joy.Core.Lcg.RandomNext, 1)\n"
                 "assert(not ok, 'type guard')\n"
-                "local vx = Joy.Api.Bindings.JmathVec2AddX(1, 2, 3, 4)\n"
-                "local vy = Joy.Api.Bindings.JmathVec2AddY(1, 2, 3, 4)\n"
+                "local vx = Joy.Jmath.Vec2.AddX(1, 2, 3, 4)\n"
+                "local vy = Joy.Jmath.Vec2.AddY(1, 2, 3, 4)\n"
                 "assert(vx == 4 and vy == 6, 'jmath/vec2_add')\n"
-                "assert(Joy.Api.Bindings.JmathVec2Dot(1, 2, 3, 4) == 11, 'jmath/vec2_dot')\n"
-                "assert(math.abs(Joy.Api.Bindings.JmathVec2Length(3, 4) - 5) < 0.001, 'jmath/vec2_length')\n"
-                "assert(Joy.Api.Bindings.JmathFtClamp(5, 0, 3) == 3, 'jmath/ft_clamp')\n"
-                "assert(Joy.Api.Bindings.JmathVec3CrossZ(1, 0, 0, 0, 1, 0) == 1, 'jmath/vec3_cross')\n"
-                "assert(math.abs(Joy.Api.Bindings.JmathVec2NormalizeX(3, 4) - 0.6) < 0.01, 'jmath/normalize')\n"
+                "assert(Joy.Jmath.Vec2.Dot(1, 2, 3, 4) == 11, 'jmath/vec2_dot')\n"
+                "assert(math.abs(Joy.Jmath.Vec2.Length(3, 4) - 5) < 0.001, 'jmath/vec2_length')\n"
+                "assert(Joy.Jmath.Ft.Clamp(5, 0, 3) == 3, 'jmath/ft_clamp')\n"
+                "assert(Joy.Jmath.Vec3.CrossZ(1, 0, 0, 0, 1, 0) == 1, 'jmath/vec3_cross')\n"
+                "assert(math.abs(Joy.Jmath.Vec2.NormalizeX(3, 4) - 0.6) < 0.01, 'jmath/normalize')\n"
                 /* 状态是单个 uint64，直接返回数字。 */
-                "local st = Joy.Api.Bindings.LcgRandomGetState(r)\n"
+                "local st = Joy.Core.Lcg.RandomGetState(r)\n"
                 "assert(type(st) == 'number', 'lcg/state')\n"
-                "assert(st == Joy.Api.Bindings.LcgRandomGetState(r), 'lcg/state stable')\n"
+                "assert(st == Joy.Core.Lcg.RandomGetState(r), 'lcg/state stable')\n"
                 "r = nil\n"
                 "collectgarbage('collect')\n") != 0) {
                 const char* msg = lua_tostring(L, -1);

@@ -31,7 +31,7 @@
 static const int APP_W = 480;
 static const int APP_H = 320;
 
-/* 宿主不持有窗口与渲染器：它们由 C# 侧用生成链路创建（Joy.Api.Bindings）。
+/* 宿主不持有窗口与渲染器：它们由 C# 侧用生成链路创建（Joy.<域>.<类>.<方法>）。
  * 生成链路用句柄表管理对象，宿主直接创建的裸指针进不了那张表。 */
 static csx_p        g_csx = NULL;
 static csx_method_p g_on_init = NULL;
@@ -62,7 +62,7 @@ static const char* const kClrLibs[] = {
     /* 核心（缺任一 mono_jit_init 直接 abort） */
     "System.Private.CoreLib.dll", "netstandard.dll",
     "System.Runtime.dll", "System.Collections.dll", "mscorlib.dll",
-    /* JoyGame / Joy.Bindings 实际用到的命名空间。只放 4 个核心程序集时，
+    /* JoyGame / Joy.dll 实际用到的命名空间。只放 4 个核心程序集时，
      * BootstrapMono 里解析 Marshal/StringBuilder/LINQ 等类型会抛
      * FileNotFoundException（P9-FAIL）。清单必须与 cmake/JoyBclWhitelist.cmake
      * 一致——Android 解包与桌面裁剪共用那一份（30 个）。 */
@@ -77,13 +77,13 @@ static const char* const kClrLibs[] = {
     "System.Memory.dll", "System.Collections.Concurrent.dll",
     "System.Runtime.Serialization.Primitives.dll", "System.ComponentModel.Primitives.dll",
     "System.Runtime.CompilerServices.Unsafe.dll", "System.Console.dll",
-    "Joy.Bindings.dll", "JoyGame.dll", NULL   /* TPA 也需要 JoyGame.dll 本体 */
+    "Joy.dll", "JoyGame.dll", NULL   /* TPA 也需要 JoyGame.dll 本体 */
 };
 
 static bool copy_clr_lib(const char* dir, const char* name)
 {
     char src[512], dst[512];
-    /* BCL/Joy.Bindings 在 assets/lib/；JoyGame.dll 在 assets 根（CMake 部署不同）。 */
+    /* BCL/Joy.dll 在 assets/lib/；JoyGame.dll 在 assets 根（CMake 部署不同）。 */
     SDL_snprintf(src, sizeof(src), "lib/%s", name);
     size_t size = 0;
     void* data = SDL_LoadFile(src, &size);
@@ -129,7 +129,7 @@ static bool setup_clr_dirs(void)
         }
     }
     /* JOY_CLR_LIB_DIR 由 jcsx.c 的 Android mono embedding 读取，传给
-     * mono_set_assemblies_path 定位 BCL/JoyGame.dll/Joy.Bindings.dll；
+     * mono_set_assemblies_path 定位 BCL/JoyGame.dll/Joy.dll；
      * MONO_PATH / MONO_LIB_DIR 保留给上游 joy 代码，都指向同一解包目录。 */
     setenv("JOY_CLR_LIB_DIR", pref, 1);
     setenv("MONO_PATH", pref, 1);

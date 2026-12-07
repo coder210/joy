@@ -105,7 +105,7 @@ static bool w_ray_obb(
 
 void csopen_collision(void)
 {
-        csx_register_internal_call("Joy.Api.CollisionExt::gjk_box_box", (const void*)w_gjk_box_box);
-        csx_register_internal_call("Joy.Api.CollisionExt::gjk_mesh_box", (const void*)w_gjk_mesh_box);
-        csx_register_internal_call("Joy.Api.CollisionExt::ray_obb", (const void*)w_ray_obb);
+        csx_register_internal_call("Joy.Collision.CollisionExt::gjk_box_box", (const void*)w_gjk_box_box);
+        csx_register_internal_call("Joy.Collision.CollisionExt::gjk_mesh_box", (const void*)w_gjk_mesh_box);
+        csx_register_internal_call("Joy.Collision.CollisionExt::ray_obb", (const void*)w_ray_obb);
 }

@@ -2,7 +2,7 @@
   <!-- joy 提供的 C# 绑定程序集。业务项目通过 ProjectReference 引用，
        不再把绑定源码以源码链接的方式编进自己的程序集。
 
-       运行时约束：产出的 Joy.Bindings.dll 必须部署到 CLR 搜索路径 lib/ 下
+       运行时约束：产出的 Joy.dll 必须部署到 CLR 搜索路径 lib/ 下
        （宿主用 mono_set_dirs(lib, lib) 指定目录，依赖程序集只从那里解析，
        放在 exe 旁会导致加载失败）。主仓 CMake 的 post-build 负责这一步。 -->
   <PropertyGroup>
@@ -11,7 +11,7 @@
     <!-- 自包含 publish (dotnet publish -r <rid>) 的 restore 需要 RID 清单 -->
     <!-- RID 由 publish 时的 -r 指定，不预声明，避免 restore 为全部 RID 拉包。 -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <AssemblyName>Joy.Bindings</AssemblyName>
+    <AssemblyName>Joy</AssemblyName>
     <RootNamespace>Joy</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Deterministic>true</Deterministic>
@@ -25,7 +25,7 @@
     <Compile Include="scripts/NativeFuncs.cs" />
     <!-- 手写的输入 / 宿主 internal call（绘制类已全部改走生成链路） -->
     <Compile Include="scripts/NativeCalls.cs" />
-    <!-- IDL 驱动的 Joy.Api.* 强类型绑定（自动生成，勿手改：api/tools/gen_bindings.js） -->
+    <!-- IDL 驱动的 Joy.* 强类型绑定（自动生成，勿手改：api/tools/gen_bindings.js） -->
     <Compile Include="scripts/Api.generated.cs" />
     <!-- 宿主自建对象（窗口 / 渲染器 / r3d）→ 生成链路句柄的桥 -->
     <Compile Include="scripts/HostHandles.cs" />

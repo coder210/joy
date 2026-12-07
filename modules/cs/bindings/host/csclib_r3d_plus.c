@@ -224,24 +224,24 @@ static int w_checkbox_get_state(uint64_t cb_h)
 
 void csopen_r3d_plus(void)
 {
-        csx_register_internal_call("Joy.Api.R3dExtPlus::create_texture", (const void*)w_create_texture);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::load_texture_png", (const void*)w_load_texture_png);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::get_logical_presentation", (const void*)w_get_logical_presentation);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::window_to_logical", (const void*)w_window_to_logical);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::logical_to_window", (const void*)w_logical_to_window);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::draw_mesh", (const void*)w_draw_mesh);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::draw_mesh_tex", (const void*)w_draw_mesh_tex);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::draw_mesh_lit_tex", (const void*)w_draw_mesh_lit_tex);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::set_light_block", (const void*)w_set_light_block);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::button_create", (const void*)w_button_create);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::label_create", (const void*)w_label_create);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::input_create", (const void*)w_input_create);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::combobox_input_create", (const void*)w_combobox_input_create);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::slider_create", (const void*)w_slider_create);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::checkbox_create", (const void*)w_checkbox_create);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::input_get_text", (const void*)w_input_get_text);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::combobox_input_get_text", (const void*)w_combobox_input_get_text);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::slider_set_colors", (const void*)w_slider_set_colors);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::checkbox_set_state", (const void*)w_checkbox_set_state);
-        csx_register_internal_call("Joy.Api.R3dExtPlus::checkbox_get_state", (const void*)w_checkbox_get_state);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::create_texture", (const void*)w_create_texture);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::load_texture_png", (const void*)w_load_texture_png);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::get_logical_presentation", (const void*)w_get_logical_presentation);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::window_to_logical", (const void*)w_window_to_logical);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::logical_to_window", (const void*)w_logical_to_window);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::draw_mesh", (const void*)w_draw_mesh);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::draw_mesh_tex", (const void*)w_draw_mesh_tex);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::draw_mesh_lit_tex", (const void*)w_draw_mesh_lit_tex);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::set_light_block", (const void*)w_set_light_block);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::button_create", (const void*)w_button_create);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::label_create", (const void*)w_label_create);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::input_create", (const void*)w_input_create);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::combobox_input_create", (const void*)w_combobox_input_create);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::slider_create", (const void*)w_slider_create);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::checkbox_create", (const void*)w_checkbox_create);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::input_get_text", (const void*)w_input_get_text);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::combobox_input_get_text", (const void*)w_combobox_input_get_text);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::slider_set_colors", (const void*)w_slider_set_colors);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::checkbox_set_state", (const void*)w_checkbox_set_state);
+        csx_register_internal_call("Joy.R3d.R3dExtPlus::checkbox_get_state", (const void*)w_checkbox_get_state);
 }

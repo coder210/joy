@@ -23,7 +23,7 @@ unset(JOY_ENABLE_GLTF CACHE)
 unset(JOY_ENABLE_SPINE CACHE)
 unset(JOY_ENABLE_PLUGINS CACHE)
 # 旧手写胶水 modules/*/bindings/legacy/ 已整体删除，开关随之移除；
-# 脚本层只剩 IDL 驱动的 Joy.Api.Bindings，宿主接口留在 modules/cs/bindings/host/。
+# 脚本层只剩 IDL 驱动的 Joy.<域>.<类>.<方法>，宿主接口留在 modules/cs/bindings/host/。
 
 include("${CMAKE_CURRENT_LIST_DIR}/JoySources.cmake")
 joy_collect_sources(_joy_sources)

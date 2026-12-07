@@ -1,7 +1,9 @@
 using System;
 using System.Runtime.InteropServices;
+using Joy.Core;
+using Joy.R2d;
 
-namespace Joy.Api
+namespace Joy
 {
     /// <summary>
     /// 宿主自建对象（窗口 / 渲染器 / 字体 / 图片）→ 生成链路的强类型句柄。
@@ -17,10 +19,10 @@ namespace Joy.Api
 
         internal static void Init()
         {
-            s_borrow_r2d = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.Api.HostHandles::borrow_r2d");
-            s_borrow_window = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.Api.HostHandles::borrow_window");
-            s_borrow_font = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.Api.HostHandles::borrow_font");
-            s_borrow_image = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.Api.HostHandles::borrow_image");
+            s_borrow_r2d = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.HostHandles::borrow_r2d");
+            s_borrow_window = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.HostHandles::borrow_window");
+            s_borrow_font = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.HostHandles::borrow_font");
+            s_borrow_image = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.HostHandles::borrow_image");
         }
 
         private static ulong borrow_r2d(IntPtr p) => s_borrow_r2d(p);

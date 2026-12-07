@@ -39,5 +39,5 @@ static const char* w_md5_hex(const char* input)
 
 void csopen_crypto(void)
 {
-        csx_register_internal_call("Joy.Api.CryptoExt::md5_hex", (const void*)w_md5_hex);
+        csx_register_internal_call("Joy.Core.CryptoExt::md5_hex", (const void*)w_md5_hex);
 }

@@ -28,7 +28,7 @@
 | Web（wasm） | ✓ | ✓ | ✓ | — | 一个后端一个 `html/js/wasm/data` 子目录，一个 Pages 站点 |
 
 Web 不带 C#（方案 A）：C# 后端是 C/C++ 宿主嵌入 MonoVM（`mono_jit_init` +
-`mono_add_internal_call` + 动态库 + 真实文件系统里的 BCL），`Joy.Bindings`
+`mono_add_internal_call` + 动态库 + 真实文件系统里的 BCL），`Joy.dll`
 的绑定全是 `[MethodImpl(InternalCall)]`，靠 C 侧注册。.NET 8 虽正式支持
 `browser-wasm`，但那是 SDK 托管的 interpreter 应用（`dotnet.js` 启动
 `mono_wasm_load_runtime`），宿主模型不兼容。因此 `csharp_host/CMakeLists.txt`
@@ -48,7 +48,7 @@ Emscripten 的 `--preload-file` 在**链接期**就要读到源文件，而桌�
 - 分辨率 480×320，逻辑分辨率固定，绘制按逻辑坐标。屏幕适配照
   `joy_topdown_template` 的做法放在应用层（见 `mobile_display.h`）：四份宿主在
   建窗口前设 `SDL_HINT_ORIENTATIONS` 固定横屏；四份示例在建好 renderer 后调
-  `R2dSetLogicalPresentationMode(480, 320, LETTERBOX)`，覆盖 `joy_r2d_create()`
+  `Joy.R2d.Jr2d.SetLogicalPresentationMode(ren, 480, 320, LETTERBOX)`，覆盖 `joy_r2d_create()`
   默认的「窗口物理尺寸 + STRETCH」——Android 的 `SDL_CreateWindow` 会把窗口
   改成屏幕物理尺寸，拿它当逻辑分辨率时 480×320 的画面只会落在屏幕一角。
   `LETTERBOX` 等比缩放居中，任意屏宽比都不拉伸；桌面窗口本征 480×320，
@@ -155,10 +155,10 @@ csx_invoke_method(csx, on_frame, args);
 ```
 
 `JoyEntry.OnInit(int width, int height, int smokeFrames)` 由宿主取 UCO 函数指针直调（3 个标量参数）。
-**窗口与渲染器不传进来**：由 `GameApp` 自己用 `Joy.Api.Bindings.CreateWindow` /
-`R2dCreate` 创建。原因是生成链路用句柄表管理对象，C 宿主直接创建的裸指针不在表里，
-`Jr2d` 拿不到它。宿主因此不持有窗口/渲染器，也不再负责 `R2dBegin` / `R2dEnd`
-（这两步搬到了 `GameApp.Tick`）。
+**窗口与渲染器不传进来**：由 `GameApp` 自己用 `Joy.Core.Window.Create` /
+`Joy.R2d.Jr2d.Create` 创建。原因是生成链路用句柄表管理对象，C 宿主直接创建的裸指针不在表里，
+`Jr2d` 拿不到它。宿主因此不持有窗口/渲染器，也不再负责 `Joy.R2d.Jr2d.Begin` /
+`Joy.R2d.Jr2d.End`（这两步搬到了 `GameApp.Tick`）。
 
 ### Lua
 
@@ -189,38 +189,38 @@ jsx_call_joy(js, "update", 1, dt);
 
 ### 三端共有的新绑定链路（生成 API）
 
-三个脚本后端都注册了 IDL 驱动的 `Joy.Api.Bindings.*`，方法名三端一致：
-Lua 是 `Joy.Api.Bindings.Xxx`，JS 是 `Joy.Api.Bindings.Xxx`（挂在全局 `Joy` 上），
-C# 是强类型包装 `Joy.Api.Bindings.Xxx(...)`（返回 `Jwindow` / `Jr2d` / `Font`，
+三个脚本后端都注册了 IDL 驱动的 `Joy.<域>.<类>.<方法>`，方法名三端一致：
+Lua 是 `Joy.Core.App.GetTicks()`，JS 同构（挂在全局 `Joy` 上），
+C# 是强类型包装 `Joy.Core.App.GetTicks()`（返回 `Jwindow` / `Jr2d` / `Font`，
 不暴露 `IntPtr`）。
 
 **本示例的绘制与窗口全部走生成链路**，为此在 `api/idl/joy.idl` 里把这 6 条从
 `status:off` 翻成 `on`（`node api/tools/gen_bindings.js` 重新生成后三端自动获得）：
 
-| IDL 条目（P1 后的 C 名） | 脚本名（`ALIASES` 冻结） | 参数（展开后） |
+| IDL 条目（P1 后的 C 名） | 脚本名（`class.method`） | 参数（展开后） |
 |---|---|---|
-| `joy_core_create_window` | `CreateWindow` | `(title, w, h)` → handle |
-| `joy_r2d_create` | `R2dCreate` | `(window)` → handle |
-| `joy_r2d_font_create` | `FontCreate` | `(path, size)` → handle |
-| `joy_r2d_image_create` | `ImageCreate` | `(r2d, path)` → handle |
-| `joy_r2d_shape_draw_rectangle` | `ShapeDrawRectangle` | `(r2d, mode, x, y, w, h)`（`jrect_t` 按字段展开） |
-| `joy_r2d_text_printx` | `JtextPrintx` | `(r2d, font, str, len, cr, cg, cb, ca, x, y)` |
+| `joy_core_create_window` | `Joy.Core.Window.Create` | `(title, w, h)` → handle |
+| `joy_r2d_create` | `Joy.R2d.Jr2d.Create` | `(window)` → handle |
+| `joy_r2d_font_create` | `Joy.R2d.Font.Create` | `(path, size)` → handle |
+| `joy_r2d_image_create` | `Joy.R2d.Image.Create` | `(r2d, path)` → handle |
+| `joy_r2d_shape_draw_rectangle` | `Joy.R2d.Shape.DrawRectangle` | `(r2d, mode, x, y, w, h)`（`jrect_t` 按字段展开） |
+| `joy_r2d_text_printx` | `Joy.R2d.Text.Printx` | `(r2d, font, str, cr, cg, cb, ca, x, y)` |
 
-脚本层名字由 `api/tools/naming.js` 的 `ALIASES` 冻结，C 名改了也不跟着变。
+脚本层路径由 IDL 的 `class` / `method` 字段决定，C 名改了也不跟着变。
 
-配套用法：`R2dSetColorf(r2d, r, g, b, a)` 先设颜色，再 `ShapeDrawRectangle(..., "fill")`
-画实心、`"line"` 画描边；`R2dBegin` 用当前颜色清屏。
+配套用法：`Joy.R2d.Jr2d.SetColorf(...)` 先设颜色，再 `Joy.R2d.Shape.DrawRectangle(..., "fill")`
+画实心、`"line"` 画描边；`Joy.R2d.Jr2d.Begin` 用当前颜色清屏。
 
 **仍然只能走旧胶水 / 退化的两处**（`L3` 未开放，见第 5 节）：
 事件输入（`keypressed` / `mousepressed` 回调不在 IDL）、文字宽度测量
 （`joy_r2d_text_measurex` 是 `int*` 输出参数）。图片绘制已由全标量 L1
-`joy_r2d_image_draw_rect` 绕开 `jrect_t*`：四份示例统一用 `ImageCreate` +
-`ImageDrawRect` 画真实贴图，加载失败才退回同尺寸色块。
+`joy_r2d_image_draw_rect` 绕开 `jrect_t*`：四份示例统一用 `Joy.R2d.Image.Create` +
+`Joy.R2d.Image.DrawRect` 画真实贴图，加载失败才退回同尺寸色块。
 
 ## 5. 已核实的能力边界
 
 > 下表是**旧手写胶水时代的历史记录**（`modules/*/bindings/legacy/` 已删除）。
-> 当前四份示例的窗口与绘制全部走生成链路 `Joy.Api.Bindings.*`（见第 4 节），
+> 当前四份示例的窗口与绘制全部走生成链路 `Joy.<域>.<类>.<方法>`（见第 4 节），
 > 表里的 `window.create` / `r2d.print` / `Joy.Draw.*` 等都已不存在，保留仅供对照
 > 早期设计，不要据此写新代码。
 
@@ -242,8 +242,8 @@ C# 是强类型包装 `Joy.Api.Bindings.Xxx(...)`（返回 `Jwindow` / `Jr2d` / 
    不影响冒烟指纹（断言只看逻辑数值）。
 2. **JS 的 `r2d` 没有图片函数**。`new_image` / `draw_image` / `draw_image_ex` /
    `free_image` 只在 Lua 版注册了，JS 版缺失。这是旧胶水时代 `js/` 把精灵画成
-   同尺寸色块的原因；当前四份示例已全量改走生成链路，统一用 `ImageCreate` +
-   `ImageDrawRect` 画真实贴图，此差异不再影响渲染。
+   同尺寸色块的原因；当前四份示例已全量改走生成链路，统一用 `Joy.R2d.Image.Create` +
+   `Joy.R2d.Image.DrawRect` 画真实贴图，此差异不再影响渲染。
 3. **Lua 的 `joy.keyboard.is_down(event, "A")` 不适合做游戏输入**：它要传单个
    `SDL_Event`、且键名表只有 A/Q/ESCAPE/SPACE/四个方向共 8 个（没有 W/S/D/J/Return）。
    Lua 版改为在 `joy.keypressed` / `joy.keyreleased` 里自维护按键表，与 C++/C#

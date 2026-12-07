@@ -420,7 +420,7 @@ static bool csx_init_android(csx_p csx)
                 return false;
         }
 
-        /* 程序集目录：main.cpp 已把 BCL + JoyGame.dll + Joy.Bindings.dll
+        /* 程序集目录：main.cpp 已把 BCL + JoyGame.dll + Joy.dll
          * 解到 SDL_GetPrefPath，并把路径放进 JOY_CLR_LIB_DIR。
          * 迁移前经验：必须显式 mono_set_assemblies_path，否则 mono 只按 CWD("/")
          * 找 CoreLib，mono_jit_init 直接 abort（Android 启动闪退）。 */
@@ -582,7 +582,7 @@ bool csx_load_assembly(csx_p csx, const char* filename)
                          * count=0 → csopen_* 没执行（架构/链接问题）；
                          * lookup=NULL → 名字对不上；
                          * 两者都 OK → 异常来自 C# 内部（BCL/类型解析）。 */
-                        void* probe = csx_lookup_internal_call("Joy.Api.Native::LcgRandomCreate");
+                        void* probe = csx_lookup_internal_call("Joy.Internal.Native::LcgRandomCreate");
                         char pb[320];
                         snprintf(pb, sizeof(pb),
                                  "P9a C侧表 count=%d 首项lookup=%s asm_dir=%s",

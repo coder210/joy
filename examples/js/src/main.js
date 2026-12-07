@@ -8,7 +8,7 @@
  *   1. 模块是**全局对象** r2d / window / keyboard / console，不是 joy.r2d；
  *      只有生命周期回调挂在全局 joy 对象上（jsx_call_joy 走这条路）。
  *   2. r2d 表里没有图片相关函数（new_image / draw_image / draw_image_ex）。
- *      当前示例已全量改走生成链路：用 B.ImageCreate + B.ImageDrawRect 画
+ *      当前示例已全量改走生成链路：用 Joy.R2d.Image.Create + Joy.R2d.Image.DrawRect 画
  *      真实贴图（全标量版，srcrect 固定 NULL），加载失败才退回同尺寸色块。
  *
  * 宿主（../main.cpp）只往这里推：joy.init / joy.update(dt) / joy.draw / joy.frame_end。
@@ -94,36 +94,35 @@ function down(sc) { return nowKeys[sc] === true; }
 function pressed(sc) { return nowKeys[sc] === true && prevKeys[sc] !== true; }
 
 /* ---------------- 绘制辅助（全部走生成链路） ----------------
- * 窗口、渲染、矩形、直线、字体、文字都走 Joy.Api.Bindings.*，
+ * 窗口、渲染、矩形、直线、字体、文字都走 Joy.<域>.<类>.<方法>，
  * 不再用 r2d / window 那套旧手写胶水。
  * 唯一仍走旧胶水的是输入：joy.keypressed / joy.keyreleased 事件回调不在 IDL 里。 */
-var B = Joy.Api.Bindings;
 
 function setColor(r, g, b, a) {
-    B.R2dSetColorf(ren, r / 255.0, g / 255.0, b / 255.0,
+    Joy.R2d.Jr2d.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0,
                    (a === undefined ? 255 : a) / 255.0);
 }
 
 function fill(x, y, w, h, r, g, b, a) {
     setColor(r, g, b, a);
-    B.ShapeDrawRectangle(ren, "fill", x, y, w, h);
+    Joy.R2d.Shape.DrawRectangle(ren, "fill", x, y, w, h);
 }
 
 function stroke(x, y, w, h, r, g, b, a) {
     setColor(r, g, b, a);
-    B.ShapeDrawRectangle(ren, "line", x, y, w, h);
+    Joy.R2d.Shape.DrawRectangle(ren, "line", x, y, w, h);
 }
 
 // *_f 系列参数是归一化比例（joy_r2d_fpx 会乘窗口宽高），这里传的是像素坐标，
-// 必须用非 _f 的 ShapeDrawLine，否则网格线会被放大到屏幕外。
+// 必须用非 _f 的 Joy.R2d.Shape.DrawLine，否则网格线会被放大到屏幕外。
 function drawLine(x1, y1, x2, y2, r, g, b, a) {
     setColor(r, g, b, a);
-    B.ShapeDrawLine(ren, x1, y1, x2, y2);
+    Joy.R2d.Shape.DrawLine(ren, x1, y1, x2, y2);
 }
 
 function text(s, x, y, r, g, b) {
     if (!hasFont) return;
-    B.JtextPrintx(ren, fontSmall, s,
+    Joy.R2d.Text.Printx(ren, fontSmall, s,
                   r === undefined ? 232 : r,
                   g === undefined ? 236 : g,
                   b === undefined ? 245 : b, 255, x, y);
@@ -138,7 +137,7 @@ function textCenter(s, cx, cy, big, r, g, b) {
     var f = big ? fontBig : fontSmall;
     var size = big ? 22 : 12;
     var w = textWidth(s, size);
-    B.JtextPrintx(ren, f, s,
+    Joy.R2d.Text.Printx(ren, f, s,
                   r === undefined ? 232 : r,
                   g === undefined ? 236 : g,
                   b === undefined ? 245 : b, 255,
@@ -147,11 +146,11 @@ function textCenter(s, cx, cy, big, r, g, b) {
 
 var imgPlayer, imgEnemy;
 
-// ImageDrawRect 是全标量版（srcrect 固定 NULL 表示整张图），绕开了
+// Joy.R2d.Image.DrawRect 是全标量版（srcrect 固定 NULL 表示整张图），绕开了
 // joy_rect_t* 无法进 joy_value 的 L3 限制；句柄为空时退回同尺寸色块。
 function sprite(img, cx, cy, size, r, g, b) {
     if (img) {
-        B.ImageDrawRect(ren, img, cx - size * 0.5, cy - size * 0.5, size, size);
+        Joy.R2d.Image.DrawRect(ren, img, cx - size * 0.5, cy - size * 0.5, size, size);
     } else {
         fill(cx - size * 0.5, cy - size * 0.5, size, size, r, g, b);
     }
@@ -167,13 +166,13 @@ var FONT_CANDIDATES = [
 /* 贴图由 CMake 部署到 sprites/；加载失败时兜住 duk_error，
  * 让 sprite 退回色块而不是中断整个脚本。 */
 function tryImage(path) {
-    try { return B.ImageCreate(ren, path); } catch (e) { return null; }
+    try { return Joy.R2d.Image.Create(ren, path); } catch (e) { return null; }
 }
 
 function loadAssets() {
     /* 生成链路的 handle 在脚本层无法判空，只认仓内自带的那份字体 */
-    fontSmall = B.FontCreate(FONT_CANDIDATES[0], 12);
-    fontBig = B.FontCreate(FONT_CANDIDATES[0], 22);
+    fontSmall = Joy.R2d.Font.Create(FONT_CANDIDATES[0], 12);
+    fontBig = Joy.R2d.Font.Create(FONT_CANDIDATES[0], 22);
     hasFont = true;
     imgPlayer = tryImage("sprites/player.png");
     imgEnemy = tryImage("sprites/enemy.png");
@@ -524,12 +523,12 @@ function smokeAfterTick() {
 
 /* ---------------- joy 回调 ---------------- */
 joy.init = function () {
-    win = B.CreateWindow("Joy JS Topdown", W, H);
-    ren = B.R2dCreate(win);
+    win = Joy.Core.Window.Create("Joy JS Topdown", W, H);
+    ren = Joy.R2d.Jr2d.Create(win);
     // 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
     // 覆盖 joy_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
     // 按 480x320 绘制只占屏幕一角。LETTERBOX 等比缩放居中、不拉伸。
-    B.R2dSetLogicalPresentationMode(ren, W, H, 2); // JOY_EXAMPLE_PRESENTATION_LETTERBOX
+    Joy.R2d.Jr2d.SetLogicalPresentationMode(ren, W, H, 2); // JOY_EXAMPLE_PRESENTATION_LETTERBOX
 
     loadAssets();
     enterMenu();
@@ -556,15 +555,15 @@ joy.update = function (dt) {
 
 joy.draw = function () {
     var bg = (S.scene === "over") ? [14, 12, 18] : [16, 18, 26];
-    /* R2dBegin 用「当前颜色」清屏，所以先设清屏色再 begin */
-    B.R2dSetColorf(ren, bg[0] / 255.0, bg[1] / 255.0, bg[2] / 255.0, 1.0);
-    B.R2dBegin(ren);
+    /* Joy.R2d.Jr2d.Begin 用「当前颜色」清屏，所以先设清屏色再 begin */
+    Joy.R2d.Jr2d.SetColorf(ren, bg[0] / 255.0, bg[1] / 255.0, bg[2] / 255.0, 1.0);
+    Joy.R2d.Jr2d.Begin(ren);
 
     if (S.scene === "menu") renderMenu();
     else if (S.scene === "play") renderPlay();
     else renderOver();
 
-    B.R2dEnd(ren);
+    Joy.R2d.Jr2d.End(ren);
 };
 
 joy.frame_end = function () {

@@ -29,6 +29,14 @@ const DOMAINS = new Set([
   'codec',  // msgpack 打包/解包封装（序列化编解码，原 script 域）
 ]);
 
+/* 域 → 脚本层/公开 API 的次级命名空间。math 用 Jmath 而不是 Math：
+ * Joy.Math 会遮蔽 System.Math。三端（cs / lua / js）必须用同一份映射。 */
+const NAMESPACES = {
+  core: 'Core', math: 'Jmath', collision: 'Collision', r2d: 'R2d', r3d: 'R3d',
+  scene: 'Scene', net: 'Net', sys: 'Sys', audio: 'Audio', codec: 'Codec',
+};
+function nsOf(domain) { return NAMESPACES[domain] || 'Core'; }
+
 /* 三段式新名字 → 域名；不符合（存量名字、拼错的前缀）返回 null。
  * 严格校验域白名单，joy_foo_bar 里 foo 不在清单时不能混过门禁。 */
 function namespacedDomain(name) {
@@ -1207,5 +1215,5 @@ function handleClass(ret) { return HANDLE_ALIASES[ret] || pascal(ret.replace(/_p
 
 module.exports = {
   isOpaque, pascal, methodName, handleClass,
-  NS_PREFIX, DOMAINS, namespacedDomain, isNamespaced, ALIASES,
+  NS_PREFIX, DOMAINS, NAMESPACES, nsOf, namespacedDomain, isNamespaced, ALIASES,
 };

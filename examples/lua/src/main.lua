@@ -38,10 +38,9 @@ local BULLET_DAMAGE = 1
 local SPRITE_SRC = 64
 
 -- ---- 生成链路（IDL → thunks → 三端同名） ----
--- 窗口、渲染、矩形、直线、字体、文字全部走 Joy.Api.Bindings.*，
+-- 窗口、渲染、矩形、直线、字体、文字全部走生成链路 Joy.<域>.<类>.<方法>，
 -- 不再用 joy.window / joy.r2d 那套旧手写胶水。
 -- 唯一仍走旧胶水的是输入：keypressed / keyreleased 等事件回调不在 IDL 里。
-local B = Joy.Api.Bindings
 
 -- SDL_Scancode 常用键
 local SC = {
@@ -114,29 +113,29 @@ end
 
 -- ---------------- 绘制辅助（全部走生成链路） ----------------
 local function set_color(r, g, b, a)
-    B.R2dSetColorf(ren, r / 255.0, g / 255.0, b / 255.0, (a or 255) / 255.0)
+    Joy.R2d.Jr2d.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0, (a or 255) / 255.0)
 end
 
 local function fill(x, y, w, h, r, g, b, a)
     set_color(r, g, b, a)
-    B.ShapeDrawRectangle(ren, "fill", x, y, w, h)
+    Joy.R2d.Shape.DrawRectangle(ren, "fill", x, y, w, h)
 end
 
 local function stroke(x, y, w, h, r, g, b, a)
     set_color(r, g, b, a)
-    B.ShapeDrawRectangle(ren, "line", x, y, w, h)
+    Joy.R2d.Shape.DrawRectangle(ren, "line", x, y, w, h)
 end
 
 -- *_f 系列参数是归一化比例（joy_r2d_fpx 会乘窗口宽高），这里传的是像素坐标，
--- 必须用非 _f 的 ShapeDrawLine，否则网格线会被放大到屏幕外。
+-- 必须用非 _f 的 Joy.R2d.Shape.DrawLine，否则网格线会被放大到屏幕外。
 local function draw_line(x1, y1, x2, y2, r, g, b, a)
     set_color(r, g, b, a)
-    B.ShapeDrawLine(ren, x1, y1, x2, y2)
+    Joy.R2d.Shape.DrawLine(ren, x1, y1, x2, y2)
 end
 
 local function text(s, x, y, r, g, b)
     if not has_font then return end
-    B.JtextPrintx(ren, font_small, s, r or 232, g or 236, b or 245, 255, x, y)
+    Joy.R2d.Text.Printx(ren, font_small, s, r or 232, g or 236, b or 245, 255, x, y)
 end
 
 -- 生成链路里 joy_r2d_text_measurex 是 L3（int* 输出参数）尚未开放，
@@ -151,17 +150,17 @@ local function text_center(s, cx, cy, big, r, g, b)
     local f = big and font_big or font_small
     local size = big and 22 or 12
     local w = text_width(s, size)
-    B.JtextPrintx(ren, f, s, r or 232, g or 236, b or 245, 255,
+    Joy.R2d.Text.Printx(ren, f, s, r or 232, g or 236, b or 245, 255,
                   cx - w * 0.5, cy - size * 0.5)
 end
 
 local img_player, img_enemy
 
--- ImageDrawRect 是全标量版（srcrect 固定 NULL 表示整张图），绕开了
+-- Joy.R2d.Image.DrawRect 是全标量版（srcrect 固定 NULL 表示整张图），绕开了
 -- jrect_t* 无法进 joy_value 的 L3 限制；句柄为 nil 时退回同尺寸色块。
 local function sprite(img, cx, cy, size, fr, fg, fb)
     if img then
-        B.ImageDrawRect(ren, img, cx - size * 0.5, cy - size * 0.5, size, size)
+        Joy.R2d.Image.DrawRect(ren, img, cx - size * 0.5, cy - size * 0.5, size, size)
     else
         fill(cx - size * 0.5, cy - size * 0.5, size, size, fr, fg, fb)
     end
@@ -177,15 +176,15 @@ local FONT_CANDIDATES = {
 -- 贴图由 CMake 部署到 sprites/；万一加载失败，pcall 兜住 thunk 的
 -- JOY_ERR_CREATE，让 sprite 退回色块而不是中断整个脚本。
 local function try_image(path)
-    local ok, h = pcall(B.ImageCreate, ren, path)
+    local ok, h = pcall(Joy.R2d.Image.Create, ren, path)
     return ok and h or nil
 end
 
 local function load_assets()
     -- 生成链路的 handle 是 userdata，脚本层无法判断其内部指针是否为 0，
     -- 所以只认仓内自带的那份字体（四份示例共享 assets，构建时必被拷贝）。
-    font_small = B.FontCreate(FONT_CANDIDATES[1], 12)
-    font_big = B.FontCreate(FONT_CANDIDATES[1], 22)
+    font_small = Joy.R2d.Font.Create(FONT_CANDIDATES[1], 12)
+    font_big = Joy.R2d.Font.Create(FONT_CANDIDATES[1], 22)
     has_font = true
     img_player = try_image("sprites/player.png")
     img_enemy = try_image("sprites/enemy.png")
@@ -553,12 +552,12 @@ end
 
 -- ---------------- joy 回调 ----------------
 function joy.init()
-    win = B.CreateWindow("Joy Lua Topdown", W, H)
-    ren = B.R2dCreate(win)
+    win = Joy.Core.Window.Create("Joy Lua Topdown", W, H)
+    ren = Joy.R2d.Jr2d.Create(win)
     -- 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
     -- 覆盖 joy_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
     -- 按 480x320 绘制只占屏幕一角。LETTERBOX 等比缩放居中、不拉伸。
-    B.R2dSetLogicalPresentationMode(ren, W, H, 2) -- JOY_EXAMPLE_PRESENTATION_LETTERBOX
+    Joy.R2d.Jr2d.SetLogicalPresentationMode(ren, W, H, 2) -- JOY_EXAMPLE_PRESENTATION_LETTERBOX
 
     load_assets()
     enter_menu()
@@ -589,9 +588,9 @@ end
 
 function joy.draw()
     local bg = (S.scene == "over") and { 14, 12, 18 } or { 16, 18, 26 }
-    -- R2dBegin 用「当前颜色」清屏，所以先设清屏色再 begin
-    B.R2dSetColorf(ren, bg[1] / 255.0, bg[2] / 255.0, bg[3] / 255.0, 1.0)
-    B.R2dBegin(ren)
+    -- Joy.R2d.Jr2d.Begin 用「当前颜色」清屏，所以先设清屏色再 begin
+    Joy.R2d.Jr2d.SetColorf(ren, bg[1] / 255.0, bg[2] / 255.0, bg[3] / 255.0, 1.0)
+    Joy.R2d.Jr2d.Begin(ren)
 
     if S.scene == "menu" then
         render_menu()
@@ -601,7 +600,7 @@ function joy.draw()
         render_over()
     end
 
-    B.R2dEnd(ren)
+    Joy.R2d.Jr2d.End(ren)
 end
 
 function joy.frame_end(dt)

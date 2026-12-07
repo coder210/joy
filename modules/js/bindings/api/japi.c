@@ -1,8 +1,9 @@
 /*
  * JavaScript(duktape) 后端薄适配（IDL 驱动）。
  *
- * 遍历 joy_thunks_table()，把每条开放 API 注册成全局
- * `Joy.Api.Bindings.<PascalName>`，与 cs / lua 端同名、同参数顺序、同句柄语义。
+ * 遍历 joy_thunks_table()，把每条开放 API 注册成嵌套对象
+ * `Joy.<Ns>.<Cls>.<Method>`（如 Joy.Jmath.Fp.One / Joy.R2d.Image.DrawEx），
+ * 与 cs / lua 端同名、同参数顺序、同句柄语义。
  *
  * 唯一和 JS 相关的只有三件事：
  *   1. joy_value <-> duktape 值转换（按注册表里的 arg_kinds / ret_kind）
@@ -144,19 +145,19 @@ static duk_ret_t jsapi_dispatch(duk_context* ctx)
 
         tab = joy_thunks_table(&count);
         if (idx < 0 || idx >= count) {
-                return duk_error(ctx, DUK_ERR_ERROR, "Joy.Api.Bindings: bad index");
+                return duk_error(ctx, DUK_ERR_ERROR, "Joy: bad binding index");
         }
         e = &tab[idx];
 
         n = duk_get_top(ctx);
         if (n != e->argc) {
                 return duk_error(ctx, DUK_ERR_TYPE_ERROR,
-                        "Joy.Api.Bindings.%s expects %d argument(s), got %d",
-                        e->script_name, e->argc, n);
+                        "Joy.%s.%s.%s expects %d argument(s), got %d",
+                        e->ns, e->cls, e->method, e->argc, n);
         }
         if (n > JSAPI_MAX_ARGS) {
                 return duk_error(ctx, DUK_ERR_RANGE_ERROR,
-                        "Joy.Api.Bindings.%s: too many arguments", e->script_name);
+                        "Joy.%s.%s.%s: too many arguments", e->ns, e->cls, e->method);
         }
 
         for (i = 0; i < n; i++) {
@@ -172,8 +173,8 @@ static duk_ret_t jsapi_dispatch(duk_context* ctx)
                         duk_uint_t lo, hi;
                         if (!duk_is_object(ctx, i) || !duk_has_prop_string(ctx, i, JSAPI_HANDLE_LO)) {
                                 return duk_error(ctx, DUK_ERR_TYPE_ERROR,
-                                        "Joy.Api.Bindings.%s: argument #%d is not a joy handle",
-                                        e->script_name, i + 1);
+                                        "Joy.%s.%s.%s: argument #%d is not a joy handle",
+                                        e->ns, e->cls, e->method, i + 1);
                         }
                         duk_get_prop_string(ctx, i, JSAPI_HANDLE_LO);
                         lo = duk_get_uint(ctx, -1);
@@ -186,16 +187,16 @@ static duk_ret_t jsapi_dispatch(duk_context* ctx)
                 }
                 default:
                         return duk_error(ctx, DUK_ERR_TYPE_ERROR,
-                                "Joy.Api.Bindings.%s: unsupported argument #%d",
-                                e->script_name, i + 1);
+                                "Joy.%s.%s.%s: unsupported argument #%d",
+                                e->ns, e->cls, e->method, i + 1);
                 }
         }
 
         st = JOY_OK;
         r = e->fn(args, n, &st);
         if (st != JOY_OK) {
-                return duk_error(ctx, DUK_ERR_ERROR, "Joy.Api.Bindings.%s failed: %s (%s)",
-                        e->script_name, joy_status_name(st),
+                return duk_error(ctx, DUK_ERR_ERROR, "Joy.%s.%s.%s failed: %s (%s)",
+                        e->ns, e->cls, e->method, joy_status_name(st),
                         joy_last_error_where() ? joy_last_error_where() : "?");
         }
 
@@ -213,6 +214,31 @@ static duk_ret_t jsapi_dispatch(duk_context* ctx)
         }
 }
 
+/* 把一条绑定挂到 Joy.<ns>.<cls>.<method>（栈顶必须是 Joy 对象）。 */
+static void jsapi_set_nested(duk_context* ctx, const char* ns, const char* cls,
+                             const char* method, int idx)
+{
+        duk_get_prop_string(ctx, -1, ns);
+        if (!duk_is_object(ctx, -1)) {
+                duk_pop(ctx);
+                duk_push_object(ctx);
+                duk_dup(ctx, -1);
+                duk_put_prop_string(ctx, -3, ns);
+        }
+        duk_get_prop_string(ctx, -1, cls);
+        if (!duk_is_object(ctx, -1)) {
+                duk_pop(ctx);
+                duk_push_object(ctx);
+                duk_dup(ctx, -1);
+                duk_put_prop_string(ctx, -3, cls);
+        }
+        duk_push_c_function(ctx, jsapi_dispatch, DUK_VARARGS);
+        duk_push_int(ctx, idx);
+        duk_put_prop_string(ctx, -2, JSAPI_IDX_KEY);
+        duk_put_prop_string(ctx, -2, method);
+        duk_pop_2(ctx);
+}
+
 void jsopen_api(void* ctxv)
 {
         duk_context* ctx = (duk_context*)ctxv;
@@ -225,16 +251,8 @@ void jsopen_api(void* ctxv)
 
         duk_push_global_object(ctx);
         duk_push_object(ctx);  /* Joy */
-        duk_push_object(ctx);  /* Joy.Api */
-        duk_push_object(ctx);  /* Joy.Api.Bindings */
-        for (i = 0; i < count; i++) {
-                duk_push_c_function(ctx, jsapi_dispatch, DUK_VARARGS);
-                duk_push_int(ctx, i);
-                duk_put_prop_string(ctx, -2, JSAPI_IDX_KEY);
-                duk_put_prop_string(ctx, -2, tab[i].script_name);
-        }
-        duk_put_prop_string(ctx, -2, "Bindings");
-        duk_put_prop_string(ctx, -2, "Api");
+        for (i = 0; i < count; i++)
+                jsapi_set_nested(ctx, tab[i].ns, tab[i].cls, tab[i].method, i);
         duk_put_prop_string(ctx, -2, "Joy");
         duk_pop(ctx);
 }
@@ -249,21 +267,21 @@ const char* jsopen_api_selftest(void)
 
         jsopen_api(ctx);
         if (duk_peval_string(ctx,
-                "var t = Joy.Api.Bindings.GetTicks();\n"
+                "var t = Joy.Core.App.GetTicks();\n"
                 "if (typeof t !== 'number' || t < 0) throw new Error('ticks');\n"
-                "var c = Joy.Api.Bindings.JtextCacheGetCount();\n"
+                "var c = Joy.R2d.Text.CacheGetCount();\n"
                 "if (typeof c !== 'number') throw new Error('cache');\n"
-                "var r = Joy.Api.Bindings.LcgRandomCreate(12345);\n"
-                "var a = Joy.Api.Bindings.LcgRandomNext(r);\n"
-                "var b = Joy.Api.Bindings.LcgRandomNext(r);\n"
+                "var r = Joy.Core.Lcg.RandomCreate(12345);\n"
+                "var a = Joy.Core.Lcg.RandomNext(r);\n"
+                "var b = Joy.Core.Lcg.RandomNext(r);\n"
                 "if (a === b) throw new Error('lcg');\n"
                 "var threw = false;\n"
-                "try { Joy.Api.Bindings.LcgRandomNext(1); } catch (e) { threw = true; }\n"
+                "try { Joy.Core.Lcg.RandomNext(1); } catch (e) { threw = true; }\n"
                 "if (!threw) throw new Error('type guard');\n"
                 /* 状态是单个 uint64，直接返回数字。 */
-                "var st = Joy.Api.Bindings.LcgRandomGetState(r);\n"
+                "var st = Joy.Core.Lcg.RandomGetState(r);\n"
                 "if (typeof st !== 'number') throw new Error('lcg/state');\n"
-                "if (st !== Joy.Api.Bindings.LcgRandomGetState(r)) throw new Error('lcg/state stable');\n"
+                "if (st !== Joy.Core.Lcg.RandomGetState(r)) throw new Error('lcg/state stable');\n"
                 "r = null;\n") != 0) {
                 snprintf(errbuf, sizeof(errbuf), "js/%s", duk_safe_to_string(ctx, -1));
                 duk_destroy_heap(ctx);

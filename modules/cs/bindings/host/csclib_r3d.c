@@ -182,15 +182,15 @@ static void w_draw_mesh_lit_color(uint64_t r, uint64_t m, const float* mat,
 
 void csopen_r3d(void)
 {
-        csx_register_internal_call("Joy.Api.R3dExt::r3d_create", (const void*)w_r3d_create);
-        csx_register_internal_call("Joy.Api.R3dExt::borrow_r3d", (const void*)w_borrow_r3d);
-        csx_register_internal_call("Joy.Api.R3dExt::draw_mesh_solid_basis", (const void*)w_draw_mesh_solid_basis);
-        csx_register_internal_call("Joy.Api.R3dExt::draw_wire_basis", (const void*)w_draw_wire_basis);
-        csx_register_internal_call("Joy.Api.R3dExt::world_to_screen", (const void*)w_world_to_screen);
-        csx_register_internal_call("Joy.Api.R3dExt::get_window_size", (const void*)w_get_window_size);
-        csx_register_internal_call("Joy.Api.R3dExt::mesh_custom", (const void*)w_mesh_custom);
-        csx_register_internal_call("Joy.Api.R3dExt::mesh_lit_cube", (const void*)w_mesh_lit_cube);
-        csx_register_internal_call("Joy.Api.R3dExt::mesh_lit_plane", (const void*)w_mesh_lit_plane);
-        csx_register_internal_call("Joy.Api.R3dExt::mesh_lit_sphere", (const void*)w_mesh_lit_sphere);
-        csx_register_internal_call("Joy.Api.R3dExt::draw_mesh_lit_color", (const void*)w_draw_mesh_lit_color);
+        csx_register_internal_call("Joy.R3d.R3dExt::r3d_create", (const void*)w_r3d_create);
+        csx_register_internal_call("Joy.R3d.R3dExt::borrow_r3d", (const void*)w_borrow_r3d);
+        csx_register_internal_call("Joy.R3d.R3dExt::draw_mesh_solid_basis", (const void*)w_draw_mesh_solid_basis);
+        csx_register_internal_call("Joy.R3d.R3dExt::draw_wire_basis", (const void*)w_draw_wire_basis);
+        csx_register_internal_call("Joy.R3d.R3dExt::world_to_screen", (const void*)w_world_to_screen);
+        csx_register_internal_call("Joy.R3d.R3dExt::get_window_size", (const void*)w_get_window_size);
+        csx_register_internal_call("Joy.R3d.R3dExt::mesh_custom", (const void*)w_mesh_custom);
+        csx_register_internal_call("Joy.R3d.R3dExt::mesh_lit_cube", (const void*)w_mesh_lit_cube);
+        csx_register_internal_call("Joy.R3d.R3dExt::mesh_lit_plane", (const void*)w_mesh_lit_plane);
+        csx_register_internal_call("Joy.R3d.R3dExt::mesh_lit_sphere", (const void*)w_mesh_lit_sphere);
+        csx_register_internal_call("Joy.R3d.R3dExt::draw_mesh_lit_color", (const void*)w_draw_mesh_lit_color);
 }

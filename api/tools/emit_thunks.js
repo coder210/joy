@@ -45,7 +45,7 @@ const SCALAR = {
   'char*':         { kind: 'JOY_V_STR',  acc: 'as.str',  cast: '(const char*)',    wrap: 'joy_v_str',  sample: '""' },
 };
 
-const { isOpaque, methodName } = require('./naming');
+const { isOpaque, methodName, nsOf } = require('./naming');
 const { collectStructs, canExpand, expandParams, structLayoutOf, effectiveEntry, arrayElemInfo,
   structTopLayout } = require('./structs');
 const LAYOUTS = collectStructs();
@@ -1050,7 +1050,9 @@ function buildThunks(entries) {
   for (const e of open) {
     const flat = inputParams(e, layouts);
     const kind = hasOutBundle(e) ? 'JOY_V_HANDLE' : retKind(e);
-    L.push('        { ' + q(e.domain) + ', ' + q(e.name) + ', ' + q(methodName(e.name))
+    L.push('        { ' + q(e.domain) + ', ' + q(nsOf(e.domain))
+      + ', ' + q(e.class || 'App') + ', ' + q(e.method || methodName(e.name))
+      + ', ' + q(e.name) + ', ' + q(methodName(e.name))
       + ', t_' + e.name + ', ' + flat.length + ', '
       + (flat.length ? 'k_' + e.name : 'NULL') + ', ' + kind + ' },');
   }

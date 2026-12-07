@@ -27,8 +27,8 @@
 | `thunks_generated.c` | 工具生成，勿手改 | `status: on` 的 L0/L1 及可展开的 L2 会生成 thunk、注册表与自检 |
 | `generated/joy_api_vtable.h` | 工具生成，勿手改 | 1029 个强签名函数指针 + 句柄薄包装 typedef（`joy_r2d_p`→`Jr2d`，编译期不可混传）+ `abi_version` / `size`（`char*` 返回不进 vtable） |
 | `generated/joy_api_vtable.c` | 工具生成，勿手改 | 每个可开放条目一个 shim（强签名 ↔ `joy_value`）、宿主侧填表 `joy_api_vtable_init()`、自检 `joy_api_vtable_selftest()` |
-| `modules/cs/bindings/api/api_generated.c` | 工具生成，勿手改 | Mono 值 → `joy_value[]` → `joy_api_call()`，注册 `Joy.Api.Native::*` |
-| `modules/cs/scripts/Api.generated.cs` | 工具生成，勿手改 | `Joy.Api.Bindings` / `Diagnostics` / 强类型句柄类，public API 无 `IntPtr` |
+| `modules/cs/bindings/api/api_generated.c` | 工具生成，勿手改 | Mono 值 → `joy_value[]` → `joy_api_call()`，注册 `Joy.Internal.Native::*` |
+| `modules/cs/scripts/Api.generated.cs` | 工具生成，勿手改 | `Joy.<域>.<类>.<方法>` / `Joy.Diagnostics` / 强类型句柄类，public API 无 `IntPtr` |
 | `modules/lua/bindings/api/lapi.c` | 人工 | Lua 薄适配：遍历注册表、`joy_value` ↔ Lua 值、句柄 userdata `__gc` |
 | `modules/js/bindings/api/japi.c` | 人工 | JS 薄适配：遍历注册表、`joy_value` ↔ duktape 值、句柄对象 finalizer |
 | `runtime/joy_value.*` | 人工 | 统一值容器（标量 / 字符串 / 句柄） |
@@ -476,12 +476,12 @@ type tag 被拒绝、`release` 后自动析构与计数配平、失效句柄不�
 
 | 后端 | 入口 | 脚本侧写法 | 句柄生命周期 |
 |---|---|---|---|
-| C# | `csopen_api()` | `Joy.Api.Bindings.GetTicks()` | finalizer → `Native.Release()` |
-| Lua | `luax_open_api(L)` | `Joy.Api.Bindings.GetTicks()` | userdata `__gc` |
-| JS | `jsopen_api(ctx)` | `Joy.Api.Bindings.GetTicks()` | object finalizer |
+| C# | `csopen_api()` | `Joy.Core.App.GetTicks()` | finalizer → `Native.Release()` |
+| Lua | `luax_open_api(L)` | `Joy.Core.App.GetTicks()` | userdata `__gc` |
+| JS | `jsopen_api(ctx)` | `Joy.Core.App.GetTicks()` | object finalizer |
 
 ```text
-Joy.Api.Bindings.GetTicks()   ← 三端同名、同参数顺序
+Joy.Core.App.GetTicks()   ← 三端同名、同参数顺序
   → 后端薄适配（cs: api_generated.c / lua: lapi.c / js: japi.c）
   → joy_api_call() / e->fn（按注册表）
   → thunks_generated.c：真正的 joy C API + joy_obj 句柄
@@ -507,7 +507,7 @@ GC 后 live 归零且 destroyed +1。
 （结构体入参展开、结构体返回拆分量），声明与实现都在 `generated/`，主头
 `joy.h` 只留一行 include；20 个 mat44 函数因 16 分量超限未接。
 三端都能调用这 1178 条（`joy.idl` 共 1191 条，13 条 `status:off` 见下节），
-主仓业务代码已通过 `Joy.Api.Bindings.*` 接入其中一部分（含 codec 域）。
+主仓业务代码已通过 `Joy.<域>.<类>.<方法>` 接入其中一部分（含 codec 域）。
 
 ### P2 收尾：定宽返回 / 参数上限 / 主题 / 自检
 

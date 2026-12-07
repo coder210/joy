@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Joy.Api
+namespace Joy.Core
 {
     /// <summary>MD5 桥：委托 joy_core_utils_md5x（与 C++ 帧同步 checksum 同一实现）。CoreCLR 函数指针表绑定。</summary>
     public static unsafe class CryptoExt
@@ -12,7 +12,7 @@ namespace Joy.Api
 
         internal static void Init()
         {
-            s_md5_hex = (delegate* unmanaged[Cdecl]<byte*, IntPtr>)NativeFuncs.Lookup("Joy.Api.CryptoExt::md5_hex");
+            s_md5_hex = (delegate* unmanaged[Cdecl]<byte*, IntPtr>)NativeFuncs.Lookup("Joy.Core.CryptoExt::md5_hex");
         }
 
         /// <summary>返回 32 字符小写 hex MD5（与 utils_md5x 完全一致）。</summary>

@@ -1,7 +1,9 @@
 using System;
 using System.Runtime.InteropServices;
+using Joy.Core;
+using Joy.R2d;
 
-namespace Joy.Api
+namespace Joy.R3d
 {
     /// <summary>
     /// r3d L3/L2 手写适配第二批。CoreCLR 函数指针表绑定。
@@ -36,28 +38,28 @@ namespace Joy.Api
 
         internal static void Init()
         {
-            s_create_texture = (delegate* unmanaged[Cdecl]<ulong, int, int, byte*, byte, IntPtr>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::create_texture");
-            s_load_texture_png = (delegate* unmanaged[Cdecl]<ulong, byte*, int*, int*, IntPtr>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::load_texture_png");
-            s_get_logical_presentation = (delegate* unmanaged[Cdecl]<ulong, int*, int*, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::get_logical_presentation");
-            s_window_to_logical = (delegate* unmanaged[Cdecl]<ulong, float, float, float*, float*, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::window_to_logical");
-            s_logical_to_window = (delegate* unmanaged[Cdecl]<ulong, float, float, float*, float*, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::logical_to_window");
-            s_draw_mesh = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::draw_mesh");
-            s_draw_mesh_tex = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, IntPtr, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::draw_mesh_tex");
-            s_draw_mesh_lit_tex = (delegate* unmanaged[Cdecl]<ulong, ulong, float*, IntPtr, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::draw_mesh_lit_tex");
-            s_set_light_block = (delegate* unmanaged[Cdecl]<ulong, float*, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::set_light_block");
-            s_button_create = (delegate* unmanaged[Cdecl]<float, float, float, float, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::button_create");
-            s_label_create = (delegate* unmanaged[Cdecl]<float, float, float, byte, byte, byte, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::label_create");
-            s_input_create = (delegate* unmanaged[Cdecl]<float, float, float, float, float, byte, byte, byte, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::input_create");
-            s_combobox_input_create = (delegate* unmanaged[Cdecl]<float, float, float, float, float, byte, byte, byte, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::combobox_input_create");
-            s_slider_create = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::slider_create");
-            s_checkbox_create = (delegate* unmanaged[Cdecl]<float, float, float, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::checkbox_create");
-            s_input_get_text = (delegate* unmanaged[Cdecl]<ulong, IntPtr>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::input_get_text");
-            s_combobox_input_get_text = (delegate* unmanaged[Cdecl]<ulong, IntPtr>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::combobox_input_get_text");
+            s_create_texture = (delegate* unmanaged[Cdecl]<ulong, int, int, byte*, byte, IntPtr>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::create_texture");
+            s_load_texture_png = (delegate* unmanaged[Cdecl]<ulong, byte*, int*, int*, IntPtr>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::load_texture_png");
+            s_get_logical_presentation = (delegate* unmanaged[Cdecl]<ulong, int*, int*, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::get_logical_presentation");
+            s_window_to_logical = (delegate* unmanaged[Cdecl]<ulong, float, float, float*, float*, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::window_to_logical");
+            s_logical_to_window = (delegate* unmanaged[Cdecl]<ulong, float, float, float*, float*, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::logical_to_window");
+            s_draw_mesh = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::draw_mesh");
+            s_draw_mesh_tex = (delegate* unmanaged[Cdecl]<ulong, ulong, float, float, float, float, float, float, IntPtr, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::draw_mesh_tex");
+            s_draw_mesh_lit_tex = (delegate* unmanaged[Cdecl]<ulong, ulong, float*, IntPtr, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::draw_mesh_lit_tex");
+            s_set_light_block = (delegate* unmanaged[Cdecl]<ulong, float*, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::set_light_block");
+            s_button_create = (delegate* unmanaged[Cdecl]<float, float, float, float, byte*, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::button_create");
+            s_label_create = (delegate* unmanaged[Cdecl]<float, float, float, byte, byte, byte, byte*, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::label_create");
+            s_input_create = (delegate* unmanaged[Cdecl]<float, float, float, float, float, byte, byte, byte, byte*, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::input_create");
+            s_combobox_input_create = (delegate* unmanaged[Cdecl]<float, float, float, float, float, byte, byte, byte, byte*, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::combobox_input_create");
+            s_slider_create = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::slider_create");
+            s_checkbox_create = (delegate* unmanaged[Cdecl]<float, float, float, byte*, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::checkbox_create");
+            s_input_get_text = (delegate* unmanaged[Cdecl]<ulong, IntPtr>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::input_get_text");
+            s_combobox_input_get_text = (delegate* unmanaged[Cdecl]<ulong, IntPtr>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::combobox_input_get_text");
             s_slider_set_colors = (delegate* unmanaged[Cdecl]<ulong,
                 byte, byte, byte, byte, byte, byte, byte, byte,
-                byte, byte, byte, byte, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::slider_set_colors");
-            s_checkbox_set_state = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::checkbox_set_state");
-            s_checkbox_get_state = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.Api.R3dExtPlus::checkbox_get_state");
+                byte, byte, byte, byte, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::slider_set_colors");
+            s_checkbox_set_state = (delegate* unmanaged[Cdecl]<ulong, int, void>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::checkbox_set_state");
+            s_checkbox_get_state = (delegate* unmanaged[Cdecl]<ulong, int>)NativeFuncs.Lookup("Joy.R3d.R3dExtPlus::checkbox_get_state");
         }
 
         // ---- private 包装（string -> UTF-8, out -> 指针, 数组 -> fixed）----

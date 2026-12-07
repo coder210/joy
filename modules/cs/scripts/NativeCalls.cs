@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 // 手写的 C# → C internal call（CoreCLR 函数指针表绑定）。
 // 对应的 C 实现位于 modules/cs/bindings/host/csclib_{input,host}.c。
 // 这些 API 用标量参数，避免跨 ABI 传递结构体。
-// 绘制 / 字体 / 图片一律走生成链路 Joy.Api.Bindings，不在这里声明。
+// 绘制 / 字体 / 图片一律走生成链路 Joy.<域>.<类>.<方法>，不在这里声明。
 //
 // 类必须是 public：业务程序集通过 ProjectReference 引用本程序集。
 namespace Joy

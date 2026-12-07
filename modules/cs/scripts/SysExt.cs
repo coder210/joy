@@ -1,10 +1,10 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Joy.Api
+namespace Joy.Sys
 {
     /// <summary>
-    /// sys 域 socket API 现已通过 IDL byteArrayOut 开放（Bindings.SysRecvfrom 等），
+    /// sys 域 socket API 现已通过 IDL byteArrayOut 开放（Joy.Sys.SysExt.Recvfrom 等），
     /// 但生成包装每次都会返回新的 byte[] / string。这组 internal call
     /// （C 侧见 csclib_sys.c）保留调用方缓冲路径，供 LanDiscovery 这类每帧轮询
     /// 避免分配；调用的是同一套 joy sys API。

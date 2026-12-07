@@ -1,11 +1,13 @@
 using System;
 using System.Runtime.InteropServices;
+using Joy.Core;
+using Joy.R2d;
 
-namespace Joy.Api
+namespace Joy.R3d
 {
     /// <summary>
     /// r3d 的 L3 手写适配（IDL 里 status:off，生成器不出 thunk 的 API）。CoreCLR 函数指针表绑定。
-    /// 与 Joy.Api.Bindings 同程序集，可访问句柄类型的 internal Handle。
+    /// 与生成绑定同程序集（Joy.dll），可访问句柄类型的 internal Handle。
     /// </summary>
     public static unsafe class R3dExt
     {
@@ -25,17 +27,17 @@ namespace Joy.Api
 
         internal static void Init()
         {
-            s_borrow_r3d = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExt::borrow_r3d");
-            s_r3d_create = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExt::r3d_create");
-            s_draw_mesh_solid_basis = (delegate* unmanaged[Cdecl]<ulong, ulong, float*, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.Api.R3dExt::draw_mesh_solid_basis");
-            s_draw_wire_basis = (delegate* unmanaged[Cdecl]<ulong, ulong, float*, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.Api.R3dExt::draw_wire_basis");
-            s_world_to_screen = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float*, float*, byte>)NativeFuncs.Lookup("Joy.Api.R3dExt::world_to_screen");
-            s_get_window_size = (delegate* unmanaged[Cdecl]<ulong, int*, int*, void>)NativeFuncs.Lookup("Joy.Api.R3dExt::get_window_size");
-            s_mesh_custom = (delegate* unmanaged[Cdecl]<ulong, float*, int, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExt::mesh_custom");
-            s_mesh_lit_cube = (delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExt::mesh_lit_cube");
-            s_mesh_lit_plane = (delegate* unmanaged[Cdecl]<ulong, float, float, int, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExt::mesh_lit_plane");
-            s_mesh_lit_sphere = (delegate* unmanaged[Cdecl]<ulong, float, int, int, ulong>)NativeFuncs.Lookup("Joy.Api.R3dExt::mesh_lit_sphere");
-            s_draw_mesh_lit_color = (delegate* unmanaged[Cdecl]<ulong, ulong, float*, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.Api.R3dExt::draw_mesh_lit_color");
+            s_borrow_r3d = (delegate* unmanaged[Cdecl]<IntPtr, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExt::borrow_r3d");
+            s_r3d_create = (delegate* unmanaged[Cdecl]<ulong, byte*, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExt::r3d_create");
+            s_draw_mesh_solid_basis = (delegate* unmanaged[Cdecl]<ulong, ulong, float*, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.R3d.R3dExt::draw_mesh_solid_basis");
+            s_draw_wire_basis = (delegate* unmanaged[Cdecl]<ulong, ulong, float*, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.R3d.R3dExt::draw_wire_basis");
+            s_world_to_screen = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float*, float*, byte>)NativeFuncs.Lookup("Joy.R3d.R3dExt::world_to_screen");
+            s_get_window_size = (delegate* unmanaged[Cdecl]<ulong, int*, int*, void>)NativeFuncs.Lookup("Joy.R3d.R3dExt::get_window_size");
+            s_mesh_custom = (delegate* unmanaged[Cdecl]<ulong, float*, int, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExt::mesh_custom");
+            s_mesh_lit_cube = (delegate* unmanaged[Cdecl]<ulong, float, float, float, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExt::mesh_lit_cube");
+            s_mesh_lit_plane = (delegate* unmanaged[Cdecl]<ulong, float, float, int, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExt::mesh_lit_plane");
+            s_mesh_lit_sphere = (delegate* unmanaged[Cdecl]<ulong, float, int, int, ulong>)NativeFuncs.Lookup("Joy.R3d.R3dExt::mesh_lit_sphere");
+            s_draw_mesh_lit_color = (delegate* unmanaged[Cdecl]<ulong, ulong, float*, byte, byte, byte, byte, void>)NativeFuncs.Lookup("Joy.R3d.R3dExt::draw_mesh_lit_color");
         }
 
         private static ulong borrow_r3d(IntPtr p) => s_borrow_r3d(p);

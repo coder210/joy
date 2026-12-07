@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Joy.Api
+namespace Joy.Net
 {
     /// <summary>
     /// 网络字节流桥：IDL 生成链路把 `const char*` 映射成 C# string，

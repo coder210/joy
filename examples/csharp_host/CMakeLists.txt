@@ -31,7 +31,7 @@ else()
 endif()
 target_link_libraries(example_csharp PRIVATE joy::all)
 
-# ---- C# 程序集：dotnet build 产出 JoyGame.dll + Joy.Bindings.dll ----
+# ---- C# 程序集：dotnet build 产出 JoyGame.dll + Joy.dll ----
 set(_cs_out  "${CMAKE_BINARY_DIR}/csharp")
 # C# 项目在平级的 csharp/ 目录，本目录只放 native 宿主与构建入口。
 set(_cs_proj "${CMAKE_CURRENT_LIST_DIR}/../csharp/JoyGame.csproj")
@@ -50,7 +50,7 @@ add_custom_target(example_csharp_managed
     COMMAND dotnet build "${_cs_proj}" -c $<IF:$<CONFIG:Debug>,Debug,Release> -o "${_cs_out}"
     BYPRODUCTS
         "${_cs_out}/JoyGame.dll"
-        "${_cs_out}/Joy.Bindings.dll"
+        "${_cs_out}/Joy.dll"
     COMMENT "dotnet build examples/csharp -> JoyGame.dll"
     VERBATIM)
 add_dependencies(example_csharp example_csharp_managed)
@@ -63,7 +63,7 @@ add_dependencies(example_csharp_managed example_csharp_restore)
 # 引用它，而 VS 的解决方案级 NuGet restore 只包含 .sln 里的项目。缺了它，
 # 还原时找不到引用目标的项目信息，会报「找不到 Joy.Bindings.csproj 的项目
 # 信息…该项目已被卸载或不属于当前解决方案」(NU1105)，assets.json 里退化为
-# bin/placeholder/Joy.Bindings.dll。命令行 dotnet build 会递归遍历
+# bin/placeholder/Joy.dll。命令行 dotnet build 会递归遍历
 # ProjectReference，所以这个错只在 VS 里出现。
 #
 # include_external_msproject 的项目总会参与「生成解决方案」（EXCLUDE_FROM_ALL
@@ -99,9 +99,9 @@ add_custom_command(TARGET example_csharp POST_BUILD
     COMMENT "Copying C# example assets + JoyGame.dll")
 
 if(ANDROID)
-    # Android：30 个 BCL（白名单）按 RID 特化，放 lib/；Joy.Bindings.dll 同目录，
+    # Android：30 个 BCL（白名单）按 RID 特化，放 lib/；Joy.dll 同目录，
     # 宿主把 MONO_LIB_DIR 指向 lib（见 main.cpp 的 setup_clr_dirs）。
-    # 注意：只放 4 个核心程序集不够——Joy.Bindings 解析 Marshal/反射/LINQ 等
+    # 注意：只放 4 个核心程序集不够——Joy.dll 解析 Marshal/反射/LINQ 等
     # 类型时会抛 FileNotFoundException（表现为 BootstrapMono 异常）。
     if(NOT EXISTS "${_clr_libs}/System.Private.CoreLib.dll")
         message(FATAL_ERROR
@@ -113,13 +113,13 @@ if(ANDROID)
         COMMAND ${CMAKE_COMMAND} -E remove_directory "${JOY_EXAMPLE_ASSET_ROOT}/lib"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${_clr_libs}" "${JOY_EXAMPLE_ASSET_ROOT}/lib"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                "${_cs_out}/Joy.Bindings.dll" "${JOY_EXAMPLE_ASSET_ROOT}/lib/Joy.Bindings.dll"
-        COMMENT "Copying Android MonoVM BCL + Joy.Bindings.dll into lib/")
+                "${_cs_out}/Joy.dll" "${JOY_EXAMPLE_ASSET_ROOT}/lib/Joy.dll"
+        COMMENT "Copying Android MonoVM BCL + Joy.dll into lib/")
     # coreclr.dll / libmonosgen 主库 + libSystem.* shim 由共享函数部署到 APK lib/<abi>
     joy_examples_deploy_clr(example_csharp)
 else()
     # 桌面自包含：publish + 裁剪 BCL + JoyGame.dll/pdb 覆盖（单 ALC 实例，保断点）。
-    # Joy.Bindings.dll 随 publish 落在 exe 根目录，与 JoyGame.dll 同目录——
+    # Joy.dll 随 publish 落在 exe 根目录，与 JoyGame.dll 同目录——
     # 这是 hostfxr 命令行模式下避免双 ALC 实例的关键（见主工程同样约束）。
     include(${JOY_ROOT}/cmake/JoySelfContained.cmake)
     joy_deploy_selfcontained(example_csharp "${_cs_proj}" "${_cs_out}"

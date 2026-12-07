@@ -29,16 +29,16 @@ namespace Joy
             if (s_lookup == null) throw new InvalidOperationException("Joy.NativeFuncs: null lookup fn");
 
             // 逐个绑定类解析自己的函数指针（生成链路 + 7 组手写绑定）。
-            Api.Native.Init();
+            Internal.Native.Init();
             Input.Init();
             Host.Init();
-            Api.HostHandles.Init();
-            Api.R3dExt.Init();
-            Api.R3dExtPlus.Init();
-            Api.CryptoExt.Init();
-            Api.CollisionExt.Init();
-            Api.NetExt.Init();
-            Api.SysExt.Init();
+            HostHandles.Init();
+            R3d.R3dExt.Init();
+            R3d.R3dExtPlus.Init();
+            Core.CryptoExt.Init();
+            Collision.CollisionExt.Init();
+            Net.NetExt.Init();
+            Sys.SysExt.Init();
 
             s_inited = true;
         }
