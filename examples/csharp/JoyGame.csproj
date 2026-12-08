@@ -21,8 +21,8 @@
     <JoyCSharpDir Condition="'$(JoyCSharpDir)' == ''">$(MSBuildProjectDirectory)/../../modules/cs</JoyCSharpDir>
   </PropertyGroup>
   <ItemGroup>
-    <!-- 所有 Joy.* 声明由 joy 子项目的 Joy.Bindings.csproj 提供（程序集引用） -->
-    <ProjectReference Include="$(JoyCSharpDir)/Joy.Bindings.csproj" />
+    <!-- 所有 Joy.* 声明由 joy 子项目的 Joy.csproj 提供（程序集引用） -->
+    <ProjectReference Include="$(JoyCSharpDir)/Joy.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- 模板运行时骨架 -->

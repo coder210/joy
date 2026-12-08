@@ -462,13 +462,6 @@ csx_p csx_create(void)
         csopen_input();
         csopen_host();
         csopen_api();
-        csopen_borrow();
-        csopen_r3d();
-        csopen_r3d_plus();
-        csopen_crypto();
-        csopen_collision();
-        csopen_net();
-        csopen_sys();
 
 #if defined(__ANDROID__)
         bool ok = csx_init_android(csx);

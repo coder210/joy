@@ -10,10 +10,10 @@
 
 | 项 | 数量 |
 |---|---|
-| `joy.h` 中 `JOY_API` 声明 | 1199 |
-| `joy.h` 中值类型 `typedef struct` | 111 |
-| IDL 条目 | 1199 |
-| 已开放（`status: on`） | 1182 |
+| `joy.h` 中 `JOY_API` 声明 | 1201 |
+| `joy.h` 中值类型 `typedef struct` | 113 |
+| IDL 条目 | 1201 |
+| 已开放（`status: on`） | 1183 |
 | 借用句柄（`borrowed`，不注册析构） | 47（已开放 47） |
 | 待人工确认 `owns` | 0 |
 | 所有权待裁决（类型不匹配 / 缺 `owns`） | 0 |
@@ -24,7 +24,7 @@
 | L0 | 纯标量 + const char*，可直接生成 | 300 |
 | L1 | 不透明指针 → 句柄，需所有权测试 | 668 |
 | L2 | 结构体按值 → P2-A 试点按字段展开成标量序列 | 93 |
-| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 138 |
+| L3 | 复杂签名 → 必须手写 thunk，不自动生成 | 140 |
 | X | 历史级别：早期有意排除，现已取消（不再产生） | 0 |
 
 开放由 `joy.idl` 的 `status` 控制。`--enable` 只放行通过类型、所有权与
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|
 | audio | 6 | 14 | 0 | 0 | 0 | 20 |
 | codec | 0 | 33 | 0 | 0 | 0 | 33 |
-| collision | 0 | 9 | 42 | 38 | 0 | 89 |
+| collision | 0 | 9 | 42 | 40 | 0 | 91 |
 | core | 37 | 44 | 0 | 30 | 0 | 111 |
 | math | 232 | 0 | 0 | 0 | 0 | 232 |
 | net | 0 | 63 | 0 | 1 | 0 | 64 |
@@ -171,7 +171,7 @@
 | `joy_collision_3df_get_ray_obb` | 结构体按值返回 | src/jcollision.h:227 |
 | `joy_collision_gjk2d_init_polygon` | 结构体指针参数 | src/jcollision.h:242 |
 | `joy_collision_gjk3df_init_mesh` | 结构体指针参数 | src/jcollision.h:254 |
-| `joy_collision_gjk3d_init_mesh` | 结构体指针参数 | src/jcollision.h:267 |
+| `joy_collision_gjk3d_init_mesh` | 结构体指针参数 | src/jcollision.h:289 |
 | `joy_r2d_spine_instance_bounds` | 结构体按值返回 | src/jr2d.h:326 |
 | `joy_r2d_label_create` | 非不透明指针 / 输出参数：int* | src/jr2d.h:385 |
 | `joy_r2d_label_set_text` | 非不透明指针 / 输出参数：int* | src/jr2d.h:387 |
@@ -203,6 +203,8 @@
 | `joy_collision_3d_get_ray_quad_from_points` | 结构体按值返回 | src/jcollision.h:86 |
 | `joy_collision_3df_get_ray_quad_from_points` | 结构体按值返回 | src/jcollision.h:221 |
 | `joy_scene_tilemap_object_layer_get` | 结构体按值返回 | src/jscene.h:112 |
+| `joy_collision_gjk3df_box_box` | 结构体按值返回 | src/jcollision.h:264 |
+| `joy_collision_gjk3df_mesh_box` | 结构体按值返回 | src/jcollision.h:274 |
 
 ## `jmath.h`
 

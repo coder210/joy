@@ -34,7 +34,6 @@ typedef struct Gjk2dContact { uint64_t h; } Gjk2dContact;
 typedef struct Gjk3dCollider { uint64_t h; } Gjk3dCollider;
 typedef struct Gjk3dContact { uint64_t h; } Gjk3dContact;
 typedef struct Gjk3dfCollider { uint64_t h; } Gjk3dfCollider;
-typedef struct Gjk3dfContact { uint64_t h; } Gjk3dfContact;
 typedef struct GpuBuffer { uint64_t h; } GpuBuffer;
 typedef struct GpuDevice { uint64_t h; } GpuDevice;
 typedef struct GpuPipeline { uint64_t h; } GpuPipeline;
@@ -122,7 +121,6 @@ typedef char joy_vtable_size_Gjk2dContact[sizeof(Gjk2dContact) == sizeof(uint64_
 typedef char joy_vtable_size_Gjk3dCollider[sizeof(Gjk3dCollider) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_Gjk3dContact[sizeof(Gjk3dContact) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_Gjk3dfCollider[sizeof(Gjk3dfCollider) == sizeof(uint64_t) ? 1 : -1];
-typedef char joy_vtable_size_Gjk3dfContact[sizeof(Gjk3dfContact) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_GpuBuffer[sizeof(GpuBuffer) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_GpuDevice[sizeof(GpuDevice) == sizeof(uint64_t) ? 1 : -1];
 typedef char joy_vtable_size_GpuPipeline[sizeof(GpuPipeline) == sizeof(uint64_t) ? 1 : -1];
@@ -492,7 +490,6 @@ typedef struct JoyApi {
         Gjk2dCollider (*Gjk2dInitBox)(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t half_size_x, int64_t half_size_y);
         Gjk2dCollider (*Gjk2dInitCapsule)(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t axis_x, int64_t axis_y, int64_t height, int64_t radius);
         Gjk2dCollider (*Gjk2dInitPie)(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t radius, int64_t sweep);
-        bool (*Gjk3dfCollide)(void* _jv_ctx, Gjk3dfCollider c1, Gjk3dfCollider c2, int64_t init_dir_x, int64_t init_dir_y, int64_t init_dir_z, Gjk3dfContact contact);
         Gjk3dfCollider (*Gjk3dfInitSphere)(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t radius);
         Gjk3dfCollider (*Gjk3dfInitBox)(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t half_size_x, int64_t half_size_y, int64_t half_size_z);
         Gjk3dfCollider (*Gjk3dfInitObb)(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t half_size_x, int64_t half_size_y, int64_t half_size_z, int64_t rotation_x, int64_t rotation_y, int64_t rotation_z);

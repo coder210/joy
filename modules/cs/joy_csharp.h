@@ -62,13 +62,6 @@ void csx_thread_attach(csx_p csx);
 void csopen_input(void);
 void csopen_host(void);
 void csopen_api(void);            /* IDL 驱动的共享 thunk 薄适配 */
-void csopen_borrow(void);         /* 宿主自建对象 → 脚本层借用句柄 */
-void csopen_r3d(void);            /* r3d L3 手写适配 + borrow_r3d（生成链路不覆盖的 API） */
-void csopen_r3d_plus(void);       /* r3d L3/L2 手写适配第二批：纹理/坐标/UI 创建/取值 */
-void csopen_crypto(void);         /* MD5 桥：joy_core_utils_md5x（帧同步 checksum） */
-void csopen_collision(void);      /* GJK3D box-box 桥：joy_collision_gjk3df_*（帧同步碰撞） */
-void csopen_net(void);            /* 网络字节流桥：msgpack 载荷按 byte[] 收发，字符串绑定不适用 */
-void csopen_sys(void);            /* sys L3 手写适配：recv / recvfrom / accept / 本机 IP（输出缓冲） */
 
 /* ---- 宿主 → 胶水层的输入桥 ----
  * 宿主把 SDL 事件写进来，C# 侧通过 Joy.Input 轮询，因此 C# 不需要接触 SDL_Event。 */

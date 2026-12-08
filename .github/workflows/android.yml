@@ -39,7 +39,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # JoyGame.csproj / Joy.Bindings.csproj 是 netstandard2.0，构建期需要 dotnet。
+      # JoyGame.csproj / Joy.csproj 是 netstandard2.0，构建期需要 dotnet。
       - name: Setup .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:

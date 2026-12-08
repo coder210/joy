@@ -2670,6 +2670,55 @@ joy_gjk3df_collider_p joy_collision_gjk3df_init_mesh(const joy_vec3f_t *vertices
 	return c;
 }
 
+/* 组合查询: box vs box, 内部创建/销毁碰撞体, 返回命中 + 接触法线/深度。 */
+joy_collision_gjk3df_box_box_result_t joy_collision_gjk3df_box_box(
+	joy_vec3f_t a_pos, joy_vec3f_t a_half_size,
+	joy_vec3f_t b_pos, joy_vec3f_t b_half_size,
+	joy_vec3f_t init_dir)
+{
+	joy_collision_gjk3df_box_box_result_t result;
+	memset(&result, 0, sizeof(result));
+	joy_gjk3df_collider_p a = joy_collision_gjk3df_init_box(a_pos, a_half_size);
+	joy_gjk3df_collider_p b = joy_collision_gjk3df_init_box(b_pos, b_half_size);
+	if (a && b) {
+		joy_gjk3df_contact_t contact;
+		memset(&contact, 0, sizeof(contact));
+		result.hit = joy_collision_gjk3df_collide(a, b, init_dir, &contact);
+		if (result.hit) {
+			result.normal = contact.normal;
+			result.depth = contact.depth;
+		}
+	}
+	joy_collision_gjk3df_collider_destroy(a);
+	joy_collision_gjk3df_collider_destroy(b);
+	return result;
+}
+
+/* 组合查询: 凸包网格 vs box, 内部创建/销毁碰撞体, 返回命中 + 接触法线/深度。 */
+joy_collision_gjk3df_mesh_box_result_t joy_collision_gjk3df_mesh_box(
+	const joy_vec3f_t *vertices, int num,
+	joy_vec3f_t b_pos, joy_vec3f_t b_half_size,
+	joy_vec3f_t init_dir)
+{
+	joy_collision_gjk3df_mesh_box_result_t result;
+	memset(&result, 0, sizeof(result));
+	if (!vertices || num <= 0) return result;
+	joy_gjk3df_collider_p a = joy_collision_gjk3df_init_mesh(vertices, num);
+	joy_gjk3df_collider_p b = joy_collision_gjk3df_init_box(b_pos, b_half_size);
+	if (a && b) {
+		joy_gjk3df_contact_t contact;
+		memset(&contact, 0, sizeof(contact));
+		result.hit = joy_collision_gjk3df_collide(a, b, init_dir, &contact);
+		if (result.hit) {
+			result.normal = contact.normal;
+			result.depth = contact.depth;
+		}
+	}
+	joy_collision_gjk3df_collider_destroy(a);
+	joy_collision_gjk3df_collider_destroy(b);
+	return result;
+}
+
 /* ======================================================================== */
 /*              GJK 3D 浮点版 (gjk3d_* / joy_ft_t / joy_vec3_t)                     */
 /* 算法与上方定点数版 (gjk3df_*) 完全一致, 仅类型从 joy_fp_t/joy_vec3f_t 换成       */

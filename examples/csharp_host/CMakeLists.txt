@@ -40,10 +40,10 @@ set(_cs_proj "${CMAKE_CURRENT_LIST_DIR}/../csharp/JoyGame.csproj")
 # 会让 JoyGame/JoyBindings 参与命令行 MSBuild 构建，而命令行 MSBuild 不会隐式
 # 做 NuGet restore，于是报 NETSDK1004 找不到 obj/project.assets.json。
 # 显式 restore 并串进依赖链，保证 cmake --build / CI / IDE 都能从干净工作区构建；
-# dotnet restore 会递归还原 ProjectReference 的 Joy.Bindings.csproj。
+# dotnet restore 会递归还原 ProjectReference 的 Joy.csproj。
 add_custom_target(example_csharp_restore
     COMMAND dotnet restore "${_cs_proj}"
-    COMMENT "dotnet restore examples/csharp (+ Joy.Bindings)"
+    COMMENT "dotnet restore examples/csharp (+ Joy)"
     VERBATIM)
 
 add_custom_target(example_csharp_managed
@@ -59,9 +59,9 @@ add_dependencies(example_csharp_managed example_csharp_restore)
 # 把 C# 项目挂进 VS 解决方案，否则 IDE 里只看得到一条 dotnet build
 # 命令，game/ runtime/ 的 .cs 无法打开。
 #
-# Joy.Bindings.csproj 必须一起挂进去：JoyGame.csproj 通过 ProjectReference
+# Joy.csproj 必须一起挂进去：JoyGame.csproj 通过 ProjectReference
 # 引用它，而 VS 的解决方案级 NuGet restore 只包含 .sln 里的项目。缺了它，
-# 还原时找不到引用目标的项目信息，会报「找不到 Joy.Bindings.csproj 的项目
+# 还原时找不到引用目标的项目信息，会报「找不到 Joy.csproj 的项目
 # 信息…该项目已被卸载或不属于当前解决方案」(NU1105)，assets.json 里退化为
 # bin/placeholder/Joy.dll。命令行 dotnet build 会递归遍历
 # ProjectReference，所以这个错只在 VS 里出现。
@@ -73,7 +73,7 @@ add_dependencies(example_csharp_managed example_csharp_restore)
 # _cs_out，POST_BUILD 拷贝路径保持不变。
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
     include_external_msproject(JoyBindings
-        "${JOY_MODULE_CS_DIR}/Joy.Bindings.csproj" PLATFORM "Any CPU")
+        "${JOY_MODULE_CS_DIR}/Joy.csproj" PLATFORM "Any CPU")
     include_external_msproject(JoyGame "${_cs_proj}" PLATFORM "Any CPU")
     # 外部项目参与命令行构建却不隐式 restore，必须先生成 assets.json。
     add_dependencies(JoyBindings example_csharp_restore)
@@ -126,7 +126,7 @@ else()
                              "${JOY_EXAMPLE_ASSET_ROOT}" "$<IF:$<CONFIG:Debug>,Debug,Release>")
     # sc_deploy 最后一步用 _cs_out 的 DLL/PDB 覆盖 publish 版，必须先有 dotnet build 产物。
     # sc_publish 也要排在 managed 之后：publish 与 dotnet build/VS 外部 C# 项目若并行，
-    # 会同时编译 Joy.Bindings.csproj 并抢写 modules/cs/obj/<cfg>/net8.0/*.dll（CS2012/MSB8066）。
+    # 会同时编译 Joy.csproj 并抢写 modules/cs/obj/<cfg>/net8.0/*.dll（CS2012/MSB8066）。
     add_dependencies(example_csharp_sc_publish example_csharp_managed)
     add_dependencies(example_csharp_sc_deploy example_csharp_managed)
     add_dependencies(example_csharp example_csharp_sc_deploy)

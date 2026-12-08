@@ -253,6 +253,28 @@ extern "C" {
         JOY_API joy_gjk3df_collider_p joy_collision_gjk3df_init_cone(joy_vec3f_t pos, joy_fp_t radius, joy_fp_t height);
         JOY_API joy_gjk3df_collider_p joy_collision_gjk3df_init_mesh(const joy_vec3f_t* vertices, int num);
         JOY_API void joy_collision_gjk3df_collider_destroy(joy_gjk3df_collider_p c);
+        /* 组合查询: 内部创建/销毁碰撞体, 一次调用返回命中 + 接触法线/深度。
+         * 供脚本绑定使用: 避免脚本层手工持有 collider 句柄与 contact 出参。
+         * 未命中时 normal/depth 为 0。 */
+        typedef struct joy_collision_gjk3df_box_box_result {
+                bool hit;
+                joy_vec3f_t normal;
+                joy_fp_t depth;
+        } joy_collision_gjk3df_box_box_result_t;
+        JOY_API joy_collision_gjk3df_box_box_result_t joy_collision_gjk3df_box_box(
+                joy_vec3f_t a_pos, joy_vec3f_t a_half_size,
+                joy_vec3f_t b_pos, joy_vec3f_t b_half_size,
+                joy_vec3f_t init_dir);
+        /* vertices 按 num 个点传入(凸包); 未命中时 normal/depth 为 0。 */
+        typedef struct joy_collision_gjk3df_mesh_box_result {
+                bool hit;
+                joy_vec3f_t normal;
+                joy_fp_t depth;
+        } joy_collision_gjk3df_mesh_box_result_t;
+        JOY_API joy_collision_gjk3df_mesh_box_result_t joy_collision_gjk3df_mesh_box(
+                const joy_vec3f_t* vertices, int num,
+                joy_vec3f_t b_pos, joy_vec3f_t b_half_size,
+                joy_vec3f_t init_dir);
 
         /* ============ GJK 3D 浮点版 (joy_ft_t/joy_vec3_t) ============ */
         /* 主碰撞检测: GJK + EPA, 返回是否碰撞, contact填充法线和深度 */

@@ -499,4 +499,12 @@ typedef struct joy_out_joy_scene_tilemap_object_layer_get_t {
         joy_scene_tilemap_object_layer_get_result_t ret;
 } joy_out_joy_scene_tilemap_object_layer_get_t;
 
+typedef struct joy_out_joy_collision_gjk3df_box_box_t {
+        joy_collision_gjk3df_box_box_result_t ret;
+} joy_out_joy_collision_gjk3df_box_box_t;
+
+typedef struct joy_out_joy_collision_gjk3df_mesh_box_t {
+        joy_collision_gjk3df_mesh_box_result_t ret;
+} joy_out_joy_collision_gjk3df_mesh_box_t;
+
 #endif /* JOY_OUT_TYPES_H */

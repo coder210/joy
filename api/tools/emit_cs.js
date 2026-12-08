@@ -185,7 +185,7 @@ function outFields(e) {
     } else if (e.retBytes) {
       /* 返回 malloc 缓冲 + size_t 长度：C# 直接拿 byte[]，长度槽隐藏。 */
       fields.push({ key: 'ret', ctype: 'uint8_t', expr: 'b->ret', name: 'ret', isRet: true,
-        array: true, bytes: true, mode: 'bin', countExpr: 'b->ret_len' });
+        array: true, bytes: true, mode: 'bin', bytesBulk: true, countExpr: 'b->ret_len' });
       fields.push({ key: 'ret_len', ctype: 'int', expr: 'b->ret_len', name: null, isRet: false, hidden: true });
     } else {
       fields.push(isOpaque(e.ret)
@@ -209,7 +209,7 @@ function outFields(e) {
       const ck = 'n' + s.key.slice(1);
       fields.push({ key: s.key, ctype: 'uint8_t', expr: 'b->' + s.key,
         name: s.param.name, isRet: false, array: true, bytes: true, mode: s.mode,
-        retLen: !!s.retLen, countExpr: 'b->' + ck });
+        bytesBulk: s.mode !== 'text', retLen: !!s.retLen, countExpr: 'b->' + ck });
       fields.push({ key: ck, ctype: 'int', expr: 'b->' + ck, name: null, isRet: false, hidden: true });
       continue;
     }
@@ -300,6 +300,28 @@ function emitOutAccessors(e) {
   const mn = methodName(e.name);
   const bundle = outBundleName(e);
   for (const f of outFields(e)) {
+    if (f.bytes && f.bytesBulk) {
+      /* 字节缓冲：一次 memcpy 拷进调用方缓冲，返回实际拷贝字节数。
+       * 逐字节 accessor 遇到网络包 / 读文件会退化成 N 次 internal call。 */
+      const ck = f.key === 'ret' ? 'ret_len' : 'n' + f.key.slice(1);
+      L.push('static int32_t icall_out_' + mn + '_' + f.key + '(uint64_t h, void* dst, int32_t cap)');
+      L.push('{');
+      L.push('        joy_status_t st = JOY_OK;');
+      L.push('        ' + bundle + '* b = (' + bundle + '*)joy_obj_deref(h, ' + q(bundle) + ', &st);');
+      L.push('        if (!b) {');
+      L.push('                fprintf(stderr, "[joy.api] out %s failed: %s at %s\\n", '
+        + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+      L.push('                return 0;');
+      L.push('        }');
+      L.push('        int32_t n = (int32_t)(b->' + ck + ');');
+      L.push('        if (n < 0) n = 0;');
+      L.push('        if (n > cap) n = cap;');
+      L.push('        if (dst && n > 0) memcpy(dst, ' + f.expr + ', (size_t)n);');
+      L.push('        return n;');
+      L.push('}');
+      L.push('');
+      continue;
+    }
     if (f.bulk) {
       /* 定长数组字段：一次调用把有效元素全部拷进调用方缓冲，返回拷出的元素数。
        * 元素存储用结构体里的原始 C 类型（uint8_t / int / float ...），C# 侧按同型数组接收。 */
@@ -400,6 +422,7 @@ function buildC(open) {
   L.push('#include <joy/api/runtime/joy_thunk.h>');
   L.push('#include "generated/joy_out_types.h"');
   L.push('#include "joy_csharp.h"');
+  L.push('#include <string.h>');
   L.push('');
   for (const e of open) {
     L.push(hasOutBundle(e) ? emitOutIcall(e) : emitIcall(e));
@@ -598,8 +621,12 @@ function emitOutBinding(e, mn, pubName = mn) {
         L.push('                int __n_ret = Native.Out_' + mn + '_ret_len(__b);');
         L.push('                if (__n_ret < 0) __n_ret = 0;');
         L.push('                var __a_ret = new byte[__n_ret];');
-        L.push('                for (int __i = 0; __i < __n_ret; ++__i)');
-        L.push('                    __a_ret[__i] = (byte)Native.Out_' + mn + '_ret(__b, __i);');
+        if (f.bytesBulk) {
+          L.push('                Native.Out_' + mn + '_ret(__b, __a_ret);');
+        } else {
+          L.push('                for (int __i = 0; __i < __n_ret; ++__i)');
+          L.push('                    __a_ret[__i] = (byte)Native.Out_' + mn + '_ret(__b, __i);');
+        }
         L.push('                ' + nm + ' = __a_ret;');
         L.push('            }');
       } else if (f.handle) {
@@ -614,7 +641,7 @@ function emitOutBinding(e, mn, pubName = mn) {
       }
       continue;
     }
-    if (f.bulk) {
+    if (f.bulk && !f.bytes) {
       const src = f.lenKey ? 'Native.Out_' + mn + '_' + f.lenKey + '(__b)' : String(f.arrayLen);
       L.push('            {');
       L.push('                int __n_' + f.key + ' = (int)(' + src + ');');
@@ -631,7 +658,8 @@ function emitOutBinding(e, mn, pubName = mn) {
       L.push('            int __n_' + f.key + ' = Native.Out_' + mn + '_' + ck + '(__b);');
       L.push('            if (__n_' + f.key + ' < 0) __n_' + f.key + ' = 0;');
       if (f.retLen && trimRet) {
-        L.push('            if (__ret >= 0 && __ret < __n_' + f.key + ') __n_' + f.key + ' = __ret;');
+        L.push('            if (__ret < 0) __n_' + f.key + ' = 0;');
+        L.push('            else if (__ret < __n_' + f.key + ') __n_' + f.key + ' = __ret;');
       }
       if (f.mode === 'text') {
         L.push('            {');
@@ -645,8 +673,12 @@ function emitOutBinding(e, mn, pubName = mn) {
         L.push('            }');
       } else {
         L.push('            var __a_' + f.key + ' = new byte[__n_' + f.key + '];');
-        L.push('            for (int __i = 0; __i < __n_' + f.key + '; ++__i)');
-        L.push('                __a_' + f.key + '[__i] = (byte)Native.Out_' + mn + '_' + f.key + '(__b, __i);');
+        if (f.bytesBulk) {
+          L.push('            Native.Out_' + mn + '_' + f.key + '(__b, __a_' + f.key + ');');
+        } else {
+          L.push('            for (int __i = 0; __i < __n_' + f.key + '; ++__i)');
+          L.push('                __a_' + f.key + '[__i] = (byte)Native.Out_' + mn + '_' + f.key + '(__b, __i);');
+        }
         L.push('            ' + nm + ' = __a_' + f.key + ';');
       }
       continue;
@@ -661,8 +693,12 @@ function emitOutBinding(e, mn, pubName = mn) {
     L.push('            int __n_ret = Native.Out_' + mn + '_ret_len(__b);');
     L.push('            if (__n_ret < 0) __n_ret = 0;');
     L.push('            var __a_ret = new byte[__n_ret];');
-    L.push('            for (int __i = 0; __i < __n_ret; ++__i)');
-    L.push('                __a_ret[__i] = (byte)Native.Out_' + mn + '_ret(__b, __i);');
+    if (ret.bytesBulk) {
+      L.push('            Native.Out_' + mn + '_ret(__b, __a_ret);');
+    } else {
+      L.push('            for (int __i = 0; __i < __n_ret; ++__i)');
+      L.push('                __a_ret[__i] = (byte)Native.Out_' + mn + '_ret(__b, __i);');
+    }
     L.push('            Native.Release(__b);');
     L.push('            return __a_ret;');
   } else if (!ret) {
@@ -803,8 +839,11 @@ function buildCs(open) {
     if (!c.out) continue;
     for (const f of outFields(c.entry)) {
       accs.push({ reg: 'Joy.Internal.Native::Out_' + c.mn + '_' + f.key,
-        mn: 'Out_' + c.mn + '_' + f.key, ctype: f.ctype, bulk: !!f.bulk,
-        indexed: !!f.array && !f.bulk });
+        mn: 'Out_' + c.mn + '_' + f.key, ctype: f.ctype,
+        bulk: !!f.bulk || !!f.bytesBulk,
+        /* 字节缓冲固定用 byte[]：uint8_t 的标量映射是 uint32_t，不能直接当数组元素。 */
+        cs: f.bytes ? 'byte' : null,
+        indexed: !!f.array && !f.bulk && !f.bytesBulk });
     }
   }
 
@@ -909,7 +948,7 @@ function buildCs(open) {
   }
   for (const a of accs) {
     if (a.bulk) {
-      const t = accCsType(a.ctype);
+      const t = a.cs || accCsType(a.ctype);
       L.push('        internal static int ' + a.mn + '(ulong h, ' + t + '[] dst)');
       L.push('        {');
       L.push('            fixed (' + t + '* __p = dst) return s_' + a.mn + '(h, __p, dst == null ? 0 : dst.Length);');

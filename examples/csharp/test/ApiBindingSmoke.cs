@@ -15,7 +15,6 @@ namespace JoyGame
         internal static bool Passed { get; private set; }
         internal static string Detail { get; private set; } = "not-run";
         private static string _vec2Detail = "n/a";
-        private static string _r3dDetail = "n/a";
 
         private static void CreateAndDrop(ulong seed)
         {
@@ -58,15 +57,6 @@ namespace JoyGame
                        && System.Math.Abs(vy - 6f) < 0.001f
                        && System.Math.Abs(dot - 11f) < 0.001f;
 
-            // r3d L3 手写适配：7 个 internal call 用空句柄跑通（headless 安全，不碰 GPU）
-            bool r3dOk = Joy.R3d.R3dExt.SelfTest(out _r3dDetail);
-
-            // r3d L3/L2 手写适配第二批：18 个 internal call 空句柄自检
-            string r3dPlusDetail;
-            bool r3dPlusOk = Joy.R3d.R3dExtPlus.SelfTest(out r3dPlusDetail);
-            _r3dDetail += " | plus=" + r3dPlusDetail;
-            r3dOk = r3dOk && r3dPlusOk;
-
             // 多值返回：托管结果结构体按值返回，字段直接读（不再是一串 out 参数）。
             var wait = Joy.Core.Utils.WaitDelay(0UL, 0UL, 100UL);
             bool resultStructOk = wait.Fired && wait.Time == 100UL;
@@ -81,7 +71,7 @@ namespace JoyGame
             var dec = Joy.Core.Utf8.Decode("中文");
             bool strLenOk = dec.Consumed == 3UL && dec.Code == 0x4E2D;
 
-            return seedOk && hashOk && vec2Ok && r3dOk && resultStructOk && structBufferOk && strLenOk;
+            return seedOk && hashOk && vec2Ok && resultStructOk && structBufferOk && strLenOk;
         }
 
         /* P4 前置检查：新链路 public 入口不能把 IntPtr / 裸句柄暴露给业务层。 */
@@ -92,8 +82,7 @@ namespace JoyGame
                 if (t.Namespace == null || !t.Namespace.StartsWith("Joy", StringComparison.Ordinal)) continue;
                 if (t.Namespace == "Joy.Internal") continue;
                 /* 宿主互操作入口天然收/吐 IntPtr，不属于脚本公开 API。 */
-                if (t == typeof(Joy.NativeFuncs) || t == typeof(Joy.HostHandles)
-                    || t == typeof(Joy.R3d.R3dExt) || t == typeof(Joy.R3d.R3dExtPlus)) continue;
+                if (t == typeof(Joy.NativeFuncs)) continue;
                 foreach (MethodInfo m in t.GetMethods(
                     BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly))
                 {
@@ -140,7 +129,7 @@ namespace JoyGame
                        + " live=" + live0 + "->" + liveAfter + "->" + liveNow
                        + " destroyed=" + (deadNow - dead0)
                        + " real=" + realOk + " opaque=" + opaqueOk
-                       + " vec2=" + _vec2Detail + " r3d=" + _r3dDetail;
+                       + " vec2=" + _vec2Detail;
                 Joy.Host.log("[api.cs] " + (Passed ? "PASS " : "FAIL ") + Detail);
             }
             catch (Exception ex)

@@ -11,6 +11,7 @@
 #include <joy/api/runtime/joy_thunk.h>
 #include "generated/joy_out_types.h"
 #include "joy_csharp.h"
+#include <string.h>
 
 static uint64_t icall_JoyCoreUtilsRandomCreate(uint32_t p0)
 {
@@ -6643,25 +6644,6 @@ static uint64_t icall_Gjk2dInitPie(int64_t p0, int64_t p1, int64_t p2, int64_t p
                 return 0;
         }
         return (uint64_t)r.as.handle;
-}
-
-static int32_t icall_Gjk3dfCollide(uint64_t p0, uint64_t p1, int64_t p2, int64_t p3, int64_t p4, uint64_t p5)
-{
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_handle((uint64_t)p0);
-        args[1] = joy_v_handle((uint64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_handle((uint64_t)p5);
-        r = joy_api_call("joy_collision_gjk3df_collide", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_collision_gjk3df_collide", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int32_t)r.as.b;
 }
 
 static uint64_t icall_Gjk3dfInitSphere(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
@@ -18575,6 +18557,58 @@ static void icall_ButtonClearImages(uint64_t p0)
         return;
 }
 
+static uint64_t icall_JoyCollisionGjk3dfBoxBox(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7, int64_t p8, int64_t p9, int64_t p10, int64_t p11, int64_t p12, int64_t p13, int64_t p14)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[15];
+        args[0] = joy_v_i64((int64_t)p0);
+        args[1] = joy_v_i64((int64_t)p1);
+        args[2] = joy_v_i64((int64_t)p2);
+        args[3] = joy_v_i64((int64_t)p3);
+        args[4] = joy_v_i64((int64_t)p4);
+        args[5] = joy_v_i64((int64_t)p5);
+        args[6] = joy_v_i64((int64_t)p6);
+        args[7] = joy_v_i64((int64_t)p7);
+        args[8] = joy_v_i64((int64_t)p8);
+        args[9] = joy_v_i64((int64_t)p9);
+        args[10] = joy_v_i64((int64_t)p10);
+        args[11] = joy_v_i64((int64_t)p11);
+        args[12] = joy_v_i64((int64_t)p12);
+        args[13] = joy_v_i64((int64_t)p13);
+        args[14] = joy_v_i64((int64_t)p14);
+        r = joy_api_call("joy_collision_gjk3df_box_box", args, 15, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_collision_gjk3df_box_box", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
+static uint64_t icall_JoyCollisionGjk3dfMeshBox(const void* p0, int32_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7, int64_t p8, int64_t p9, int64_t p10)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[11];
+        args[0] = joy_v_str((const char*)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        args[2] = joy_v_i64((int64_t)p2);
+        args[3] = joy_v_i64((int64_t)p3);
+        args[4] = joy_v_i64((int64_t)p4);
+        args[5] = joy_v_i64((int64_t)p5);
+        args[6] = joy_v_i64((int64_t)p6);
+        args[7] = joy_v_i64((int64_t)p7);
+        args[8] = joy_v_i64((int64_t)p8);
+        args[9] = joy_v_i64((int64_t)p9);
+        args[10] = joy_v_i64((int64_t)p10);
+        r = joy_api_call("joy_collision_gjk3df_mesh_box", args, 11, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_collision_gjk3df_mesh_box", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (uint64_t)r.as.handle;
+}
+
 static int32_t icall_out_JoyCoreUtilsRandomGetState_ret(uint64_t h)
 {
         joy_status_t st = JOY_OK;
@@ -18688,16 +18722,19 @@ static int32_t icall_out_JpmSampleOpenTiles_n5(uint64_t h)
         return (int32_t)(b->n5);
 }
 
-static uint32_t icall_out_JoyCoreUtilsStrdup_ret(uint64_t h, int32_t idx)
+static int32_t icall_out_JoyCoreUtilsStrdup_ret(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_utils_strdup_t* b = (joy_out_joy_core_utils_strdup_t*)joy_obj_deref(h, "joy_out_joy_core_utils_strdup_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_utils_strdup", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->ret_len) return (uint32_t)0;
-        return (uint32_t)(b->ret[idx]);
+        int32_t n = (int32_t)(b->ret_len);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->ret, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_JoyCoreUtilsStrdup_ret_len(uint64_t h)
@@ -18767,16 +18804,19 @@ static int32_t icall_out_JoyCoreUtilsCurrentDatetime_n1(uint64_t h)
         return (int32_t)(b->n1);
 }
 
-static uint32_t icall_out_JoyCoreUtilsReadFile_ret(uint64_t h, int32_t idx)
+static int32_t icall_out_JoyCoreUtilsReadFile_ret(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_utils_read_file_t* b = (joy_out_joy_core_utils_read_file_t*)joy_obj_deref(h, "joy_out_joy_core_utils_read_file_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_utils_read_file", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->ret_len) return (uint32_t)0;
-        return (uint32_t)(b->ret[idx]);
+        int32_t n = (int32_t)(b->ret_len);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->ret, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_JoyCoreUtilsReadFile_ret_len(uint64_t h)
@@ -18801,16 +18841,19 @@ static uint64_t icall_out_JoyCoreUtilsReadFile_o1(uint64_t h)
         return (uint64_t)(b->o1);
 }
 
-static uint32_t icall_out_JoyCoreUtilsReadScript_ret(uint64_t h, int32_t idx)
+static int32_t icall_out_JoyCoreUtilsReadScript_ret(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_utils_read_script_t* b = (joy_out_joy_core_utils_read_script_t*)joy_obj_deref(h, "joy_out_joy_core_utils_read_script_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_utils_read_script", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->ret_len) return (uint32_t)0;
-        return (uint32_t)(b->ret[idx]);
+        int32_t n = (int32_t)(b->ret_len);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->ret, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_JoyCoreUtilsReadScript_ret_len(uint64_t h)
@@ -18846,16 +18889,19 @@ static int32_t icall_out_JoyCoreUtilsShort2bit_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_JoyCoreUtilsShort2bit_o0(uint64_t h, int32_t idx)
+static int32_t icall_out_JoyCoreUtilsShort2bit_o0(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_utils_short2bit_t* b = (joy_out_joy_core_utils_short2bit_t*)joy_obj_deref(h, "joy_out_joy_core_utils_short2bit_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_utils_short2bit", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n0) return (uint32_t)0;
-        return (uint32_t)(b->o0[idx]);
+        int32_t n = (int32_t)(b->n0);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o0, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_JoyCoreUtilsShort2bit_n0(uint64_t h)
@@ -18880,16 +18926,19 @@ static int32_t icall_out_JoyCoreUtilsInt2bit_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_JoyCoreUtilsInt2bit_o0(uint64_t h, int32_t idx)
+static int32_t icall_out_JoyCoreUtilsInt2bit_o0(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_utils_int2bit_t* b = (joy_out_joy_core_utils_int2bit_t*)joy_obj_deref(h, "joy_out_joy_core_utils_int2bit_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_utils_int2bit", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n0) return (uint32_t)0;
-        return (uint32_t)(b->o0[idx]);
+        int32_t n = (int32_t)(b->n0);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o0, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_JoyCoreUtilsInt2bit_n0(uint64_t h)
@@ -18959,16 +19008,19 @@ static int32_t icall_out_JoyCoreUtilsMd5x_n2(uint64_t h)
         return (int32_t)(b->n2);
 }
 
-static uint32_t icall_out_JoyCoreUtilsDesCrypt_ret(uint64_t h, int32_t idx)
+static int32_t icall_out_JoyCoreUtilsDesCrypt_ret(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_utils_des_crypt_t* b = (joy_out_joy_core_utils_des_crypt_t*)joy_obj_deref(h, "joy_out_joy_core_utils_des_crypt_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_utils_des_crypt", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->ret_len) return (uint32_t)0;
-        return (uint32_t)(b->ret[idx]);
+        int32_t n = (int32_t)(b->ret_len);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->ret, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_JoyCoreUtilsDesCrypt_ret_len(uint64_t h)
@@ -18993,16 +19045,19 @@ static uint64_t icall_out_JoyCoreUtilsDesCrypt_o3(uint64_t h)
         return (uint64_t)(b->o3);
 }
 
-static uint32_t icall_out_JoyCoreUtilsDesDecrypt_ret(uint64_t h, int32_t idx)
+static int32_t icall_out_JoyCoreUtilsDesDecrypt_ret(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_utils_des_decrypt_t* b = (joy_out_joy_core_utils_des_decrypt_t*)joy_obj_deref(h, "joy_out_joy_core_utils_des_decrypt_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_utils_des_decrypt", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->ret_len) return (uint32_t)0;
-        return (uint32_t)(b->ret[idx]);
+        int32_t n = (int32_t)(b->ret_len);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->ret, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_JoyCoreUtilsDesDecrypt_ret_len(uint64_t h)
@@ -19127,16 +19182,19 @@ static int32_t icall_out_PackInt8_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_PackInt8_o0(uint64_t h, int32_t idx)
+static int32_t icall_out_PackInt8_o0(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_pack_int8_t* b = (joy_out_joy_core_pack_int8_t*)joy_obj_deref(h, "joy_out_joy_core_pack_int8_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_pack_int8", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n0) return (uint32_t)0;
-        return (uint32_t)(b->o0[idx]);
+        int32_t n = (int32_t)(b->n0);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o0, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_PackInt8_n0(uint64_t h)
@@ -19161,16 +19219,19 @@ static int32_t icall_out_PackInt16_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_PackInt16_o0(uint64_t h, int32_t idx)
+static int32_t icall_out_PackInt16_o0(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_pack_int16_t* b = (joy_out_joy_core_pack_int16_t*)joy_obj_deref(h, "joy_out_joy_core_pack_int16_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_pack_int16", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n0) return (uint32_t)0;
-        return (uint32_t)(b->o0[idx]);
+        int32_t n = (int32_t)(b->n0);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o0, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_PackInt16_n0(uint64_t h)
@@ -19195,16 +19256,19 @@ static int32_t icall_out_PackInt32_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_PackInt32_o0(uint64_t h, int32_t idx)
+static int32_t icall_out_PackInt32_o0(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_pack_int32_t* b = (joy_out_joy_core_pack_int32_t*)joy_obj_deref(h, "joy_out_joy_core_pack_int32_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_pack_int32", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n0) return (uint32_t)0;
-        return (uint32_t)(b->o0[idx]);
+        int32_t n = (int32_t)(b->n0);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o0, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_PackInt32_n0(uint64_t h)
@@ -19229,16 +19293,19 @@ static int32_t icall_out_PackUint32_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_PackUint32_o0(uint64_t h, int32_t idx)
+static int32_t icall_out_PackUint32_o0(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_pack_uint32_t* b = (joy_out_joy_core_pack_uint32_t*)joy_obj_deref(h, "joy_out_joy_core_pack_uint32_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_pack_uint32", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n0) return (uint32_t)0;
-        return (uint32_t)(b->o0[idx]);
+        int32_t n = (int32_t)(b->n0);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o0, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_PackUint32_n0(uint64_t h)
@@ -19263,16 +19330,19 @@ static int32_t icall_out_PackInt64_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_PackInt64_o0(uint64_t h, int32_t idx)
+static int32_t icall_out_PackInt64_o0(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_pack_int64_t* b = (joy_out_joy_core_pack_int64_t*)joy_obj_deref(h, "joy_out_joy_core_pack_int64_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_pack_int64", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n0) return (uint32_t)0;
-        return (uint32_t)(b->o0[idx]);
+        int32_t n = (int32_t)(b->n0);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o0, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_PackInt64_n0(uint64_t h)
@@ -19407,16 +19477,19 @@ static int32_t icall_out_PackString_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_PackString_o0(uint64_t h, int32_t idx)
+static int32_t icall_out_PackString_o0(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_pack_string_t* b = (joy_out_joy_core_pack_string_t*)joy_obj_deref(h, "joy_out_joy_core_pack_string_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_pack_string", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n0) return (uint32_t)0;
-        return (uint32_t)(b->o0[idx]);
+        int32_t n = (int32_t)(b->n0);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o0, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_PackString_n0(uint64_t h)
@@ -19441,16 +19514,19 @@ static int32_t icall_out_UnpackString_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_UnpackString_o1(uint64_t h, int32_t idx)
+static int32_t icall_out_UnpackString_o1(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_unpack_string_t* b = (joy_out_joy_core_unpack_string_t*)joy_obj_deref(h, "joy_out_joy_core_unpack_string_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_unpack_string", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n1) return (uint32_t)0;
-        return (uint32_t)(b->o1[idx]);
+        int32_t n = (int32_t)(b->n1);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o1, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_UnpackString_n1(uint64_t h)
@@ -19486,16 +19562,19 @@ static float icall_out_GetMousePos_ret_y(uint64_t h)
         return (float)(b->ret.y);
 }
 
-static uint32_t icall_out_GetClipboardText_ret(uint64_t h, int32_t idx)
+static int32_t icall_out_GetClipboardText_ret(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_core_get_clipboard_text_t* b = (joy_out_joy_core_get_clipboard_text_t*)joy_obj_deref(h, "joy_out_joy_core_get_clipboard_text_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_core_get_clipboard_text", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->ret_len) return (uint32_t)0;
-        return (uint32_t)(b->ret[idx]);
+        int32_t n = (int32_t)(b->ret_len);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->ret, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_GetClipboardText_ret_len(uint64_t h)
@@ -19576,16 +19655,19 @@ static int32_t icall_out_SysRecv_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_SysRecv_o1(uint64_t h, int32_t idx)
+static int32_t icall_out_SysRecv_o1(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_sys_recv_t* b = (joy_out_joy_sys_recv_t*)joy_obj_deref(h, "joy_out_joy_sys_recv_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_sys_recv", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n1) return (uint32_t)0;
-        return (uint32_t)(b->o1[idx]);
+        int32_t n = (int32_t)(b->n1);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o1, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_SysRecv_n1(uint64_t h)
@@ -19610,16 +19692,19 @@ static int32_t icall_out_SysRecvfrom_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_SysRecvfrom_o1(uint64_t h, int32_t idx)
+static int32_t icall_out_SysRecvfrom_o1(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_sys_recvfrom_t* b = (joy_out_joy_sys_recvfrom_t*)joy_obj_deref(h, "joy_out_joy_sys_recvfrom_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_sys_recvfrom", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n1) return (uint32_t)0;
-        return (uint32_t)(b->o1[idx]);
+        int32_t n = (int32_t)(b->n1);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o1, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_SysRecvfrom_n1(uint64_t h)
@@ -23161,16 +23246,19 @@ static int32_t icall_out_NetmessageCopyData_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_NetmessageCopyData_o1(uint64_t h, int32_t idx)
+static int32_t icall_out_NetmessageCopyData_o1(uint64_t h, void* dst, int32_t cap)
 {
         joy_status_t st = JOY_OK;
         joy_out_joy_net_netmessage_copy_data_t* b = (joy_out_joy_net_netmessage_copy_data_t*)joy_obj_deref(h, "joy_out_joy_net_netmessage_copy_data_t", &st);
         if (!b) {
                 fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_net_netmessage_copy_data", joy_status_name(st), joy_last_error_where());
-                return (uint32_t)0;
+                return 0;
         }
-        if (idx < 0 || idx >= b->n1) return (uint32_t)0;
-        return (uint32_t)(b->o1[idx]);
+        int32_t n = (int32_t)(b->n1);
+        if (n < 0) n = 0;
+        if (n > cap) n = cap;
+        if (dst && n > 0) memcpy(dst, b->o1, (size_t)n);
+        return n;
 }
 
 static int32_t icall_out_NetmessageCopyData_n1(uint64_t h)
@@ -23480,6 +23568,116 @@ static float icall_out_JoySceneTilemapObjectLayerGet_ret_rotation(uint64_t h)
                 return (float)0;
         }
         return (float)(b->ret.rotation);
+}
+
+static int32_t icall_out_JoyCollisionGjk3dfBoxBox_ret_hit(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_box_box_t* b = (joy_out_joy_collision_gjk3df_box_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_box_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_box_box", joy_status_name(st), joy_last_error_where());
+                return (int32_t)0;
+        }
+        return (int32_t)(b->ret.hit);
+}
+
+static int64_t icall_out_JoyCollisionGjk3dfBoxBox_ret_normal_x(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_box_box_t* b = (joy_out_joy_collision_gjk3df_box_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_box_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_box_box", joy_status_name(st), joy_last_error_where());
+                return (int64_t)0;
+        }
+        return (int64_t)(b->ret.normal.x);
+}
+
+static int64_t icall_out_JoyCollisionGjk3dfBoxBox_ret_normal_y(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_box_box_t* b = (joy_out_joy_collision_gjk3df_box_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_box_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_box_box", joy_status_name(st), joy_last_error_where());
+                return (int64_t)0;
+        }
+        return (int64_t)(b->ret.normal.y);
+}
+
+static int64_t icall_out_JoyCollisionGjk3dfBoxBox_ret_normal_z(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_box_box_t* b = (joy_out_joy_collision_gjk3df_box_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_box_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_box_box", joy_status_name(st), joy_last_error_where());
+                return (int64_t)0;
+        }
+        return (int64_t)(b->ret.normal.z);
+}
+
+static int64_t icall_out_JoyCollisionGjk3dfBoxBox_ret_depth(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_box_box_t* b = (joy_out_joy_collision_gjk3df_box_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_box_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_box_box", joy_status_name(st), joy_last_error_where());
+                return (int64_t)0;
+        }
+        return (int64_t)(b->ret.depth);
+}
+
+static int32_t icall_out_JoyCollisionGjk3dfMeshBox_ret_hit(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_mesh_box_t* b = (joy_out_joy_collision_gjk3df_mesh_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_mesh_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_mesh_box", joy_status_name(st), joy_last_error_where());
+                return (int32_t)0;
+        }
+        return (int32_t)(b->ret.hit);
+}
+
+static int64_t icall_out_JoyCollisionGjk3dfMeshBox_ret_normal_x(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_mesh_box_t* b = (joy_out_joy_collision_gjk3df_mesh_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_mesh_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_mesh_box", joy_status_name(st), joy_last_error_where());
+                return (int64_t)0;
+        }
+        return (int64_t)(b->ret.normal.x);
+}
+
+static int64_t icall_out_JoyCollisionGjk3dfMeshBox_ret_normal_y(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_mesh_box_t* b = (joy_out_joy_collision_gjk3df_mesh_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_mesh_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_mesh_box", joy_status_name(st), joy_last_error_where());
+                return (int64_t)0;
+        }
+        return (int64_t)(b->ret.normal.y);
+}
+
+static int64_t icall_out_JoyCollisionGjk3dfMeshBox_ret_normal_z(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_mesh_box_t* b = (joy_out_joy_collision_gjk3df_mesh_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_mesh_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_mesh_box", joy_status_name(st), joy_last_error_where());
+                return (int64_t)0;
+        }
+        return (int64_t)(b->ret.normal.z);
+}
+
+static int64_t icall_out_JoyCollisionGjk3dfMeshBox_ret_depth(uint64_t h)
+{
+        joy_status_t st = JOY_OK;
+        joy_out_joy_collision_gjk3df_mesh_box_t* b = (joy_out_joy_collision_gjk3df_mesh_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_mesh_box_t", &st);
+        if (!b) {
+                fprintf(stderr, "[joy.api] out %s failed: %s at %s\n", "joy_collision_gjk3df_mesh_box", joy_status_name(st), joy_last_error_where());
+                return (int64_t)0;
+        }
+        return (int64_t)(b->ret.depth);
 }
 
 /* 句柄对象被 GC 时由 C# finalizer 调这里；计数仅供自检。 */
@@ -23892,7 +24090,6 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Internal.Native::Gjk2dInitCapsule", (const void*)icall_Gjk2dInitCapsule);
         csx_register_internal_call("Joy.Internal.Native::Gjk2dInitPolygon", (const void*)icall_Gjk2dInitPolygon);
         csx_register_internal_call("Joy.Internal.Native::Gjk2dInitPie", (const void*)icall_Gjk2dInitPie);
-        csx_register_internal_call("Joy.Internal.Native::Gjk3dfCollide", (const void*)icall_Gjk3dfCollide);
         csx_register_internal_call("Joy.Internal.Native::Gjk3dfInitSphere", (const void*)icall_Gjk3dfInitSphere);
         csx_register_internal_call("Joy.Internal.Native::Gjk3dfInitBox", (const void*)icall_Gjk3dfInitBox);
         csx_register_internal_call("Joy.Internal.Native::Gjk3dfInitObb", (const void*)icall_Gjk3dfInitObb);
@@ -24671,6 +24868,8 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Internal.Native::JoySceneTilemapObjectLayerGet", (const void*)icall_JoySceneTilemapObjectLayerGet);
         csx_register_internal_call("Joy.Internal.Native::JanimatorDrawEx", (const void*)icall_JanimatorDrawEx);
         csx_register_internal_call("Joy.Internal.Native::ButtonClearImages", (const void*)icall_ButtonClearImages);
+        csx_register_internal_call("Joy.Internal.Native::JoyCollisionGjk3dfBoxBox", (const void*)icall_JoyCollisionGjk3dfBoxBox);
+        csx_register_internal_call("Joy.Internal.Native::JoyCollisionGjk3dfMeshBox", (const void*)icall_JoyCollisionGjk3dfMeshBox);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_ret", (const void*)icall_out_JoyCoreUtilsRandomGetState_ret);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_o1", (const void*)icall_out_JoyCoreUtilsRandomGetState_o1);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_n1", (const void*)icall_out_JoyCoreUtilsRandomGetState_n1);
@@ -25114,6 +25313,16 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Internal.Native::Out_JoySceneTilemapObjectLayerGet_ret_width", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_width);
         csx_register_internal_call("Joy.Internal.Native::Out_JoySceneTilemapObjectLayerGet_ret_height", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_height);
         csx_register_internal_call("Joy.Internal.Native::Out_JoySceneTilemapObjectLayerGet_ret_rotation", (const void*)icall_out_JoySceneTilemapObjectLayerGet_ret_rotation);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfBoxBox_ret_hit", (const void*)icall_out_JoyCollisionGjk3dfBoxBox_ret_hit);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfBoxBox_ret_normal_x", (const void*)icall_out_JoyCollisionGjk3dfBoxBox_ret_normal_x);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfBoxBox_ret_normal_y", (const void*)icall_out_JoyCollisionGjk3dfBoxBox_ret_normal_y);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfBoxBox_ret_normal_z", (const void*)icall_out_JoyCollisionGjk3dfBoxBox_ret_normal_z);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfBoxBox_ret_depth", (const void*)icall_out_JoyCollisionGjk3dfBoxBox_ret_depth);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfMeshBox_ret_hit", (const void*)icall_out_JoyCollisionGjk3dfMeshBox_ret_hit);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfMeshBox_ret_normal_x", (const void*)icall_out_JoyCollisionGjk3dfMeshBox_ret_normal_x);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfMeshBox_ret_normal_y", (const void*)icall_out_JoyCollisionGjk3dfMeshBox_ret_normal_y);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfMeshBox_ret_normal_z", (const void*)icall_out_JoyCollisionGjk3dfMeshBox_ret_normal_z);
+        csx_register_internal_call("Joy.Internal.Native::Out_JoyCollisionGjk3dfMeshBox_ret_depth", (const void*)icall_out_JoyCollisionGjk3dfMeshBox_ret_depth);
         csx_register_internal_call("Joy.Internal.Native::Release", (const void*)icall_release);
         csx_register_internal_call("Joy.Internal.Native::DebugLiveCount", (const void*)icall_live_count);
         csx_register_internal_call("Joy.Internal.Native::DebugDestroyCount", (const void*)icall_destroy_count);

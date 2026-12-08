@@ -4428,23 +4428,6 @@ static Gjk2dCollider shim_joy_collision_gjk2d_init_pie(void* _jv_ctx, int64_t po
         return _jv_out;
 }
 
-static bool shim_joy_collision_gjk3df_collide(void* _jv_ctx, Gjk3dfCollider c1, Gjk3dfCollider c2, int64_t init_dir_x, int64_t init_dir_y, int64_t init_dir_z, Gjk3dfContact contact)
-{
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
-        (void)_jv_ctx;
-        _jv_args[0] = joy_v_handle(c1.h);
-        _jv_args[1] = joy_v_handle(c2.h);
-        _jv_args[2] = joy_v_i64(init_dir_x);
-        _jv_args[3] = joy_v_i64(init_dir_y);
-        _jv_args[4] = joy_v_i64(init_dir_z);
-        _jv_args[5] = joy_v_handle(contact.h);
-        _jv_r = joy_api_call("joy_collision_gjk3df_collide", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_BOOL) return (bool)0;
-        return (bool) _jv_r.as.b;
-}
-
 static Gjk3dfCollider shim_joy_collision_gjk3df_init_sphere(void* _jv_ctx, int64_t pos_x, int64_t pos_y, int64_t pos_z, int64_t radius)
 {
         joy_value_t _jv_args[4];
@@ -15205,7 +15188,6 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->Gjk2dInitBox = shim_joy_collision_gjk2d_init_box;
         api->Gjk2dInitCapsule = shim_joy_collision_gjk2d_init_capsule;
         api->Gjk2dInitPie = shim_joy_collision_gjk2d_init_pie;
-        api->Gjk3dfCollide = shim_joy_collision_gjk3df_collide;
         api->Gjk3dfInitSphere = shim_joy_collision_gjk3df_init_sphere;
         api->Gjk3dfInitBox = shim_joy_collision_gjk3df_init_box;
         api->Gjk3dfInitObb = shim_joy_collision_gjk3df_init_obb;

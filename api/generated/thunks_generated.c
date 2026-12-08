@@ -8782,33 +8782,6 @@ static joy_value_t t_joy_collision_gjk2d_init_pie(joy_value_t* a, int n, joy_sta
         return joy_v_handle(_h);
 }
 
-static joy_value_t t_joy_collision_gjk3df_collide(joy_value_t* a, int n, joy_status_t* st)
-{
-        joy_gjk3df_collider_p p0;
-        joy_gjk3df_collider_p p1;
-        joy_vec3f_t p2 = { 0 };
-        joy_gjk3df_contact_p p3;
-        bool _r;
-        if (n != 6) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_collide");
-        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_collide.arg0");
-        p0 = (joy_gjk3df_collider_p)joy_obj_deref(a[0].as.handle, "joy_gjk3df_collider_p", st);
-        if (!p0) return joy_v_err(st, *st, "joy_collision_gjk3df_collide.arg0");
-        if (a[1].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_collide.arg1");
-        p1 = (joy_gjk3df_collider_p)joy_obj_deref(a[1].as.handle, "joy_gjk3df_collider_p", st);
-        if (!p1) return joy_v_err(st, *st, "joy_collision_gjk3df_collide.arg1");
-        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_collide.arg2");
-        p2.x = (int64_t)a[2].as.i64;
-        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_collide.arg3");
-        p2.y = (int64_t)a[3].as.i64;
-        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_collide.arg4");
-        p2.z = (int64_t)a[4].as.i64;
-        if (a[5].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_collide.arg5");
-        p3 = (joy_gjk3df_contact_p)joy_obj_deref(a[5].as.handle, "joy_gjk3df_contact_p", st);
-        if (!p3) return joy_v_err(st, *st, "joy_collision_gjk3df_collide.arg5");
-        _r = joy_collision_gjk3df_collide(p0, p1, p2, p3);
-        return joy_v_bool((bool)_r);
-}
-
 static joy_value_t t_joy_collision_gjk3df_init_sphere(joy_value_t* a, int n, joy_status_t* st)
 {
         joy_vec3f_t p0 = { 0 };
@@ -21992,6 +21965,102 @@ static joy_value_t t_joy_r2d_button_clear_images(joy_value_t* a, int n, joy_stat
         return joy_v_null();
 }
 
+static void dtor_out_joy_collision_gjk3df_box_box(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_gjk3df_box_box(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_vec3f_t p0 = { 0 };
+        joy_vec3f_t p3 = { 0 };
+        joy_vec3f_t p6 = { 0 };
+        joy_vec3f_t p9 = { 0 };
+        joy_vec3f_t p12 = { 0 };
+        joy_out_joy_collision_gjk3df_box_box_t* b;
+        if (n != 15) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_box_box");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg0");
+        p0.x = (int64_t)a[0].as.i64;
+        if (a[1].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg1");
+        p0.y = (int64_t)a[1].as.i64;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg2");
+        p0.z = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg3");
+        p3.x = (int64_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg4");
+        p3.y = (int64_t)a[4].as.i64;
+        if (a[5].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg5");
+        p3.z = (int64_t)a[5].as.i64;
+        if (a[6].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg6");
+        p6.x = (int64_t)a[6].as.i64;
+        if (a[7].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg7");
+        p6.y = (int64_t)a[7].as.i64;
+        if (a[8].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg8");
+        p6.z = (int64_t)a[8].as.i64;
+        if (a[9].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg9");
+        p9.x = (int64_t)a[9].as.i64;
+        if (a[10].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg10");
+        p9.y = (int64_t)a[10].as.i64;
+        if (a[11].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg11");
+        p9.z = (int64_t)a[11].as.i64;
+        if (a[12].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg12");
+        p12.x = (int64_t)a[12].as.i64;
+        if (a[13].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg13");
+        p12.y = (int64_t)a[13].as.i64;
+        if (a[14].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_box_box.arg14");
+        p12.z = (int64_t)a[14].as.i64;
+        b = (joy_out_joy_collision_gjk3df_box_box_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_box_box");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_collision_gjk3df_box_box(p0, p3, p6, p9, p12);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_gjk3df_box_box_t", dtor_out_joy_collision_gjk3df_box_box, "joy_collision_gjk3df_box_box");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_box_box"); }
+                return joy_v_handle(_h);
+        }
+}
+
+static void dtor_out_joy_collision_gjk3df_mesh_box(void* p) { free(p); }
+
+static joy_value_t t_joy_collision_gjk3df_mesh_box(joy_value_t* a, int n, joy_status_t* st)
+{
+        const joy_vec3f_t* p0;
+        int p1;
+        joy_vec3f_t p2 = { 0 };
+        joy_vec3f_t p5 = { 0 };
+        joy_vec3f_t p8 = { 0 };
+        joy_out_joy_collision_gjk3df_mesh_box_t* b;
+        if (n != 11) return joy_v_err(st, JOY_ERR_ARGC, "joy_collision_gjk3df_mesh_box");
+        if (a[0].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg0");
+        p0 = (const joy_vec3f_t*)a[0].as.str;
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg1");
+        p1 = (int)a[1].as.i32;
+        if (a[2].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg2");
+        p2.x = (int64_t)a[2].as.i64;
+        if (a[3].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg3");
+        p2.y = (int64_t)a[3].as.i64;
+        if (a[4].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg4");
+        p2.z = (int64_t)a[4].as.i64;
+        if (a[5].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg5");
+        p5.x = (int64_t)a[5].as.i64;
+        if (a[6].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg6");
+        p5.y = (int64_t)a[6].as.i64;
+        if (a[7].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg7");
+        p5.z = (int64_t)a[7].as.i64;
+        if (a[8].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg8");
+        p8.x = (int64_t)a[8].as.i64;
+        if (a[9].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg9");
+        p8.y = (int64_t)a[9].as.i64;
+        if (a[10].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_collision_gjk3df_mesh_box.arg10");
+        p8.z = (int64_t)a[10].as.i64;
+        b = (joy_out_joy_collision_gjk3df_mesh_box_t*)malloc(sizeof *b);
+        if (!b) return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_mesh_box");
+        memset(b, 0, sizeof *b);
+        b->ret = joy_collision_gjk3df_mesh_box(p0, p1, p2, p5, p8);
+        {
+                uint64_t _h = joy_obj_register(b, "joy_out_joy_collision_gjk3df_mesh_box_t", dtor_out_joy_collision_gjk3df_mesh_box, "joy_collision_gjk3df_mesh_box");
+                if (!_h) { free(b); return joy_v_err(st, JOY_ERR_CAPACITY, "joy_collision_gjk3df_mesh_box"); }
+                return joy_v_handle(_h);
+        }
+}
+
 static const joy_value_kind k_joy_core_utils_random_create[] = { JOY_V_U32 };
 static const joy_value_kind k_joy_core_utils_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_utils_random_next[] = { JOY_V_HANDLE };
@@ -22377,7 +22446,6 @@ static const joy_value_kind k_joy_collision_gjk2d_init_box[] = { JOY_V_I64, JOY_
 static const joy_value_kind k_joy_collision_gjk2d_init_capsule[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_gjk2d_init_polygon[] = { JOY_V_NULL, JOY_V_I32 };
 static const joy_value_kind k_joy_collision_gjk2d_init_pie[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
-static const joy_value_kind k_joy_collision_gjk3df_collide[] = { JOY_V_HANDLE, JOY_V_HANDLE, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_HANDLE };
 static const joy_value_kind k_joy_collision_gjk3df_init_sphere[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_gjk3df_init_box[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_gjk3df_init_obb[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
@@ -23130,6 +23198,8 @@ static const joy_value_kind k_joy_scene_tilemap_object_layer_get_count[] = { JOY
 static const joy_value_kind k_joy_scene_tilemap_object_layer_get[] = { JOY_V_HANDLE, JOY_V_I32 };
 static const joy_value_kind k_joy_scene_animator_draw_ex[] = { JOY_V_HANDLE, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64, JOY_V_F64 };
 static const joy_value_kind k_joy_r2d_button_clear_images[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_collision_gjk3df_box_box[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_collision_gjk3df_mesh_box[] = { JOY_V_NULL, JOY_V_I32, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 
 static const joy_thunk_entry s_thunks[] = {
         { "core", "Core", "Utils", "RandomCreate", "joy_core_utils_random_create", "JoyCoreUtilsRandomCreate", t_joy_core_utils_random_create, 1, k_joy_core_utils_random_create, JOY_V_HANDLE },
@@ -23535,7 +23605,6 @@ static const joy_thunk_entry s_thunks[] = {
         { "collision", "Collision", "Gjk2d", "InitCapsule", "joy_collision_gjk2d_init_capsule", "Gjk2dInitCapsule", t_joy_collision_gjk2d_init_capsule, 6, k_joy_collision_gjk2d_init_capsule, JOY_V_HANDLE },
         { "collision", "Collision", "Gjk2d", "InitPolygon", "joy_collision_gjk2d_init_polygon", "Gjk2dInitPolygon", t_joy_collision_gjk2d_init_polygon, 2, k_joy_collision_gjk2d_init_polygon, JOY_V_HANDLE },
         { "collision", "Collision", "Gjk2d", "InitPie", "joy_collision_gjk2d_init_pie", "Gjk2dInitPie", t_joy_collision_gjk2d_init_pie, 4, k_joy_collision_gjk2d_init_pie, JOY_V_HANDLE },
-        { "collision", "Collision", "Gjk3df", "Collide", "joy_collision_gjk3df_collide", "Gjk3dfCollide", t_joy_collision_gjk3df_collide, 6, k_joy_collision_gjk3df_collide, JOY_V_BOOL },
         { "collision", "Collision", "Gjk3df", "InitSphere", "joy_collision_gjk3df_init_sphere", "Gjk3dfInitSphere", t_joy_collision_gjk3df_init_sphere, 4, k_joy_collision_gjk3df_init_sphere, JOY_V_HANDLE },
         { "collision", "Collision", "Gjk3df", "InitBox", "joy_collision_gjk3df_init_box", "Gjk3dfInitBox", t_joy_collision_gjk3df_init_box, 6, k_joy_collision_gjk3df_init_box, JOY_V_HANDLE },
         { "collision", "Collision", "Gjk3df", "InitObb", "joy_collision_gjk3df_init_obb", "Gjk3dfInitObb", t_joy_collision_gjk3df_init_obb, 9, k_joy_collision_gjk3df_init_obb, JOY_V_HANDLE },
@@ -24314,6 +24383,8 @@ static const joy_thunk_entry s_thunks[] = {
         { "scene", "Scene", "Scene", "JoySceneTilemapObjectLayerGet", "joy_scene_tilemap_object_layer_get", "JoySceneTilemapObjectLayerGet", t_joy_scene_tilemap_object_layer_get, 2, k_joy_scene_tilemap_object_layer_get, JOY_V_HANDLE },
         { "scene", "Scene", "Animator", "DrawEx", "joy_scene_animator_draw_ex", "JanimatorDrawEx", t_joy_scene_animator_draw_ex, 7, k_joy_scene_animator_draw_ex, JOY_V_NULL },
         { "r2d", "R2d", "Button", "ClearImages", "joy_r2d_button_clear_images", "ButtonClearImages", t_joy_r2d_button_clear_images, 1, k_joy_r2d_button_clear_images, JOY_V_NULL },
+        { "collision", "Collision", "Gjk3df", "BoxBox", "joy_collision_gjk3df_box_box", "JoyCollisionGjk3dfBoxBox", t_joy_collision_gjk3df_box_box, 15, k_joy_collision_gjk3df_box_box, JOY_V_HANDLE },
+        { "collision", "Collision", "Gjk3df", "MeshBox", "joy_collision_gjk3df_mesh_box", "JoyCollisionGjk3dfMeshBox", t_joy_collision_gjk3df_mesh_box, 11, k_joy_collision_gjk3df_mesh_box, JOY_V_HANDLE },
 };
 
 const joy_thunk_entry* joy_thunks_table(int* count)
@@ -25543,9 +25614,6 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_collision_gjk2d_init_pie", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk2d_init_pie";
-        st = JOY_OK;
-        joy_api_call("joy_collision_gjk3df_collide", NULL, 7, &st);
-        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_collide";
         st = JOY_OK;
         joy_api_call("joy_collision_gjk3df_init_sphere", NULL, 5, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_init_sphere";
@@ -27880,6 +27948,12 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r2d_button_clear_images", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_button_clear_images";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_box_box", NULL, 16, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_box_box";
+        st = JOY_OK;
+        joy_api_call("joy_collision_gjk3df_mesh_box", NULL, 12, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_mesh_box";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 joy 业务函数。 */
@@ -28040,9 +28114,6 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_collision_gjk2d_init_pie", args, 4, &st);
         if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk2d_init_pie";
-        st = JOY_OK;
-        joy_api_call("joy_collision_gjk3df_collide", args, 6, &st);
-        if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_collide";
         st = JOY_OK;
         joy_api_call("joy_collision_gjk3df_init_sphere", args, 4, &st);
         if (st != JOY_ERR_TYPE) return "L2/joy_collision_gjk3df_init_sphere";
@@ -31340,6 +31411,78 @@ static int o_joy_scene_tilemap_object_layer_get(uint64_t h, int idx, joy_out_fie
         return 0;
 }
 
+static int o_joy_collision_gjk3df_box_box(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_gjk3df_box_box_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_gjk3df_box_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_box_box_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 2:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        case 3:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.z);
+                return 1;
+        case 4:
+                out->name = "depth";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.depth);
+                return 1;
+        }
+        return 0;
+}
+
+static int o_joy_collision_gjk3df_mesh_box(uint64_t h, int idx, joy_out_field_t* out)
+{
+        joy_out_joy_collision_gjk3df_mesh_box_t* b;
+        if (!out) return 0;
+        b = (joy_out_joy_collision_gjk3df_mesh_box_t*)joy_obj_deref(h, "joy_out_joy_collision_gjk3df_mesh_box_t", NULL);
+        if (!b) return 0;
+        switch (idx) {
+        case 0:
+                out->name = "hit";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_bool((bool)b->ret.hit);
+                return 1;
+        case 1:
+                out->name = "normal_x";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.x);
+                return 1;
+        case 2:
+                out->name = "normal_y";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.y);
+                return 1;
+        case 3:
+                out->name = "normal_z";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.normal.z);
+                return 1;
+        case 4:
+                out->name = "depth";
+                out->kind = JOY_OUT_FIELD_VALUE;
+                out->value = joy_v_i64((int64_t)b->ret.depth);
+                return 1;
+        }
+        return 0;
+}
+
 static const joy_out_field_probe s_out_probes[] = {
         o_joy_core_utils_random_get_state,
         o_joy_scene_procmap_rasterize,
@@ -31446,6 +31589,8 @@ static const joy_out_field_probe s_out_probes[] = {
         o_joy_collision_3d_get_ray_quad_from_points,
         o_joy_collision_3df_get_ray_quad_from_points,
         o_joy_scene_tilemap_object_layer_get,
+        o_joy_collision_gjk3df_box_box,
+        o_joy_collision_gjk3df_mesh_box,
 };
 
 int joy_api_out_field_get(uint64_t h, int idx, joy_out_field_t* out)

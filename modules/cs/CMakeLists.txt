@@ -6,7 +6,7 @@
 # 关闭时只编 stub.c（ENABLED_CS_SCRIPT 未定义），链接符号由空桩承担。
 # 与 lua/js 同构：bindings/ 放 C 侧胶水，scripts/ 放语言侧源码（*.cs），
 # 根目录只放 CLR 宿主、模块契约与 MSBuild 入口。
-# C# 绑定工程 Joy.Bindings.csproj 与本文件同目录；CLR 预编译二进制在仓库根
+# C# 绑定工程 Joy.csproj 与本文件同目录；CLR 预编译二进制在仓库根
 # runtimes/，由调用方通过 JOY_CLR_ROOT 定位，不在模块内。
 #
 # bindings/ 分两层：api/ 是 IDL 驱动的生成胶水；host/ 提供宿主必需的
@@ -34,7 +34,7 @@ target_sources(joy_module_cs INTERFACE "${CMAKE_CURRENT_LIST_DIR}/stub.c")
 
 # 导出给调用方，避免把模块内部路径硬编码到主仓 CMakeLists / CI
 set(JOY_MODULE_CS_DIR "${CMAKE_CURRENT_LIST_DIR}" CACHE INTERNAL "joy cs 模块目录")
-set(JOY_BINDINGS_CSPROJ "${CMAKE_CURRENT_LIST_DIR}/Joy.Bindings.csproj"
+set(JOY_BINDINGS_CSPROJ "${CMAKE_CURRENT_LIST_DIR}/Joy.csproj"
     CACHE FILEPATH "joy 提供的 C# 绑定工程" FORCE)
 
 if(JOY_MODULE_CS)

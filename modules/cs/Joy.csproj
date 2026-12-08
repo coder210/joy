@@ -17,29 +17,13 @@
     <Deterministic>true</Deterministic>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <!-- 编译项只在 scripts/ 下；模块根还有 CMake 编译的 C 源码与生成器，
-         别让 SDK 的默认 None glob 把它们显示进 VS 的 Joy.Bindings 节点。 -->
+         别让 SDK 的默认 None glob 把它们显示进 VS 的 Joy 节点。 -->
     <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
   </PropertyGroup>
   <ItemGroup>
-    <!-- CoreCLR 函数指针表基础设施（lookup + string marshal 辅助） -->
-    <Compile Include="scripts/NativeFuncs.cs" />
-    <!-- 手写的输入 / 宿主 internal call（绘制类已全部改走生成链路） -->
-    <Compile Include="scripts/NativeCalls.cs" />
     <!-- IDL 驱动的 Joy.* 强类型绑定（自动生成，勿手改：api/tools/gen_bindings.js） -->
     <Compile Include="scripts/Api.generated.cs" />
-    <!-- 宿主自建对象（窗口 / 渲染器 / r3d）→ 生成链路句柄的桥 -->
-    <Compile Include="scripts/HostHandles.cs" />
-    <!-- r3d L3 手写适配（IDL status:off 的 basis 绘制 / 投影 / 动态 mesh） -->
-    <Compile Include="scripts/R3dExt.cs" />
-    <!-- r3d L3/L2 手写适配第二批（纹理 / 坐标 / UI 创建 / get_text / 配色） -->
-    <Compile Include="scripts/R3dExtPlus.cs" />
-    <!-- MD5 桥（joy_core_utils_md5x，帧同步 checksum） -->
-    <Compile Include="scripts/CryptoExt.cs" />
-    <!-- GJK3D box-box 桥（joy_collision_gjk3df_*，帧同步碰撞） -->
-    <Compile Include="scripts/CollisionExt.cs" />
-    <!-- 网络字节流桥（msgpack 载荷 byte[] 收发；字符串绑定不适用） -->
-    <Compile Include="scripts/NetExt.cs" />
-    <!-- sys L3 手写适配（recv / recvfrom / accept / 本机 IP：输出缓冲无法走 thunk） -->
-    <Compile Include="scripts/SysExt.cs" />
+    <!-- 唯一的手写绑定：启动基础设施 / 平台集成 / 宿主对象桥 -->
+    <Compile Include="scripts/JoyManual.cs" />
   </ItemGroup>
 </Project>
