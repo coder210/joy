@@ -16788,6 +16788,67 @@ static joy_value_t t_joy_core_input_was_key_released(joy_value_t* a, int n, joy_
         return joy_v_bool((bool)_r);
 }
 
+static joy_value_t t_joy_core_gamepad_poll(joy_value_t* a, int n, joy_status_t* st)
+{
+        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_gamepad_poll");
+        joy_core_gamepad_poll();
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_core_gamepad_count(joy_value_t* a, int n, joy_status_t* st)
+{
+        int _r;
+        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_gamepad_count");
+        _r = joy_core_gamepad_count();
+        return joy_v_i32((int)_r);
+}
+
+static joy_value_t t_joy_core_gamepad_is_connected(joy_value_t* a, int n, joy_status_t* st)
+{
+        int p0;
+        bool _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_gamepad_is_connected");
+        if (a[0].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_gamepad_is_connected.arg0");
+        p0 = (int)a[0].as.i32;
+        _r = joy_core_gamepad_is_connected(p0);
+        return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_core_gamepad_get_axis(joy_value_t* a, int n, joy_status_t* st)
+{
+        int p0;
+        int p1;
+        float _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_gamepad_get_axis");
+        if (a[0].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_gamepad_get_axis.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_gamepad_get_axis.arg1");
+        p0 = (int)a[0].as.i32;
+        p1 = (int)a[1].as.i32;
+        _r = joy_core_gamepad_get_axis(p0, p1);
+        return joy_v_f64((float)_r);
+}
+
+static joy_value_t t_joy_core_gamepad_get_button(joy_value_t* a, int n, joy_status_t* st)
+{
+        int p0;
+        int p1;
+        bool _r;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_gamepad_get_button");
+        if (a[0].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_gamepad_get_button.arg0");
+        if (a[1].kind != JOY_V_I32) return joy_v_err(st, JOY_ERR_TYPE, "joy_core_gamepad_get_button.arg1");
+        p0 = (int)a[0].as.i32;
+        p1 = (int)a[1].as.i32;
+        _r = joy_core_gamepad_get_button(p0, p1);
+        return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_core_gamepad_close_all(joy_value_t* a, int n, joy_status_t* st)
+{
+        if (n != 0) return joy_v_err(st, JOY_ERR_ARGC, "joy_core_gamepad_close_all");
+        joy_core_gamepad_close_all();
+        return joy_v_null();
+}
+
 static joy_value_t t_joy_math_fp_from_float(joy_value_t* a, int n, joy_status_t* st)
 {
         float p0;
@@ -22061,6 +22122,65 @@ static joy_value_t t_joy_collision_gjk3df_mesh_box(joy_value_t* a, int n, joy_st
         }
 }
 
+static joy_value_t t_joy_r2d_combobox_input_focus(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_combobox_input_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_combobox_input_focus");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_input_focus.arg0");
+        p0 = (joy_combobox_input_p)joy_obj_deref(a[0].as.handle, "joy_combobox_input_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_combobox_input_focus.arg0");
+        joy_r2d_combobox_input_focus(p0);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_combobox_input_blur(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_combobox_input_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_combobox_input_blur");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_input_blur.arg0");
+        p0 = (joy_combobox_input_p)joy_obj_deref(a[0].as.handle, "joy_combobox_input_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_combobox_input_blur.arg0");
+        joy_r2d_combobox_input_blur(p0);
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_combobox_input_is_focused(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_combobox_input_p p0;
+        bool _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_combobox_input_is_focused");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_input_is_focused.arg0");
+        p0 = (joy_combobox_input_p)joy_obj_deref(a[0].as.handle, "joy_combobox_input_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_combobox_input_is_focused.arg0");
+        _r = joy_r2d_combobox_input_is_focused(p0);
+        return joy_v_bool((bool)_r);
+}
+
+static joy_value_t t_joy_r2d_combobox_input_insert(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_combobox_input_p p0;
+        const char* p1;
+        if (n != 2) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_combobox_input_insert");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_input_insert.arg0");
+        if (a[1].kind != JOY_V_STR) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_input_insert.arg1");
+        p0 = (joy_combobox_input_p)joy_obj_deref(a[0].as.handle, "joy_combobox_input_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_combobox_input_insert.arg0");
+        p1 = (const char*)a[1].as.str;
+        joy_r2d_combobox_input_insert(p0, p1, (int)strlen(p1));
+        return joy_v_null();
+}
+
+static joy_value_t t_joy_r2d_combobox_input_backspace(joy_value_t* a, int n, joy_status_t* st)
+{
+        joy_combobox_input_p p0;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_r2d_combobox_input_backspace");
+        if (a[0].kind != JOY_V_HANDLE) return joy_v_err(st, JOY_ERR_TYPE, "joy_r2d_combobox_input_backspace.arg0");
+        p0 = (joy_combobox_input_p)joy_obj_deref(a[0].as.handle, "joy_combobox_input_p", st);
+        if (!p0) return joy_v_err(st, *st, "joy_r2d_combobox_input_backspace.arg0");
+        joy_r2d_combobox_input_backspace(p0);
+        return joy_v_null();
+}
+
 static const joy_value_kind k_joy_core_utils_random_create[] = { JOY_V_U32 };
 static const joy_value_kind k_joy_core_utils_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_utils_random_next[] = { JOY_V_HANDLE };
@@ -22922,6 +23042,9 @@ static const joy_value_kind k_joy_core_input_is_key_down[] = { JOY_V_I32 };
 static const joy_value_kind k_joy_core_input_is_mouse_button_down[] = { JOY_V_I32 };
 static const joy_value_kind k_joy_core_input_was_key_pressed[] = { JOY_V_I32 };
 static const joy_value_kind k_joy_core_input_was_key_released[] = { JOY_V_I32 };
+static const joy_value_kind k_joy_core_gamepad_is_connected[] = { JOY_V_I32 };
+static const joy_value_kind k_joy_core_gamepad_get_axis[] = { JOY_V_I32, JOY_V_I32 };
+static const joy_value_kind k_joy_core_gamepad_get_button[] = { JOY_V_I32, JOY_V_I32 };
 static const joy_value_kind k_joy_math_fp_from_float[] = { JOY_V_F64 };
 static const joy_value_kind k_joy_math_fp_to_float[] = { JOY_V_I64 };
 static const joy_value_kind k_joy_math_fp_from_uint[] = { JOY_V_U32 };
@@ -23200,6 +23323,11 @@ static const joy_value_kind k_joy_scene_animator_draw_ex[] = { JOY_V_HANDLE, JOY
 static const joy_value_kind k_joy_r2d_button_clear_images[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_collision_gjk3df_box_box[] = { JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
 static const joy_value_kind k_joy_collision_gjk3df_mesh_box[] = { JOY_V_NULL, JOY_V_I32, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64, JOY_V_I64 };
+static const joy_value_kind k_joy_r2d_combobox_input_focus[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_combobox_input_blur[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_combobox_input_is_focused[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_r2d_combobox_input_insert[] = { JOY_V_HANDLE, JOY_V_STR };
+static const joy_value_kind k_joy_r2d_combobox_input_backspace[] = { JOY_V_HANDLE };
 
 static const joy_thunk_entry s_thunks[] = {
         { "core", "Core", "Utils", "RandomCreate", "joy_core_utils_random_create", "JoyCoreUtilsRandomCreate", t_joy_core_utils_random_create, 1, k_joy_core_utils_random_create, JOY_V_HANDLE },
@@ -24090,6 +24218,12 @@ static const joy_thunk_entry s_thunks[] = {
         { "core", "Core", "InputState", "GetWheel", "joy_core_input_get_wheel", "JoyInputGetWheel", t_joy_core_input_get_wheel, 0, NULL, JOY_V_F64 },
         { "core", "Core", "InputState", "WasKeyPressed", "joy_core_input_was_key_pressed", "JoyInputWasKeyPressed", t_joy_core_input_was_key_pressed, 1, k_joy_core_input_was_key_pressed, JOY_V_BOOL },
         { "core", "Core", "InputState", "WasKeyReleased", "joy_core_input_was_key_released", "JoyInputWasKeyReleased", t_joy_core_input_was_key_released, 1, k_joy_core_input_was_key_released, JOY_V_BOOL },
+        { "core", "Core", "Gamepad", "Poll", "joy_core_gamepad_poll", "JoyGamepadPoll", t_joy_core_gamepad_poll, 0, NULL, JOY_V_NULL },
+        { "core", "Core", "Gamepad", "Count", "joy_core_gamepad_count", "JoyGamepadCount", t_joy_core_gamepad_count, 0, NULL, JOY_V_I32 },
+        { "core", "Core", "Gamepad", "IsConnected", "joy_core_gamepad_is_connected", "JoyGamepadIsConnected", t_joy_core_gamepad_is_connected, 1, k_joy_core_gamepad_is_connected, JOY_V_BOOL },
+        { "core", "Core", "Gamepad", "GetAxis", "joy_core_gamepad_get_axis", "JoyGamepadGetAxis", t_joy_core_gamepad_get_axis, 2, k_joy_core_gamepad_get_axis, JOY_V_F64 },
+        { "core", "Core", "Gamepad", "GetButton", "joy_core_gamepad_get_button", "JoyGamepadGetButton", t_joy_core_gamepad_get_button, 2, k_joy_core_gamepad_get_button, JOY_V_BOOL },
+        { "core", "Core", "Gamepad", "CloseAll", "joy_core_gamepad_close_all", "JoyGamepadCloseAll", t_joy_core_gamepad_close_all, 0, NULL, JOY_V_NULL },
         { "math", "Jmath", "Fp", "FromFloat", "joy_math_fp_from_float", "JmathFpFromFloat", t_joy_math_fp_from_float, 1, k_joy_math_fp_from_float, JOY_V_I64 },
         { "math", "Jmath", "Fp", "ToFloat", "joy_math_fp_to_float", "JmathFpToFloat", t_joy_math_fp_to_float, 1, k_joy_math_fp_to_float, JOY_V_F64 },
         { "math", "Jmath", "Fp", "FromUint", "joy_math_fp_from_uint", "JmathFpFromUint", t_joy_math_fp_from_uint, 1, k_joy_math_fp_from_uint, JOY_V_I64 },
@@ -24385,6 +24519,11 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "R2d", "Button", "ClearImages", "joy_r2d_button_clear_images", "ButtonClearImages", t_joy_r2d_button_clear_images, 1, k_joy_r2d_button_clear_images, JOY_V_NULL },
         { "collision", "Collision", "Gjk3df", "BoxBox", "joy_collision_gjk3df_box_box", "JoyCollisionGjk3dfBoxBox", t_joy_collision_gjk3df_box_box, 15, k_joy_collision_gjk3df_box_box, JOY_V_HANDLE },
         { "collision", "Collision", "Gjk3df", "MeshBox", "joy_collision_gjk3df_mesh_box", "JoyCollisionGjk3dfMeshBox", t_joy_collision_gjk3df_mesh_box, 11, k_joy_collision_gjk3df_mesh_box, JOY_V_HANDLE },
+        { "r2d", "R2d", "ComboboxInput", "Focus", "joy_r2d_combobox_input_focus", "ComboboxInputFocus", t_joy_r2d_combobox_input_focus, 1, k_joy_r2d_combobox_input_focus, JOY_V_NULL },
+        { "r2d", "R2d", "ComboboxInput", "Blur", "joy_r2d_combobox_input_blur", "ComboboxInputBlur", t_joy_r2d_combobox_input_blur, 1, k_joy_r2d_combobox_input_blur, JOY_V_NULL },
+        { "r2d", "R2d", "ComboboxInput", "IsFocused", "joy_r2d_combobox_input_is_focused", "ComboboxInputIsFocused", t_joy_r2d_combobox_input_is_focused, 1, k_joy_r2d_combobox_input_is_focused, JOY_V_BOOL },
+        { "r2d", "R2d", "ComboboxInput", "Insert", "joy_r2d_combobox_input_insert", "ComboboxInputInsert", t_joy_r2d_combobox_input_insert, 2, k_joy_r2d_combobox_input_insert, JOY_V_NULL },
+        { "r2d", "R2d", "ComboboxInput", "Backspace", "joy_r2d_combobox_input_backspace", "ComboboxInputBackspace", t_joy_r2d_combobox_input_backspace, 1, k_joy_r2d_combobox_input_backspace, JOY_V_NULL },
 };
 
 const joy_thunk_entry* joy_thunks_table(int* count)
@@ -27070,6 +27209,24 @@ const char* joy_api_selftest(void)
         joy_api_call("joy_core_input_was_key_released", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_core_input_was_key_released";
         st = JOY_OK;
+        joy_api_call("joy_core_gamepad_poll", NULL, 1, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_gamepad_poll";
+        st = JOY_OK;
+        joy_api_call("joy_core_gamepad_count", NULL, 1, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_gamepad_count";
+        st = JOY_OK;
+        joy_api_call("joy_core_gamepad_is_connected", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_gamepad_is_connected";
+        st = JOY_OK;
+        joy_api_call("joy_core_gamepad_get_axis", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_gamepad_get_axis";
+        st = JOY_OK;
+        joy_api_call("joy_core_gamepad_get_button", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_gamepad_get_button";
+        st = JOY_OK;
+        joy_api_call("joy_core_gamepad_close_all", NULL, 1, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_core_gamepad_close_all";
+        st = JOY_OK;
         joy_api_call("joy_math_fp_from_float", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_math_fp_from_float";
         st = JOY_OK;
@@ -27954,6 +28111,21 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_collision_gjk3df_mesh_box", NULL, 12, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_collision_gjk3df_mesh_box";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_combobox_input_focus", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_input_focus";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_combobox_input_blur", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_input_blur";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_combobox_input_is_focused", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_input_is_focused";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_combobox_input_insert", NULL, 3, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_input_insert";
+        st = JOY_OK;
+        joy_api_call("joy_r2d_combobox_input_backspace", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_input_backspace";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 joy 业务函数。 */

@@ -187,6 +187,17 @@ extern "C" {
         JOY_API void  joy_core_input_start_text_input(void);
         JOY_API void  joy_core_input_stop_text_input(void);
 
+        /* ---- 物理手柄（SDL Gamepad）----
+         * 与输入快照同属 core 域：宿主每帧调一次 Poll 缓存设备状态，
+         * 脚本侧只用标量 getter 查询，避免把 SDL_Event / SDL_Gamepad* 暴露到绑定层。
+         * axis/button 编码沿用 SDL3 的 SDL_GamepadAxis / SDL_GamepadButton 枚举。 */
+        JOY_API void  joy_core_gamepad_poll(void);
+        JOY_API int   joy_core_gamepad_count(void);
+        JOY_API bool  joy_core_gamepad_is_connected(int index);
+        JOY_API float joy_core_gamepad_get_axis(int index, int axis);
+        JOY_API bool  joy_core_gamepad_get_button(int index, int button);
+        JOY_API void  joy_core_gamepad_close_all(void);
+
 #ifdef __cplusplus
 }
 #endif

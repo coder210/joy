@@ -13880,6 +13880,84 @@ static int32_t icall_JoyInputWasKeyReleased(int32_t p0)
         return (int32_t)r.as.b;
 }
 
+static void icall_JoyGamepadPoll(void)
+{
+        joy_status_t st = JOY_OK;
+        (void)joy_api_call("joy_core_gamepad_poll", NULL, 0, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_gamepad_poll", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
+static int32_t icall_JoyGamepadCount(void)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        r = joy_api_call("joy_core_gamepad_count", NULL, 0, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_gamepad_count", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
+static int32_t icall_JoyGamepadIsConnected(int32_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_i32((int32_t)p0);
+        r = joy_api_call("joy_core_gamepad_is_connected", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_gamepad_is_connected", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.b;
+}
+
+static float icall_JoyGamepadGetAxis(int32_t p0, int32_t p1)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[2];
+        args[0] = joy_v_i32((int32_t)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        r = joy_api_call("joy_core_gamepad_get_axis", args, 2, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_gamepad_get_axis", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (float)r.as.f64;
+}
+
+static int32_t icall_JoyGamepadGetButton(int32_t p0, int32_t p1)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[2];
+        args[0] = joy_v_i32((int32_t)p0);
+        args[1] = joy_v_i32((int32_t)p1);
+        r = joy_api_call("joy_core_gamepad_get_button", args, 2, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_gamepad_get_button", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.b;
+}
+
+static void icall_JoyGamepadCloseAll(void)
+{
+        joy_status_t st = JOY_OK;
+        (void)joy_api_call("joy_core_gamepad_close_all", NULL, 0, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_core_gamepad_close_all", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
 static int64_t icall_JmathFpFromFloat(float p0)
 {
         joy_status_t st = JOY_OK;
@@ -18607,6 +18685,73 @@ static uint64_t icall_JoyCollisionGjk3dfMeshBox(const void* p0, int32_t p1, int6
                 return 0;
         }
         return (uint64_t)r.as.handle;
+}
+
+static void icall_ComboboxInputFocus(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        (void)joy_api_call("joy_r2d_combobox_input_focus", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_combobox_input_focus", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_ComboboxInputBlur(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        (void)joy_api_call("joy_r2d_combobox_input_blur", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_combobox_input_blur", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
+static int32_t icall_ComboboxInputIsFocused(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        r = joy_api_call("joy_r2d_combobox_input_is_focused", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_combobox_input_is_focused", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.b;
+}
+
+static void icall_ComboboxInputInsert(uint64_t p0, const char* p1)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[2];
+        args[0] = joy_v_handle((uint64_t)p0);
+        args[1] = joy_v_str((const char*)p1);
+        (void)joy_api_call("joy_r2d_combobox_input_insert", args, 2, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_combobox_input_insert", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_ComboboxInputBackspace(uint64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t args[1];
+        args[0] = joy_v_handle((uint64_t)p0);
+        (void)joy_api_call("joy_r2d_combobox_input_backspace", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_r2d_combobox_input_backspace", joy_status_name(st), joy_last_error_where());
+                return;
+        }
+        return;
 }
 
 static int32_t icall_out_JoyCoreUtilsRandomGetState_ret(uint64_t h)
@@ -24575,6 +24720,12 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Internal.Native::JoyInputGetWheel", (const void*)icall_JoyInputGetWheel);
         csx_register_internal_call("Joy.Internal.Native::JoyInputWasKeyPressed", (const void*)icall_JoyInputWasKeyPressed);
         csx_register_internal_call("Joy.Internal.Native::JoyInputWasKeyReleased", (const void*)icall_JoyInputWasKeyReleased);
+        csx_register_internal_call("Joy.Internal.Native::JoyGamepadPoll", (const void*)icall_JoyGamepadPoll);
+        csx_register_internal_call("Joy.Internal.Native::JoyGamepadCount", (const void*)icall_JoyGamepadCount);
+        csx_register_internal_call("Joy.Internal.Native::JoyGamepadIsConnected", (const void*)icall_JoyGamepadIsConnected);
+        csx_register_internal_call("Joy.Internal.Native::JoyGamepadGetAxis", (const void*)icall_JoyGamepadGetAxis);
+        csx_register_internal_call("Joy.Internal.Native::JoyGamepadGetButton", (const void*)icall_JoyGamepadGetButton);
+        csx_register_internal_call("Joy.Internal.Native::JoyGamepadCloseAll", (const void*)icall_JoyGamepadCloseAll);
         csx_register_internal_call("Joy.Internal.Native::JmathFpFromFloat", (const void*)icall_JmathFpFromFloat);
         csx_register_internal_call("Joy.Internal.Native::JmathFpToFloat", (const void*)icall_JmathFpToFloat);
         csx_register_internal_call("Joy.Internal.Native::JmathFpFromUint", (const void*)icall_JmathFpFromUint);
@@ -24870,6 +25021,11 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Internal.Native::ButtonClearImages", (const void*)icall_ButtonClearImages);
         csx_register_internal_call("Joy.Internal.Native::JoyCollisionGjk3dfBoxBox", (const void*)icall_JoyCollisionGjk3dfBoxBox);
         csx_register_internal_call("Joy.Internal.Native::JoyCollisionGjk3dfMeshBox", (const void*)icall_JoyCollisionGjk3dfMeshBox);
+        csx_register_internal_call("Joy.Internal.Native::ComboboxInputFocus", (const void*)icall_ComboboxInputFocus);
+        csx_register_internal_call("Joy.Internal.Native::ComboboxInputBlur", (const void*)icall_ComboboxInputBlur);
+        csx_register_internal_call("Joy.Internal.Native::ComboboxInputIsFocused", (const void*)icall_ComboboxInputIsFocused);
+        csx_register_internal_call("Joy.Internal.Native::ComboboxInputInsert", (const void*)icall_ComboboxInputInsert);
+        csx_register_internal_call("Joy.Internal.Native::ComboboxInputBackspace", (const void*)icall_ComboboxInputBackspace);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_ret", (const void*)icall_out_JoyCoreUtilsRandomGetState_ret);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_o1", (const void*)icall_out_JoyCoreUtilsRandomGetState_o1);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_n1", (const void*)icall_out_JoyCoreUtilsRandomGetState_n1);

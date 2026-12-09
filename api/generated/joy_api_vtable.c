@@ -10828,6 +10828,79 @@ static bool shim_joy_core_input_was_key_released(void* _jv_ctx, int scancode)
         return (bool) _jv_r.as.b;
 }
 
+static void shim_joy_core_gamepad_poll(void* _jv_ctx)
+{
+        joy_value_t* _jv_args = NULL;
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_r = joy_api_call("joy_core_gamepad_poll", _jv_args, 0, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static int shim_joy_core_gamepad_count(void* _jv_ctx)
+{
+        joy_value_t* _jv_args = NULL;
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_r = joy_api_call("joy_core_gamepad_count", _jv_args, 0, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int)0;
+        return (int) _jv_r.as.i32;
+}
+
+static bool shim_joy_core_gamepad_is_connected(void* _jv_ctx, int index)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i32(index);
+        _jv_r = joy_api_call("joy_core_gamepad_is_connected", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_BOOL) return (bool)0;
+        return (bool) _jv_r.as.b;
+}
+
+static float shim_joy_core_gamepad_get_axis(void* _jv_ctx, int index, int axis)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i32(index);
+        _jv_args[1] = joy_v_i32(axis);
+        _jv_r = joy_api_call("joy_core_gamepad_get_axis", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
+        return (float) _jv_r.as.f64;
+}
+
+static bool shim_joy_core_gamepad_get_button(void* _jv_ctx, int index, int button)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i32(index);
+        _jv_args[1] = joy_v_i32(button);
+        _jv_r = joy_api_call("joy_core_gamepad_get_button", _jv_args, 2, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_BOOL) return (bool)0;
+        return (bool) _jv_r.as.b;
+}
+
+static void shim_joy_core_gamepad_close_all(void* _jv_ctx)
+{
+        joy_value_t* _jv_args = NULL;
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_r = joy_api_call("joy_core_gamepad_close_all", _jv_args, 0, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 static int64_t shim_joy_math_fp_from_float(void* _jv_ctx, float a)
 {
         joy_value_t _jv_args[1];
@@ -14887,6 +14960,71 @@ static void shim_joy_r2d_button_clear_images(void* _jv_ctx, Button btn)
         return;
 }
 
+static void shim_joy_r2d_combobox_input_focus(void* _jv_ctx, ComboboxInput ci)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ci.h);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_focus", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r2d_combobox_input_blur(void* _jv_ctx, ComboboxInput ci)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ci.h);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_blur", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static bool shim_joy_r2d_combobox_input_is_focused(void* _jv_ctx, ComboboxInput ci)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ci.h);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_is_focused", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_BOOL) return (bool)0;
+        return (bool) _jv_r.as.b;
+}
+
+static void shim_joy_r2d_combobox_input_insert(void* _jv_ctx, ComboboxInput ci, const char* s)
+{
+        joy_value_t _jv_args[2];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ci.h);
+        _jv_args[1] = joy_v_str(s);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_insert", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_joy_r2d_combobox_input_backspace(void* _jv_ctx, ComboboxInput ci)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_handle(ci.h);
+        _jv_r = joy_api_call("joy_r2d_combobox_input_backspace", _jv_args, 1, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -15639,6 +15777,12 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoyInputGetWheel = shim_joy_core_input_get_wheel;
         api->JoyInputWasKeyPressed = shim_joy_core_input_was_key_pressed;
         api->JoyInputWasKeyReleased = shim_joy_core_input_was_key_released;
+        api->JoyGamepadPoll = shim_joy_core_gamepad_poll;
+        api->JoyGamepadCount = shim_joy_core_gamepad_count;
+        api->JoyGamepadIsConnected = shim_joy_core_gamepad_is_connected;
+        api->JoyGamepadGetAxis = shim_joy_core_gamepad_get_axis;
+        api->JoyGamepadGetButton = shim_joy_core_gamepad_get_button;
+        api->JoyGamepadCloseAll = shim_joy_core_gamepad_close_all;
         api->JmathFpFromFloat = shim_joy_math_fp_from_float;
         api->JmathFpToFloat = shim_joy_math_fp_to_float;
         api->JmathFpFromUint = shim_joy_math_fp_from_uint;
@@ -15925,6 +16069,11 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->JoySceneTilemapObjectLayerGetCount = shim_joy_scene_tilemap_object_layer_get_count;
         api->JanimatorDrawEx = shim_joy_scene_animator_draw_ex;
         api->ButtonClearImages = shim_joy_r2d_button_clear_images;
+        api->ComboboxInputFocus = shim_joy_r2d_combobox_input_focus;
+        api->ComboboxInputBlur = shim_joy_r2d_combobox_input_blur;
+        api->ComboboxInputIsFocused = shim_joy_r2d_combobox_input_is_focused;
+        api->ComboboxInputInsert = shim_joy_r2d_combobox_input_insert;
+        api->ComboboxInputBackspace = shim_joy_r2d_combobox_input_backspace;
         return 0;
 }
 

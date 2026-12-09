@@ -3607,10 +3607,12 @@ void joy_r2d_combobox_input_set_text(joy_combobox_input_p ci, const char* str)
 
 static void ci_inputbox_focus(joy_combobox_input_p ci)
 {
-        if (!ci || ci->focused) return;
+        if (!ci) return;
         ci->focused = true;
         ci->cursor_timer = joy_core_get_ticks();
         ci->cursor_visible = true;
+        /* 与 inputbox_focus 一致：已聚焦时也重新 StartTextInput，
+         * 系统收起软键盘后再次点击可以重新拉起 IME；SDL 内部会做 no-op。 */
         SDL_Window* win = SDL_GetRenderWindow((SDL_Renderer*)joy_r2d_unwrap(ci->r2d));
         if (win) SDL_StartTextInput(win);
 }
@@ -3623,6 +3625,31 @@ static void ci_inputbox_defocus(joy_combobox_input_p ci)
         ci->sel_end = -1;
         SDL_Window* win = SDL_GetRenderWindow((SDL_Renderer*)joy_r2d_unwrap(ci->r2d));
         if (win) SDL_StopTextInput(win);
+}
+
+/* 仅转移焦点、不收起 IME，语义与 joy_r2d_inputbox_blur 一致。
+ * 两个输入框之间切换时用 blur + focus，避免 Android 上 hide/show 竞态。 */
+static void ci_inputbox_blur(joy_combobox_input_p ci)
+{
+        if (!ci || !ci->focused) return;
+        ci->focused = false;
+        ci->sel_start = -1;
+        ci->sel_end = -1;
+}
+
+void joy_r2d_combobox_input_focus(joy_combobox_input_p ci)
+{
+        ci_inputbox_focus(ci);
+}
+
+void joy_r2d_combobox_input_blur(joy_combobox_input_p ci)
+{
+        ci_inputbox_blur(ci);
+}
+
+bool joy_r2d_combobox_input_is_focused(joy_combobox_input_p ci)
+{
+        return ci ? ci->focused : false;
 }
 
 static int ci_cursor_x(joy_combobox_input_p ci)
@@ -3706,6 +3733,16 @@ static void ci_backspace(joy_combobox_input_p ci)
         ci->buffer[ci->text_len] = '\0';
         ci_scroll_to_cursor(ci);
         if (ci->on_change) ci->on_change(ci, ci->cb_userdata);
+}
+
+void joy_r2d_combobox_input_insert(joy_combobox_input_p ci, const char* s, int len)
+{
+        ci_insert(ci, s, len);
+}
+
+void joy_r2d_combobox_input_backspace(joy_combobox_input_p ci)
+{
+        ci_backspace(ci);
 }
 
 void joy_r2d_combobox_input_draw(joy_combobox_input_p ci)

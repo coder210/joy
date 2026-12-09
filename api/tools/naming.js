@@ -385,6 +385,11 @@ const ALIASES = new Map([
   ['joy_r2d_combobox_input_process_event', 'ComboboxInputProcessEvent'],
   ['joy_r2d_combobox_input_hit_item', 'ComboboxInputHitItem'],
   ['joy_r2d_combobox_input_set_open', 'ComboboxInputSetOpen'],
+  ['joy_r2d_combobox_input_focus', 'ComboboxInputFocus'],
+  ['joy_r2d_combobox_input_blur', 'ComboboxInputBlur'],
+  ['joy_r2d_combobox_input_is_focused', 'ComboboxInputIsFocused'],
+  ['joy_r2d_combobox_input_insert', 'ComboboxInputInsert'],
+  ['joy_r2d_combobox_input_backspace', 'ComboboxInputBackspace'],
   ['joy_r2d_datagrid_create', 'DatagridCreate'],
   ['joy_r2d_datagrid_setheaders', 'DatagridSetheaders'],
   ['joy_r2d_datagrid_setheader', 'DatagridSetheader'],
@@ -1194,6 +1199,14 @@ const ALIASES = new Map([
   ['joy_core_input_get_wheel', 'JoyInputGetWheel'],
   ['joy_core_input_was_key_pressed', 'JoyInputWasKeyPressed'],
   ['joy_core_input_was_key_released', 'JoyInputWasKeyReleased'],
+  /* 物理手柄：core 域标量 API，内部调用名保留 JoyGamepad* 前缀，
+   * 三端公开入口由 IDL 的 Gamepad 类派生。 */
+  ['joy_core_gamepad_poll', 'JoyGamepadPoll'],
+  ['joy_core_gamepad_count', 'JoyGamepadCount'],
+  ['joy_core_gamepad_is_connected', 'JoyGamepadIsConnected'],
+  ['joy_core_gamepad_get_axis', 'JoyGamepadGetAxis'],
+  ['joy_core_gamepad_get_button', 'JoyGamepadGetButton'],
+  ['joy_core_gamepad_close_all', 'JoyGamepadCloseAll'],
 ]);
 
 function isOpaque(t) {

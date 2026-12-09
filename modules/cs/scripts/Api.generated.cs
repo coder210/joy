@@ -907,6 +907,12 @@ namespace Joy.Internal
         private static delegate* unmanaged[Cdecl]<float> s_JoyInputGetWheel;
         private static delegate* unmanaged[Cdecl]<int, byte> s_JoyInputWasKeyPressed;
         private static delegate* unmanaged[Cdecl]<int, byte> s_JoyInputWasKeyReleased;
+        private static delegate* unmanaged[Cdecl]<void> s_JoyGamepadPoll;
+        private static delegate* unmanaged[Cdecl]<int> s_JoyGamepadCount;
+        private static delegate* unmanaged[Cdecl]<int, byte> s_JoyGamepadIsConnected;
+        private static delegate* unmanaged[Cdecl]<int, int, float> s_JoyGamepadGetAxis;
+        private static delegate* unmanaged[Cdecl]<int, int, byte> s_JoyGamepadGetButton;
+        private static delegate* unmanaged[Cdecl]<void> s_JoyGamepadCloseAll;
         private static delegate* unmanaged[Cdecl]<float, long> s_JmathFpFromFloat;
         private static delegate* unmanaged[Cdecl]<long, float> s_JmathFpToFloat;
         private static delegate* unmanaged[Cdecl]<uint, long> s_JmathFpFromUint;
@@ -1202,6 +1208,11 @@ namespace Joy.Internal
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ButtonClearImages;
         private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, ulong> s_JoyCollisionGjk3dfBoxBox;
         private static delegate* unmanaged[Cdecl]<byte*, int, long, long, long, long, long, long, long, long, long, ulong> s_JoyCollisionGjk3dfMeshBox;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputFocus;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputBlur;
+        private static delegate* unmanaged[Cdecl]<ulong, byte> s_ComboboxInputIsFocused;
+        private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_ComboboxInputInsert;
+        private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputBackspace;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -2549,6 +2560,12 @@ namespace Joy.Internal
             s_JoyInputGetWheel = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JoyInputGetWheel");
             s_JoyInputWasKeyPressed = (delegate* unmanaged[Cdecl]<int, byte>)NativeFuncs.Lookup("Joy.Internal.Native::JoyInputWasKeyPressed");
             s_JoyInputWasKeyReleased = (delegate* unmanaged[Cdecl]<int, byte>)NativeFuncs.Lookup("Joy.Internal.Native::JoyInputWasKeyReleased");
+            s_JoyGamepadPoll = (delegate* unmanaged[Cdecl]<void>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadPoll");
+            s_JoyGamepadCount = (delegate* unmanaged[Cdecl]<int>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadCount");
+            s_JoyGamepadIsConnected = (delegate* unmanaged[Cdecl]<int, byte>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadIsConnected");
+            s_JoyGamepadGetAxis = (delegate* unmanaged[Cdecl]<int, int, float>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadGetAxis");
+            s_JoyGamepadGetButton = (delegate* unmanaged[Cdecl]<int, int, byte>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadGetButton");
+            s_JoyGamepadCloseAll = (delegate* unmanaged[Cdecl]<void>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadCloseAll");
             s_JmathFpFromFloat = (delegate* unmanaged[Cdecl]<float, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpFromFloat");
             s_JmathFpToFloat = (delegate* unmanaged[Cdecl]<long, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpToFloat");
             s_JmathFpFromUint = (delegate* unmanaged[Cdecl]<uint, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpFromUint");
@@ -2844,6 +2861,11 @@ namespace Joy.Internal
             s_ButtonClearImages = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Internal.Native::ButtonClearImages");
             s_JoyCollisionGjk3dfBoxBox = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Internal.Native::JoyCollisionGjk3dfBoxBox");
             s_JoyCollisionGjk3dfMeshBox = (delegate* unmanaged[Cdecl]<byte*, int, long, long, long, long, long, long, long, long, long, ulong>)NativeFuncs.Lookup("Joy.Internal.Native::JoyCollisionGjk3dfMeshBox");
+            s_ComboboxInputFocus = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Internal.Native::ComboboxInputFocus");
+            s_ComboboxInputBlur = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Internal.Native::ComboboxInputBlur");
+            s_ComboboxInputIsFocused = (delegate* unmanaged[Cdecl]<ulong, byte>)NativeFuncs.Lookup("Joy.Internal.Native::ComboboxInputIsFocused");
+            s_ComboboxInputInsert = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Internal.Native::ComboboxInputInsert");
+            s_ComboboxInputBackspace = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Internal.Native::ComboboxInputBackspace");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Internal.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Internal.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Internal.Native::DebugDestroyCount");
@@ -8224,6 +8246,36 @@ namespace Joy.Internal
             return s_JoyInputWasKeyReleased(scancode) != 0;
         }
 
+        internal static void JoyGamepadPoll()
+        {
+            s_JoyGamepadPoll();
+        }
+
+        internal static int JoyGamepadCount()
+        {
+            return s_JoyGamepadCount();
+        }
+
+        internal static bool JoyGamepadIsConnected(int index)
+        {
+            return s_JoyGamepadIsConnected(index) != 0;
+        }
+
+        internal static float JoyGamepadGetAxis(int index, int axis)
+        {
+            return s_JoyGamepadGetAxis(index, axis);
+        }
+
+        internal static bool JoyGamepadGetButton(int index, int button)
+        {
+            return s_JoyGamepadGetButton(index, button) != 0;
+        }
+
+        internal static void JoyGamepadCloseAll()
+        {
+            s_JoyGamepadCloseAll();
+        }
+
         internal static long JmathFpFromFloat(float a)
         {
             return s_JmathFpFromFloat(a);
@@ -9726,6 +9778,33 @@ namespace Joy.Internal
             {
                 return s_JoyCollisionGjk3dfMeshBox((byte*)__a0, (int)(vertices.Length / 3), b_pos_x, b_pos_y, b_pos_z, b_half_size_x, b_half_size_y, b_half_size_z, init_dir_x, init_dir_y, init_dir_z);
             }
+        }
+
+        internal static void ComboboxInputFocus(ulong ci)
+        {
+            s_ComboboxInputFocus(ci);
+        }
+
+        internal static void ComboboxInputBlur(ulong ci)
+        {
+            s_ComboboxInputBlur(ci);
+        }
+
+        internal static bool ComboboxInputIsFocused(ulong ci)
+        {
+            return s_ComboboxInputIsFocused(ci) != 0;
+        }
+
+        internal static void ComboboxInputInsert(ulong ci, string s)
+        {
+            byte* __p1 = NativeFuncs.Utf8(s);
+            try { s_ComboboxInputInsert(ci, __p1); }
+            finally { NativeFuncs.FreeUtf8(__p1); }
+        }
+
+        internal static void ComboboxInputBackspace(ulong ci)
+        {
+            s_ComboboxInputBackspace(ci);
         }
 
         internal static void Release(ulong handle)
@@ -12594,6 +12673,34 @@ namespace Joy.Core
         {
             if (clock == null) throw new ArgumentNullException(nameof(clock));
             return Native.GameTimerGetTargetFps(clock.Handle);
+        }
+    }
+
+    public static class Gamepad
+    {
+        public static void Poll()
+        {
+            Native.JoyGamepadPoll();
+        }
+        public static int Count()
+        {
+            return Native.JoyGamepadCount();
+        }
+        public static bool IsConnected(int index)
+        {
+            return Native.JoyGamepadIsConnected(index);
+        }
+        public static float GetAxis(int index, int axis)
+        {
+            return Native.JoyGamepadGetAxis(index, axis);
+        }
+        public static bool GetButton(int index, int button)
+        {
+            return Native.JoyGamepadGetButton(index, button);
+        }
+        public static void CloseAll()
+        {
+            Native.JoyGamepadCloseAll();
         }
     }
 
@@ -16544,6 +16651,31 @@ namespace Joy.R2d
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.ComboboxInputSetOpen(ci.Handle, v);
+        }
+        public static void Focus(ComboboxInput ci)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputFocus(ci.Handle);
+        }
+        public static void Blur(ComboboxInput ci)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputBlur(ci.Handle);
+        }
+        public static bool IsFocused(ComboboxInput ci)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            return Native.ComboboxInputIsFocused(ci.Handle);
+        }
+        public static void Insert(ComboboxInput ci, string s)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputInsert(ci.Handle, s);
+        }
+        public static void Backspace(ComboboxInput ci)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputBackspace(ci.Handle);
         }
     }
 

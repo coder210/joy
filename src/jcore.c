@@ -1772,6 +1772,103 @@ float joy_core_input_get_mouse_x(void) { return s_mouse_x; }
 float joy_core_input_get_mouse_y(void) { return s_mouse_y; }
 float joy_core_input_get_wheel(void)   { return s_wheel; }
 
+/* ============================================================
+ * 物理手柄（SDL Gamepad）：每帧 Poll 一次，缓存成纯标量。
+ *
+ * 之所以不在 getter 里直接 SDL_GetGamepads：脚本侧一帧会读多个轴和按键，
+ * 每次枚举/打开设备既浪费又会让同帧状态不一致。这里最多缓存 8 只手柄，
+ * 与 joy 的单窗口/单玩家模型一致；多手柄场景可按 index 扩展。
+ * ============================================================ */
+#define JOY_GAMEPAD_MAX 8
+
+static SDL_Gamepad* s_gamepads[JOY_GAMEPAD_MAX];
+static SDL_JoystickID s_gamepad_ids[JOY_GAMEPAD_MAX];
+static int  s_gamepad_count;
+static float s_gamepad_axes[JOY_GAMEPAD_MAX][SDL_GAMEPAD_AXIS_COUNT];
+static bool  s_gamepad_buttons[JOY_GAMEPAD_MAX][SDL_GAMEPAD_BUTTON_COUNT];
+
+static void gamepad_close_slot(int i)
+{
+	if (s_gamepads[i]) {
+		SDL_CloseGamepad(s_gamepads[i]);
+		s_gamepads[i] = NULL;
+	}
+	s_gamepad_ids[i] = 0;
+}
+
+void joy_core_gamepad_poll(void)
+{
+	int count = 0;
+	SDL_JoystickID* ids = SDL_GetGamepads(&count);
+	bool present[JOY_GAMEPAD_MAX] = { false };
+	int n = (count > 0 && ids) ? (count < JOY_GAMEPAD_MAX ? count : JOY_GAMEPAD_MAX) : 0;
+
+	for (int i = 0; i < n; i++) {
+		present[i] = true;
+		if (!s_gamepads[i] || s_gamepad_ids[i] != ids[i]) {
+			gamepad_close_slot(i);
+			s_gamepads[i] = SDL_OpenGamepad(ids[i]);
+			if (s_gamepads[i]) s_gamepad_ids[i] = ids[i];
+		}
+	}
+	for (int i = 0; i < JOY_GAMEPAD_MAX; i++) {
+		if (!present[i]) gamepad_close_slot(i);
+	}
+	SDL_free(ids);
+
+	s_gamepad_count = 0;
+	for (int i = 0; i < JOY_GAMEPAD_MAX; i++) {
+		SDL_Gamepad* gp = s_gamepads[i];
+		if (!gp) continue;
+		s_gamepad_count++;
+		for (int a = 0; a < SDL_GAMEPAD_AXIS_COUNT; a++) {
+			float v = (float)SDL_GetGamepadAxis(gp, (SDL_GamepadAxis)a) /
+			          (float)SDL_JOYSTICK_AXIS_MAX;
+			if (v < -1.0f) v = -1.0f;
+			else if (v > 1.0f) v = 1.0f;
+			s_gamepad_axes[i][a] = v;
+		}
+		for (int b = 0; b < SDL_GAMEPAD_BUTTON_COUNT; b++)
+			s_gamepad_buttons[i][b] = SDL_GetGamepadButton(gp, (SDL_GamepadButton)b);
+	}
+}
+
+int joy_core_gamepad_count(void)
+{
+	return s_gamepad_count;
+}
+
+bool joy_core_gamepad_is_connected(int index)
+{
+	return index >= 0 && index < JOY_GAMEPAD_MAX && s_gamepads[index] != NULL;
+}
+
+float joy_core_gamepad_get_axis(int index, int axis)
+{
+	if (index < 0 || index >= JOY_GAMEPAD_MAX ||
+	    axis < 0 || axis >= SDL_GAMEPAD_AXIS_COUNT) return 0.0f;
+	return s_gamepad_axes[index][axis];
+}
+
+bool joy_core_gamepad_get_button(int index, int button)
+{
+	if (index < 0 || index >= JOY_GAMEPAD_MAX ||
+	    button < 0 || button >= SDL_GAMEPAD_BUTTON_COUNT) return false;
+	return s_gamepad_buttons[index][button];
+}
+
+void joy_core_gamepad_close_all(void)
+{
+	for (int i = 0; i < JOY_GAMEPAD_MAX; i++) {
+		gamepad_close_slot(i);
+		memset(s_gamepad_axes[i], 0, sizeof(s_gamepad_axes[i]));
+		memset(s_gamepad_buttons[i], 0, sizeof(s_gamepad_buttons[i]));
+	}
+	s_gamepad_count = 0;
+}
+
+#undef JOY_GAMEPAD_MAX
+
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */
 #undef JOY_INPUT_KEY_COUNT
 #undef JOY_INPUT_MOUSE_BUTTON_COUNT

@@ -941,6 +941,12 @@ typedef struct JoyApi {
         float (*JoyInputGetWheel)(void* _jv_ctx);
         bool (*JoyInputWasKeyPressed)(void* _jv_ctx, int scancode);
         bool (*JoyInputWasKeyReleased)(void* _jv_ctx, int scancode);
+        void (*JoyGamepadPoll)(void* _jv_ctx);
+        int (*JoyGamepadCount)(void* _jv_ctx);
+        bool (*JoyGamepadIsConnected)(void* _jv_ctx, int index);
+        float (*JoyGamepadGetAxis)(void* _jv_ctx, int index, int axis);
+        bool (*JoyGamepadGetButton)(void* _jv_ctx, int index, int button);
+        void (*JoyGamepadCloseAll)(void* _jv_ctx);
         int64_t (*JmathFpFromFloat)(void* _jv_ctx, float a);
         float (*JmathFpToFloat)(void* _jv_ctx, int64_t a);
         int64_t (*JmathFpFromUint)(void* _jv_ctx, uint32_t a);
@@ -1227,6 +1233,11 @@ typedef struct JoyApi {
         int (*JoySceneTilemapObjectLayerGetCount)(void* _jv_ctx, JtilemapObjectLayer ol);
         void (*JanimatorDrawEx)(void* _jv_ctx, Janimator anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y);
         void (*ButtonClearImages)(void* _jv_ctx, Button btn);
+        void (*ComboboxInputFocus)(void* _jv_ctx, ComboboxInput ci);
+        void (*ComboboxInputBlur)(void* _jv_ctx, ComboboxInput ci);
+        bool (*ComboboxInputIsFocused)(void* _jv_ctx, ComboboxInput ci);
+        void (*ComboboxInputInsert)(void* _jv_ctx, ComboboxInput ci, const char* s);
+        void (*ComboboxInputBackspace)(void* _jv_ctx, ComboboxInput ci);
 } JoyApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

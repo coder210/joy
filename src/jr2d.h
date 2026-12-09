@@ -788,6 +788,13 @@ extern "C" {
         JOY_API joy_r2d_slider_result_t joy_r2d_slider(joy_ui_ctx_p ctx, int id, joy_rect_t track,
                 float value, float minv, float maxv);
 
+        /* 可输入下拉列表框的文本编辑入口（与 Inputbox 同名方法一一对应）。 */
+        JOY_API void joy_r2d_combobox_input_focus(joy_combobox_input_p ci);
+        JOY_API void joy_r2d_combobox_input_blur(joy_combobox_input_p ci);
+        JOY_API bool joy_r2d_combobox_input_is_focused(joy_combobox_input_p ci);
+        JOY_API void joy_r2d_combobox_input_insert(joy_combobox_input_p ci, const char* s, int len);
+        JOY_API void joy_r2d_combobox_input_backspace(joy_combobox_input_p ci);
+
 #ifdef __cplusplus
 }
 #endif
