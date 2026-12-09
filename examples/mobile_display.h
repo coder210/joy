@@ -13,7 +13,7 @@
  *
  * 2) 逻辑呈现：joy_r2d_create() 会把窗口实际尺寸（Android 上是屏幕物理尺寸）
  *    当成逻辑分辨率并用 STRETCH，于是按 480x320 绘制的画面只落在屏幕一角。
- *    四份示例在建好 renderer 后各自调用 Joy.R2d.Jr2d.SetLogicalPresentationMode，
+ *    四份示例在建好 renderer 后各自调用 Joy.R2d.R2dRenderer.SetLogicalPresentationMode，
  *    覆盖成固定 480x320 + LETTERBOX（等比缩放居中、不拉伸），即模板
  *    logical_presentation.h 里的 presentation_set_design()。
  *

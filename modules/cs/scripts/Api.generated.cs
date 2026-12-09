@@ -12779,30 +12779,6 @@ namespace Joy.Core
         }
     }
 
-    public sealed class Jtimer
-    {
-        internal ulong Handle { get; private set; }
-        internal Jtimer(ulong handle) { Handle = handle; }
-        ~Jtimer()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class Jwindow
-    {
-        internal ulong Handle { get; private set; }
-        internal Jwindow(ulong handle) { Handle = handle; }
-        ~Jwindow()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
     public static class Lcg
     {
         public static LcgNum RandomCreate(ulong seed)
@@ -12945,34 +12921,43 @@ namespace Joy.Core
         }
     }
 
-    public static class Timer
+    public sealed class Timer
     {
-        public static void Destroy(Jtimer timer)
+        internal ulong Handle { get; private set; }
+        internal Timer(ulong handle) { Handle = handle; }
+        ~Timer()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static void Destroy(Timer timer)
         {
             if (timer == null) throw new ArgumentNullException(nameof(timer));
             Native.JtimerDestroy(timer.Handle);
         }
-        public static void Trigger(Jtimer timer)
+        public static void Trigger(Timer timer)
         {
             if (timer == null) throw new ArgumentNullException(nameof(timer));
             Native.JtimerTrigger(timer.Handle);
         }
-        public static void SetInterval(Jtimer timer, int interval)
+        public static void SetInterval(Timer timer, int interval)
         {
             if (timer == null) throw new ArgumentNullException(nameof(timer));
             Native.JtimerSetInterval(timer.Handle, interval);
         }
-        public static void SetActive(Jtimer timer, bool active)
+        public static void SetActive(Timer timer, bool active)
         {
             if (timer == null) throw new ArgumentNullException(nameof(timer));
             Native.JtimerSetActive(timer.Handle, active);
         }
-        public static void Reset(Jtimer timer)
+        public static void Reset(Timer timer)
         {
             if (timer == null) throw new ArgumentNullException(nameof(timer));
             Native.JtimerReset(timer.Handle);
         }
-        public static ulong GetElapsed(Jtimer timer)
+        public static ulong GetElapsed(Timer timer)
         {
             if (timer == null) throw new ArgumentNullException(nameof(timer));
             return Native.JtimerGetElapsed(timer.Handle);
@@ -13201,37 +13186,46 @@ namespace Joy.Core
         }
     }
 
-    public static class Window
+    public sealed class Window
     {
-        public static Jwindow Create(string title, int w, int h)
+        internal ulong Handle { get; private set; }
+        internal Window(ulong handle) { Handle = handle; }
+        ~Window()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static Window Create(string title, int w, int h)
         {
             ulong __h = Native.CreateWindow(title, w, h);
             if (__h == 0) throw new InvalidOperationException("joy_core_create_window failed");
-            return new Jwindow(__h);
+            return new Window(__h);
         }
-        public static void Destroy(Jwindow win)
+        public static void Destroy(Window win)
         {
             if (win == null) throw new ArgumentNullException(nameof(win));
             Native.DestroyWindow(win.Handle);
         }
-        public static SdlWindow GetRaw(Jwindow win)
+        public static SdlWindow GetRaw(Window win)
         {
             if (win == null) throw new ArgumentNullException(nameof(win));
             ulong __h = Native.GetRawWindow(win.Handle);
             if (__h == 0) throw new InvalidOperationException("joy_core_get_raw_window failed");
             return new SdlWindow(__h);
         }
-        public static void SetFullscreen(Jwindow win, bool fullscreen)
+        public static void SetFullscreen(Window win, bool fullscreen)
         {
             if (win == null) throw new ArgumentNullException(nameof(win));
             Native.WindowSetFullscreen(win.Handle, fullscreen);
         }
-        public static bool GetFullscreen(Jwindow win)
+        public static bool GetFullscreen(Window win)
         {
             if (win == null) throw new ArgumentNullException(nameof(win));
             return Native.WindowGetFullscreen(win.Handle);
         }
-        public static void SetIcon(Jwindow win, string png_path)
+        public static void SetIcon(Window win, string png_path)
         {
             if (win == null) throw new ArgumentNullException(nameof(win));
             Native.WindowSetIcon(win.Handle, png_path);
@@ -16230,7 +16224,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Animation Create(Jr2d r2d)
+        public static Animation Create(R2dRenderer r2d)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.AnimationCreate(r2d.Handle);
@@ -16295,7 +16289,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Button Create(Jr2d r2d, float cx, float cy, float wf, float hf)
+        public static Button Create(R2dRenderer r2d, float cx, float cy, float wf, float hf)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.ButtonCreate(r2d.Handle, cx, cy, wf, hf);
@@ -16452,7 +16446,7 @@ namespace Joy.R2d
             if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
             Native.CheckboxSetColors(checkbox.Handle, box_r, box_g, box_b, box_a, check_r, check_g, check_b, check_a, hover_r, hover_g, hover_b, hover_a);
         }
-        public static void SetR2d(Checkbox checkbox, Jr2d r2d)
+        public static void SetR2d(Checkbox checkbox, R2dRenderer r2d)
         {
             if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
@@ -16483,7 +16477,7 @@ namespace Joy.R2d
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             Native.CheckboxSetHovered(cb.Handle, v);
         }
-        public static void Draw(Checkbox cb, Jr2d r2d, Font font)
+        public static void Draw(Checkbox cb, R2dRenderer r2d, Font font)
         {
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
@@ -16509,7 +16503,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Combobox Create(Jr2d r2d, float fx, float fy, float fw, float fh)
+        public static Combobox Create(R2dRenderer r2d, float fx, float fy, float fw, float fh)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.ComboboxCreate(r2d.Handle, fx, fy, fw, fh);
@@ -16593,7 +16587,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static ComboboxInput Create(Jr2d r2d, float fx, float fy, float fw, float fh, Font font, int buf_len)
+        public static ComboboxInput Create(R2dRenderer r2d, float fx, float fy, float fw, float fh, Font font, int buf_len)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
@@ -16701,7 +16695,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Datagrid Create(Jr2d r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, Font font)
+        public static Datagrid Create(R2dRenderer r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, Font font)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
@@ -16734,7 +16728,7 @@ namespace Joy.R2d
             if (grid == null) throw new ArgumentNullException(nameof(grid));
             Native.DatagridDestroy(grid.Handle);
         }
-        public static void Draw(Datagrid grid, Jr2d r2d)
+        public static void Draw(Datagrid grid, R2dRenderer r2d)
         {
             if (grid == null) throw new ArgumentNullException(nameof(grid));
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
@@ -16813,14 +16807,14 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Image Create(Jr2d r2d, string filename)
+        public static Image Create(R2dRenderer r2d, string filename)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.ImageCreate(r2d.Handle, filename);
             if (__h == 0) throw new InvalidOperationException("joy_r2d_image_create failed");
             return new Image(__h);
         }
-        public static Image CreateFromData(Jr2d r2d, JoyConstRaw rgba_pixels, int w, int h)
+        public static Image CreateFromData(R2dRenderer r2d, JoyConstRaw rgba_pixels, int w, int h)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (rgba_pixels == null) throw new ArgumentNullException(nameof(rgba_pixels));
@@ -16828,7 +16822,7 @@ namespace Joy.R2d
             if (__h == 0) throw new InvalidOperationException("joy_r2d_image_create_from_data failed");
             return new Image(__h);
         }
-        public static Image CreateEmpty(Jr2d r2d, int w, int h)
+        public static Image CreateEmpty(R2dRenderer r2d, int w, int h)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.ImageCreateEmpty(r2d.Handle, w, h);
@@ -16889,13 +16883,13 @@ namespace Joy.R2d
             if (image == null) throw new ArgumentNullException(nameof(image));
             Native.ImageSetScaleMode(image.Handle, nearest);
         }
-        public static void Draw1F(Jr2d r2d, Image image, float srcrect_x, float srcrect_y, float srcrect_w, float srcrect_h, float fx, float fy, float fw, float fh)
+        public static void Draw1F(R2dRenderer r2d, Image image, float srcrect_x, float srcrect_y, float srcrect_w, float srcrect_h, float fx, float fy, float fw, float fh)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (image == null) throw new ArgumentNullException(nameof(image));
             Native.ImageDraw1F(r2d.Handle, image.Handle, srcrect_x, srcrect_y, srcrect_w, srcrect_h, fx, fy, fw, fh);
         }
-        public static void DrawRect(Jr2d r2d, Image image, float x, float y, float w, float h)
+        public static void DrawRect(R2dRenderer r2d, Image image, float x, float y, float w, float h)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (image == null) throw new ArgumentNullException(nameof(image));
@@ -16914,7 +16908,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Inputbox Create(Jr2d r2d, float fx, float fy, float fw, float fh, Font font)
+        public static Inputbox Create(R2dRenderer r2d, float fx, float fy, float fw, float fh, Font font)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
@@ -17090,7 +17084,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Joystick Create(Jr2d r2d, float cx, float cy, float radius_frac)
+        public static Joystick Create(R2dRenderer r2d, float cx, float cy, float radius_frac)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.JoystickCreate(r2d.Handle, cx, cy, radius_frac);
@@ -17186,890 +17180,6 @@ namespace Joy.R2d
         }
     }
 
-    public sealed class Jparticle
-    {
-        internal ulong Handle { get; private set; }
-        internal Jparticle(ulong handle) { Handle = handle; }
-        ~Jparticle()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-
-        public static JparticleCfgDefaultResult CfgDefault()
-        {
-            ulong __b = Native.JparticleCfgDefault();
-            float __v_ret_x;
-            float __v_ret_y;
-            float __v_ret_spawn_radius;
-            float __v_ret_direction;
-            float __v_ret_spread;
-            float __v_ret_speed_min;
-            float __v_ret_speed_max;
-            float __v_ret_lifetime_min;
-            float __v_ret_lifetime_max;
-            float __v_ret_size_start;
-            float __v_ret_size_end;
-            float __v_ret_r;
-            float __v_ret_g;
-            float __v_ret_b;
-            float __v_ret_a;
-            float __v_ret_fadeout;
-            int __v_ret_burst;
-            float __v_ret_rate;
-            bool __v_ret_gravity;
-            float __v_ret_gravity_y;
-            __v_ret_x = Native.Out_JparticleCfgDefault_ret_x(__b);
-            __v_ret_y = Native.Out_JparticleCfgDefault_ret_y(__b);
-            __v_ret_spawn_radius = Native.Out_JparticleCfgDefault_ret_spawn_radius(__b);
-            __v_ret_direction = Native.Out_JparticleCfgDefault_ret_direction(__b);
-            __v_ret_spread = Native.Out_JparticleCfgDefault_ret_spread(__b);
-            __v_ret_speed_min = Native.Out_JparticleCfgDefault_ret_speed_min(__b);
-            __v_ret_speed_max = Native.Out_JparticleCfgDefault_ret_speed_max(__b);
-            __v_ret_lifetime_min = Native.Out_JparticleCfgDefault_ret_lifetime_min(__b);
-            __v_ret_lifetime_max = Native.Out_JparticleCfgDefault_ret_lifetime_max(__b);
-            __v_ret_size_start = Native.Out_JparticleCfgDefault_ret_size_start(__b);
-            __v_ret_size_end = Native.Out_JparticleCfgDefault_ret_size_end(__b);
-            __v_ret_r = Native.Out_JparticleCfgDefault_ret_r(__b);
-            __v_ret_g = Native.Out_JparticleCfgDefault_ret_g(__b);
-            __v_ret_b = Native.Out_JparticleCfgDefault_ret_b(__b);
-            __v_ret_a = Native.Out_JparticleCfgDefault_ret_a(__b);
-            __v_ret_fadeout = Native.Out_JparticleCfgDefault_ret_fadeout(__b);
-            __v_ret_burst = Native.Out_JparticleCfgDefault_ret_burst(__b);
-            __v_ret_rate = Native.Out_JparticleCfgDefault_ret_rate(__b);
-            __v_ret_gravity = Native.Out_JparticleCfgDefault_ret_gravity(__b) != 0;
-            __v_ret_gravity_y = Native.Out_JparticleCfgDefault_ret_gravity_y(__b);
-            Native.Release(__b);
-            return new JparticleCfgDefaultResult(__v_ret_x, __v_ret_y, __v_ret_spawn_radius, __v_ret_direction, __v_ret_spread, __v_ret_speed_min, __v_ret_speed_max, __v_ret_lifetime_min, __v_ret_lifetime_max, __v_ret_size_start, __v_ret_size_end, __v_ret_r, __v_ret_g, __v_ret_b, __v_ret_a, __v_ret_fadeout, __v_ret_burst, __v_ret_rate, __v_ret_gravity, __v_ret_gravity_y);
-        }
-        public static Jparticle Create(float cfg_x, float cfg_y, float cfg_spawn_radius, float cfg_direction, float cfg_spread, float cfg_speed_min, float cfg_speed_max, float cfg_lifetime_min, float cfg_lifetime_max, float cfg_size_start, float cfg_size_end, float cfg_r, float cfg_g, float cfg_b, float cfg_a, float cfg_fadeout, int cfg_burst, float cfg_rate, bool cfg_gravity, float cfg_gravity_y)
-        {
-            ulong __h = Native.JparticleCreate(cfg_x, cfg_y, cfg_spawn_radius, cfg_direction, cfg_spread, cfg_speed_min, cfg_speed_max, cfg_lifetime_min, cfg_lifetime_max, cfg_size_start, cfg_size_end, cfg_r, cfg_g, cfg_b, cfg_a, cfg_fadeout, cfg_burst, cfg_rate, cfg_gravity, cfg_gravity_y);
-            if (__h == 0) throw new InvalidOperationException("joy_r2d_particle_create failed");
-            return new Jparticle(__h);
-        }
-        public static void Destroy(Jparticle p)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.JparticleDestroy(p.Handle);
-        }
-        public static void SetPosition(Jparticle p, float x, float y)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.JparticleSetPosition(p.Handle, x, y);
-        }
-        public static void Emit(Jparticle p)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.JparticleEmit(p.Handle);
-        }
-        public static void Clear(Jparticle p)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.JparticleClear(p.Handle);
-        }
-        public static void Update(Jparticle p, float dt)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.JparticleUpdate(p.Handle, dt);
-        }
-        public static void Render(Jparticle p, Jr2d r2d)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.JparticleRender(p.Handle, r2d.Handle);
-        }
-        public static int Count(Jparticle p)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            return Native.JparticleCount(p.Handle);
-        }
-        public static bool IsActive(Jparticle p)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            return Native.JparticleIsActive(p.Handle);
-        }
-        public static Jparticle CreateDefault()
-        {
-            ulong __h = Native.JparticleCreateDefault();
-            if (__h == 0) throw new InvalidOperationException("joy_r2d_particle_create_default failed");
-            return new Jparticle(__h);
-        }
-        public static void SetField(Jparticle p, int field, float value)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.JparticleSetField(p.Handle, field, value);
-        }
-        public static void SetColor(Jparticle p, uint rgba)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.JparticleSetColor(p.Handle, rgba);
-        }
-        public static void SetGravity(Jparticle p, bool gravity)
-        {
-            if (p == null) throw new ArgumentNullException(nameof(p));
-            Native.JparticleSetGravity(p.Handle, gravity);
-        }
-    }
-
-    public sealed class Jr2d
-    {
-        internal ulong Handle { get; private set; }
-        internal Jr2d(ulong handle) { Handle = handle; }
-        ~Jr2d()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-
-        public static Jr2d Create(Jwindow win)
-        {
-            if (win == null) throw new ArgumentNullException(nameof(win));
-            ulong __h = Native.R2dCreate(win.Handle);
-            if (__h == 0) throw new InvalidOperationException("joy_r2d_create failed");
-            return new Jr2d(__h);
-        }
-        public static Jr2d Wrap(SdlRenderer sdl_renderer)
-        {
-            if (sdl_renderer == null) throw new ArgumentNullException(nameof(sdl_renderer));
-            ulong __h = Native.R2dWrap(sdl_renderer.Handle);
-            if (__h == 0) throw new InvalidOperationException("joy_r2d_wrap failed");
-            return new Jr2d(__h);
-        }
-        public static void Destroy(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.R2dDestroy(r2d.Handle);
-        }
-        public static SdlRenderer Unwrap(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __h = Native.R2dUnwrap(r2d.Handle);
-            if (__h == 0) throw new InvalidOperationException("joy_r2d_unwrap failed");
-            return new SdlRenderer(__h);
-        }
-        public static R2dCoordinatesFromWindowResult CoordinatesFromWindow(Jr2d r2d, float x, float y)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __b = Native.R2dCoordinatesFromWindow(r2d.Handle, x, y);
-            float __v_ret_x;
-            float __v_ret_y;
-            __v_ret_x = Native.Out_R2dCoordinatesFromWindow_ret_x(__b);
-            __v_ret_y = Native.Out_R2dCoordinatesFromWindow_ret_y(__b);
-            Native.Release(__b);
-            return new R2dCoordinatesFromWindowResult(__v_ret_x, __v_ret_y);
-        }
-        public static R2dGetColorResult GetColor(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __b = Native.R2dGetColor(r2d.Handle);
-            bool __v_ret_ok;
-            uint __v_ret_r;
-            uint __v_ret_g;
-            uint __v_ret_b;
-            uint __v_ret_a;
-            __v_ret_ok = Native.Out_R2dGetColor_ret_ok(__b) != 0;
-            __v_ret_r = Native.Out_R2dGetColor_ret_r(__b);
-            __v_ret_g = Native.Out_R2dGetColor_ret_g(__b);
-            __v_ret_b = Native.Out_R2dGetColor_ret_b(__b);
-            __v_ret_a = Native.Out_R2dGetColor_ret_a(__b);
-            Native.Release(__b);
-            return new R2dGetColorResult(__v_ret_ok, __v_ret_r, __v_ret_g, __v_ret_b, __v_ret_a);
-        }
-        public static bool SetColor(Jr2d r2d, uint r, uint g, uint b, uint a)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dSetColor(r2d.Handle, r, g, b, a);
-        }
-        public static void Begin(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.R2dBegin(r2d.Handle);
-        }
-        public static void End(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.R2dEnd(r2d.Handle);
-        }
-        public static bool SetLogicalPresentation(Jr2d r2d, int w, int h)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dSetLogicalPresentation(r2d.Handle, w, h);
-        }
-        public static bool SetLogicalPresentationMode(Jr2d r2d, int w, int h, int mode)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dSetLogicalPresentationMode(r2d.Handle, w, h, mode);
-        }
-        public static R2dGetLogicalPresentationResult GetLogicalPresentation(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __b = Native.R2dGetLogicalPresentation(r2d.Handle);
-            bool __v_ret_ok;
-            int __v_ret_w;
-            int __v_ret_h;
-            int __v_ret_mode;
-            __v_ret_ok = Native.Out_R2dGetLogicalPresentation_ret_ok(__b) != 0;
-            __v_ret_w = Native.Out_R2dGetLogicalPresentation_ret_w(__b);
-            __v_ret_h = Native.Out_R2dGetLogicalPresentation_ret_h(__b);
-            __v_ret_mode = Native.Out_R2dGetLogicalPresentation_ret_mode(__b);
-            Native.Release(__b);
-            return new R2dGetLogicalPresentationResult(__v_ret_ok, __v_ret_w, __v_ret_h, __v_ret_mode);
-        }
-        public static R2dGetSizeResult GetSize(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __b = Native.R2dGetSize(r2d.Handle);
-            int __v_ret_w;
-            int __v_ret_h;
-            __v_ret_w = Native.Out_R2dGetSize_ret_w(__b);
-            __v_ret_h = Native.Out_R2dGetSize_ret_h(__b);
-            Native.Release(__b);
-            return new R2dGetSizeResult(__v_ret_w, __v_ret_h);
-        }
-        public static bool SetVsync(Jr2d r2d, int vsync)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dSetVsync(r2d.Handle, vsync);
-        }
-        public static bool SetScale(Jr2d r2d, float sx, float sy)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dSetScale(r2d.Handle, sx, sy);
-        }
-        public static void SetColorf(Jr2d r2d, float r, float g, float b, float a)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.R2dSetColorf(r2d.Handle, r, g, b, a);
-        }
-        public static R2dGetColorfResult GetColorf(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __b = Native.R2dGetColorf(r2d.Handle);
-            float __v_ret_r;
-            float __v_ret_g;
-            float __v_ret_b;
-            float __v_ret_a;
-            __v_ret_r = Native.Out_R2dGetColorf_ret_r(__b);
-            __v_ret_g = Native.Out_R2dGetColorf_ret_g(__b);
-            __v_ret_b = Native.Out_R2dGetColorf_ret_b(__b);
-            __v_ret_a = Native.Out_R2dGetColorf_ret_a(__b);
-            Native.Release(__b);
-            return new R2dGetColorfResult(__v_ret_r, __v_ret_g, __v_ret_b, __v_ret_a);
-        }
-        public static bool SetBlendMode(Jr2d r2d, int mode)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dSetBlendMode(r2d.Handle, mode);
-        }
-        public static bool DrawPoint(Jr2d r2d, float x, float y)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dDrawPoint(r2d.Handle, x, y);
-        }
-        public static bool DrawPoints(Jr2d r2d, float[] points)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dDrawPoints(r2d.Handle, points);
-        }
-        public static bool SetClipRect(Jr2d r2d, float rect_x, float rect_y, float rect_w, float rect_h)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dSetClipRect(r2d.Handle, rect_x, rect_y, rect_w, rect_h);
-        }
-        public static R2dGetClipRectResult GetClipRect(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __b = Native.R2dGetClipRect(r2d.Handle);
-            bool __v_ret_ok;
-            float __v_ret_x;
-            float __v_ret_y;
-            float __v_ret_w;
-            float __v_ret_h;
-            __v_ret_ok = Native.Out_R2dGetClipRect_ret_ok(__b) != 0;
-            __v_ret_x = Native.Out_R2dGetClipRect_ret_x(__b);
-            __v_ret_y = Native.Out_R2dGetClipRect_ret_y(__b);
-            __v_ret_w = Native.Out_R2dGetClipRect_ret_w(__b);
-            __v_ret_h = Native.Out_R2dGetClipRect_ret_h(__b);
-            Native.Release(__b);
-            return new R2dGetClipRectResult(__v_ret_ok, __v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
-        }
-        public static void ClearClip(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.R2dClearClip(r2d.Handle);
-        }
-        public static bool PushClipRect(Jr2d r2d, float rect_x, float rect_y, float rect_w, float rect_h)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dPushClipRect(r2d.Handle, rect_x, rect_y, rect_w, rect_h);
-        }
-        public static void PopClipRect(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.R2dPopClipRect(r2d.Handle);
-        }
-        public static void ResetClipStack(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.R2dResetClipStack(r2d.Handle);
-        }
-        public static bool PointInClip(Jr2d r2d, float x, float y)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dPointInClip(r2d.Handle, x, y);
-        }
-        public static bool DrawLines(Jr2d r2d, float[] points)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dDrawLines(r2d.Handle, points);
-        }
-        public static R2dFrectResult Frect(Jr2d r2d, float fx, float fy, float fw, float fh)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __b = Native.R2dFrect(r2d.Handle, fx, fy, fw, fh);
-            float __v_ret_x;
-            float __v_ret_y;
-            float __v_ret_w;
-            float __v_ret_h;
-            __v_ret_x = Native.Out_R2dFrect_ret_x(__b);
-            __v_ret_y = Native.Out_R2dFrect_ret_y(__b);
-            __v_ret_w = Native.Out_R2dFrect_ret_w(__b);
-            __v_ret_h = Native.Out_R2dFrect_ret_h(__b);
-            Native.Release(__b);
-            return new R2dFrectResult(__v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
-        }
-        public static R2dFpxResult Fpx(Jr2d r2d, float fx, float fy, float fw, float fh)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __b = Native.R2dFpx(r2d.Handle, fx, fy, fw, fh);
-            float __v_ret_x;
-            float __v_ret_y;
-            float __v_ret_w;
-            float __v_ret_h;
-            __v_ret_x = Native.Out_R2dFpx_ret_x(__b);
-            __v_ret_y = Native.Out_R2dFpx_ret_y(__b);
-            __v_ret_w = Native.Out_R2dFpx_ret_w(__b);
-            __v_ret_h = Native.Out_R2dFpx_ret_h(__b);
-            Native.Release(__b);
-            return new R2dFpxResult(__v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
-        }
-        public static bool DrawPointF(Jr2d r2d, float fx, float fy)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.R2dDrawPointF(r2d.Handle, fx, fy);
-        }
-        public static void FovDraw2d(Jr2d r, float px, float py, float[] radii, float feather, float outer_radius)
-        {
-            if (r == null) throw new ArgumentNullException(nameof(r));
-            Native.JoyR2dFovDraw2d(r.Handle, px, py, radii, feather, outer_radius);
-        }
-        public static int GetSizeW(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.JoyR2dGetSizeW(r2d.Handle);
-        }
-        public static int GetSizeH(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.JoyR2dGetSizeH(r2d.Handle);
-        }
-        public static int GetLogicalW(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.JoyR2dGetLogicalW(r2d.Handle);
-        }
-        public static int GetLogicalH(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.JoyR2dGetLogicalH(r2d.Handle);
-        }
-        public static float WindowToLogicalX(Jr2d r2d, float x, float y)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.JoyR2dWindowToLogicalX(r2d.Handle, x, y);
-        }
-        public static float WindowToLogicalY(Jr2d r2d, float x, float y)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            return Native.JoyR2dWindowToLogicalY(r2d.Handle, x, y);
-        }
-        public static int InputboxGetTextLen(Inputbox ti)
-        {
-            if (ti == null) throw new ArgumentNullException(nameof(ti));
-            return Native.JoyR2dInputboxGetTextLen(ti.Handle);
-        }
-        public static int InputboxGetTextAt(Inputbox ti, int index)
-        {
-            if (ti == null) throw new ArgumentNullException(nameof(ti));
-            return Native.JoyR2dInputboxGetTextAt(ti.Handle, index);
-        }
-        public static int ComboboxInputGetTextLen(ComboboxInput ci)
-        {
-            if (ci == null) throw new ArgumentNullException(nameof(ci));
-            return Native.JoyR2dComboboxInputGetTextLen(ci.Handle);
-        }
-        public static int ComboboxInputGetTextAt(ComboboxInput ci, int index)
-        {
-            if (ci == null) throw new ArgumentNullException(nameof(ci));
-            return Native.JoyR2dComboboxInputGetTextAt(ci.Handle, index);
-        }
-        public static int CheckboxGetStateInt(Checkbox checkbox)
-        {
-            if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
-            return Native.JoyR2dCheckboxGetStateInt(checkbox.Handle);
-        }
-        public static void CheckboxSetStateInt(Checkbox checkbox, int state)
-        {
-            if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
-            Native.JoyR2dCheckboxSetStateInt(checkbox.Handle, state);
-        }
-        public static void CheckboxDrawFont(Checkbox cb, Jr2d r2d, Font font)
-        {
-            if (cb == null) throw new ArgumentNullException(nameof(cb));
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            if (font == null) throw new ArgumentNullException(nameof(font));
-            Native.JoyR2dCheckboxDrawFont(cb.Handle, r2d.Handle, font.Handle);
-        }
-        public static int TextMeasureW(Jr2d r2d, Font font, string str)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            if (font == null) throw new ArgumentNullException(nameof(font));
-            return Native.JoyR2dTextMeasureW(r2d.Handle, font.Handle, str);
-        }
-        public static int TextMeasureH(Jr2d r2d, Font font, string str)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            if (font == null) throw new ArgumentNullException(nameof(font));
-            return Native.JoyR2dTextMeasureH(r2d.Handle, font.Handle, str);
-        }
-        public static float GetImageSizeW(Image image)
-        {
-            if (image == null) throw new ArgumentNullException(nameof(image));
-            return Native.JoyR2dGetImageSizeW(image.Handle);
-        }
-        public static float GetImageSizeH(Image image)
-        {
-            if (image == null) throw new ArgumentNullException(nameof(image));
-            return Native.JoyR2dGetImageSizeH(image.Handle);
-        }
-        public static void ImageDrawExScalar(Image image, float sx, float sy, float sw, float sh, float px, float py, float rotation, float scale_x, float scale_y, float ox, float oy)
-        {
-            if (image == null) throw new ArgumentNullException(nameof(image));
-            Native.JoyR2dImageDrawExScalar(image.Handle, sx, sy, sw, sh, px, py, rotation, scale_x, scale_y, ox, oy);
-        }
-        public static JoyR2dSpineSkeletonData SpineAssetData(JspineAsset asset)
-        {
-            if (asset == null) throw new ArgumentNullException(nameof(asset));
-            ulong __h = Native.JoyR2dSpineAssetData(asset.Handle);
-            if (__h == 0) throw new InvalidOperationException("joy_r2d_spine_asset_data failed");
-            return new JoyR2dSpineSkeletonData(__h);
-        }
-        public static string SpineAssetAnimationName(JspineAsset asset, int index)
-        {
-            if (asset == null) throw new ArgumentNullException(nameof(asset));
-            return Native.JoyR2dSpineAssetAnimationName(asset.Handle, index);
-        }
-        public static string SpineInstanceAnimation(JspineInstance inst)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            return Native.JoyR2dSpineInstanceAnimation(inst.Handle);
-        }
-    }
-
-    public sealed class JspineAsset
-    {
-        internal ulong Handle { get; private set; }
-        internal JspineAsset(ulong handle) { Handle = handle; }
-        ~JspineAsset()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-
-        public static JspineAsset Load(Jr2d r2d, string atlas_path, string skeleton_path, float scale)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __h = Native.JspineAssetLoad(r2d.Handle, atlas_path, skeleton_path, scale);
-            if (__h == 0) throw new InvalidOperationException("joy_r2d_spine_asset_load failed");
-            return new JspineAsset(__h);
-        }
-        public static void Free(JspineAsset asset)
-        {
-            if (asset == null) throw new ArgumentNullException(nameof(asset));
-            Native.JspineAssetFree(asset.Handle);
-        }
-        public static int AnimationCount(JspineAsset asset)
-        {
-            if (asset == null) throw new ArgumentNullException(nameof(asset));
-            return Native.JspineAssetAnimationCount(asset.Handle);
-        }
-        public static float AnimationDuration(JspineAsset asset, int index)
-        {
-            if (asset == null) throw new ArgumentNullException(nameof(asset));
-            return Native.JspineAssetAnimationDuration(asset.Handle, index);
-        }
-    }
-
-    public sealed class JspineInstance
-    {
-        internal ulong Handle { get; private set; }
-        internal JspineInstance(ulong handle) { Handle = handle; }
-        ~JspineInstance()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-
-        public static bool Init(JspineInstance inst, JspineAsset asset)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            if (asset == null) throw new ArgumentNullException(nameof(asset));
-            return Native.JspineInstanceInit(inst.Handle, asset.Handle);
-        }
-        public static void Free(JspineInstance inst)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceFree(inst.Handle);
-        }
-        public static void Reset(JspineInstance inst)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceReset(inst.Handle);
-        }
-        public static bool SetAnimation(JspineInstance inst, int track, string name, bool loop)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            return Native.JspineInstanceSetAnimation(inst.Handle, track, name, loop);
-        }
-        public static bool AddAnimation(JspineInstance inst, int track, string name, bool loop, float delay)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            return Native.JspineInstanceAddAnimation(inst.Handle, track, name, loop, delay);
-        }
-        public static void Update(JspineInstance inst, float dt)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceUpdate(inst.Handle, dt);
-        }
-        public static void Sync(JspineInstance inst)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceSync(inst.Handle);
-        }
-        public static void Draw(Jr2d r2d, JspineInstance inst)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceDraw(r2d.Handle, inst.Handle);
-        }
-        public static void SetPosition(JspineInstance inst, float x, float y)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceSetPosition(inst.Handle, x, y);
-        }
-        public static void SetScale(JspineInstance inst, float sx, float sy)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceSetScale(inst.Handle, sx, sy);
-        }
-        public static void SetRotation(JspineInstance inst, float degrees)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceSetRotation(inst.Handle, degrees);
-        }
-        public static void SetFlipX(JspineInstance inst, bool flip)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceSetFlipX(inst.Handle, flip);
-        }
-        public static void SetAlpha(JspineInstance inst, float alpha)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceSetAlpha(inst.Handle, alpha);
-        }
-        public static void SetTint(JspineInstance inst, uint tint_r, uint tint_g, uint tint_b, uint tint_a)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            Native.JspineInstanceSetTint(inst.Handle, tint_r, tint_g, tint_b, tint_a);
-        }
-        public static JspineInstanceBoundsResult Bounds(JspineInstance inst)
-        {
-            if (inst == null) throw new ArgumentNullException(nameof(inst));
-            ulong __b = Native.JspineInstanceBounds(inst.Handle);
-            bool __v_ret_ok;
-            float __v_ret_x;
-            float __v_ret_y;
-            float __v_ret_w;
-            float __v_ret_h;
-            __v_ret_ok = Native.Out_JspineInstanceBounds_ret_ok(__b) != 0;
-            __v_ret_x = Native.Out_JspineInstanceBounds_ret_x(__b);
-            __v_ret_y = Native.Out_JspineInstanceBounds_ret_y(__b);
-            __v_ret_w = Native.Out_JspineInstanceBounds_ret_w(__b);
-            __v_ret_h = Native.Out_JspineInstanceBounds_ret_h(__b);
-            Native.Release(__b);
-            return new JspineInstanceBoundsResult(__v_ret_ok, __v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
-        }
-    }
-
-    public sealed class Jtext
-    {
-        internal ulong Handle { get; private set; }
-        internal Jtext(ulong handle) { Handle = handle; }
-        ~Jtext()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public static class Jui
-    {
-        public static void ProcessEvent(JoyRaw widget, SdlEvent @event)
-        {
-            if (widget == null) throw new ArgumentNullException(nameof(widget));
-            if (@event == null) throw new ArgumentNullException(nameof(@event));
-            Native.JuiProcessEvent(widget.Handle, @event.Handle);
-        }
-        public static void Begin(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiBegin(ctx.Handle);
-        }
-        public static void End(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiEnd(ctx.Handle);
-        }
-        public static void InputMotion(JuiCtx ctx, float win_x, float win_y)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiInputMotion(ctx.Handle, win_x, win_y);
-        }
-        public static void InputDown(JuiCtx ctx, int button)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiInputDown(ctx.Handle, button);
-        }
-        public static void InputUp(JuiCtx ctx, int button)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiInputUp(ctx.Handle, button);
-        }
-        public static void InputWheel(JuiCtx ctx, float dy)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiInputWheel(ctx.Handle, dy);
-        }
-        public static void InputKey(JuiCtx ctx, bool shift, bool ctrl)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiInputKey(ctx.Handle, shift, ctrl);
-        }
-        public static JuiGetMouseResult GetMouse(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            ulong __b = Native.JuiGetMouse(ctx.Handle);
-            float __v_ret_x;
-            float __v_ret_y;
-            __v_ret_x = Native.Out_JuiGetMouse_ret_x(__b);
-            __v_ret_y = Native.Out_JuiGetMouse_ret_y(__b);
-            Native.Release(__b);
-            return new JuiGetMouseResult(__v_ret_x, __v_ret_y);
-        }
-        public static bool IsDown(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiIsDown(ctx.Handle);
-        }
-        public static bool IsPressed(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiIsPressed(ctx.Handle);
-        }
-        public static bool IsReleased(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiIsReleased(ctx.Handle);
-        }
-        public static float TakeWheel(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiTakeWheel(ctx.Handle);
-        }
-        public static bool IsShift(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiIsShift(ctx.Handle);
-        }
-        public static bool IsCtrl(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiIsCtrl(ctx.Handle);
-        }
-        public static void PushClip(JuiCtx ctx, float rect_x, float rect_y, float rect_w, float rect_h)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiPushClip(ctx.Handle, rect_x, rect_y, rect_w, rect_h);
-        }
-        public static void PopClip(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiPopClip(ctx.Handle);
-        }
-        public static void ResetClip(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiResetClip(ctx.Handle);
-        }
-        public static bool Hit(JuiCtx ctx, float rect_x, float rect_y, float rect_w, float rect_h)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiHit(ctx.Handle, rect_x, rect_y, rect_w, rect_h);
-        }
-        public static void FillRect(JuiCtx ctx, float r_x, float r_y, float r_w, float r_h, uint c_r, uint c_g, uint c_b, uint c_a)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiFillRect(ctx.Handle, r_x, r_y, r_w, r_h, c_r, c_g, c_b, c_a);
-        }
-        public static void StrokeRect(JuiCtx ctx, float r_x, float r_y, float r_w, float r_h, uint c_r, uint c_g, uint c_b, uint c_a)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiStrokeRect(ctx.Handle, r_x, r_y, r_w, r_h, c_r, c_g, c_b, c_a);
-        }
-        public static void Line(JuiCtx ctx, float x1, float y1, float x2, float y2, uint c_r, uint c_g, uint c_b, uint c_a)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiLine(ctx.Handle, x1, y1, x2, y2, c_r, c_g, c_b, c_a);
-        }
-        public static int Text(JuiCtx ctx, float x, float y, string s, uint c_r, uint c_g, uint c_b, uint c_a)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiText(ctx.Handle, x, y, s, c_r, c_g, c_b, c_a);
-        }
-        public static JuiTextMeasureResult TextMeasure(JuiCtx ctx, string s, uint c_r, uint c_g, uint c_b, uint c_a)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            ulong __b = Native.JuiTextMeasure(ctx.Handle, s, c_r, c_g, c_b, c_a);
-            bool __v_ret_ok;
-            int __v_ret_w;
-            int __v_ret_h;
-            __v_ret_ok = Native.Out_JuiTextMeasure_ret_ok(__b) != 0;
-            __v_ret_w = Native.Out_JuiTextMeasure_ret_w(__b);
-            __v_ret_h = Native.Out_JuiTextMeasure_ret_h(__b);
-            Native.Release(__b);
-            return new JuiTextMeasureResult(__v_ret_ok, __v_ret_w, __v_ret_h);
-        }
-        public static int TextCentered(JuiCtx ctx, float r_x, float r_y, float r_w, float r_h, string s, uint c_r, uint c_g, uint c_b, uint c_a)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiTextCentered(ctx.Handle, r_x, r_y, r_w, r_h, s, c_r, c_g, c_b, c_a);
-        }
-        public static void PanelBegin(JuiCtx ctx, float r_x, float r_y, float r_w, float r_h, string title)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiPanelBegin(ctx.Handle, r_x, r_y, r_w, r_h, title);
-        }
-        public static void PanelEnd(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiPanelEnd(ctx.Handle);
-        }
-        public static void PanelFrame(JuiCtx ctx, float r_x, float r_y, float r_w, float r_h)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiPanelFrame(ctx.Handle, r_x, r_y, r_w, r_h);
-        }
-        public static float ScrollBegin(JuiCtx ctx, int id, float view_x, float view_y, float view_w, float view_h, float content_h)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiScrollBegin(ctx.Handle, id, view_x, view_y, view_w, view_h, content_h);
-        }
-        public static void ScrollEnd(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiScrollEnd(ctx.Handle);
-        }
-        public static void Scrollbar(JuiCtx ctx, float view_x, float view_y, float view_w, float view_h, float content_h, float off)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiScrollbar(ctx.Handle, view_x, view_y, view_w, view_h, content_h, off);
-        }
-        public static void ScrollSetOffset(JuiCtx ctx, int id, float off, float content_h, float view_h)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiScrollSetOffset(ctx.Handle, id, off, content_h, view_h);
-        }
-        public static bool Button(JuiCtx ctx, int id, float r_x, float r_y, float r_w, float r_h, string text)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiButton(ctx.Handle, id, r_x, r_y, r_w, r_h, text);
-        }
-        public static JuiCheckboxResult Checkbox(JuiCtx ctx, int id, float r_x, float r_y, float r_w, float r_h, bool value, string label)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            ulong __b = Native.JuiCheckbox(ctx.Handle, id, r_x, r_y, r_w, r_h, value, label);
-            bool __v_ret_changed;
-            bool __v_ret_value;
-            __v_ret_changed = Native.Out_JuiCheckbox_ret_changed(__b) != 0;
-            __v_ret_value = Native.Out_JuiCheckbox_ret_value(__b) != 0;
-            Native.Release(__b);
-            return new JuiCheckboxResult(__v_ret_changed, __v_ret_value);
-        }
-        public static JuiSliderResult Slider(JuiCtx ctx, int id, float track_x, float track_y, float track_w, float track_h, float value, float minv, float maxv)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            ulong __b = Native.JuiSlider(ctx.Handle, id, track_x, track_y, track_w, track_h, value, minv, maxv);
-            bool __v_ret_changed;
-            float __v_ret_value;
-            __v_ret_changed = Native.Out_JuiSlider_ret_changed(__b) != 0;
-            __v_ret_value = Native.Out_JuiSlider_ret_value(__b);
-            Native.Release(__b);
-            return new JuiSliderResult(__v_ret_changed, __v_ret_value);
-        }
-        public static void SetThemeColor(JuiCtx ctx, int field, uint rgba)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiSetThemeColor(ctx.Handle, field, rgba);
-        }
-        public static uint GetThemeColor(JuiCtx ctx, int field)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            return Native.JuiGetThemeColor(ctx.Handle, field);
-        }
-    }
-
-    public sealed class JuiCtx
-    {
-        internal ulong Handle { get; private set; }
-        internal JuiCtx(ulong handle) { Handle = handle; }
-        ~JuiCtx()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-
-        public static JuiCtx Create(Jr2d r2d, Font font)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            if (font == null) throw new ArgumentNullException(nameof(font));
-            ulong __h = Native.JuiCtxCreate(r2d.Handle, font.Handle);
-            if (__h == 0) throw new InvalidOperationException("joy_r2d_ctx_create failed");
-            return new JuiCtx(__h);
-        }
-        public static void Destroy(JuiCtx ctx)
-        {
-            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
-            Native.JuiCtxDestroy(ctx.Handle);
-        }
-    }
-
     public sealed class Label
     {
         internal ulong Handle { get; private set; }
@@ -18081,7 +17191,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Label Create(Jr2d r2d, Font fontinfo, string text_utf8)
+        public static Label Create(R2dRenderer r2d, Font fontinfo, string text_utf8)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (fontinfo == null) throw new ArgumentNullException(nameof(fontinfo));
@@ -18151,7 +17261,7 @@ namespace Joy.R2d
             Native.Release(__b);
             return new JlayoutGridCellResult(__v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
         }
-        public static JlayoutGridLabelResult Label(JoyLayoutGrid g, Jr2d r2d, Font font, string text, int n, uint c_r, uint c_g, uint c_b, uint c_a, int col)
+        public static JlayoutGridLabelResult Label(JoyLayoutGrid g, R2dRenderer r2d, Font font, string text, int n, uint c_r, uint c_g, uint c_b, uint c_a, int col)
         {
             if (g == null) throw new ArgumentNullException(nameof(g));
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
@@ -18168,7 +17278,7 @@ namespace Joy.R2d
             Native.Release(__b);
             return new JlayoutGridLabelResult(__v_ret_cx, __v_ret_cy, __v_ret_cw, __v_ret_ch);
         }
-        public static Button[] ButtonRow(JoyLayoutGrid g, Jr2d r2d, Font font, string labels, int capacity)
+        public static Button[] ButtonRow(JoyLayoutGrid g, R2dRenderer r2d, Font font, string labels, int capacity)
         {
             if (g == null) throw new ArgumentNullException(nameof(g));
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
@@ -18185,6 +17295,133 @@ namespace Joy.R2d
         }
     }
 
+    public sealed class Particle
+    {
+        internal ulong Handle { get; private set; }
+        internal Particle(ulong handle) { Handle = handle; }
+        ~Particle()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static JparticleCfgDefaultResult CfgDefault()
+        {
+            ulong __b = Native.JparticleCfgDefault();
+            float __v_ret_x;
+            float __v_ret_y;
+            float __v_ret_spawn_radius;
+            float __v_ret_direction;
+            float __v_ret_spread;
+            float __v_ret_speed_min;
+            float __v_ret_speed_max;
+            float __v_ret_lifetime_min;
+            float __v_ret_lifetime_max;
+            float __v_ret_size_start;
+            float __v_ret_size_end;
+            float __v_ret_r;
+            float __v_ret_g;
+            float __v_ret_b;
+            float __v_ret_a;
+            float __v_ret_fadeout;
+            int __v_ret_burst;
+            float __v_ret_rate;
+            bool __v_ret_gravity;
+            float __v_ret_gravity_y;
+            __v_ret_x = Native.Out_JparticleCfgDefault_ret_x(__b);
+            __v_ret_y = Native.Out_JparticleCfgDefault_ret_y(__b);
+            __v_ret_spawn_radius = Native.Out_JparticleCfgDefault_ret_spawn_radius(__b);
+            __v_ret_direction = Native.Out_JparticleCfgDefault_ret_direction(__b);
+            __v_ret_spread = Native.Out_JparticleCfgDefault_ret_spread(__b);
+            __v_ret_speed_min = Native.Out_JparticleCfgDefault_ret_speed_min(__b);
+            __v_ret_speed_max = Native.Out_JparticleCfgDefault_ret_speed_max(__b);
+            __v_ret_lifetime_min = Native.Out_JparticleCfgDefault_ret_lifetime_min(__b);
+            __v_ret_lifetime_max = Native.Out_JparticleCfgDefault_ret_lifetime_max(__b);
+            __v_ret_size_start = Native.Out_JparticleCfgDefault_ret_size_start(__b);
+            __v_ret_size_end = Native.Out_JparticleCfgDefault_ret_size_end(__b);
+            __v_ret_r = Native.Out_JparticleCfgDefault_ret_r(__b);
+            __v_ret_g = Native.Out_JparticleCfgDefault_ret_g(__b);
+            __v_ret_b = Native.Out_JparticleCfgDefault_ret_b(__b);
+            __v_ret_a = Native.Out_JparticleCfgDefault_ret_a(__b);
+            __v_ret_fadeout = Native.Out_JparticleCfgDefault_ret_fadeout(__b);
+            __v_ret_burst = Native.Out_JparticleCfgDefault_ret_burst(__b);
+            __v_ret_rate = Native.Out_JparticleCfgDefault_ret_rate(__b);
+            __v_ret_gravity = Native.Out_JparticleCfgDefault_ret_gravity(__b) != 0;
+            __v_ret_gravity_y = Native.Out_JparticleCfgDefault_ret_gravity_y(__b);
+            Native.Release(__b);
+            return new JparticleCfgDefaultResult(__v_ret_x, __v_ret_y, __v_ret_spawn_radius, __v_ret_direction, __v_ret_spread, __v_ret_speed_min, __v_ret_speed_max, __v_ret_lifetime_min, __v_ret_lifetime_max, __v_ret_size_start, __v_ret_size_end, __v_ret_r, __v_ret_g, __v_ret_b, __v_ret_a, __v_ret_fadeout, __v_ret_burst, __v_ret_rate, __v_ret_gravity, __v_ret_gravity_y);
+        }
+        public static Particle Create(float cfg_x, float cfg_y, float cfg_spawn_radius, float cfg_direction, float cfg_spread, float cfg_speed_min, float cfg_speed_max, float cfg_lifetime_min, float cfg_lifetime_max, float cfg_size_start, float cfg_size_end, float cfg_r, float cfg_g, float cfg_b, float cfg_a, float cfg_fadeout, int cfg_burst, float cfg_rate, bool cfg_gravity, float cfg_gravity_y)
+        {
+            ulong __h = Native.JparticleCreate(cfg_x, cfg_y, cfg_spawn_radius, cfg_direction, cfg_spread, cfg_speed_min, cfg_speed_max, cfg_lifetime_min, cfg_lifetime_max, cfg_size_start, cfg_size_end, cfg_r, cfg_g, cfg_b, cfg_a, cfg_fadeout, cfg_burst, cfg_rate, cfg_gravity, cfg_gravity_y);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_particle_create failed");
+            return new Particle(__h);
+        }
+        public static void Destroy(Particle p)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleDestroy(p.Handle);
+        }
+        public static void SetPosition(Particle p, float x, float y)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleSetPosition(p.Handle, x, y);
+        }
+        public static void Emit(Particle p)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleEmit(p.Handle);
+        }
+        public static void Clear(Particle p)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleClear(p.Handle);
+        }
+        public static void Update(Particle p, float dt)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleUpdate(p.Handle, dt);
+        }
+        public static void Render(Particle p, R2dRenderer r2d)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.JparticleRender(p.Handle, r2d.Handle);
+        }
+        public static int Count(Particle p)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            return Native.JparticleCount(p.Handle);
+        }
+        public static bool IsActive(Particle p)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            return Native.JparticleIsActive(p.Handle);
+        }
+        public static Particle CreateDefault()
+        {
+            ulong __h = Native.JparticleCreateDefault();
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_particle_create_default failed");
+            return new Particle(__h);
+        }
+        public static void SetField(Particle p, int field, float value)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleSetField(p.Handle, field, value);
+        }
+        public static void SetColor(Particle p, uint rgba)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleSetColor(p.Handle, rgba);
+        }
+        public static void SetGravity(Particle p, bool gravity)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+            Native.JparticleSetGravity(p.Handle, gravity);
+        }
+    }
+
     public sealed class Popup
     {
         internal ulong Handle { get; private set; }
@@ -18196,7 +17433,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Popup Create(Jr2d r2d, float fw, float fh)
+        public static Popup Create(R2dRenderer r2d, float fw, float fh)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.PopupCreate(r2d.Handle, fw, fh);
@@ -18268,6 +17505,372 @@ namespace Joy.R2d
         }
     }
 
+    public sealed class R2dRenderer
+    {
+        internal ulong Handle { get; private set; }
+        internal R2dRenderer(ulong handle) { Handle = handle; }
+        ~R2dRenderer()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static R2dRenderer Create(Window win)
+        {
+            if (win == null) throw new ArgumentNullException(nameof(win));
+            ulong __h = Native.R2dCreate(win.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_create failed");
+            return new R2dRenderer(__h);
+        }
+        public static R2dRenderer Wrap(SdlRenderer sdl_renderer)
+        {
+            if (sdl_renderer == null) throw new ArgumentNullException(nameof(sdl_renderer));
+            ulong __h = Native.R2dWrap(sdl_renderer.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_wrap failed");
+            return new R2dRenderer(__h);
+        }
+        public static void Destroy(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.R2dDestroy(r2d.Handle);
+        }
+        public static SdlRenderer Unwrap(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __h = Native.R2dUnwrap(r2d.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_unwrap failed");
+            return new SdlRenderer(__h);
+        }
+        public static R2dCoordinatesFromWindowResult CoordinatesFromWindow(R2dRenderer r2d, float x, float y)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __b = Native.R2dCoordinatesFromWindow(r2d.Handle, x, y);
+            float __v_ret_x;
+            float __v_ret_y;
+            __v_ret_x = Native.Out_R2dCoordinatesFromWindow_ret_x(__b);
+            __v_ret_y = Native.Out_R2dCoordinatesFromWindow_ret_y(__b);
+            Native.Release(__b);
+            return new R2dCoordinatesFromWindowResult(__v_ret_x, __v_ret_y);
+        }
+        public static R2dGetColorResult GetColor(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __b = Native.R2dGetColor(r2d.Handle);
+            bool __v_ret_ok;
+            uint __v_ret_r;
+            uint __v_ret_g;
+            uint __v_ret_b;
+            uint __v_ret_a;
+            __v_ret_ok = Native.Out_R2dGetColor_ret_ok(__b) != 0;
+            __v_ret_r = Native.Out_R2dGetColor_ret_r(__b);
+            __v_ret_g = Native.Out_R2dGetColor_ret_g(__b);
+            __v_ret_b = Native.Out_R2dGetColor_ret_b(__b);
+            __v_ret_a = Native.Out_R2dGetColor_ret_a(__b);
+            Native.Release(__b);
+            return new R2dGetColorResult(__v_ret_ok, __v_ret_r, __v_ret_g, __v_ret_b, __v_ret_a);
+        }
+        public static bool SetColor(R2dRenderer r2d, uint r, uint g, uint b, uint a)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dSetColor(r2d.Handle, r, g, b, a);
+        }
+        public static void Begin(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.R2dBegin(r2d.Handle);
+        }
+        public static void End(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.R2dEnd(r2d.Handle);
+        }
+        public static bool SetLogicalPresentation(R2dRenderer r2d, int w, int h)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dSetLogicalPresentation(r2d.Handle, w, h);
+        }
+        public static bool SetLogicalPresentationMode(R2dRenderer r2d, int w, int h, int mode)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dSetLogicalPresentationMode(r2d.Handle, w, h, mode);
+        }
+        public static R2dGetLogicalPresentationResult GetLogicalPresentation(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __b = Native.R2dGetLogicalPresentation(r2d.Handle);
+            bool __v_ret_ok;
+            int __v_ret_w;
+            int __v_ret_h;
+            int __v_ret_mode;
+            __v_ret_ok = Native.Out_R2dGetLogicalPresentation_ret_ok(__b) != 0;
+            __v_ret_w = Native.Out_R2dGetLogicalPresentation_ret_w(__b);
+            __v_ret_h = Native.Out_R2dGetLogicalPresentation_ret_h(__b);
+            __v_ret_mode = Native.Out_R2dGetLogicalPresentation_ret_mode(__b);
+            Native.Release(__b);
+            return new R2dGetLogicalPresentationResult(__v_ret_ok, __v_ret_w, __v_ret_h, __v_ret_mode);
+        }
+        public static R2dGetSizeResult GetSize(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __b = Native.R2dGetSize(r2d.Handle);
+            int __v_ret_w;
+            int __v_ret_h;
+            __v_ret_w = Native.Out_R2dGetSize_ret_w(__b);
+            __v_ret_h = Native.Out_R2dGetSize_ret_h(__b);
+            Native.Release(__b);
+            return new R2dGetSizeResult(__v_ret_w, __v_ret_h);
+        }
+        public static bool SetVsync(R2dRenderer r2d, int vsync)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dSetVsync(r2d.Handle, vsync);
+        }
+        public static bool SetScale(R2dRenderer r2d, float sx, float sy)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dSetScale(r2d.Handle, sx, sy);
+        }
+        public static void SetColorf(R2dRenderer r2d, float r, float g, float b, float a)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.R2dSetColorf(r2d.Handle, r, g, b, a);
+        }
+        public static R2dGetColorfResult GetColorf(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __b = Native.R2dGetColorf(r2d.Handle);
+            float __v_ret_r;
+            float __v_ret_g;
+            float __v_ret_b;
+            float __v_ret_a;
+            __v_ret_r = Native.Out_R2dGetColorf_ret_r(__b);
+            __v_ret_g = Native.Out_R2dGetColorf_ret_g(__b);
+            __v_ret_b = Native.Out_R2dGetColorf_ret_b(__b);
+            __v_ret_a = Native.Out_R2dGetColorf_ret_a(__b);
+            Native.Release(__b);
+            return new R2dGetColorfResult(__v_ret_r, __v_ret_g, __v_ret_b, __v_ret_a);
+        }
+        public static bool SetBlendMode(R2dRenderer r2d, int mode)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dSetBlendMode(r2d.Handle, mode);
+        }
+        public static bool DrawPoint(R2dRenderer r2d, float x, float y)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dDrawPoint(r2d.Handle, x, y);
+        }
+        public static bool DrawPoints(R2dRenderer r2d, float[] points)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dDrawPoints(r2d.Handle, points);
+        }
+        public static bool SetClipRect(R2dRenderer r2d, float rect_x, float rect_y, float rect_w, float rect_h)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dSetClipRect(r2d.Handle, rect_x, rect_y, rect_w, rect_h);
+        }
+        public static R2dGetClipRectResult GetClipRect(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __b = Native.R2dGetClipRect(r2d.Handle);
+            bool __v_ret_ok;
+            float __v_ret_x;
+            float __v_ret_y;
+            float __v_ret_w;
+            float __v_ret_h;
+            __v_ret_ok = Native.Out_R2dGetClipRect_ret_ok(__b) != 0;
+            __v_ret_x = Native.Out_R2dGetClipRect_ret_x(__b);
+            __v_ret_y = Native.Out_R2dGetClipRect_ret_y(__b);
+            __v_ret_w = Native.Out_R2dGetClipRect_ret_w(__b);
+            __v_ret_h = Native.Out_R2dGetClipRect_ret_h(__b);
+            Native.Release(__b);
+            return new R2dGetClipRectResult(__v_ret_ok, __v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
+        }
+        public static void ClearClip(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.R2dClearClip(r2d.Handle);
+        }
+        public static bool PushClipRect(R2dRenderer r2d, float rect_x, float rect_y, float rect_w, float rect_h)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dPushClipRect(r2d.Handle, rect_x, rect_y, rect_w, rect_h);
+        }
+        public static void PopClipRect(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.R2dPopClipRect(r2d.Handle);
+        }
+        public static void ResetClipStack(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.R2dResetClipStack(r2d.Handle);
+        }
+        public static bool PointInClip(R2dRenderer r2d, float x, float y)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dPointInClip(r2d.Handle, x, y);
+        }
+        public static bool DrawLines(R2dRenderer r2d, float[] points)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dDrawLines(r2d.Handle, points);
+        }
+        public static R2dFrectResult Frect(R2dRenderer r2d, float fx, float fy, float fw, float fh)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __b = Native.R2dFrect(r2d.Handle, fx, fy, fw, fh);
+            float __v_ret_x;
+            float __v_ret_y;
+            float __v_ret_w;
+            float __v_ret_h;
+            __v_ret_x = Native.Out_R2dFrect_ret_x(__b);
+            __v_ret_y = Native.Out_R2dFrect_ret_y(__b);
+            __v_ret_w = Native.Out_R2dFrect_ret_w(__b);
+            __v_ret_h = Native.Out_R2dFrect_ret_h(__b);
+            Native.Release(__b);
+            return new R2dFrectResult(__v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
+        }
+        public static R2dFpxResult Fpx(R2dRenderer r2d, float fx, float fy, float fw, float fh)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __b = Native.R2dFpx(r2d.Handle, fx, fy, fw, fh);
+            float __v_ret_x;
+            float __v_ret_y;
+            float __v_ret_w;
+            float __v_ret_h;
+            __v_ret_x = Native.Out_R2dFpx_ret_x(__b);
+            __v_ret_y = Native.Out_R2dFpx_ret_y(__b);
+            __v_ret_w = Native.Out_R2dFpx_ret_w(__b);
+            __v_ret_h = Native.Out_R2dFpx_ret_h(__b);
+            Native.Release(__b);
+            return new R2dFpxResult(__v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
+        }
+        public static bool DrawPointF(R2dRenderer r2d, float fx, float fy)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.R2dDrawPointF(r2d.Handle, fx, fy);
+        }
+        public static void FovDraw2d(R2dRenderer r, float px, float py, float[] radii, float feather, float outer_radius)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            Native.JoyR2dFovDraw2d(r.Handle, px, py, radii, feather, outer_radius);
+        }
+        public static int GetSizeW(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dGetSizeW(r2d.Handle);
+        }
+        public static int GetSizeH(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dGetSizeH(r2d.Handle);
+        }
+        public static int GetLogicalW(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dGetLogicalW(r2d.Handle);
+        }
+        public static int GetLogicalH(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dGetLogicalH(r2d.Handle);
+        }
+        public static float WindowToLogicalX(R2dRenderer r2d, float x, float y)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dWindowToLogicalX(r2d.Handle, x, y);
+        }
+        public static float WindowToLogicalY(R2dRenderer r2d, float x, float y)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            return Native.JoyR2dWindowToLogicalY(r2d.Handle, x, y);
+        }
+        public static int InputboxGetTextLen(Inputbox ti)
+        {
+            if (ti == null) throw new ArgumentNullException(nameof(ti));
+            return Native.JoyR2dInputboxGetTextLen(ti.Handle);
+        }
+        public static int InputboxGetTextAt(Inputbox ti, int index)
+        {
+            if (ti == null) throw new ArgumentNullException(nameof(ti));
+            return Native.JoyR2dInputboxGetTextAt(ti.Handle, index);
+        }
+        public static int ComboboxInputGetTextLen(ComboboxInput ci)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            return Native.JoyR2dComboboxInputGetTextLen(ci.Handle);
+        }
+        public static int ComboboxInputGetTextAt(ComboboxInput ci, int index)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            return Native.JoyR2dComboboxInputGetTextAt(ci.Handle, index);
+        }
+        public static int CheckboxGetStateInt(Checkbox checkbox)
+        {
+            if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
+            return Native.JoyR2dCheckboxGetStateInt(checkbox.Handle);
+        }
+        public static void CheckboxSetStateInt(Checkbox checkbox, int state)
+        {
+            if (checkbox == null) throw new ArgumentNullException(nameof(checkbox));
+            Native.JoyR2dCheckboxSetStateInt(checkbox.Handle, state);
+        }
+        public static void CheckboxDrawFont(Checkbox cb, R2dRenderer r2d, Font font)
+        {
+            if (cb == null) throw new ArgumentNullException(nameof(cb));
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            Native.JoyR2dCheckboxDrawFont(cb.Handle, r2d.Handle, font.Handle);
+        }
+        public static int TextMeasureW(R2dRenderer r2d, Font font, string str)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            return Native.JoyR2dTextMeasureW(r2d.Handle, font.Handle, str);
+        }
+        public static int TextMeasureH(R2dRenderer r2d, Font font, string str)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            return Native.JoyR2dTextMeasureH(r2d.Handle, font.Handle, str);
+        }
+        public static float GetImageSizeW(Image image)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            return Native.JoyR2dGetImageSizeW(image.Handle);
+        }
+        public static float GetImageSizeH(Image image)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            return Native.JoyR2dGetImageSizeH(image.Handle);
+        }
+        public static void ImageDrawExScalar(Image image, float sx, float sy, float sw, float sh, float px, float py, float rotation, float scale_x, float scale_y, float ox, float oy)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.JoyR2dImageDrawExScalar(image.Handle, sx, sy, sw, sh, px, py, rotation, scale_x, scale_y, ox, oy);
+        }
+        public static JoyR2dSpineSkeletonData SpineAssetData(SpineAsset asset)
+        {
+            if (asset == null) throw new ArgumentNullException(nameof(asset));
+            ulong __h = Native.JoyR2dSpineAssetData(asset.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_spine_asset_data failed");
+            return new JoyR2dSpineSkeletonData(__h);
+        }
+        public static string SpineAssetAnimationName(SpineAsset asset, int index)
+        {
+            if (asset == null) throw new ArgumentNullException(nameof(asset));
+            return Native.JoyR2dSpineAssetAnimationName(asset.Handle, index);
+        }
+        public static string SpineInstanceAnimation(SpineInstance inst)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            return Native.JoyR2dSpineInstanceAnimation(inst.Handle);
+        }
+    }
+
     public sealed class Radio
     {
         internal ulong Handle { get; private set; }
@@ -18319,7 +17922,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Scrollview Create(Jr2d r2d, float fx, float fy, float fw, float fh)
+        public static Scrollview Create(R2dRenderer r2d, float fx, float fy, float fw, float fh)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.ScrollviewCreate(r2d.Handle, fx, fy, fw, fh);
@@ -18420,42 +18023,42 @@ namespace Joy.R2d
 
     public static class Shape
     {
-        public static bool DrawLine(Jr2d r2d, float x1, float y1, float x2, float y2)
+        public static bool DrawLine(R2dRenderer r2d, float x1, float y1, float x2, float y2)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawLine(r2d.Handle, x1, y1, x2, y2);
         }
-        public static bool DrawRectangle(Jr2d r2d, string mode, float rect_x, float rect_y, float rect_w, float rect_h)
+        public static bool DrawRectangle(R2dRenderer r2d, string mode, float rect_x, float rect_y, float rect_w, float rect_h)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawRectangle(r2d.Handle, mode, rect_x, rect_y, rect_w, rect_h);
         }
-        public static bool DrawPolygon(Jr2d r2d, string mode, float[] points, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static bool DrawPolygon(R2dRenderer r2d, string mode, float[] points, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawPolygon(r2d.Handle, mode, points, color_r, color_g, color_b, color_a);
         }
-        public static bool DrawCircle(Jr2d r2d, string mode, float center_x, float center_y, float radius, int segments)
+        public static bool DrawCircle(R2dRenderer r2d, string mode, float center_x, float center_y, float radius, int segments)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawCircle(r2d.Handle, mode, center_x, center_y, radius, segments);
         }
-        public static bool DrawGrid(Jr2d r2d, float start_x, float start_y, float end_x, float end_y, float grid_size)
+        public static bool DrawGrid(R2dRenderer r2d, float start_x, float start_y, float end_x, float end_y, float grid_size)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawGrid(r2d.Handle, start_x, start_y, end_x, end_y, grid_size);
         }
-        public static bool DrawGridx(Jr2d r2d, float position_x, float position_y, int rows, int cols, float grid_size)
+        public static bool DrawGridx(R2dRenderer r2d, float position_x, float position_y, int rows, int cols, float grid_size)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawGridx(r2d.Handle, position_x, position_y, rows, cols, grid_size);
         }
-        public static bool DrawRectangleF(Jr2d r2d, string mode, float fx, float fy, float fw, float fh)
+        public static bool DrawRectangleF(R2dRenderer r2d, string mode, float fx, float fy, float fw, float fh)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawRectangleF(r2d.Handle, mode, fx, fy, fw, fh);
         }
-        public static bool DrawLineF(Jr2d r2d, float fx1, float fy1, float fx2, float fy2)
+        public static bool DrawLineF(R2dRenderer r2d, float fx1, float fy1, float fx2, float fy2)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             return Native.ShapeDrawLineF(r2d.Handle, fx1, fy1, fx2, fy2);
@@ -18473,7 +18076,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Slider Create(Jr2d r2d, float fx, float fy, float fw, float fh, float min, float max, float initial)
+        public static Slider Create(R2dRenderer r2d, float fx, float fy, float fw, float fh, float min, float max, float initial)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.SliderCreate(r2d.Handle, fx, fy, fw, fh, min, max, initial);
@@ -18553,71 +18156,217 @@ namespace Joy.R2d
         }
     }
 
-    public static class Text
+    public sealed class SpineAsset
     {
-        public static Jtext Createx(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
+        internal ulong Handle { get; private set; }
+        internal SpineAsset(ulong handle) { Handle = handle; }
+        ~SpineAsset()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static SpineAsset Load(R2dRenderer r2d, string atlas_path, string skeleton_path, float scale)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __h = Native.JspineAssetLoad(r2d.Handle, atlas_path, skeleton_path, scale);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_spine_asset_load failed");
+            return new SpineAsset(__h);
+        }
+        public static void Free(SpineAsset asset)
+        {
+            if (asset == null) throw new ArgumentNullException(nameof(asset));
+            Native.JspineAssetFree(asset.Handle);
+        }
+        public static int AnimationCount(SpineAsset asset)
+        {
+            if (asset == null) throw new ArgumentNullException(nameof(asset));
+            return Native.JspineAssetAnimationCount(asset.Handle);
+        }
+        public static float AnimationDuration(SpineAsset asset, int index)
+        {
+            if (asset == null) throw new ArgumentNullException(nameof(asset));
+            return Native.JspineAssetAnimationDuration(asset.Handle, index);
+        }
+    }
+
+    public sealed class SpineInstance
+    {
+        internal ulong Handle { get; private set; }
+        internal SpineInstance(ulong handle) { Handle = handle; }
+        ~SpineInstance()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static bool Init(SpineInstance inst, SpineAsset asset)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            if (asset == null) throw new ArgumentNullException(nameof(asset));
+            return Native.JspineInstanceInit(inst.Handle, asset.Handle);
+        }
+        public static void Free(SpineInstance inst)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceFree(inst.Handle);
+        }
+        public static void Reset(SpineInstance inst)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceReset(inst.Handle);
+        }
+        public static bool SetAnimation(SpineInstance inst, int track, string name, bool loop)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            return Native.JspineInstanceSetAnimation(inst.Handle, track, name, loop);
+        }
+        public static bool AddAnimation(SpineInstance inst, int track, string name, bool loop, float delay)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            return Native.JspineInstanceAddAnimation(inst.Handle, track, name, loop, delay);
+        }
+        public static void Update(SpineInstance inst, float dt)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceUpdate(inst.Handle, dt);
+        }
+        public static void Sync(SpineInstance inst)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceSync(inst.Handle);
+        }
+        public static void Draw(R2dRenderer r2d, SpineInstance inst)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceDraw(r2d.Handle, inst.Handle);
+        }
+        public static void SetPosition(SpineInstance inst, float x, float y)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceSetPosition(inst.Handle, x, y);
+        }
+        public static void SetScale(SpineInstance inst, float sx, float sy)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceSetScale(inst.Handle, sx, sy);
+        }
+        public static void SetRotation(SpineInstance inst, float degrees)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceSetRotation(inst.Handle, degrees);
+        }
+        public static void SetFlipX(SpineInstance inst, bool flip)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceSetFlipX(inst.Handle, flip);
+        }
+        public static void SetAlpha(SpineInstance inst, float alpha)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceSetAlpha(inst.Handle, alpha);
+        }
+        public static void SetTint(SpineInstance inst, uint tint_r, uint tint_g, uint tint_b, uint tint_a)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            Native.JspineInstanceSetTint(inst.Handle, tint_r, tint_g, tint_b, tint_a);
+        }
+        public static JspineInstanceBoundsResult Bounds(SpineInstance inst)
+        {
+            if (inst == null) throw new ArgumentNullException(nameof(inst));
+            ulong __b = Native.JspineInstanceBounds(inst.Handle);
+            bool __v_ret_ok;
+            float __v_ret_x;
+            float __v_ret_y;
+            float __v_ret_w;
+            float __v_ret_h;
+            __v_ret_ok = Native.Out_JspineInstanceBounds_ret_ok(__b) != 0;
+            __v_ret_x = Native.Out_JspineInstanceBounds_ret_x(__b);
+            __v_ret_y = Native.Out_JspineInstanceBounds_ret_y(__b);
+            __v_ret_w = Native.Out_JspineInstanceBounds_ret_w(__b);
+            __v_ret_h = Native.Out_JspineInstanceBounds_ret_h(__b);
+            Native.Release(__b);
+            return new JspineInstanceBoundsResult(__v_ret_ok, __v_ret_x, __v_ret_y, __v_ret_w, __v_ret_h);
+        }
+    }
+
+    public sealed class Text
+    {
+        internal ulong Handle { get; private set; }
+        internal Text(ulong handle) { Handle = handle; }
+        ~Text()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static Text Createx(R2dRenderer r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
             ulong __h = Native.TextCreatex(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a);
             if (__h == 0) throw new InvalidOperationException("joy_r2d_text_createx failed");
-            return new Jtext(__h);
+            return new Text(__h);
         }
-        public static Jtext Create(Jr2d r2d, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static Text Create(R2dRenderer r2d, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
             ulong __h = Native.TextCreate(r2d.Handle, font.Handle, text_utf8, color_r, color_g, color_b, color_a);
             if (__h == 0) throw new InvalidOperationException("joy_r2d_text_create failed");
-            return new Jtext(__h);
+            return new Text(__h);
         }
-        public static void Updatex(Jtext text, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void Updatex(Text text, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (text == null) throw new ArgumentNullException(nameof(text));
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.TextUpdatex(text.Handle, font.Handle, str, color_r, color_g, color_b, color_a);
         }
-        public static void Update(Jtext text, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void Update(Text text, Font font, string text_utf8, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (text == null) throw new ArgumentNullException(nameof(text));
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.TextUpdate(text.Handle, font.Handle, text_utf8, color_r, color_g, color_b, color_a);
         }
-        public static void Destroy(Jtext jtext_tex)
+        public static void Destroy(Text jtext_tex)
         {
             if (jtext_tex == null) throw new ArgumentNullException(nameof(jtext_tex));
             Native.TextDestroy(jtext_tex.Handle);
         }
-        public static void Print(Jr2d r2d, Jtext jtext_tex, float x, float y)
+        public static void Print(R2dRenderer r2d, Text jtext_tex, float x, float y)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (jtext_tex == null) throw new ArgumentNullException(nameof(jtext_tex));
             Native.JtextPrint(r2d.Handle, jtext_tex.Handle, x, y);
         }
-        public static void Printx(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float x, float y)
+        public static void Printx(R2dRenderer r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float x, float y)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.JtextPrintx(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a, x, y);
         }
-        public static void Printf(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy)
+        public static void Printf(R2dRenderer r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.JtextPrintf(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a, fx, fy);
         }
-        public static void PrintfScaled(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy, float scale)
+        public static void PrintfScaled(R2dRenderer r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a, float fx, float fy, float scale)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
             Native.JtextPrintfScaled(r2d.Handle, font.Handle, str, color_r, color_g, color_b, color_a, fx, fy, scale);
         }
-        public static int GetWidth(Jtext jtext_tex)
+        public static int GetWidth(Text jtext_tex)
         {
             if (jtext_tex == null) throw new ArgumentNullException(nameof(jtext_tex));
             return Native.TextGetWidth(jtext_tex.Handle);
         }
-        public static int GetHeight(Jtext jtext_tex)
+        public static int GetHeight(Text jtext_tex)
         {
             if (jtext_tex == null) throw new ArgumentNullException(nameof(jtext_tex));
             return Native.TextGetHeight(jtext_tex.Handle);
@@ -18638,7 +18387,7 @@ namespace Joy.R2d
         {
             Native.JtextCacheSweep(max_idle_frames);
         }
-        public static JtextMeasurexResult Measurex(Jr2d r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static JtextMeasurexResult Measurex(R2dRenderer r2d, Font font, string str, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (font == null) throw new ArgumentNullException(nameof(font));
@@ -18665,7 +18414,7 @@ namespace Joy.R2d
             if (h != 0) Native.Release(h);
         }
 
-        public static Tooltip Create(Jr2d r2d, string text)
+        public static Tooltip Create(R2dRenderer r2d, string text)
         {
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             ulong __h = Native.TooltipCreate(r2d.Handle, text);
@@ -18703,6 +18452,248 @@ namespace Joy.R2d
             if (t == null) throw new ArgumentNullException(nameof(t));
             if (@event == null) throw new ArgumentNullException(nameof(@event));
             Native.TooltipProcessEvent(t.Handle, @event.Handle);
+        }
+    }
+
+    public static class Ui
+    {
+        public static void ProcessEvent(JoyRaw widget, SdlEvent @event)
+        {
+            if (widget == null) throw new ArgumentNullException(nameof(widget));
+            if (@event == null) throw new ArgumentNullException(nameof(@event));
+            Native.JuiProcessEvent(widget.Handle, @event.Handle);
+        }
+        public static void Begin(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiBegin(ctx.Handle);
+        }
+        public static void End(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiEnd(ctx.Handle);
+        }
+        public static void InputMotion(UiCtx ctx, float win_x, float win_y)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiInputMotion(ctx.Handle, win_x, win_y);
+        }
+        public static void InputDown(UiCtx ctx, int button)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiInputDown(ctx.Handle, button);
+        }
+        public static void InputUp(UiCtx ctx, int button)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiInputUp(ctx.Handle, button);
+        }
+        public static void InputWheel(UiCtx ctx, float dy)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiInputWheel(ctx.Handle, dy);
+        }
+        public static void InputKey(UiCtx ctx, bool shift, bool ctrl)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiInputKey(ctx.Handle, shift, ctrl);
+        }
+        public static JuiGetMouseResult GetMouse(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            ulong __b = Native.JuiGetMouse(ctx.Handle);
+            float __v_ret_x;
+            float __v_ret_y;
+            __v_ret_x = Native.Out_JuiGetMouse_ret_x(__b);
+            __v_ret_y = Native.Out_JuiGetMouse_ret_y(__b);
+            Native.Release(__b);
+            return new JuiGetMouseResult(__v_ret_x, __v_ret_y);
+        }
+        public static bool IsDown(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiIsDown(ctx.Handle);
+        }
+        public static bool IsPressed(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiIsPressed(ctx.Handle);
+        }
+        public static bool IsReleased(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiIsReleased(ctx.Handle);
+        }
+        public static float TakeWheel(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiTakeWheel(ctx.Handle);
+        }
+        public static bool IsShift(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiIsShift(ctx.Handle);
+        }
+        public static bool IsCtrl(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiIsCtrl(ctx.Handle);
+        }
+        public static void PushClip(UiCtx ctx, float rect_x, float rect_y, float rect_w, float rect_h)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiPushClip(ctx.Handle, rect_x, rect_y, rect_w, rect_h);
+        }
+        public static void PopClip(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiPopClip(ctx.Handle);
+        }
+        public static void ResetClip(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiResetClip(ctx.Handle);
+        }
+        public static bool Hit(UiCtx ctx, float rect_x, float rect_y, float rect_w, float rect_h)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiHit(ctx.Handle, rect_x, rect_y, rect_w, rect_h);
+        }
+        public static void FillRect(UiCtx ctx, float r_x, float r_y, float r_w, float r_h, uint c_r, uint c_g, uint c_b, uint c_a)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiFillRect(ctx.Handle, r_x, r_y, r_w, r_h, c_r, c_g, c_b, c_a);
+        }
+        public static void StrokeRect(UiCtx ctx, float r_x, float r_y, float r_w, float r_h, uint c_r, uint c_g, uint c_b, uint c_a)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiStrokeRect(ctx.Handle, r_x, r_y, r_w, r_h, c_r, c_g, c_b, c_a);
+        }
+        public static void Line(UiCtx ctx, float x1, float y1, float x2, float y2, uint c_r, uint c_g, uint c_b, uint c_a)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiLine(ctx.Handle, x1, y1, x2, y2, c_r, c_g, c_b, c_a);
+        }
+        public static int Text(UiCtx ctx, float x, float y, string s, uint c_r, uint c_g, uint c_b, uint c_a)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiText(ctx.Handle, x, y, s, c_r, c_g, c_b, c_a);
+        }
+        public static JuiTextMeasureResult TextMeasure(UiCtx ctx, string s, uint c_r, uint c_g, uint c_b, uint c_a)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            ulong __b = Native.JuiTextMeasure(ctx.Handle, s, c_r, c_g, c_b, c_a);
+            bool __v_ret_ok;
+            int __v_ret_w;
+            int __v_ret_h;
+            __v_ret_ok = Native.Out_JuiTextMeasure_ret_ok(__b) != 0;
+            __v_ret_w = Native.Out_JuiTextMeasure_ret_w(__b);
+            __v_ret_h = Native.Out_JuiTextMeasure_ret_h(__b);
+            Native.Release(__b);
+            return new JuiTextMeasureResult(__v_ret_ok, __v_ret_w, __v_ret_h);
+        }
+        public static int TextCentered(UiCtx ctx, float r_x, float r_y, float r_w, float r_h, string s, uint c_r, uint c_g, uint c_b, uint c_a)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiTextCentered(ctx.Handle, r_x, r_y, r_w, r_h, s, c_r, c_g, c_b, c_a);
+        }
+        public static void PanelBegin(UiCtx ctx, float r_x, float r_y, float r_w, float r_h, string title)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiPanelBegin(ctx.Handle, r_x, r_y, r_w, r_h, title);
+        }
+        public static void PanelEnd(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiPanelEnd(ctx.Handle);
+        }
+        public static void PanelFrame(UiCtx ctx, float r_x, float r_y, float r_w, float r_h)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiPanelFrame(ctx.Handle, r_x, r_y, r_w, r_h);
+        }
+        public static float ScrollBegin(UiCtx ctx, int id, float view_x, float view_y, float view_w, float view_h, float content_h)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiScrollBegin(ctx.Handle, id, view_x, view_y, view_w, view_h, content_h);
+        }
+        public static void ScrollEnd(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiScrollEnd(ctx.Handle);
+        }
+        public static void Scrollbar(UiCtx ctx, float view_x, float view_y, float view_w, float view_h, float content_h, float off)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiScrollbar(ctx.Handle, view_x, view_y, view_w, view_h, content_h, off);
+        }
+        public static void ScrollSetOffset(UiCtx ctx, int id, float off, float content_h, float view_h)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiScrollSetOffset(ctx.Handle, id, off, content_h, view_h);
+        }
+        public static bool Button(UiCtx ctx, int id, float r_x, float r_y, float r_w, float r_h, string text)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiButton(ctx.Handle, id, r_x, r_y, r_w, r_h, text);
+        }
+        public static JuiCheckboxResult Checkbox(UiCtx ctx, int id, float r_x, float r_y, float r_w, float r_h, bool value, string label)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            ulong __b = Native.JuiCheckbox(ctx.Handle, id, r_x, r_y, r_w, r_h, value, label);
+            bool __v_ret_changed;
+            bool __v_ret_value;
+            __v_ret_changed = Native.Out_JuiCheckbox_ret_changed(__b) != 0;
+            __v_ret_value = Native.Out_JuiCheckbox_ret_value(__b) != 0;
+            Native.Release(__b);
+            return new JuiCheckboxResult(__v_ret_changed, __v_ret_value);
+        }
+        public static JuiSliderResult Slider(UiCtx ctx, int id, float track_x, float track_y, float track_w, float track_h, float value, float minv, float maxv)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            ulong __b = Native.JuiSlider(ctx.Handle, id, track_x, track_y, track_w, track_h, value, minv, maxv);
+            bool __v_ret_changed;
+            float __v_ret_value;
+            __v_ret_changed = Native.Out_JuiSlider_ret_changed(__b) != 0;
+            __v_ret_value = Native.Out_JuiSlider_ret_value(__b);
+            Native.Release(__b);
+            return new JuiSliderResult(__v_ret_changed, __v_ret_value);
+        }
+        public static void SetThemeColor(UiCtx ctx, int field, uint rgba)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiSetThemeColor(ctx.Handle, field, rgba);
+        }
+        public static uint GetThemeColor(UiCtx ctx, int field)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            return Native.JuiGetThemeColor(ctx.Handle, field);
+        }
+    }
+
+    public sealed class UiCtx
+    {
+        internal ulong Handle { get; private set; }
+        internal UiCtx(ulong handle) { Handle = handle; }
+        ~UiCtx()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static UiCtx Create(R2dRenderer r2d, Font font)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            if (font == null) throw new ArgumentNullException(nameof(font));
+            ulong __h = Native.JuiCtxCreate(r2d.Handle, font.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_r2d_ctx_create failed");
+            return new UiCtx(__h);
+        }
+        public static void Destroy(UiCtx ctx)
+        {
+            if (ctx == null) throw new ArgumentNullException(nameof(ctx));
+            Native.JuiCtxDestroy(ctx.Handle);
         }
     }
 
@@ -18858,76 +18849,6 @@ namespace Joy.R3d
         }
     }
 
-    public sealed class JlightSys
-    {
-        internal ulong Handle { get; private set; }
-        internal JlightSys(ulong handle) { Handle = handle; }
-        ~JlightSys()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-
-        public static JlightSys Create(int width, int height)
-        {
-            ulong __h = Native.JlightSysCreate(width, height);
-            if (__h == 0) throw new InvalidOperationException("joy_r3d_light_sys_create failed");
-            return new JlightSys(__h);
-        }
-        public static void Destroy(JlightSys sys)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            Native.JlightSysDestroy(sys.Handle);
-        }
-        public static void Resize(JlightSys sys, int width, int height)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            Native.JlightSysResize(sys.Handle, width, height);
-        }
-        public static int Add(JlightSys sys, float light_x, float light_y, float light_radius, float light_r, float light_g, float light_b, float light_intensity)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            return Native.JlightAdd(sys.Handle, light_x, light_y, light_radius, light_r, light_g, light_b, light_intensity);
-        }
-        public static void Remove(JlightSys sys, int id)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            Native.JlightRemove(sys.Handle, id);
-        }
-        public static void Set(JlightSys sys, int id, float light_x, float light_y, float light_radius, float light_r, float light_g, float light_b, float light_intensity)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            Native.JlightSet(sys.Handle, id, light_x, light_y, light_radius, light_r, light_g, light_b, light_intensity);
-        }
-        public static void Clear(JlightSys sys)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            Native.JlightClear(sys.Handle);
-        }
-        public static int AddOccluder(JlightSys sys, float x1, float y1, float x2, float y2)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            return Native.JlightAddOccluder(sys.Handle, x1, y1, x2, y2);
-        }
-        public static void ClearOccluders(JlightSys sys)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            Native.JlightClearOccluders(sys.Handle);
-        }
-        public static void SetAmbient(JlightSys sys, uint r, uint g, uint b)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            Native.JlightSetAmbient(sys.Handle, r, g, b);
-        }
-        public static void Render(JlightSys sys, Jr2d r2d)
-        {
-            if (sys == null) throw new ArgumentNullException(nameof(sys));
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            Native.JlightRender(sys.Handle, r2d.Handle);
-        }
-    }
-
     public sealed class JoyConstRaw
     {
         internal ulong Handle { get; private set; }
@@ -18940,11 +18861,141 @@ namespace Joy.R3d
         }
     }
 
-    public sealed class Jr3d
+    public sealed class LightSys
     {
         internal ulong Handle { get; private set; }
-        internal Jr3d(ulong handle) { Handle = handle; }
-        ~Jr3d()
+        internal LightSys(ulong handle) { Handle = handle; }
+        ~LightSys()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static LightSys Create(int width, int height)
+        {
+            ulong __h = Native.JlightSysCreate(width, height);
+            if (__h == 0) throw new InvalidOperationException("joy_r3d_light_sys_create failed");
+            return new LightSys(__h);
+        }
+        public static void Destroy(LightSys sys)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            Native.JlightSysDestroy(sys.Handle);
+        }
+        public static void Resize(LightSys sys, int width, int height)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            Native.JlightSysResize(sys.Handle, width, height);
+        }
+        public static int Add(LightSys sys, float light_x, float light_y, float light_radius, float light_r, float light_g, float light_b, float light_intensity)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            return Native.JlightAdd(sys.Handle, light_x, light_y, light_radius, light_r, light_g, light_b, light_intensity);
+        }
+        public static void Remove(LightSys sys, int id)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            Native.JlightRemove(sys.Handle, id);
+        }
+        public static void Set(LightSys sys, int id, float light_x, float light_y, float light_radius, float light_r, float light_g, float light_b, float light_intensity)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            Native.JlightSet(sys.Handle, id, light_x, light_y, light_radius, light_r, light_g, light_b, light_intensity);
+        }
+        public static void Clear(LightSys sys)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            Native.JlightClear(sys.Handle);
+        }
+        public static int AddOccluder(LightSys sys, float x1, float y1, float x2, float y2)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            return Native.JlightAddOccluder(sys.Handle, x1, y1, x2, y2);
+        }
+        public static void ClearOccluders(LightSys sys)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            Native.JlightClearOccluders(sys.Handle);
+        }
+        public static void SetAmbient(LightSys sys, uint r, uint g, uint b)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            Native.JlightSetAmbient(sys.Handle, r, g, b);
+        }
+        public static void Render(LightSys sys, R2dRenderer r2d)
+        {
+            if (sys == null) throw new ArgumentNullException(nameof(sys));
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            Native.JlightRender(sys.Handle, r2d.Handle);
+        }
+    }
+
+    public sealed class R3dButton
+    {
+        internal ulong Handle { get; private set; }
+        internal R3dButton(ulong handle) { Handle = handle; }
+        ~R3dButton()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class R3dCheckbox
+    {
+        internal ulong Handle { get; private set; }
+        internal R3dCheckbox(ulong handle) { Handle = handle; }
+        ~R3dCheckbox()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class R3dComboboxInput
+    {
+        internal ulong Handle { get; private set; }
+        internal R3dComboboxInput(ulong handle) { Handle = handle; }
+        ~R3dComboboxInput()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class R3dInput
+    {
+        internal ulong Handle { get; private set; }
+        internal R3dInput(ulong handle) { Handle = handle; }
+        ~R3dInput()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class R3dLabel
+    {
+        internal ulong Handle { get; private set; }
+        internal R3dLabel(ulong handle) { Handle = handle; }
+        ~R3dLabel()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class R3dRenderer
+    {
+        internal ulong Handle { get; private set; }
+        internal R3dRenderer(ulong handle) { Handle = handle; }
+        ~R3dRenderer()
         {
             ulong h = Handle;
             Handle = 0;
@@ -19006,84 +19057,84 @@ namespace Joy.R3d
             Native.Release(__b);
             return __r;
         }
-        public static Jr3d Create(Jwindow win, string shader_dir)
+        public static R3dRenderer Create(Window win, string shader_dir)
         {
             if (win == null) throw new ArgumentNullException(nameof(win));
             ulong __h = Native.R3dCreate(win.Handle, shader_dir);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_create failed");
-            return new Jr3d(__h);
+            return new R3dRenderer(__h);
         }
-        public static void Destroy(Jr3d r)
+        public static void Destroy(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dDestroy(r.Handle);
         }
-        public static GpuDevice GetDevice(Jr3d r)
+        public static GpuDevice GetDevice(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dGetDevice(r.Handle);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_get_device failed");
             return new GpuDevice(__h);
         }
-        public static bool Begin(Jr3d r)
+        public static bool Begin(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             return Native.R3dBegin(r.Handle);
         }
-        public static void End(Jr3d r)
+        public static void End(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dEnd(r.Handle);
         }
-        public static int GetDrawCalls(Jr3d r)
+        public static int GetDrawCalls(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             return Native.R3dGetDrawCalls(r.Handle);
         }
-        public static void SetClearColor(Jr3d r, uint cr, uint cg, uint cb)
+        public static void SetClearColor(R3dRenderer r, uint cr, uint cg, uint cb)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dSetClearColor(r.Handle, cr, cg, cb);
         }
-        public static void CameraLookat(Jr3d r, float eye_x, float eye_y, float eye_z, float target_x, float target_y, float target_z, float up_x, float up_y, float up_z, float fovy)
+        public static void CameraLookat(R3dRenderer r, float eye_x, float eye_y, float eye_z, float target_x, float target_y, float target_z, float up_x, float up_y, float up_z, float fovy)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dCameraLookat(r.Handle, eye_x, eye_y, eye_z, target_x, target_y, target_z, up_x, up_y, up_z, fovy);
         }
-        public static void CameraFps(Jr3d r, float pos_x, float pos_y, float pos_z, float yaw, float pitch, float fovy)
+        public static void CameraFps(R3dRenderer r, float pos_x, float pos_y, float pos_z, float yaw, float pitch, float fovy)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dCameraFps(r.Handle, pos_x, pos_y, pos_z, yaw, pitch, fovy);
         }
-        public static RenderMesh MeshCube(Jr3d r, float w, float h, float d)
+        public static RenderMesh MeshCube(R3dRenderer r, float w, float h, float d)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshCube(r.Handle, w, h, d);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_cube failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshSphere(Jr3d r, float radius, int slices, int stacks)
+        public static RenderMesh MeshSphere(R3dRenderer r, float radius, int slices, int stacks)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshSphere(r.Handle, radius, slices, stacks);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_sphere failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshPlane(Jr3d r, float w, float d, int segs)
+        public static RenderMesh MeshPlane(R3dRenderer r, float w, float d, int segs)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshPlane(r.Handle, w, d, segs);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_plane failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshRamp(Jr3d r, float w, float l, float h)
+        public static RenderMesh MeshRamp(R3dRenderer r, float w, float l, float h)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshRamp(r.Handle, w, l, h);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_ramp failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshCustom(Jr3d r, JoyConstRaw verts, int vertex_count)
+        public static RenderMesh MeshCustom(R3dRenderer r, JoyConstRaw verts, int vertex_count)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (verts == null) throw new ArgumentNullException(nameof(verts));
@@ -19091,48 +19142,48 @@ namespace Joy.R3d
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_custom failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshQuad(Jr3d r)
+        public static RenderMesh MeshQuad(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshQuad(r.Handle);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_quad failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshCubeWire(Jr3d r, float w, float h, float d)
+        public static RenderMesh MeshCubeWire(R3dRenderer r, float w, float h, float d)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshCubeWire(r.Handle, w, h, d);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_cube_wire failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshSphereWire(Jr3d r, float radius, int slices, int stacks)
+        public static RenderMesh MeshSphereWire(R3dRenderer r, float radius, int slices, int stacks)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshSphereWire(r.Handle, radius, slices, stacks);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_sphere_wire failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshPlaneWire(Jr3d r, float w, float d, int segs)
+        public static RenderMesh MeshPlaneWire(R3dRenderer r, float w, float d, int segs)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshPlaneWire(r.Handle, w, d, segs);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_plane_wire failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshRampWire(Jr3d r, float w, float l, float h)
+        public static RenderMesh MeshRampWire(R3dRenderer r, float w, float l, float h)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshRampWire(r.Handle, w, l, h);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_ramp_wire failed");
             return new RenderMesh(__h);
         }
-        public static void MeshDestroy(Jr3d r, RenderMesh m)
+        public static void MeshDestroy(R3dRenderer r, RenderMesh m)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dMeshDestroy(r.Handle, m.Handle);
         }
-        public static GpuTexture CreateTexture(Jr3d r, int w, int h, JoyConstRaw rgba32, int flip)
+        public static GpuTexture CreateTexture(R3dRenderer r, int w, int h, JoyConstRaw rgba32, int flip)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (rgba32 == null) throw new ArgumentNullException(nameof(rgba32));
@@ -19140,7 +19191,7 @@ namespace Joy.R3d
             if (__h == 0) throw new InvalidOperationException("joy_r3d_create_texture failed");
             return new GpuTexture(__h);
         }
-        public static R3dLoadTexturePngResult LoadTexturePng(Jr3d r, string path)
+        public static R3dLoadTexturePngResult LoadTexturePng(R3dRenderer r, string path)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __b = Native.R3dLoadTexturePng(r.Handle, path);
@@ -19153,60 +19204,60 @@ namespace Joy.R3d
             Native.Release(__b);
             return new R3dLoadTexturePngResult(__v_ret_ptr, __v_ret_w, __v_ret_h);
         }
-        public static GpuTexture GenCheckerboard(Jr3d r, int tile_size, int tile_count)
+        public static GpuTexture GenCheckerboard(R3dRenderer r, int tile_size, int tile_count)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dGenCheckerboard(r.Handle, tile_size, tile_count);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_gen_checkerboard failed");
             return new GpuTexture(__h);
         }
-        public static bool FontInit(Jr3d r, string ttf_path, int pixel_height)
+        public static bool FontInit(R3dRenderer r, string ttf_path, int pixel_height)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             return Native.R3dFontInit(r.Handle, ttf_path, pixel_height);
         }
-        public static bool FontDraw3d(Jr3d r, RenderMesh m, string text, float topLeft_x, float topLeft_y, float topLeft_z, float yaw, float pitch, float size)
+        public static bool FontDraw3d(R3dRenderer r, RenderMesh m, string text, float topLeft_x, float topLeft_y, float topLeft_z, float yaw, float pitch, float size)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             return Native.R3dFontDraw3d(r.Handle, m.Handle, text, topLeft_x, topLeft_y, topLeft_z, yaw, pitch, size);
         }
-        public static void FontSetColor(Jr3d r, uint cr, uint cg, uint cb)
+        public static void FontSetColor(R3dRenderer r, uint cr, uint cg, uint cb)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dFontSetColor(r.Handle, cr, cg, cb);
         }
-        public static bool FontDrawFixed(Jr3d r, RenderMesh m, string text, float topLeft_x, float topLeft_y, float topLeft_z, float size)
+        public static bool FontDrawFixed(R3dRenderer r, RenderMesh m, string text, float topLeft_x, float topLeft_y, float topLeft_z, float size)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             return Native.R3dFontDrawFixed(r.Handle, m.Handle, text, topLeft_x, topLeft_y, topLeft_z, size);
         }
-        public static bool FontDrawBillboard(Jr3d r, RenderMesh m, string text, float topLeft_x, float topLeft_y, float topLeft_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size)
+        public static bool FontDrawBillboard(R3dRenderer r, RenderMesh m, string text, float topLeft_x, float topLeft_y, float topLeft_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             return Native.R3dFontDrawBillboard(r.Handle, m.Handle, text, topLeft_x, topLeft_y, topLeft_z, right_x, right_y, right_z, up_x, up_y, up_z, size);
         }
-        public static bool FontDraw2d(Jr3d r, RenderMesh m, string text, float pixelX, float pixelY, float fontSize, float winW, float winH)
+        public static bool FontDraw2d(R3dRenderer r, RenderMesh m, string text, float pixelX, float pixelY, float fontSize, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             return Native.R3dFontDraw2d(r.Handle, m.Handle, text, pixelX, pixelY, fontSize, winW, winH);
         }
-        public static bool FontDraw2dColor(Jr3d r, RenderMesh m, string text, float pixelX, float pixelY, float fontSize, float winW, float winH, uint cr, uint cg, uint cb)
+        public static bool FontDraw2dColor(R3dRenderer r, RenderMesh m, string text, float pixelX, float pixelY, float fontSize, float winW, float winH, uint cr, uint cg, uint cb)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             return Native.R3dFontDraw2dColor(r.Handle, m.Handle, text, pixelX, pixelY, fontSize, winW, winH, cr, cg, cb);
         }
-        public static bool FontDraw2dOutline(Jr3d r, RenderMesh m, string text, float pixelX, float pixelY, float fontSize, float winW, float winH, uint cr, uint cg, uint cb, uint or_, uint og, uint ob, float outline)
+        public static bool FontDraw2dOutline(R3dRenderer r, RenderMesh m, string text, float pixelX, float pixelY, float fontSize, float winW, float winH, uint cr, uint cg, uint cb, uint or_, uint og, uint ob, float outline)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             return Native.R3dFontDraw2dOutline(r.Handle, m.Handle, text, pixelX, pixelY, fontSize, winW, winH, cr, cg, cb, or_, og, ob, outline);
         }
-        public static R3dGetWindowSizeResult GetWindowSize(Jr3d r)
+        public static R3dGetWindowSizeResult GetWindowSize(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __b = Native.R3dGetWindowSize(r.Handle);
@@ -19217,27 +19268,27 @@ namespace Joy.R3d
             Native.Release(__b);
             return new R3dGetWindowSizeResult(__v_ret_w, __v_ret_h);
         }
-        public static void FontCacheSetLimit(Jr3d r, int max_entries)
+        public static void FontCacheSetLimit(R3dRenderer r, int max_entries)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dFontCacheSetLimit(r.Handle, max_entries);
         }
-        public static int FontCacheGetCount(Jr3d r)
+        public static int FontCacheGetCount(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             return Native.R3dFontCacheGetCount(r.Handle);
         }
-        public static void FontCacheClear(Jr3d r)
+        public static void FontCacheClear(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dFontCacheClear(r.Handle);
         }
-        public static void FontCacheSweep(Jr3d r, int max_idle_frames)
+        public static void FontCacheSweep(R3dRenderer r, int max_idle_frames)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dFontCacheSweep(r.Handle, max_idle_frames);
         }
-        public static R3dWorldToScreenResult WorldToScreen(Jr3d r, float world_x, float world_y, float world_z)
+        public static R3dWorldToScreenResult WorldToScreen(R3dRenderer r, float world_x, float world_y, float world_z)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __b = Native.R3dWorldToScreen(r.Handle, world_x, world_y, world_z);
@@ -19250,17 +19301,17 @@ namespace Joy.R3d
             Native.Release(__b);
             return new R3dWorldToScreenResult(__v_ret_ok, __v_ret_screenX, __v_ret_screenY);
         }
-        public static void SetLogicalPresentation(Jr3d r, int w, int h)
+        public static void SetLogicalPresentation(R3dRenderer r, int w, int h)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dSetLogicalPresentation(r.Handle, w, h);
         }
-        public static void SetLogicalPresentationMode(Jr3d r, int w, int h, int mode)
+        public static void SetLogicalPresentationMode(R3dRenderer r, int w, int h, int mode)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dSetLogicalPresentationMode(r.Handle, w, h, mode);
         }
-        public static R3dGetLogicalPresentationResult GetLogicalPresentation(Jr3d r)
+        public static R3dGetLogicalPresentationResult GetLogicalPresentation(R3dRenderer r)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __b = Native.R3dGetLogicalPresentation(r.Handle);
@@ -19271,7 +19322,7 @@ namespace Joy.R3d
             Native.Release(__b);
             return new R3dGetLogicalPresentationResult(__v_ret_w, __v_ret_h);
         }
-        public static R3dWindowToLogicalResult WindowToLogical(Jr3d r, float wx, float wy)
+        public static R3dWindowToLogicalResult WindowToLogical(R3dRenderer r, float wx, float wy)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __b = Native.R3dWindowToLogical(r.Handle, wx, wy);
@@ -19282,7 +19333,7 @@ namespace Joy.R3d
             Native.Release(__b);
             return new R3dWindowToLogicalResult(__v_ret_lx, __v_ret_ly);
         }
-        public static R3dLogicalToWindowResult LogicalToWindow(Jr3d r, float lx, float ly)
+        public static R3dLogicalToWindowResult LogicalToWindow(R3dRenderer r, float lx, float ly)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __b = Native.R3dLogicalToWindow(r.Handle, lx, ly);
@@ -19293,428 +19344,428 @@ namespace Joy.R3d
             Native.Release(__b);
             return new R3dLogicalToWindowResult(__v_ret_wx, __v_ret_wy);
         }
-        public static Jr3dButton ButtonCreate(float x, float y, float w, float h, string text)
+        public static R3dButton ButtonCreate(float x, float y, float w, float h, string text)
         {
             ulong __h = Native.R3dButtonCreate(x, y, w, h, text);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_button_create failed");
-            return new Jr3dButton(__h);
+            return new R3dButton(__h);
         }
-        public static void ButtonDraw(Jr3d r, RenderMesh m, Jr3dButton btn, float winW, float winH)
+        public static void ButtonDraw(R3dRenderer r, RenderMesh m, R3dButton btn, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             Native.R3dButtonDraw(r.Handle, m.Handle, btn.Handle, winW, winH);
         }
-        public static void ButtonDrawCircle(Jr3d r, RenderMesh m, Jr3dButton btn, float winW, float winH)
+        public static void ButtonDrawCircle(R3dRenderer r, RenderMesh m, R3dButton btn, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             Native.R3dButtonDrawCircle(r.Handle, m.Handle, btn.Handle, winW, winH);
         }
-        public static bool ButtonIsHovered(Jr3d r, Jr3dButton btn, float mx, float my)
+        public static bool ButtonIsHovered(R3dRenderer r, R3dButton btn, float mx, float my)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             return Native.R3dButtonIsHovered(r.Handle, btn.Handle, mx, my);
         }
-        public static bool ButtonIsPressed(Jr3d r, Jr3dButton btn, bool mouse_down, float mx, float my)
+        public static bool ButtonIsPressed(R3dRenderer r, R3dButton btn, bool mouse_down, float mx, float my)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             return Native.R3dButtonIsPressed(r.Handle, btn.Handle, mouse_down, mx, my);
         }
-        public static void ButtonRelease(Jr3d r, Jr3dButton btn, float mx, float my)
+        public static void ButtonRelease(R3dRenderer r, R3dButton btn, float mx, float my)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             Native.R3dButtonRelease(r.Handle, btn.Handle, mx, my);
         }
-        public static void ButtonDestroy(Jr3dButton btn)
+        public static void ButtonDestroy(R3dButton btn)
         {
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             Native.R3dButtonDestroy(btn.Handle);
         }
-        public static void DrawRect2d(Jr3d r, RenderMesh m, float x, float y, float w, float h, uint cr, uint cg, uint cb, float winW, float winH)
+        public static void DrawRect2d(R3dRenderer r, RenderMesh m, float x, float y, float w, float h, uint cr, uint cg, uint cb, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dDrawRect2d(r.Handle, m.Handle, x, y, w, h, cr, cg, cb, winW, winH);
         }
-        public static void DrawMesh2d(Jr3d r, RenderMesh m, float cx, float cy, float sx, float sy, uint cr, uint cg, uint cb, float winW, float winH)
+        public static void DrawMesh2d(R3dRenderer r, RenderMesh m, float cx, float cy, float sx, float sy, uint cr, uint cg, uint cb, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dDrawMesh2d(r.Handle, m.Handle, cx, cy, sx, sy, cr, cg, cb, winW, winH);
         }
-        public static void DrawTex2d(Jr3d r, RenderMesh m, float x, float y, float w, float h, GpuTexture tex, float winW, float winH)
+        public static void DrawTex2d(R3dRenderer r, RenderMesh m, float x, float y, float w, float h, GpuTexture tex, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (tex == null) throw new ArgumentNullException(nameof(tex));
             Native.R3dDrawTex2d(r.Handle, m.Handle, x, y, w, h, tex.Handle, winW, winH);
         }
-        public static void DrawUiTexture(Jr3d r, RenderMesh m, string path, float x, float y, float w, float h, float winW, float winH)
+        public static void DrawUiTexture(R3dRenderer r, RenderMesh m, string path, float x, float y, float w, float h, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.JoyR3dDrawUiTexture(r.Handle, m.Handle, path, x, y, w, h, winW, winH);
         }
-        public static Jr3dLabel LabelCreate(float x, float y, float fontSize, uint cr, uint cg, uint cb, string text)
+        public static R3dLabel LabelCreate(float x, float y, float fontSize, uint cr, uint cg, uint cb, string text)
         {
             ulong __h = Native.R3dLabelCreate(x, y, fontSize, cr, cg, cb, text);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_label_create failed");
-            return new Jr3dLabel(__h);
+            return new R3dLabel(__h);
         }
-        public static void LabelSetText(Jr3dLabel l, string text)
+        public static void LabelSetText(R3dLabel l, string text)
         {
             if (l == null) throw new ArgumentNullException(nameof(l));
             Native.R3dLabelSetText(l.Handle, text);
         }
-        public static void LabelDraw(Jr3d r, RenderMesh m, Jr3dLabel l, float winW, float winH)
+        public static void LabelDraw(R3dRenderer r, RenderMesh m, R3dLabel l, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (l == null) throw new ArgumentNullException(nameof(l));
             Native.R3dLabelDraw(r.Handle, m.Handle, l.Handle, winW, winH);
         }
-        public static void LabelDestroy(Jr3dLabel l)
+        public static void LabelDestroy(R3dLabel l)
         {
             if (l == null) throw new ArgumentNullException(nameof(l));
             Native.R3dLabelDestroy(l.Handle);
         }
-        public static Jr3dInput InputCreate(float x, float y, float w, float h, float fontSize, uint cr, uint cg, uint cb, string text)
+        public static R3dInput InputCreate(float x, float y, float w, float h, float fontSize, uint cr, uint cg, uint cb, string text)
         {
             ulong __h = Native.R3dInputCreate(x, y, w, h, fontSize, cr, cg, cb, text);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_input_create failed");
-            return new Jr3dInput(__h);
+            return new R3dInput(__h);
         }
-        public static void InputSetText(Jr3dInput inp, string text)
+        public static void InputSetText(R3dInput inp, string text)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputSetText(inp.Handle, text);
         }
-        public static string InputGetText(Jr3dInput inp)
+        public static string InputGetText(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             return Native.R3dInputGetText(inp.Handle);
         }
-        public static bool InputIsHovered(Jr3d r, Jr3dInput inp, float mx, float my)
+        public static bool InputIsHovered(R3dRenderer r, R3dInput inp, float mx, float my)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             return Native.R3dInputIsHovered(r.Handle, inp.Handle, mx, my);
         }
-        public static void InputFocus(Jr3dInput inp)
+        public static void InputFocus(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputFocus(inp.Handle);
         }
-        public static void InputDefocus(Jr3dInput inp)
+        public static void InputDefocus(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputDefocus(inp.Handle);
         }
-        public static bool InputIsFocused(Jr3dInput inp)
+        public static bool InputIsFocused(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             return Native.R3dInputIsFocused(inp.Handle);
         }
-        public static void InputStartTextInput(Jr3d r, Jr3dInput inp)
+        public static void InputStartTextInput(R3dRenderer r, R3dInput inp)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputStartTextInput(r.Handle, inp.Handle);
         }
-        public static void InputStopTextInput(Jr3d r, Jr3dInput inp)
+        public static void InputStopTextInput(R3dRenderer r, R3dInput inp)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputStopTextInput(r.Handle, inp.Handle);
         }
-        public static void InputInsert(Jr3dInput inp, string s)
+        public static void InputInsert(R3dInput inp, string s)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputInsert(inp.Handle, s);
         }
-        public static void InputBackspace(Jr3dInput inp)
+        public static void InputBackspace(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputBackspace(inp.Handle);
         }
-        public static void InputDelete(Jr3dInput inp)
+        public static void InputDelete(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputDelete(inp.Handle);
         }
-        public static void InputCursorLeft(Jr3dInput inp)
+        public static void InputCursorLeft(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputCursorLeft(inp.Handle);
         }
-        public static void InputCursorRight(Jr3dInput inp)
+        public static void InputCursorRight(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputCursorRight(inp.Handle);
         }
-        public static void InputCursorHome(Jr3dInput inp)
+        public static void InputCursorHome(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputCursorHome(inp.Handle);
         }
-        public static void InputCursorEnd(Jr3dInput inp)
+        public static void InputCursorEnd(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputCursorEnd(inp.Handle);
         }
-        public static void InputClick(Jr3d r, Jr3dInput inp, float mx, float my)
+        public static void InputClick(R3dRenderer r, R3dInput inp, float mx, float my)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputClick(r.Handle, inp.Handle, mx, my);
         }
-        public static bool InputHandleEvent(Jr3d r, Jr3dInput inp, SdlEvent @event)
+        public static bool InputHandleEvent(R3dRenderer r, R3dInput inp, SdlEvent @event)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             if (@event == null) throw new ArgumentNullException(nameof(@event));
             return Native.R3dInputHandleEvent(r.Handle, inp.Handle, @event.Handle);
         }
-        public static void InputSubmit(Jr3dInput inp)
+        public static void InputSubmit(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputSubmit(inp.Handle);
         }
-        public static void InputDraw(Jr3d r, RenderMesh m, Jr3dInput inp, float winW, float winH)
+        public static void InputDraw(R3dRenderer r, RenderMesh m, R3dInput inp, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputDraw(r.Handle, m.Handle, inp.Handle, winW, winH);
         }
-        public static void InputDestroy(Jr3dInput inp)
+        public static void InputDestroy(R3dInput inp)
         {
             if (inp == null) throw new ArgumentNullException(nameof(inp));
             Native.R3dInputDestroy(inp.Handle);
         }
-        public static Jr3dComboboxInput ComboboxInputCreate(float x, float y, float w, float h, float fontSize, uint cr, uint cg, uint cb, string text)
+        public static R3dComboboxInput ComboboxInputCreate(float x, float y, float w, float h, float fontSize, uint cr, uint cg, uint cb, string text)
         {
             ulong __h = Native.R3dComboboxInputCreate(x, y, w, h, fontSize, cr, cg, cb, text);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_combobox_input_create failed");
-            return new Jr3dComboboxInput(__h);
+            return new R3dComboboxInput(__h);
         }
-        public static void ComboboxInputDestroy(Jr3dComboboxInput ci)
+        public static void ComboboxInputDestroy(R3dComboboxInput ci)
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.R3dComboboxInputDestroy(ci.Handle);
         }
-        public static void ComboboxInputAddItem(Jr3dComboboxInput ci, string str)
+        public static void ComboboxInputAddItem(R3dComboboxInput ci, string str)
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.R3dComboboxInputAddItem(ci.Handle, str);
         }
-        public static void ComboboxInputClearItems(Jr3dComboboxInput ci)
+        public static void ComboboxInputClearItems(R3dComboboxInput ci)
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.R3dComboboxInputClearItems(ci.Handle);
         }
-        public static string ComboboxInputGetText(Jr3dComboboxInput ci)
+        public static string ComboboxInputGetText(R3dComboboxInput ci)
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             return Native.R3dComboboxInputGetText(ci.Handle);
         }
-        public static void ComboboxInputSetText(Jr3dComboboxInput ci, string str)
+        public static void ComboboxInputSetText(R3dComboboxInput ci, string str)
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.R3dComboboxInputSetText(ci.Handle, str);
         }
-        public static int ComboboxInputHitItem(Jr3dComboboxInput ci, float x, float y)
+        public static int ComboboxInputHitItem(R3dComboboxInput ci, float x, float y)
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             return Native.R3dComboboxInputHitItem(ci.Handle, x, y);
         }
-        public static bool ComboboxInputHandleEvent(Jr3d r, Jr3dComboboxInput ci, SdlEvent @event)
+        public static bool ComboboxInputHandleEvent(R3dRenderer r, R3dComboboxInput ci, SdlEvent @event)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             if (@event == null) throw new ArgumentNullException(nameof(@event));
             return Native.R3dComboboxInputHandleEvent(r.Handle, ci.Handle, @event.Handle);
         }
-        public static void ComboboxInputDraw(Jr3d r, RenderMesh m, Jr3dComboboxInput ci, float winW, float winH)
+        public static void ComboboxInputDraw(R3dRenderer r, RenderMesh m, R3dComboboxInput ci, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.R3dComboboxInputDraw(r.Handle, m.Handle, ci.Handle, winW, winH);
         }
-        public static void ComboboxInputDrawDropdown(Jr3d r, RenderMesh m, Jr3dComboboxInput ci, float winW, float winH)
+        public static void ComboboxInputDrawDropdown(R3dRenderer r, RenderMesh m, R3dComboboxInput ci, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.R3dComboboxInputDrawDropdown(r.Handle, m.Handle, ci.Handle, winW, winH);
         }
-        public static Jr3dSlider SliderCreate(float x, float y, float w, float h, float min, float max, float initial)
+        public static R3dSlider SliderCreate(float x, float y, float w, float h, float min, float max, float initial)
         {
             ulong __h = Native.R3dSliderCreate(x, y, w, h, min, max, initial);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_slider_create failed");
-            return new Jr3dSlider(__h);
+            return new R3dSlider(__h);
         }
-        public static void SliderDestroy(Jr3dSlider s)
+        public static void SliderDestroy(R3dSlider s)
         {
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderDestroy(s.Handle);
         }
-        public static void SliderSetValue(Jr3dSlider s, float v)
+        public static void SliderSetValue(R3dSlider s, float v)
         {
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderSetValue(s.Handle, v);
         }
-        public static float SliderGetValue(Jr3dSlider s)
+        public static float SliderGetValue(R3dSlider s)
         {
             if (s == null) throw new ArgumentNullException(nameof(s));
             return Native.R3dSliderGetValue(s.Handle);
         }
-        public static void SliderSetColors(Jr3dSlider s, uint track_r, uint track_g, uint track_b, uint track_a, uint fill_r, uint fill_g, uint fill_b, uint fill_a, uint thumb_r, uint thumb_g, uint thumb_b, uint thumb_a, uint thumb_hover_r, uint thumb_hover_g, uint thumb_hover_b, uint thumb_hover_a)
+        public static void SliderSetColors(R3dSlider s, uint track_r, uint track_g, uint track_b, uint track_a, uint fill_r, uint fill_g, uint fill_b, uint fill_a, uint thumb_r, uint thumb_g, uint thumb_b, uint thumb_a, uint thumb_hover_r, uint thumb_hover_g, uint thumb_hover_b, uint thumb_hover_a)
         {
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderSetColors(s.Handle, track_r, track_g, track_b, track_a, fill_r, fill_g, fill_b, fill_a, thumb_r, thumb_g, thumb_b, thumb_a, thumb_hover_r, thumb_hover_g, thumb_hover_b, thumb_hover_a);
         }
-        public static void SliderDraw(Jr3d r, RenderMesh m, Jr3dSlider s, float winW, float winH)
+        public static void SliderDraw(R3dRenderer r, RenderMesh m, R3dSlider s, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderDraw(r.Handle, m.Handle, s.Handle, winW, winH);
         }
-        public static bool SliderIsPressed(Jr3d r, Jr3dSlider s, float x, float y)
+        public static bool SliderIsPressed(R3dRenderer r, R3dSlider s, float x, float y)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (s == null) throw new ArgumentNullException(nameof(s));
             return Native.R3dSliderIsPressed(r.Handle, s.Handle, x, y);
         }
-        public static void SliderSetPressed(Jr3dSlider s, bool v)
+        public static void SliderSetPressed(R3dSlider s, bool v)
         {
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderSetPressed(s.Handle, v);
         }
-        public static void SliderDragMove(Jr3d r, Jr3dSlider s, float x, float y)
+        public static void SliderDragMove(R3dRenderer r, R3dSlider s, float x, float y)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderDragMove(r.Handle, s.Handle, x, y);
         }
-        public static bool SliderIsHovered(Jr3d r, Jr3dSlider s, float x, float y)
+        public static bool SliderIsHovered(R3dRenderer r, R3dSlider s, float x, float y)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (s == null) throw new ArgumentNullException(nameof(s));
             return Native.R3dSliderIsHovered(r.Handle, s.Handle, x, y);
         }
-        public static void SliderSetHovered(Jr3dSlider s, bool v)
+        public static void SliderSetHovered(R3dSlider s, bool v)
         {
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderSetHovered(s.Handle, v);
         }
-        public static Jr3dCheckbox CheckboxCreate(float x, float y, float size, string label)
+        public static R3dCheckbox CheckboxCreate(float x, float y, float size, string label)
         {
             ulong __h = Native.R3dCheckboxCreate(x, y, size, label);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_checkbox_create failed");
-            return new Jr3dCheckbox(__h);
+            return new R3dCheckbox(__h);
         }
-        public static void CheckboxDestroy(Jr3dCheckbox cb)
+        public static void CheckboxDestroy(R3dCheckbox cb)
         {
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             Native.R3dCheckboxDestroy(cb.Handle);
         }
-        public static void CheckboxSetState(Jr3dCheckbox cb, int state)
+        public static void CheckboxSetState(R3dCheckbox cb, int state)
         {
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             Native.R3dCheckboxSetState(cb.Handle, state);
         }
-        public static int CheckboxGetState(Jr3dCheckbox cb)
+        public static int CheckboxGetState(R3dCheckbox cb)
         {
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             return Native.R3dCheckboxGetState(cb.Handle);
         }
-        public static void CheckboxToggle(Jr3dCheckbox cb)
+        public static void CheckboxToggle(R3dCheckbox cb)
         {
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             Native.R3dCheckboxToggle(cb.Handle);
         }
-        public static bool CheckboxIsPressed(Jr3d r, Jr3dCheckbox cb, float x, float y)
+        public static bool CheckboxIsPressed(R3dRenderer r, R3dCheckbox cb, float x, float y)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             return Native.R3dCheckboxIsPressed(r.Handle, cb.Handle, x, y);
         }
-        public static void CheckboxSetHovered(Jr3dCheckbox cb, bool v)
+        public static void CheckboxSetHovered(R3dCheckbox cb, bool v)
         {
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             Native.R3dCheckboxSetHovered(cb.Handle, v);
         }
-        public static bool CheckboxIsHovered(Jr3d r, Jr3dCheckbox cb, float x, float y)
+        public static bool CheckboxIsHovered(R3dRenderer r, R3dCheckbox cb, float x, float y)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             return Native.R3dCheckboxIsHovered(r.Handle, cb.Handle, x, y);
         }
-        public static void CheckboxSetColors(Jr3dCheckbox cb, uint box_r, uint box_g, uint box_b, uint box_a, uint check_r, uint check_g, uint check_b, uint check_a, uint hover_r, uint hover_g, uint hover_b, uint hover_a)
+        public static void CheckboxSetColors(R3dCheckbox cb, uint box_r, uint box_g, uint box_b, uint box_a, uint check_r, uint check_g, uint check_b, uint check_a, uint hover_r, uint hover_g, uint hover_b, uint hover_a)
         {
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             Native.R3dCheckboxSetColors(cb.Handle, box_r, box_g, box_b, box_a, check_r, check_g, check_b, check_a, hover_r, hover_g, hover_b, hover_a);
         }
-        public static void CheckboxDraw(Jr3d r, RenderMesh m, Jr3dCheckbox cb, float winW, float winH)
+        public static void CheckboxDraw(R3dRenderer r, RenderMesh m, R3dCheckbox cb, float winW, float winH)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (cb == null) throw new ArgumentNullException(nameof(cb));
             Native.R3dCheckboxDraw(r.Handle, m.Handle, cb.Handle, winW, winH);
         }
-        public static void DrawMesh(Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void DrawMesh(R3dRenderer r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dDrawMesh(r.Handle, m.Handle, pos_x, pos_y, pos_z, scale_x, scale_y, scale_z, color_r, color_g, color_b, color_a);
         }
-        public static void DrawMeshTex(Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, GpuTexture tex)
+        public static void DrawMeshTex(R3dRenderer r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, GpuTexture tex)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (tex == null) throw new ArgumentNullException(nameof(tex));
             Native.R3dDrawMeshTex(r.Handle, m.Handle, pos_x, pos_y, pos_z, scale_x, scale_y, scale_z, tex.Handle);
         }
-        public static void DrawMeshTexBasis(Jr3d r, RenderMesh m, float center_x, float center_y, float center_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size, GpuTexture tex)
+        public static void DrawMeshTexBasis(R3dRenderer r, RenderMesh m, float center_x, float center_y, float center_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size, GpuTexture tex)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (tex == null) throw new ArgumentNullException(nameof(tex));
             Native.R3dDrawMeshTexBasis(r.Handle, m.Handle, center_x, center_y, center_z, right_x, right_y, right_z, up_x, up_y, up_z, size, tex.Handle);
         }
-        public static void DrawGrid(Jr3d r, int slices, float spacing, float line_width)
+        public static void DrawGrid(R3dRenderer r, int slices, float spacing, float line_width)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dDrawGrid(r.Handle, slices, spacing, line_width);
         }
-        public static void DrawMeshSolid(Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void DrawMeshSolid(R3dRenderer r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dDrawMeshSolid(r.Handle, m.Handle, pos_x, pos_y, pos_z, scale_x, scale_y, scale_z, color_r, color_g, color_b, color_a);
         }
-        public static void DrawMeshSolidBasis(Jr3d r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void DrawMeshSolidBasis(R3dRenderer r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dDrawMeshSolidBasis(r.Handle, m.Handle, model, color_r, color_g, color_b, color_a);
         }
-        public static void DrawWire(Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void DrawWire(R3dRenderer r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             Native.R3dDrawWire(r.Handle, m.Handle, pos_x, pos_y, pos_z, scale_x, scale_y, scale_z, color_r, color_g, color_b, color_a);
         }
-        public static void DrawWireBasis(Jr3d r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void DrawWireBasis(R3dRenderer r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
@@ -19738,35 +19789,35 @@ namespace Joy.R3d
             if (__h == 0) throw new InvalidOperationException("joy_r3d_create_lighting_pipeline failed");
             return new GpuPipeline(__h);
         }
-        public static RenderMesh MeshCubeLit(Jr3d r, float w, float h, float d)
+        public static RenderMesh MeshCubeLit(R3dRenderer r, float w, float h, float d)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshCubeLit(r.Handle, w, h, d);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_cube_lit failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshSphereLit(Jr3d r, float radius, int slices, int stacks)
+        public static RenderMesh MeshSphereLit(R3dRenderer r, float radius, int slices, int stacks)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshSphereLit(r.Handle, radius, slices, stacks);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_sphere_lit failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshPlaneLit(Jr3d r, float w, float d, int segs)
+        public static RenderMesh MeshPlaneLit(R3dRenderer r, float w, float d, int segs)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshPlaneLit(r.Handle, w, d, segs);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_plane_lit failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshRampLit(Jr3d r, float w, float l, float h)
+        public static RenderMesh MeshRampLit(R3dRenderer r, float w, float l, float h)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             ulong __h = Native.R3dMeshRampLit(r.Handle, w, l, h);
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_ramp_lit failed");
             return new RenderMesh(__h);
         }
-        public static RenderMesh MeshCustomLit(Jr3d r, JoyConstRaw verts, int vertex_count)
+        public static RenderMesh MeshCustomLit(R3dRenderer r, JoyConstRaw verts, int vertex_count)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (verts == null) throw new ArgumentNullException(nameof(verts));
@@ -19774,19 +19825,19 @@ namespace Joy.R3d
             if (__h == 0) throw new InvalidOperationException("joy_r3d_mesh_custom_lit failed");
             return new RenderMesh(__h);
         }
-        public static void SetLightBlock(Jr3d r, float[] values)
+        public static void SetLightBlock(R3dRenderer r, float[] values)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.R3dSetLightBlock(r.Handle, values);
         }
-        public static void DrawMeshLit(Jr3d r, RenderMesh m, float[] model, GpuTexture tex)
+        public static void DrawMeshLit(R3dRenderer r, RenderMesh m, float[] model, GpuTexture tex)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
             if (tex == null) throw new ArgumentNullException(nameof(tex));
             Native.R3dDrawMeshLit(r.Handle, m.Handle, model, tex.Handle);
         }
-        public static void DrawMeshLitColor(Jr3d r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
+        public static void DrawMeshLitColor(R3dRenderer r, RenderMesh m, float[] model, uint color_r, uint color_g, uint color_b, uint color_a)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             if (m == null) throw new ArgumentNullException(nameof(m));
@@ -19806,7 +19857,7 @@ namespace Joy.R3d
             Native.Release(__b);
             return __r;
         }
-        public static void FovDraw(Jr3d r, float px, float py, float pz, float[] radii, float feather, float outer_radius)
+        public static void FovDraw(R3dRenderer r, float px, float py, float pz, float[] radii, float feather, float outer_radius)
         {
             if (r == null) throw new ArgumentNullException(nameof(r));
             Native.JoyR3dFovDraw(r.Handle, px, py, pz, radii, feather, outer_radius);
@@ -19846,78 +19897,18 @@ namespace Joy.R3d
             if (buffer == null) throw new ArgumentNullException(nameof(buffer));
             Native.JoyR3dReleaseBuffer(device.Handle, buffer.Handle);
         }
-        public static void SliderSetColorU32(Jr3dSlider s, int slot, uint rgba)
+        public static void SliderSetColorU32(R3dSlider s, int slot, uint rgba)
         {
             if (s == null) throw new ArgumentNullException(nameof(s));
             Native.R3dSliderSetColorU32(s.Handle, slot, rgba);
         }
     }
 
-    public sealed class Jr3dButton
+    public sealed class R3dSlider
     {
         internal ulong Handle { get; private set; }
-        internal Jr3dButton(ulong handle) { Handle = handle; }
-        ~Jr3dButton()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class Jr3dCheckbox
-    {
-        internal ulong Handle { get; private set; }
-        internal Jr3dCheckbox(ulong handle) { Handle = handle; }
-        ~Jr3dCheckbox()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class Jr3dComboboxInput
-    {
-        internal ulong Handle { get; private set; }
-        internal Jr3dComboboxInput(ulong handle) { Handle = handle; }
-        ~Jr3dComboboxInput()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class Jr3dInput
-    {
-        internal ulong Handle { get; private set; }
-        internal Jr3dInput(ulong handle) { Handle = handle; }
-        ~Jr3dInput()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class Jr3dLabel
-    {
-        internal ulong Handle { get; private set; }
-        internal Jr3dLabel(ulong handle) { Handle = handle; }
-        ~Jr3dLabel()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class Jr3dSlider
-    {
-        internal ulong Handle { get; private set; }
-        internal Jr3dSlider(ulong handle) { Handle = handle; }
-        ~Jr3dSlider()
+        internal R3dSlider(ulong handle) { Handle = handle; }
+        ~R3dSlider()
         {
             ulong h = Handle;
             Handle = 0;
@@ -19944,11 +19935,11 @@ namespace Joy.Scene
     /// <summary>joy_scene_tilemap_resolve_gid 的多值返回。</summary>
     public readonly struct JtilemapResolveGidResult
     {
-        public readonly JtilemapTileset Ret;
+        public readonly TilemapTileset Ret;
         public readonly int LocalIdOut;
         public readonly bool HasAnimOut;
         public readonly int AnimIdxOut;
-        public JtilemapResolveGidResult(JtilemapTileset ret, int localIdOut, bool hasAnimOut, int animIdxOut)
+        public JtilemapResolveGidResult(TilemapTileset ret, int localIdOut, bool hasAnimOut, int animIdxOut)
         {
             Ret = ret;
             LocalIdOut = localIdOut;
@@ -20031,151 +20022,148 @@ namespace Joy.Scene
         }
     }
 
-    public static class Animator
-    {
-        public static Janimator Create(Jr2d r2d)
-        {
-            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
-            ulong __h = Native.JanimatorCreate(r2d.Handle);
-            if (__h == 0) throw new InvalidOperationException("joy_scene_animator_create failed");
-            return new Janimator(__h);
-        }
-        public static void Destroy(Janimator anim)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorDestroy(anim.Handle);
-        }
-        public static void SetFloat(Janimator anim, string name, float v)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorSetFloat(anim.Handle, name, v);
-        }
-        public static void SetInt(Janimator anim, string name, int v)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorSetInt(anim.Handle, name, v);
-        }
-        public static void SetBool(Janimator anim, string name, bool v)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorSetBool(anim.Handle, name, v);
-        }
-        public static void SetTrigger(Janimator anim, string name)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorSetTrigger(anim.Handle, name);
-        }
-        public static float GetFloat(Janimator anim, string name)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            return Native.JanimatorGetFloat(anim.Handle, name);
-        }
-        public static int GetInt(Janimator anim, string name)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            return Native.JanimatorGetInt(anim.Handle, name);
-        }
-        public static bool GetBool(Janimator anim, string name)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            return Native.JanimatorGetBool(anim.Handle, name);
-        }
-        public static void AddState(Janimator anim, string name)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorAddState(anim.Handle, name);
-        }
-        public static void SetDefaultState(Janimator anim, string name)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorSetDefaultState(anim.Handle, name);
-        }
-        public static void StateAddClip(Janimator anim, string state_name, string image_path, float duration, float src_rect_x, float src_rect_y, float src_rect_w, float src_rect_h)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorStateAddClip(anim.Handle, state_name, image_path, duration, src_rect_x, src_rect_y, src_rect_w, src_rect_h);
-        }
-        public static void StateAddColor(Janimator anim, string state_name, float duration, int w, int h, uint r, uint g, uint b, uint a)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorStateAddColor(anim.Handle, state_name, duration, w, h, r, g, b, a);
-        }
-        public static void StateSetLoop(Janimator anim, string state_name, bool loop)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorStateSetLoop(anim.Handle, state_name, loop);
-        }
-        public static void StateSetSpeed(Janimator anim, string state_name, float speed)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorStateSetSpeed(anim.Handle, state_name, speed);
-        }
-        public static void StateSetBlend(Janimator anim, string state_name, string param_name)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorStateSetBlend(anim.Handle, state_name, param_name);
-        }
-        public static void StateAddMotion(Janimator anim, string state_name, string image_path, float duration, float src_rect_x, float src_rect_y, float src_rect_w, float src_rect_h, float threshold)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorStateAddMotion(anim.Handle, state_name, image_path, duration, src_rect_x, src_rect_y, src_rect_w, src_rect_h, threshold);
-        }
-        public static int AddTransition(Janimator anim, string from, string to)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            return Native.JanimatorAddTransition(anim.Handle, from, to);
-        }
-        public static int AddAnyTransition(Janimator anim, string to)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            return Native.JanimatorAddAnyTransition(anim.Handle, to);
-        }
-        public static void TransitionAddCond(Janimator anim, int trans_idx, string param_name, int mode, float threshold)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorTransitionAddCond(anim.Handle, trans_idx, param_name, mode, threshold);
-        }
-        public static void TransitionSetExitTime(Janimator anim, int trans_idx, float seconds)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorTransitionSetExitTime(anim.Handle, trans_idx, seconds);
-        }
-        public static void Update(Janimator anim, float dt)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorUpdate(anim.Handle, dt);
-        }
-        public static void Draw(Janimator anim, float x, float y)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorDraw(anim.Handle, x, y);
-        }
-        public static void SetFlipH(Janimator anim, bool flip)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorSetFlipH(anim.Handle, flip);
-        }
-        public static string CurrentState(Janimator anim)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            return Native.JanimatorCurrentState(anim.Handle);
-        }
-        public static void DrawEx(Janimator anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y)
-        {
-            if (anim == null) throw new ArgumentNullException(nameof(anim));
-            Native.JanimatorDrawEx(anim.Handle, x, y, scale_x, scale_y, origin_x, origin_y);
-        }
-    }
-
-    public sealed class Janimator
+    public sealed class Animator
     {
         internal ulong Handle { get; private set; }
-        internal Janimator(ulong handle) { Handle = handle; }
-        ~Janimator()
+        internal Animator(ulong handle) { Handle = handle; }
+        ~Animator()
         {
             ulong h = Handle;
             Handle = 0;
             if (h != 0) Native.Release(h);
+        }
+
+        public static Animator Create(R2dRenderer r2d)
+        {
+            if (r2d == null) throw new ArgumentNullException(nameof(r2d));
+            ulong __h = Native.JanimatorCreate(r2d.Handle);
+            if (__h == 0) throw new InvalidOperationException("joy_scene_animator_create failed");
+            return new Animator(__h);
+        }
+        public static void Destroy(Animator anim)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorDestroy(anim.Handle);
+        }
+        public static void SetFloat(Animator anim, string name, float v)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorSetFloat(anim.Handle, name, v);
+        }
+        public static void SetInt(Animator anim, string name, int v)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorSetInt(anim.Handle, name, v);
+        }
+        public static void SetBool(Animator anim, string name, bool v)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorSetBool(anim.Handle, name, v);
+        }
+        public static void SetTrigger(Animator anim, string name)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorSetTrigger(anim.Handle, name);
+        }
+        public static float GetFloat(Animator anim, string name)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            return Native.JanimatorGetFloat(anim.Handle, name);
+        }
+        public static int GetInt(Animator anim, string name)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            return Native.JanimatorGetInt(anim.Handle, name);
+        }
+        public static bool GetBool(Animator anim, string name)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            return Native.JanimatorGetBool(anim.Handle, name);
+        }
+        public static void AddState(Animator anim, string name)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorAddState(anim.Handle, name);
+        }
+        public static void SetDefaultState(Animator anim, string name)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorSetDefaultState(anim.Handle, name);
+        }
+        public static void StateAddClip(Animator anim, string state_name, string image_path, float duration, float src_rect_x, float src_rect_y, float src_rect_w, float src_rect_h)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorStateAddClip(anim.Handle, state_name, image_path, duration, src_rect_x, src_rect_y, src_rect_w, src_rect_h);
+        }
+        public static void StateAddColor(Animator anim, string state_name, float duration, int w, int h, uint r, uint g, uint b, uint a)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorStateAddColor(anim.Handle, state_name, duration, w, h, r, g, b, a);
+        }
+        public static void StateSetLoop(Animator anim, string state_name, bool loop)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorStateSetLoop(anim.Handle, state_name, loop);
+        }
+        public static void StateSetSpeed(Animator anim, string state_name, float speed)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorStateSetSpeed(anim.Handle, state_name, speed);
+        }
+        public static void StateSetBlend(Animator anim, string state_name, string param_name)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorStateSetBlend(anim.Handle, state_name, param_name);
+        }
+        public static void StateAddMotion(Animator anim, string state_name, string image_path, float duration, float src_rect_x, float src_rect_y, float src_rect_w, float src_rect_h, float threshold)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorStateAddMotion(anim.Handle, state_name, image_path, duration, src_rect_x, src_rect_y, src_rect_w, src_rect_h, threshold);
+        }
+        public static int AddTransition(Animator anim, string from, string to)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            return Native.JanimatorAddTransition(anim.Handle, from, to);
+        }
+        public static int AddAnyTransition(Animator anim, string to)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            return Native.JanimatorAddAnyTransition(anim.Handle, to);
+        }
+        public static void TransitionAddCond(Animator anim, int trans_idx, string param_name, int mode, float threshold)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorTransitionAddCond(anim.Handle, trans_idx, param_name, mode, threshold);
+        }
+        public static void TransitionSetExitTime(Animator anim, int trans_idx, float seconds)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorTransitionSetExitTime(anim.Handle, trans_idx, seconds);
+        }
+        public static void Update(Animator anim, float dt)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorUpdate(anim.Handle, dt);
+        }
+        public static void Draw(Animator anim, float x, float y)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorDraw(anim.Handle, x, y);
+        }
+        public static void SetFlipH(Animator anim, bool flip)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorSetFlipH(anim.Handle, flip);
+        }
+        public static string CurrentState(Animator anim)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            return Native.JanimatorCurrentState(anim.Handle);
+        }
+        public static void DrawEx(Animator anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y)
+        {
+            if (anim == null) throw new ArgumentNullException(nameof(anim));
+            Native.JanimatorDrawEx(anim.Handle, x, y, scale_x, scale_y, origin_x, origin_y);
         }
     }
 
@@ -20191,26 +20179,26 @@ namespace Joy.Scene
         }
     }
 
-    public static class Jpm
+    public static class Pm
     {
         public static uint WaveSeed(uint base_seed, int wave)
         {
             return Native.JpmWaveSeed(base_seed, wave);
         }
-        public static void GenerateSeed(JpmConfig cfg, uint seed, JpmLayout @out)
+        public static void GenerateSeed(PmConfig cfg, uint seed, PmLayout @out)
         {
             if (cfg == null) throw new ArgumentNullException(nameof(cfg));
             if (@out == null) throw new ArgumentNullException(nameof(@out));
             Native.JpmGenerateSeed(cfg.Handle, seed, @out.Handle);
         }
-        public static void Generate(JpmConfig cfg, RandomNum rng, JpmLayout @out)
+        public static void Generate(PmConfig cfg, RandomNum rng, PmLayout @out)
         {
             if (cfg == null) throw new ArgumentNullException(nameof(cfg));
             if (rng == null) throw new ArgumentNullException(nameof(rng));
             if (@out == null) throw new ArgumentNullException(nameof(@out));
             Native.JpmGenerate(cfg.Handle, rng.Handle, @out.Handle);
         }
-        public static int[] Rasterize(JpmConfig cfg, int walkable_capacity, int[] obs)
+        public static int[] Rasterize(PmConfig cfg, int walkable_capacity, int[] obs)
         {
             if (cfg == null) throw new ArgumentNullException(nameof(cfg));
             ulong __b = Native.JpmRasterize(cfg.Handle, walkable_capacity, obs);
@@ -20225,7 +20213,7 @@ namespace Joy.Scene
         {
             return Native.JpmBfs(walkable, grid_n, sx, sz);
         }
-        public static int[] SampleOpenTiles(RandomNum rng, JpmConfig cfg, JpmLayout L, int count, int min_dist10)
+        public static int[] SampleOpenTiles(RandomNum rng, PmConfig cfg, PmLayout L, int count, int min_dist10)
         {
             if (rng == null) throw new ArgumentNullException(nameof(rng));
             if (cfg == null) throw new ArgumentNullException(nameof(cfg));
@@ -20240,234 +20228,34 @@ namespace Joy.Scene
         }
     }
 
-    public sealed class JpmConfig
+    public sealed class PmConfig
     {
         internal ulong Handle { get; private set; }
-        internal JpmConfig(ulong handle) { Handle = handle; }
-        ~JpmConfig()
+        internal PmConfig(ulong handle) { Handle = handle; }
+        ~PmConfig()
         {
             ulong h = Handle;
             Handle = 0;
             if (h != 0) Native.Release(h);
         }
 
-        public static void Default(JpmConfig cfg)
+        public static void Default(PmConfig cfg)
         {
             if (cfg == null) throw new ArgumentNullException(nameof(cfg));
             Native.JpmConfigDefault(cfg.Handle);
         }
-        public static void AddSpawn(JpmConfig cfg, int cx10, int cz10, int radius10)
+        public static void AddSpawn(PmConfig cfg, int cx10, int cz10, int radius10)
         {
             if (cfg == null) throw new ArgumentNullException(nameof(cfg));
             Native.JpmConfigAddSpawn(cfg.Handle, cx10, cz10, radius10);
         }
     }
 
-    public sealed class JpmLayout
+    public sealed class PmLayout
     {
         internal ulong Handle { get; private set; }
-        internal JpmLayout(ulong handle) { Handle = handle; }
-        ~JpmLayout()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class Jtilemap
-    {
-        internal ulong Handle { get; private set; }
-        internal Jtilemap(ulong handle) { Handle = handle; }
-        ~Jtilemap()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-
-        public static Jtilemap LoadFileJson(string filename)
-        {
-            ulong __h = Native.JtilemapLoadFileJson(filename);
-            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_load_file_json failed");
-            return new Jtilemap(__h);
-        }
-        public static void Destroy(Jtilemap tm)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            Native.JtilemapDestroy(tm.Handle);
-        }
-        public static int GetWidth(Jtilemap tm)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            return Native.JtilemapGetWidth(tm.Handle);
-        }
-        public static int GetHeight(Jtilemap tm)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            return Native.JtilemapGetHeight(tm.Handle);
-        }
-        public static int GetTilewidth(Jtilemap tm)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            return Native.JtilemapGetTilewidth(tm.Handle);
-        }
-        public static int GetTileheight(Jtilemap tm)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            return Native.JtilemapGetTileheight(tm.Handle);
-        }
-        public static JtilemapResolveGidResult ResolveGid(Jtilemap tm, int gid)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            ulong __b = Native.JtilemapResolveGid(tm.Handle, gid);
-            JtilemapTileset __v_ret;
-            int __v_o2;
-            bool __v_o3;
-            int __v_o4;
-            {
-                ulong __h = Native.Out_JtilemapResolveGid_ret(__b);
-                if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_resolve_gid failed");
-                __v_ret = new JtilemapTileset(__h);
-            }
-            __v_o2 = Native.Out_JtilemapResolveGid_o2(__b);
-            __v_o3 = Native.Out_JtilemapResolveGid_o3(__b) != 0;
-            __v_o4 = Native.Out_JtilemapResolveGid_o4(__b);
-            Native.Release(__b);
-            return new JtilemapResolveGidResult(__v_ret, __v_o2, __v_o3, __v_o4);
-        }
-        public static string GetTileImage(JtilemapTileset ts, int local_id)
-        {
-            if (ts == null) throw new ArgumentNullException(nameof(ts));
-            return Native.JtilemapGetTileImage(ts.Handle, local_id);
-        }
-        public static JtilemapGetTileDefSizeResult GetTileDefSize(JtilemapTileset ts, int local_id)
-        {
-            if (ts == null) throw new ArgumentNullException(nameof(ts));
-            ulong __b = Native.JtilemapGetTileDefSize(ts.Handle, local_id);
-            bool __v_ret_found;
-            int __v_ret_w;
-            int __v_ret_h;
-            __v_ret_found = Native.Out_JtilemapGetTileDefSize_ret_found(__b) != 0;
-            __v_ret_w = Native.Out_JtilemapGetTileDefSize_ret_w(__b);
-            __v_ret_h = Native.Out_JtilemapGetTileDefSize_ret_h(__b);
-            Native.Release(__b);
-            return new JtilemapGetTileDefSizeResult(__v_ret_found, __v_ret_w, __v_ret_h);
-        }
-        public static float[] GetTileUv(Jtilemap tm, int gid, uint time_ms, int capacity)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            ulong __b = Native.JtilemapGetTileUv(tm.Handle, gid, time_ms, capacity);
-            int __n = Native.Out_JtilemapGetTileUv_n3(__b);
-            var __r = new float[(__n < 0 ? 0 : __n)];
-            for (int __i = 0; __i < __n; ++__i)
-                __r[__i] = Native.Out_JtilemapGetTileUv_o3(__b, __i);
-            Native.Release(__b);
-            return __r;
-        }
-        public static int GetAnimTileid(Jtilemap tm, int gid, uint time_ms)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            return Native.JtilemapGetAnimTileid(tm.Handle, gid, time_ms);
-        }
-        public static JtilemapTileLayer FindTileLayer(Jtilemap tm, string name)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            ulong __h = Native.JtilemapFindTileLayer(tm.Handle, name);
-            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_find_tile_layer failed");
-            return new JtilemapTileLayer(__h);
-        }
-        public static JtilemapObjectLayer FindObjectLayer(Jtilemap tm, string name)
-        {
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            ulong __h = Native.JtilemapFindObjectLayer(tm.Handle, name);
-            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_find_object_layer failed");
-            return new JtilemapObjectLayer(__h);
-        }
-        public static int GetTile(JtilemapTileLayer layer, int tx, int ty)
-        {
-            if (layer == null) throw new ArgumentNullException(nameof(layer));
-            return Native.JtilemapGetTile(layer.Handle, tx, ty);
-        }
-    }
-
-    public sealed class JtilemapObjectLayer
-    {
-        internal ulong Handle { get; private set; }
-        internal JtilemapObjectLayer(ulong handle) { Handle = handle; }
-        ~JtilemapObjectLayer()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class JtilemapRender
-    {
-        internal ulong Handle { get; private set; }
-        internal JtilemapRender(ulong handle) { Handle = handle; }
-        ~JtilemapRender()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-
-        public static JtilemapRender Create(Jr2d renderer, string asset_base_path, string remap_from, string remap_to)
-        {
-            if (renderer == null) throw new ArgumentNullException(nameof(renderer));
-            ulong __h = Native.JtilemapRenderCreate(renderer.Handle, asset_base_path, remap_from, remap_to);
-            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_render_create failed");
-            return new JtilemapRender(__h);
-        }
-        public static void All(JtilemapRender r, Jtilemap tm, float camera_x, float camera_y, uint time_ms)
-        {
-            if (r == null) throw new ArgumentNullException(nameof(r));
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            Native.JtilemapRenderAll(r.Handle, tm.Handle, camera_x, camera_y, time_ms);
-        }
-        public static void Tiles(JtilemapRender r, Jtilemap tm, float camera_x, float camera_y, uint time_ms)
-        {
-            if (r == null) throw new ArgumentNullException(nameof(r));
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            Native.JtilemapRenderTiles(r.Handle, tm.Handle, camera_x, camera_y, time_ms);
-        }
-        public static void SetTilePx(JtilemapRender r, float px)
-        {
-            if (r == null) throw new ArgumentNullException(nameof(r));
-            Native.JtilemapRenderSetTilePx(r.Handle, px);
-        }
-        public static bool Layer(JtilemapRender r, Jtilemap tm, string layer_name, float camera_x, float camera_y, uint time_ms)
-        {
-            if (r == null) throw new ArgumentNullException(nameof(r));
-            if (tm == null) throw new ArgumentNullException(nameof(tm));
-            return Native.JtilemapRenderLayer(r.Handle, tm.Handle, layer_name, camera_x, camera_y, time_ms);
-        }
-        public static void Destroy(JtilemapRender r)
-        {
-            if (r == null) throw new ArgumentNullException(nameof(r));
-            Native.JtilemapRenderDestroy(r.Handle);
-        }
-    }
-
-    public sealed class JtilemapTileLayer
-    {
-        internal ulong Handle { get; private set; }
-        internal JtilemapTileLayer(ulong handle) { Handle = handle; }
-        ~JtilemapTileLayer()
-        {
-            ulong h = Handle;
-            Handle = 0;
-            if (h != 0) Native.Release(h);
-        }
-    }
-
-    public sealed class JtilemapTileset
-    {
-        internal ulong Handle { get; private set; }
-        internal JtilemapTileset(ulong handle) { Handle = handle; }
-        ~JtilemapTileset()
+        internal PmLayout(ulong handle) { Handle = handle; }
+        ~PmLayout()
         {
             ulong h = Handle;
             Handle = 0;
@@ -20609,12 +20397,12 @@ namespace Joy.Scene
             if (scene == null) throw new ArgumentNullException(nameof(scene));
             return Native.SceneGetName(scene.Handle);
         }
-        public static int JoySceneTilemapObjectLayerGetCount(JtilemapObjectLayer ol)
+        public static int JoySceneTilemapObjectLayerGetCount(TilemapObjectLayer ol)
         {
             if (ol == null) throw new ArgumentNullException(nameof(ol));
             return Native.JoySceneTilemapObjectLayerGetCount(ol.Handle);
         }
-        public static JoySceneTilemapObjectLayerGetResult JoySceneTilemapObjectLayerGet(JtilemapObjectLayer ol, int index)
+        public static JoySceneTilemapObjectLayerGetResult JoySceneTilemapObjectLayerGet(TilemapObjectLayer ol, int index)
         {
             if (ol == null) throw new ArgumentNullException(nameof(ol));
             ulong __b = Native.JoySceneTilemapObjectLayerGet(ol.Handle, index);
@@ -20886,6 +20674,206 @@ namespace Joy.Scene
             if (node == null) throw new ArgumentNullException(nameof(node));
             if (arg == null) throw new ArgumentNullException(nameof(arg));
             Native.SceneNodeRender(node.Handle, arg.Handle);
+        }
+    }
+
+    public sealed class Tilemap
+    {
+        internal ulong Handle { get; private set; }
+        internal Tilemap(ulong handle) { Handle = handle; }
+        ~Tilemap()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static Tilemap LoadFileJson(string filename)
+        {
+            ulong __h = Native.JtilemapLoadFileJson(filename);
+            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_load_file_json failed");
+            return new Tilemap(__h);
+        }
+        public static void Destroy(Tilemap tm)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            Native.JtilemapDestroy(tm.Handle);
+        }
+        public static int GetWidth(Tilemap tm)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            return Native.JtilemapGetWidth(tm.Handle);
+        }
+        public static int GetHeight(Tilemap tm)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            return Native.JtilemapGetHeight(tm.Handle);
+        }
+        public static int GetTilewidth(Tilemap tm)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            return Native.JtilemapGetTilewidth(tm.Handle);
+        }
+        public static int GetTileheight(Tilemap tm)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            return Native.JtilemapGetTileheight(tm.Handle);
+        }
+        public static JtilemapResolveGidResult ResolveGid(Tilemap tm, int gid)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            ulong __b = Native.JtilemapResolveGid(tm.Handle, gid);
+            TilemapTileset __v_ret;
+            int __v_o2;
+            bool __v_o3;
+            int __v_o4;
+            {
+                ulong __h = Native.Out_JtilemapResolveGid_ret(__b);
+                if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_resolve_gid failed");
+                __v_ret = new TilemapTileset(__h);
+            }
+            __v_o2 = Native.Out_JtilemapResolveGid_o2(__b);
+            __v_o3 = Native.Out_JtilemapResolveGid_o3(__b) != 0;
+            __v_o4 = Native.Out_JtilemapResolveGid_o4(__b);
+            Native.Release(__b);
+            return new JtilemapResolveGidResult(__v_ret, __v_o2, __v_o3, __v_o4);
+        }
+        public static string GetTileImage(TilemapTileset ts, int local_id)
+        {
+            if (ts == null) throw new ArgumentNullException(nameof(ts));
+            return Native.JtilemapGetTileImage(ts.Handle, local_id);
+        }
+        public static JtilemapGetTileDefSizeResult GetTileDefSize(TilemapTileset ts, int local_id)
+        {
+            if (ts == null) throw new ArgumentNullException(nameof(ts));
+            ulong __b = Native.JtilemapGetTileDefSize(ts.Handle, local_id);
+            bool __v_ret_found;
+            int __v_ret_w;
+            int __v_ret_h;
+            __v_ret_found = Native.Out_JtilemapGetTileDefSize_ret_found(__b) != 0;
+            __v_ret_w = Native.Out_JtilemapGetTileDefSize_ret_w(__b);
+            __v_ret_h = Native.Out_JtilemapGetTileDefSize_ret_h(__b);
+            Native.Release(__b);
+            return new JtilemapGetTileDefSizeResult(__v_ret_found, __v_ret_w, __v_ret_h);
+        }
+        public static float[] GetTileUv(Tilemap tm, int gid, uint time_ms, int capacity)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            ulong __b = Native.JtilemapGetTileUv(tm.Handle, gid, time_ms, capacity);
+            int __n = Native.Out_JtilemapGetTileUv_n3(__b);
+            var __r = new float[(__n < 0 ? 0 : __n)];
+            for (int __i = 0; __i < __n; ++__i)
+                __r[__i] = Native.Out_JtilemapGetTileUv_o3(__b, __i);
+            Native.Release(__b);
+            return __r;
+        }
+        public static int GetAnimTileid(Tilemap tm, int gid, uint time_ms)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            return Native.JtilemapGetAnimTileid(tm.Handle, gid, time_ms);
+        }
+        public static TilemapTileLayer FindTileLayer(Tilemap tm, string name)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            ulong __h = Native.JtilemapFindTileLayer(tm.Handle, name);
+            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_find_tile_layer failed");
+            return new TilemapTileLayer(__h);
+        }
+        public static TilemapObjectLayer FindObjectLayer(Tilemap tm, string name)
+        {
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            ulong __h = Native.JtilemapFindObjectLayer(tm.Handle, name);
+            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_find_object_layer failed");
+            return new TilemapObjectLayer(__h);
+        }
+        public static int GetTile(TilemapTileLayer layer, int tx, int ty)
+        {
+            if (layer == null) throw new ArgumentNullException(nameof(layer));
+            return Native.JtilemapGetTile(layer.Handle, tx, ty);
+        }
+    }
+
+    public sealed class TilemapObjectLayer
+    {
+        internal ulong Handle { get; private set; }
+        internal TilemapObjectLayer(ulong handle) { Handle = handle; }
+        ~TilemapObjectLayer()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class TilemapRender
+    {
+        internal ulong Handle { get; private set; }
+        internal TilemapRender(ulong handle) { Handle = handle; }
+        ~TilemapRender()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+
+        public static TilemapRender Create(R2dRenderer renderer, string asset_base_path, string remap_from, string remap_to)
+        {
+            if (renderer == null) throw new ArgumentNullException(nameof(renderer));
+            ulong __h = Native.JtilemapRenderCreate(renderer.Handle, asset_base_path, remap_from, remap_to);
+            if (__h == 0) throw new InvalidOperationException("joy_scene_tilemap_render_create failed");
+            return new TilemapRender(__h);
+        }
+        public static void All(TilemapRender r, Tilemap tm, float camera_x, float camera_y, uint time_ms)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            Native.JtilemapRenderAll(r.Handle, tm.Handle, camera_x, camera_y, time_ms);
+        }
+        public static void Tiles(TilemapRender r, Tilemap tm, float camera_x, float camera_y, uint time_ms)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            Native.JtilemapRenderTiles(r.Handle, tm.Handle, camera_x, camera_y, time_ms);
+        }
+        public static void SetTilePx(TilemapRender r, float px)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            Native.JtilemapRenderSetTilePx(r.Handle, px);
+        }
+        public static bool Layer(TilemapRender r, Tilemap tm, string layer_name, float camera_x, float camera_y, uint time_ms)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            if (tm == null) throw new ArgumentNullException(nameof(tm));
+            return Native.JtilemapRenderLayer(r.Handle, tm.Handle, layer_name, camera_x, camera_y, time_ms);
+        }
+        public static void Destroy(TilemapRender r)
+        {
+            if (r == null) throw new ArgumentNullException(nameof(r));
+            Native.JtilemapRenderDestroy(r.Handle);
+        }
+    }
+
+    public sealed class TilemapTileLayer
+    {
+        internal ulong Handle { get; private set; }
+        internal TilemapTileLayer(ulong handle) { Handle = handle; }
+        ~TilemapTileLayer()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
+        }
+    }
+
+    public sealed class TilemapTileset
+    {
+        internal ulong Handle { get; private set; }
+        internal TilemapTileset(ulong handle) { Handle = handle; }
+        ~TilemapTileset()
+        {
+            ulong h = Handle;
+            Handle = 0;
+            if (h != 0) Native.Release(h);
         }
     }
 

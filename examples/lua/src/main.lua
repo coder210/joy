@@ -113,7 +113,7 @@ end
 
 -- ---------------- 绘制辅助（全部走生成链路） ----------------
 local function set_color(r, g, b, a)
-    Joy.R2d.Jr2d.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0, (a or 255) / 255.0)
+    Joy.R2d.R2dRenderer.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0, (a or 255) / 255.0)
 end
 
 local function fill(x, y, w, h, r, g, b, a)
@@ -553,11 +553,11 @@ end
 -- ---------------- joy 回调 ----------------
 function joy.init()
     win = Joy.Core.Window.Create("Joy Lua Topdown", W, H)
-    ren = Joy.R2d.Jr2d.Create(win)
+    ren = Joy.R2d.R2dRenderer.Create(win)
     -- 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
     -- 覆盖 joy_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
     -- 按 480x320 绘制只占屏幕一角。LETTERBOX 等比缩放居中、不拉伸。
-    Joy.R2d.Jr2d.SetLogicalPresentationMode(ren, W, H, 2) -- JOY_EXAMPLE_PRESENTATION_LETTERBOX
+    Joy.R2d.R2dRenderer.SetLogicalPresentationMode(ren, W, H, 2) -- JOY_EXAMPLE_PRESENTATION_LETTERBOX
 
     load_assets()
     enter_menu()
@@ -588,9 +588,9 @@ end
 
 function joy.draw()
     local bg = (S.scene == "over") and { 14, 12, 18 } or { 16, 18, 26 }
-    -- Joy.R2d.Jr2d.Begin 用「当前颜色」清屏，所以先设清屏色再 begin
-    Joy.R2d.Jr2d.SetColorf(ren, bg[1] / 255.0, bg[2] / 255.0, bg[3] / 255.0, 1.0)
-    Joy.R2d.Jr2d.Begin(ren)
+    -- Joy.R2d.R2dRenderer.Begin 用「当前颜色」清屏，所以先设清屏色再 begin
+    Joy.R2d.R2dRenderer.SetColorf(ren, bg[1] / 255.0, bg[2] / 255.0, bg[3] / 255.0, 1.0)
+    Joy.R2d.R2dRenderer.Begin(ren)
 
     if S.scene == "menu" then
         render_menu()
@@ -600,7 +600,7 @@ function joy.draw()
         render_over()
     end
 
-    Joy.R2d.Jr2d.End(ren)
+    Joy.R2d.R2dRenderer.End(ren)
 end
 
 function joy.frame_end(dt)

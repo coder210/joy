@@ -99,7 +99,7 @@ function pressed(sc) { return nowKeys[sc] === true && prevKeys[sc] !== true; }
  * 唯一仍走旧胶水的是输入：joy.keypressed / joy.keyreleased 事件回调不在 IDL 里。 */
 
 function setColor(r, g, b, a) {
-    Joy.R2d.Jr2d.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0,
+    Joy.R2d.R2dRenderer.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0,
                    (a === undefined ? 255 : a) / 255.0);
 }
 
@@ -524,11 +524,11 @@ function smokeAfterTick() {
 /* ---------------- joy 回调 ---------------- */
 joy.init = function () {
     win = Joy.Core.Window.Create("Joy JS Topdown", W, H);
-    ren = Joy.R2d.Jr2d.Create(win);
+    ren = Joy.R2d.R2dRenderer.Create(win);
     // 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
     // 覆盖 joy_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
     // 按 480x320 绘制只占屏幕一角。LETTERBOX 等比缩放居中、不拉伸。
-    Joy.R2d.Jr2d.SetLogicalPresentationMode(ren, W, H, 2); // JOY_EXAMPLE_PRESENTATION_LETTERBOX
+    Joy.R2d.R2dRenderer.SetLogicalPresentationMode(ren, W, H, 2); // JOY_EXAMPLE_PRESENTATION_LETTERBOX
 
     loadAssets();
     enterMenu();
@@ -555,15 +555,15 @@ joy.update = function (dt) {
 
 joy.draw = function () {
     var bg = (S.scene === "over") ? [14, 12, 18] : [16, 18, 26];
-    /* Joy.R2d.Jr2d.Begin 用「当前颜色」清屏，所以先设清屏色再 begin */
-    Joy.R2d.Jr2d.SetColorf(ren, bg[0] / 255.0, bg[1] / 255.0, bg[2] / 255.0, 1.0);
-    Joy.R2d.Jr2d.Begin(ren);
+    /* Joy.R2d.R2dRenderer.Begin 用「当前颜色」清屏，所以先设清屏色再 begin */
+    Joy.R2d.R2dRenderer.SetColorf(ren, bg[0] / 255.0, bg[1] / 255.0, bg[2] / 255.0, 1.0);
+    Joy.R2d.R2dRenderer.Begin(ren);
 
     if (S.scene === "menu") renderMenu();
     else if (S.scene === "play") renderPlay();
     else renderOver();
 
-    Joy.R2d.Jr2d.End(ren);
+    Joy.R2d.R2dRenderer.End(ren);
 };
 
 joy.frame_end = function () {

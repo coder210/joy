@@ -256,3 +256,13 @@ function handleClass(ret) { return pascal(ret.replace(/_p$/, '')); }
 3. 批 1 独立验收后先提交（风险最低，可单独回滚）。
 4. 批 2 一次做完再验收，不要中途编译。
 5. 每批提交信息按 `HANDOFF.md` §8 的风格写（中文、`type(scope): 摘要`、正文列改动点、末行写验证）。
+
+## 11. 后续决议（2026-12-09）：脚本层句柄类名去 J
+
+§4 的“冻结脚本层类名”只为保证类型改名期间四份示例零改动，该任务已完成。此后做了一次性统一：
+
+- `handle_aliases.json`：29 个 `J*` 句柄别名去掉 J；`joy_r2d_p` / `joy_r3d_p` 命名为 `R2dRenderer` / `R3dRenderer`（不能叫 `R2d` / `R3d`：与命名空间 `Joy.R2d` / `Joy.R3d` 同名，C# 会解析成命名空间并报 CS0118）。
+- `joy.idl`：265 条 `class` 字段与 6 条 `"class":"Jpm"` 同步改为新类名（`Jpm` → `Pm`）。
+- 四份示例（C# / Lua / JS / C++）、`api/README.md`、`docs/HANDOFF.md` 已同步；生成物由 `--emit` 重建，`--check` 通过。
+- 验证：全量 Debug 构建 0 error、`--smoke 120`、`--net-smoke 60` 通过。
+- 现行规则：**脚本层公开类型名不带 `J` 前缀；句柄类名与 IDL `class` 函数组名必须同名**，否则静态方法会落到旧类名下。

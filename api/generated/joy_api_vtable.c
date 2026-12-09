@@ -113,7 +113,7 @@ static void shim_joy_core_lcg_random_set_state(void* _jv_ctx, LcgNum lcg, uint64
         return;
 }
 
-static void shim_joy_scene_procmap_config_default(void* _jv_ctx, JpmConfig cfg)
+static void shim_joy_scene_procmap_config_default(void* _jv_ctx, PmConfig cfg)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -126,7 +126,7 @@ static void shim_joy_scene_procmap_config_default(void* _jv_ctx, JpmConfig cfg)
         return;
 }
 
-static void shim_joy_scene_procmap_config_add_spawn(void* _jv_ctx, JpmConfig cfg, int cx10, int cz10, int radius10)
+static void shim_joy_scene_procmap_config_add_spawn(void* _jv_ctx, PmConfig cfg, int cx10, int cz10, int radius10)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -155,7 +155,7 @@ static uint32_t shim_joy_scene_procmap_wave_seed(void* _jv_ctx, uint32_t base_se
         return (uint32_t) _jv_r.as.u32;
 }
 
-static void shim_joy_scene_procmap_generate_seed(void* _jv_ctx, JpmConfig cfg, uint32_t seed, JpmLayout out)
+static void shim_joy_scene_procmap_generate_seed(void* _jv_ctx, PmConfig cfg, uint32_t seed, PmLayout out)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -170,7 +170,7 @@ static void shim_joy_scene_procmap_generate_seed(void* _jv_ctx, JpmConfig cfg, u
         return;
 }
 
-static void shim_joy_scene_procmap_generate(void* _jv_ctx, JpmConfig cfg, RandomNum rng, JpmLayout out)
+static void shim_joy_scene_procmap_generate(void* _jv_ctx, PmConfig cfg, RandomNum rng, PmLayout out)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -301,7 +301,7 @@ static uint32_t shim_joy_core_kr_hash(void* _jv_ctx, const char* str, int size)
         return (uint32_t) _jv_r.as.u32;
 }
 
-static void shim_joy_core_timer_destroy(void* _jv_ctx, Jtimer timer)
+static void shim_joy_core_timer_destroy(void* _jv_ctx, Timer timer)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -314,7 +314,7 @@ static void shim_joy_core_timer_destroy(void* _jv_ctx, Jtimer timer)
         return;
 }
 
-static void shim_joy_core_timer_trigger(void* _jv_ctx, Jtimer timer)
+static void shim_joy_core_timer_trigger(void* _jv_ctx, Timer timer)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -327,7 +327,7 @@ static void shim_joy_core_timer_trigger(void* _jv_ctx, Jtimer timer)
         return;
 }
 
-static void shim_joy_core_timer_set_interval(void* _jv_ctx, Jtimer timer, int interval)
+static void shim_joy_core_timer_set_interval(void* _jv_ctx, Timer timer, int interval)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -341,7 +341,7 @@ static void shim_joy_core_timer_set_interval(void* _jv_ctx, Jtimer timer, int in
         return;
 }
 
-static void shim_joy_core_timer_set_active(void* _jv_ctx, Jtimer timer, bool active)
+static void shim_joy_core_timer_set_active(void* _jv_ctx, Timer timer, bool active)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -355,7 +355,7 @@ static void shim_joy_core_timer_set_active(void* _jv_ctx, Jtimer timer, bool act
         return;
 }
 
-static void shim_joy_core_timer_reset(void* _jv_ctx, Jtimer timer)
+static void shim_joy_core_timer_reset(void* _jv_ctx, Timer timer)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -368,7 +368,7 @@ static void shim_joy_core_timer_reset(void* _jv_ctx, Jtimer timer)
         return;
 }
 
-static uint64_t shim_joy_core_timer_get_elapsed(void* _jv_ctx, Jtimer timer)
+static uint64_t shim_joy_core_timer_get_elapsed(void* _jv_ctx, Timer timer)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -426,12 +426,12 @@ static int shim_joy_core_get_mouse_button(void* _jv_ctx, SdlEvent event)
         return (int) _jv_r.as.i32;
 }
 
-static Jwindow shim_joy_core_create_window(void* _jv_ctx, const char* title, int w, int h)
+static Window shim_joy_core_create_window(void* _jv_ctx, const char* title, int w, int h)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jwindow _jv_out;
+        Window _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_str(title);
         _jv_args[1] = joy_v_i32(w);
@@ -441,7 +441,7 @@ static Jwindow shim_joy_core_create_window(void* _jv_ctx, const char* title, int
         return _jv_out;
 }
 
-static void shim_joy_core_destroy_window(void* _jv_ctx, Jwindow win)
+static void shim_joy_core_destroy_window(void* _jv_ctx, Window win)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -454,7 +454,7 @@ static void shim_joy_core_destroy_window(void* _jv_ctx, Jwindow win)
         return;
 }
 
-static SdlWindow shim_joy_core_get_raw_window(void* _jv_ctx, Jwindow win)
+static SdlWindow shim_joy_core_get_raw_window(void* _jv_ctx, Window win)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -467,7 +467,7 @@ static SdlWindow shim_joy_core_get_raw_window(void* _jv_ctx, Jwindow win)
         return _jv_out;
 }
 
-static void shim_joy_core_window_set_fullscreen(void* _jv_ctx, Jwindow win, bool fullscreen)
+static void shim_joy_core_window_set_fullscreen(void* _jv_ctx, Window win, bool fullscreen)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -481,7 +481,7 @@ static void shim_joy_core_window_set_fullscreen(void* _jv_ctx, Jwindow win, bool
         return;
 }
 
-static bool shim_joy_core_window_get_fullscreen(void* _jv_ctx, Jwindow win)
+static bool shim_joy_core_window_get_fullscreen(void* _jv_ctx, Window win)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -493,7 +493,7 @@ static bool shim_joy_core_window_get_fullscreen(void* _jv_ctx, Jwindow win)
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_core_window_set_icon(void* _jv_ctx, Jwindow win, const char* png_path)
+static void shim_joy_core_window_set_icon(void* _jv_ctx, Window win, const char* png_path)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -1138,12 +1138,12 @@ static int shim_joy_r2d_font_get_ascent(void* _jv_ctx, Font font)
         return (int) _jv_r.as.i32;
 }
 
-static Jr2d shim_joy_r2d_create(void* _jv_ctx, Jwindow win)
+static R2dRenderer shim_joy_r2d_create(void* _jv_ctx, Window win)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr2d _jv_out;
+        R2dRenderer _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(win.h);
         _jv_r = joy_api_call("joy_r2d_create", _jv_args, 1, &_jv_st);
@@ -1151,12 +1151,12 @@ static Jr2d shim_joy_r2d_create(void* _jv_ctx, Jwindow win)
         return _jv_out;
 }
 
-static Jr2d shim_joy_r2d_wrap(void* _jv_ctx, SdlRenderer sdl_renderer)
+static R2dRenderer shim_joy_r2d_wrap(void* _jv_ctx, SdlRenderer sdl_renderer)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr2d _jv_out;
+        R2dRenderer _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(sdl_renderer.h);
         _jv_r = joy_api_call("joy_r2d_wrap", _jv_args, 1, &_jv_st);
@@ -1164,7 +1164,7 @@ static Jr2d shim_joy_r2d_wrap(void* _jv_ctx, SdlRenderer sdl_renderer)
         return _jv_out;
 }
 
-static void shim_joy_r2d_destroy(void* _jv_ctx, Jr2d r2d)
+static void shim_joy_r2d_destroy(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1177,7 +1177,7 @@ static void shim_joy_r2d_destroy(void* _jv_ctx, Jr2d r2d)
         return;
 }
 
-static SdlRenderer shim_joy_r2d_unwrap(void* _jv_ctx, Jr2d r2d)
+static SdlRenderer shim_joy_r2d_unwrap(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1190,7 +1190,7 @@ static SdlRenderer shim_joy_r2d_unwrap(void* _jv_ctx, Jr2d r2d)
         return _jv_out;
 }
 
-static bool shim_joy_r2d_set_color(void* _jv_ctx, Jr2d r2d, uint8_t r, uint8_t g, uint8_t b, uint8_t a)
+static bool shim_joy_r2d_set_color(void* _jv_ctx, R2dRenderer r2d, uint8_t r, uint8_t g, uint8_t b, uint8_t a)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -1206,7 +1206,7 @@ static bool shim_joy_r2d_set_color(void* _jv_ctx, Jr2d r2d, uint8_t r, uint8_t g
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_begin(void* _jv_ctx, Jr2d r2d)
+static void shim_joy_r2d_begin(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1219,7 +1219,7 @@ static void shim_joy_r2d_begin(void* _jv_ctx, Jr2d r2d)
         return;
 }
 
-static void shim_joy_r2d_end(void* _jv_ctx, Jr2d r2d)
+static void shim_joy_r2d_end(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1232,7 +1232,7 @@ static void shim_joy_r2d_end(void* _jv_ctx, Jr2d r2d)
         return;
 }
 
-static bool shim_joy_r2d_set_logical_presentation(void* _jv_ctx, Jr2d r2d, int w, int h)
+static bool shim_joy_r2d_set_logical_presentation(void* _jv_ctx, R2dRenderer r2d, int w, int h)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -1246,7 +1246,7 @@ static bool shim_joy_r2d_set_logical_presentation(void* _jv_ctx, Jr2d r2d, int w
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_set_logical_presentation_mode(void* _jv_ctx, Jr2d r2d, int w, int h, int mode)
+static bool shim_joy_r2d_set_logical_presentation_mode(void* _jv_ctx, R2dRenderer r2d, int w, int h, int mode)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -1261,7 +1261,7 @@ static bool shim_joy_r2d_set_logical_presentation_mode(void* _jv_ctx, Jr2d r2d, 
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_set_vsync(void* _jv_ctx, Jr2d r2d, int vsync)
+static bool shim_joy_r2d_set_vsync(void* _jv_ctx, R2dRenderer r2d, int vsync)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -1274,7 +1274,7 @@ static bool shim_joy_r2d_set_vsync(void* _jv_ctx, Jr2d r2d, int vsync)
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_set_scale(void* _jv_ctx, Jr2d r2d, float sx, float sy)
+static bool shim_joy_r2d_set_scale(void* _jv_ctx, R2dRenderer r2d, float sx, float sy)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -1288,7 +1288,7 @@ static bool shim_joy_r2d_set_scale(void* _jv_ctx, Jr2d r2d, float sx, float sy)
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_set_colorf(void* _jv_ctx, Jr2d r2d, float r, float g, float b, float a)
+static void shim_joy_r2d_set_colorf(void* _jv_ctx, R2dRenderer r2d, float r, float g, float b, float a)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -1305,7 +1305,7 @@ static void shim_joy_r2d_set_colorf(void* _jv_ctx, Jr2d r2d, float r, float g, f
         return;
 }
 
-static bool shim_joy_r2d_set_blend_mode(void* _jv_ctx, Jr2d r2d, int mode)
+static bool shim_joy_r2d_set_blend_mode(void* _jv_ctx, R2dRenderer r2d, int mode)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -1318,7 +1318,7 @@ static bool shim_joy_r2d_set_blend_mode(void* _jv_ctx, Jr2d r2d, int mode)
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_draw_point(void* _jv_ctx, Jr2d r2d, float x, float y)
+static bool shim_joy_r2d_draw_point(void* _jv_ctx, R2dRenderer r2d, float x, float y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -1332,7 +1332,7 @@ static bool shim_joy_r2d_draw_point(void* _jv_ctx, Jr2d r2d, float x, float y)
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_set_clip_rect(void* _jv_ctx, Jr2d r2d, float rect_x, float rect_y, float rect_w, float rect_h)
+static bool shim_joy_r2d_set_clip_rect(void* _jv_ctx, R2dRenderer r2d, float rect_x, float rect_y, float rect_w, float rect_h)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -1348,7 +1348,7 @@ static bool shim_joy_r2d_set_clip_rect(void* _jv_ctx, Jr2d r2d, float rect_x, fl
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_clear_clip(void* _jv_ctx, Jr2d r2d)
+static void shim_joy_r2d_clear_clip(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1361,7 +1361,7 @@ static void shim_joy_r2d_clear_clip(void* _jv_ctx, Jr2d r2d)
         return;
 }
 
-static bool shim_joy_r2d_push_clip_rect(void* _jv_ctx, Jr2d r2d, float rect_x, float rect_y, float rect_w, float rect_h)
+static bool shim_joy_r2d_push_clip_rect(void* _jv_ctx, R2dRenderer r2d, float rect_x, float rect_y, float rect_w, float rect_h)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -1377,7 +1377,7 @@ static bool shim_joy_r2d_push_clip_rect(void* _jv_ctx, Jr2d r2d, float rect_x, f
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_pop_clip_rect(void* _jv_ctx, Jr2d r2d)
+static void shim_joy_r2d_pop_clip_rect(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1390,7 +1390,7 @@ static void shim_joy_r2d_pop_clip_rect(void* _jv_ctx, Jr2d r2d)
         return;
 }
 
-static void shim_joy_r2d_reset_clip_stack(void* _jv_ctx, Jr2d r2d)
+static void shim_joy_r2d_reset_clip_stack(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1403,7 +1403,7 @@ static void shim_joy_r2d_reset_clip_stack(void* _jv_ctx, Jr2d r2d)
         return;
 }
 
-static bool shim_joy_r2d_point_in_clip(void* _jv_ctx, Jr2d r2d, float x, float y)
+static bool shim_joy_r2d_point_in_clip(void* _jv_ctx, R2dRenderer r2d, float x, float y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -1417,7 +1417,7 @@ static bool shim_joy_r2d_point_in_clip(void* _jv_ctx, Jr2d r2d, float x, float y
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_shape_draw_line(void* _jv_ctx, Jr2d r2d, float x1, float y1, float x2, float y2)
+static bool shim_joy_r2d_shape_draw_line(void* _jv_ctx, R2dRenderer r2d, float x1, float y1, float x2, float y2)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -1433,7 +1433,7 @@ static bool shim_joy_r2d_shape_draw_line(void* _jv_ctx, Jr2d r2d, float x1, floa
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_shape_draw_rectangle(void* _jv_ctx, Jr2d r2d, const char* mode, float rect_x, float rect_y, float rect_w, float rect_h)
+static bool shim_joy_r2d_shape_draw_rectangle(void* _jv_ctx, R2dRenderer r2d, const char* mode, float rect_x, float rect_y, float rect_w, float rect_h)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -1450,7 +1450,7 @@ static bool shim_joy_r2d_shape_draw_rectangle(void* _jv_ctx, Jr2d r2d, const cha
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_shape_draw_circle(void* _jv_ctx, Jr2d r2d, const char* mode, float center_x, float center_y, float radius, int segments)
+static bool shim_joy_r2d_shape_draw_circle(void* _jv_ctx, R2dRenderer r2d, const char* mode, float center_x, float center_y, float radius, int segments)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -1467,7 +1467,7 @@ static bool shim_joy_r2d_shape_draw_circle(void* _jv_ctx, Jr2d r2d, const char* 
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_shape_draw_grid(void* _jv_ctx, Jr2d r2d, float start_x, float start_y, float end_x, float end_y, float grid_size)
+static bool shim_joy_r2d_shape_draw_grid(void* _jv_ctx, R2dRenderer r2d, float start_x, float start_y, float end_x, float end_y, float grid_size)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -1484,7 +1484,7 @@ static bool shim_joy_r2d_shape_draw_grid(void* _jv_ctx, Jr2d r2d, float start_x,
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_shape_draw_gridx(void* _jv_ctx, Jr2d r2d, float position_x, float position_y, int rows, int cols, float grid_size)
+static bool shim_joy_r2d_shape_draw_gridx(void* _jv_ctx, R2dRenderer r2d, float position_x, float position_y, int rows, int cols, float grid_size)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -1501,7 +1501,7 @@ static bool shim_joy_r2d_shape_draw_gridx(void* _jv_ctx, Jr2d r2d, float positio
         return (bool) _jv_r.as.b;
 }
 
-static Image shim_joy_r2d_image_create(void* _jv_ctx, Jr2d r2d, const char* filename)
+static Image shim_joy_r2d_image_create(void* _jv_ctx, R2dRenderer r2d, const char* filename)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -1515,7 +1515,7 @@ static Image shim_joy_r2d_image_create(void* _jv_ctx, Jr2d r2d, const char* file
         return _jv_out;
 }
 
-static Image shim_joy_r2d_image_create_from_data(void* _jv_ctx, Jr2d r2d, JoyConstRaw rgba_pixels, int w, int h)
+static Image shim_joy_r2d_image_create_from_data(void* _jv_ctx, R2dRenderer r2d, JoyConstRaw rgba_pixels, int w, int h)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -1531,7 +1531,7 @@ static Image shim_joy_r2d_image_create_from_data(void* _jv_ctx, Jr2d r2d, JoyCon
         return _jv_out;
 }
 
-static Image shim_joy_r2d_image_create_empty(void* _jv_ctx, Jr2d r2d, int w, int h)
+static Image shim_joy_r2d_image_create_empty(void* _jv_ctx, R2dRenderer r2d, int w, int h)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -1616,12 +1616,12 @@ static void shim_joy_r2d_image_set_scale_mode(void* _jv_ctx, Image image, int ne
         return;
 }
 
-static Jtext shim_joy_r2d_text_createx(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static Text shim_joy_r2d_text_createx(void* _jv_ctx, R2dRenderer r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jtext _jv_out;
+        Text _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_handle(font.h);
@@ -1635,7 +1635,7 @@ static Jtext shim_joy_r2d_text_createx(void* _jv_ctx, Jr2d r2d, Font font, const
         return _jv_out;
 }
 
-static void shim_joy_r2d_text_updatex(void* _jv_ctx, Jtext text, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static void shim_joy_r2d_text_updatex(void* _jv_ctx, Text text, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
@@ -1654,7 +1654,7 @@ static void shim_joy_r2d_text_updatex(void* _jv_ctx, Jtext text, Font font, cons
         return;
 }
 
-static void shim_joy_r2d_text_destroy(void* _jv_ctx, Jtext jtext_tex)
+static void shim_joy_r2d_text_destroy(void* _jv_ctx, Text jtext_tex)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1667,7 +1667,7 @@ static void shim_joy_r2d_text_destroy(void* _jv_ctx, Jtext jtext_tex)
         return;
 }
 
-static void shim_joy_r2d_text_print(void* _jv_ctx, Jr2d r2d, Jtext jtext_tex, float x, float y)
+static void shim_joy_r2d_text_print(void* _jv_ctx, R2dRenderer r2d, Text jtext_tex, float x, float y)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -1683,7 +1683,7 @@ static void shim_joy_r2d_text_print(void* _jv_ctx, Jr2d r2d, Jtext jtext_tex, fl
         return;
 }
 
-static void shim_joy_r2d_text_printx(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float x, float y)
+static void shim_joy_r2d_text_printx(void* _jv_ctx, R2dRenderer r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float x, float y)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -1704,7 +1704,7 @@ static void shim_joy_r2d_text_printx(void* _jv_ctx, Jr2d r2d, Font font, const c
         return;
 }
 
-static bool shim_joy_r2d_draw_point_f(void* _jv_ctx, Jr2d r2d, float fx, float fy)
+static bool shim_joy_r2d_draw_point_f(void* _jv_ctx, R2dRenderer r2d, float fx, float fy)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -1718,7 +1718,7 @@ static bool shim_joy_r2d_draw_point_f(void* _jv_ctx, Jr2d r2d, float fx, float f
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_shape_draw_rectangle_f(void* _jv_ctx, Jr2d r2d, const char* mode, float fx, float fy, float fw, float fh)
+static bool shim_joy_r2d_shape_draw_rectangle_f(void* _jv_ctx, R2dRenderer r2d, const char* mode, float fx, float fy, float fw, float fh)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -1735,7 +1735,7 @@ static bool shim_joy_r2d_shape_draw_rectangle_f(void* _jv_ctx, Jr2d r2d, const c
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_shape_draw_line_f(void* _jv_ctx, Jr2d r2d, float fx1, float fy1, float fx2, float fy2)
+static bool shim_joy_r2d_shape_draw_line_f(void* _jv_ctx, R2dRenderer r2d, float fx1, float fy1, float fx2, float fy2)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -1751,7 +1751,7 @@ static bool shim_joy_r2d_shape_draw_line_f(void* _jv_ctx, Jr2d r2d, float fx1, f
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_text_printf(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy)
+static void shim_joy_r2d_text_printf(void* _jv_ctx, R2dRenderer r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -1772,7 +1772,7 @@ static void shim_joy_r2d_text_printf(void* _jv_ctx, Jr2d r2d, Font font, const c
         return;
 }
 
-static void shim_joy_r2d_text_printf_scaled(void* _jv_ctx, Jr2d r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy, float scale)
+static void shim_joy_r2d_text_printf_scaled(void* _jv_ctx, R2dRenderer r2d, Font font, const char* str, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a, float fx, float fy, float scale)
 {
         joy_value_t _jv_args[10];
         joy_value_t _jv_r;
@@ -1794,7 +1794,7 @@ static void shim_joy_r2d_text_printf_scaled(void* _jv_ctx, Jr2d r2d, Font font, 
         return;
 }
 
-static int shim_joy_r2d_text_get_width(void* _jv_ctx, Jtext jtext_tex)
+static int shim_joy_r2d_text_get_width(void* _jv_ctx, Text jtext_tex)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1806,7 +1806,7 @@ static int shim_joy_r2d_text_get_width(void* _jv_ctx, Jtext jtext_tex)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_r2d_text_get_height(void* _jv_ctx, Jtext jtext_tex)
+static int shim_joy_r2d_text_get_height(void* _jv_ctx, Text jtext_tex)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -1867,7 +1867,7 @@ static void shim_joy_r2d_text_cache_sweep(void* _jv_ctx, int max_idle_frames)
         return;
 }
 
-static Animation shim_joy_r2d_animation_create(void* _jv_ctx, Jr2d r2d)
+static Animation shim_joy_r2d_animation_create(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2102,12 +2102,12 @@ static GpuSampler shim_joy_r3d_create_sampler(void* _jv_ctx, GpuDevice device)
         return _jv_out;
 }
 
-static Jr3d shim_joy_r3d_create(void* _jv_ctx, Jwindow win, const char* shader_dir)
+static R3dRenderer shim_joy_r3d_create(void* _jv_ctx, Window win, const char* shader_dir)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr3d _jv_out;
+        R3dRenderer _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(win.h);
         _jv_args[1] = joy_v_str(shader_dir);
@@ -2116,7 +2116,7 @@ static Jr3d shim_joy_r3d_create(void* _jv_ctx, Jwindow win, const char* shader_d
         return _jv_out;
 }
 
-static void shim_joy_r3d_destroy(void* _jv_ctx, Jr3d r)
+static void shim_joy_r3d_destroy(void* _jv_ctx, R3dRenderer r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2129,7 +2129,7 @@ static void shim_joy_r3d_destroy(void* _jv_ctx, Jr3d r)
         return;
 }
 
-static GpuDevice shim_joy_r3d_get_device(void* _jv_ctx, Jr3d r)
+static GpuDevice shim_joy_r3d_get_device(void* _jv_ctx, R3dRenderer r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2142,7 +2142,7 @@ static GpuDevice shim_joy_r3d_get_device(void* _jv_ctx, Jr3d r)
         return _jv_out;
 }
 
-static bool shim_joy_r3d_begin(void* _jv_ctx, Jr3d r)
+static bool shim_joy_r3d_begin(void* _jv_ctx, R3dRenderer r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2154,7 +2154,7 @@ static bool shim_joy_r3d_begin(void* _jv_ctx, Jr3d r)
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_end(void* _jv_ctx, Jr3d r)
+static void shim_joy_r3d_end(void* _jv_ctx, R3dRenderer r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2167,7 +2167,7 @@ static void shim_joy_r3d_end(void* _jv_ctx, Jr3d r)
         return;
 }
 
-static int shim_joy_r3d_get_draw_calls(void* _jv_ctx, Jr3d r)
+static int shim_joy_r3d_get_draw_calls(void* _jv_ctx, R3dRenderer r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2179,7 +2179,7 @@ static int shim_joy_r3d_get_draw_calls(void* _jv_ctx, Jr3d r)
         return (int) _jv_r.as.i32;
 }
 
-static void shim_joy_r3d_set_clear_color(void* _jv_ctx, Jr3d r, uint8_t cr, uint8_t cg, uint8_t cb)
+static void shim_joy_r3d_set_clear_color(void* _jv_ctx, R3dRenderer r, uint8_t cr, uint8_t cg, uint8_t cb)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2195,7 +2195,7 @@ static void shim_joy_r3d_set_clear_color(void* _jv_ctx, Jr3d r, uint8_t cr, uint
         return;
 }
 
-static void shim_joy_r3d_camera_lookat(void* _jv_ctx, Jr3d r, float eye_x, float eye_y, float eye_z, float target_x, float target_y, float target_z, float up_x, float up_y, float up_z, float fovy)
+static void shim_joy_r3d_camera_lookat(void* _jv_ctx, R3dRenderer r, float eye_x, float eye_y, float eye_z, float target_x, float target_y, float target_z, float up_x, float up_y, float up_z, float fovy)
 {
         joy_value_t _jv_args[11];
         joy_value_t _jv_r;
@@ -2218,7 +2218,7 @@ static void shim_joy_r3d_camera_lookat(void* _jv_ctx, Jr3d r, float eye_x, float
         return;
 }
 
-static void shim_joy_r3d_camera_fps(void* _jv_ctx, Jr3d r, float pos_x, float pos_y, float pos_z, float yaw, float pitch, float fovy)
+static void shim_joy_r3d_camera_fps(void* _jv_ctx, R3dRenderer r, float pos_x, float pos_y, float pos_z, float yaw, float pitch, float fovy)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
@@ -2237,7 +2237,7 @@ static void shim_joy_r3d_camera_fps(void* _jv_ctx, Jr3d r, float pos_x, float po
         return;
 }
 
-static RenderMesh shim_joy_r3d_mesh_cube(void* _jv_ctx, Jr3d r, float w, float h, float d)
+static RenderMesh shim_joy_r3d_mesh_cube(void* _jv_ctx, R3dRenderer r, float w, float h, float d)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2253,7 +2253,7 @@ static RenderMesh shim_joy_r3d_mesh_cube(void* _jv_ctx, Jr3d r, float w, float h
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_sphere(void* _jv_ctx, Jr3d r, float radius, int slices, int stacks)
+static RenderMesh shim_joy_r3d_mesh_sphere(void* _jv_ctx, R3dRenderer r, float radius, int slices, int stacks)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2269,7 +2269,7 @@ static RenderMesh shim_joy_r3d_mesh_sphere(void* _jv_ctx, Jr3d r, float radius, 
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_plane(void* _jv_ctx, Jr3d r, float w, float d, int segs)
+static RenderMesh shim_joy_r3d_mesh_plane(void* _jv_ctx, R3dRenderer r, float w, float d, int segs)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2285,7 +2285,7 @@ static RenderMesh shim_joy_r3d_mesh_plane(void* _jv_ctx, Jr3d r, float w, float 
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_ramp(void* _jv_ctx, Jr3d r, float w, float l, float h)
+static RenderMesh shim_joy_r3d_mesh_ramp(void* _jv_ctx, R3dRenderer r, float w, float l, float h)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2301,7 +2301,7 @@ static RenderMesh shim_joy_r3d_mesh_ramp(void* _jv_ctx, Jr3d r, float w, float l
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_custom(void* _jv_ctx, Jr3d r, JoyConstRaw verts, int vertex_count)
+static RenderMesh shim_joy_r3d_mesh_custom(void* _jv_ctx, R3dRenderer r, JoyConstRaw verts, int vertex_count)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -2316,7 +2316,7 @@ static RenderMesh shim_joy_r3d_mesh_custom(void* _jv_ctx, Jr3d r, JoyConstRaw ve
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_quad(void* _jv_ctx, Jr3d r)
+static RenderMesh shim_joy_r3d_mesh_quad(void* _jv_ctx, R3dRenderer r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2329,7 +2329,7 @@ static RenderMesh shim_joy_r3d_mesh_quad(void* _jv_ctx, Jr3d r)
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_cube_wire(void* _jv_ctx, Jr3d r, float w, float h, float d)
+static RenderMesh shim_joy_r3d_mesh_cube_wire(void* _jv_ctx, R3dRenderer r, float w, float h, float d)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2345,7 +2345,7 @@ static RenderMesh shim_joy_r3d_mesh_cube_wire(void* _jv_ctx, Jr3d r, float w, fl
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_sphere_wire(void* _jv_ctx, Jr3d r, float radius, int slices, int stacks)
+static RenderMesh shim_joy_r3d_mesh_sphere_wire(void* _jv_ctx, R3dRenderer r, float radius, int slices, int stacks)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2361,7 +2361,7 @@ static RenderMesh shim_joy_r3d_mesh_sphere_wire(void* _jv_ctx, Jr3d r, float rad
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_plane_wire(void* _jv_ctx, Jr3d r, float w, float d, int segs)
+static RenderMesh shim_joy_r3d_mesh_plane_wire(void* _jv_ctx, R3dRenderer r, float w, float d, int segs)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2377,7 +2377,7 @@ static RenderMesh shim_joy_r3d_mesh_plane_wire(void* _jv_ctx, Jr3d r, float w, f
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_ramp_wire(void* _jv_ctx, Jr3d r, float w, float l, float h)
+static RenderMesh shim_joy_r3d_mesh_ramp_wire(void* _jv_ctx, R3dRenderer r, float w, float l, float h)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2393,7 +2393,7 @@ static RenderMesh shim_joy_r3d_mesh_ramp_wire(void* _jv_ctx, Jr3d r, float w, fl
         return _jv_out;
 }
 
-static void shim_joy_r3d_mesh_destroy(void* _jv_ctx, Jr3d r, RenderMesh m)
+static void shim_joy_r3d_mesh_destroy(void* _jv_ctx, R3dRenderer r, RenderMesh m)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -2407,7 +2407,7 @@ static void shim_joy_r3d_mesh_destroy(void* _jv_ctx, Jr3d r, RenderMesh m)
         return;
 }
 
-static GpuTexture shim_joy_r3d_create_texture(void* _jv_ctx, Jr3d r, int w, int h, JoyConstRaw rgba32, int flip)
+static GpuTexture shim_joy_r3d_create_texture(void* _jv_ctx, R3dRenderer r, int w, int h, JoyConstRaw rgba32, int flip)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -2424,7 +2424,7 @@ static GpuTexture shim_joy_r3d_create_texture(void* _jv_ctx, Jr3d r, int w, int 
         return _jv_out;
 }
 
-static GpuTexture shim_joy_r3d_gen_checkerboard(void* _jv_ctx, Jr3d r, int tile_size, int tile_count)
+static GpuTexture shim_joy_r3d_gen_checkerboard(void* _jv_ctx, R3dRenderer r, int tile_size, int tile_count)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -2439,7 +2439,7 @@ static GpuTexture shim_joy_r3d_gen_checkerboard(void* _jv_ctx, Jr3d r, int tile_
         return _jv_out;
 }
 
-static bool shim_joy_r3d_font_init(void* _jv_ctx, Jr3d r, const char* ttf_path, int pixel_height)
+static bool shim_joy_r3d_font_init(void* _jv_ctx, R3dRenderer r, const char* ttf_path, int pixel_height)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -2453,7 +2453,7 @@ static bool shim_joy_r3d_font_init(void* _jv_ctx, Jr3d r, const char* ttf_path, 
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r3d_font_draw_3d(void* _jv_ctx, Jr3d r, RenderMesh m, const char* text, float topLeft_x, float topLeft_y, float topLeft_z, float yaw, float pitch, float size)
+static bool shim_joy_r3d_font_draw_3d(void* _jv_ctx, R3dRenderer r, RenderMesh m, const char* text, float topLeft_x, float topLeft_y, float topLeft_z, float yaw, float pitch, float size)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -2473,7 +2473,7 @@ static bool shim_joy_r3d_font_draw_3d(void* _jv_ctx, Jr3d r, RenderMesh m, const
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_font_set_color(void* _jv_ctx, Jr3d r, uint8_t cr, uint8_t cg, uint8_t cb)
+static void shim_joy_r3d_font_set_color(void* _jv_ctx, R3dRenderer r, uint8_t cr, uint8_t cg, uint8_t cb)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2489,7 +2489,7 @@ static void shim_joy_r3d_font_set_color(void* _jv_ctx, Jr3d r, uint8_t cr, uint8
         return;
 }
 
-static bool shim_joy_r3d_font_draw_fixed(void* _jv_ctx, Jr3d r, RenderMesh m, const char* text, float topLeft_x, float topLeft_y, float topLeft_z, float size)
+static bool shim_joy_r3d_font_draw_fixed(void* _jv_ctx, R3dRenderer r, RenderMesh m, const char* text, float topLeft_x, float topLeft_y, float topLeft_z, float size)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
@@ -2507,7 +2507,7 @@ static bool shim_joy_r3d_font_draw_fixed(void* _jv_ctx, Jr3d r, RenderMesh m, co
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r3d_font_draw_billboard(void* _jv_ctx, Jr3d r, RenderMesh m, const char* text, float topLeft_x, float topLeft_y, float topLeft_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size)
+static bool shim_joy_r3d_font_draw_billboard(void* _jv_ctx, R3dRenderer r, RenderMesh m, const char* text, float topLeft_x, float topLeft_y, float topLeft_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size)
 {
         joy_value_t _jv_args[13];
         joy_value_t _jv_r;
@@ -2531,7 +2531,7 @@ static bool shim_joy_r3d_font_draw_billboard(void* _jv_ctx, Jr3d r, RenderMesh m
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r3d_font_draw_2d(void* _jv_ctx, Jr3d r, RenderMesh m, const char* text, float pixelX, float pixelY, float fontSize, float winW, float winH)
+static bool shim_joy_r3d_font_draw_2d(void* _jv_ctx, R3dRenderer r, RenderMesh m, const char* text, float pixelX, float pixelY, float fontSize, float winW, float winH)
 {
         joy_value_t _jv_args[8];
         joy_value_t _jv_r;
@@ -2550,7 +2550,7 @@ static bool shim_joy_r3d_font_draw_2d(void* _jv_ctx, Jr3d r, RenderMesh m, const
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r3d_font_draw_2d_color(void* _jv_ctx, Jr3d r, RenderMesh m, const char* text, float pixelX, float pixelY, float fontSize, float winW, float winH, uint8_t cr, uint8_t cg, uint8_t cb)
+static bool shim_joy_r3d_font_draw_2d_color(void* _jv_ctx, R3dRenderer r, RenderMesh m, const char* text, float pixelX, float pixelY, float fontSize, float winW, float winH, uint8_t cr, uint8_t cg, uint8_t cb)
 {
         joy_value_t _jv_args[11];
         joy_value_t _jv_r;
@@ -2572,7 +2572,7 @@ static bool shim_joy_r3d_font_draw_2d_color(void* _jv_ctx, Jr3d r, RenderMesh m,
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r3d_font_draw_2d_outline(void* _jv_ctx, Jr3d r, RenderMesh m, const char* text, float pixelX, float pixelY, float fontSize, float winW, float winH, uint8_t cr, uint8_t cg, uint8_t cb, uint8_t or_, uint8_t og, uint8_t ob, float outline)
+static bool shim_joy_r3d_font_draw_2d_outline(void* _jv_ctx, R3dRenderer r, RenderMesh m, const char* text, float pixelX, float pixelY, float fontSize, float winW, float winH, uint8_t cr, uint8_t cg, uint8_t cb, uint8_t or_, uint8_t og, uint8_t ob, float outline)
 {
         joy_value_t _jv_args[15];
         joy_value_t _jv_r;
@@ -2598,7 +2598,7 @@ static bool shim_joy_r3d_font_draw_2d_outline(void* _jv_ctx, Jr3d r, RenderMesh 
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_font_cache_set_limit(void* _jv_ctx, Jr3d r, int max_entries)
+static void shim_joy_r3d_font_cache_set_limit(void* _jv_ctx, R3dRenderer r, int max_entries)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -2612,7 +2612,7 @@ static void shim_joy_r3d_font_cache_set_limit(void* _jv_ctx, Jr3d r, int max_ent
         return;
 }
 
-static int shim_joy_r3d_font_cache_get_count(void* _jv_ctx, Jr3d r)
+static int shim_joy_r3d_font_cache_get_count(void* _jv_ctx, R3dRenderer r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2624,7 +2624,7 @@ static int shim_joy_r3d_font_cache_get_count(void* _jv_ctx, Jr3d r)
         return (int) _jv_r.as.i32;
 }
 
-static void shim_joy_r3d_font_cache_clear(void* _jv_ctx, Jr3d r)
+static void shim_joy_r3d_font_cache_clear(void* _jv_ctx, R3dRenderer r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2637,7 +2637,7 @@ static void shim_joy_r3d_font_cache_clear(void* _jv_ctx, Jr3d r)
         return;
 }
 
-static void shim_joy_r3d_font_cache_sweep(void* _jv_ctx, Jr3d r, int max_idle_frames)
+static void shim_joy_r3d_font_cache_sweep(void* _jv_ctx, R3dRenderer r, int max_idle_frames)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -2651,7 +2651,7 @@ static void shim_joy_r3d_font_cache_sweep(void* _jv_ctx, Jr3d r, int max_idle_fr
         return;
 }
 
-static void shim_joy_r3d_set_logical_presentation(void* _jv_ctx, Jr3d r, int w, int h)
+static void shim_joy_r3d_set_logical_presentation(void* _jv_ctx, R3dRenderer r, int w, int h)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -2666,7 +2666,7 @@ static void shim_joy_r3d_set_logical_presentation(void* _jv_ctx, Jr3d r, int w, 
         return;
 }
 
-static void shim_joy_r3d_set_logical_presentation_mode(void* _jv_ctx, Jr3d r, int w, int h, int mode)
+static void shim_joy_r3d_set_logical_presentation_mode(void* _jv_ctx, R3dRenderer r, int w, int h, int mode)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2682,12 +2682,12 @@ static void shim_joy_r3d_set_logical_presentation_mode(void* _jv_ctx, Jr3d r, in
         return;
 }
 
-static Jr3dButton shim_joy_r3d_button_create(void* _jv_ctx, float x, float y, float w, float h, const char* text)
+static R3dButton shim_joy_r3d_button_create(void* _jv_ctx, float x, float y, float w, float h, const char* text)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr3dButton _jv_out;
+        R3dButton _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_f64(x);
         _jv_args[1] = joy_v_f64(y);
@@ -2699,7 +2699,7 @@ static Jr3dButton shim_joy_r3d_button_create(void* _jv_ctx, float x, float y, fl
         return _jv_out;
 }
 
-static void shim_joy_r3d_button_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dButton btn, float winW, float winH)
+static void shim_joy_r3d_button_draw(void* _jv_ctx, R3dRenderer r, RenderMesh m, R3dButton btn, float winW, float winH)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -2716,7 +2716,7 @@ static void shim_joy_r3d_button_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dBu
         return;
 }
 
-static void shim_joy_r3d_button_draw_circle(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dButton btn, float winW, float winH)
+static void shim_joy_r3d_button_draw_circle(void* _jv_ctx, R3dRenderer r, RenderMesh m, R3dButton btn, float winW, float winH)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -2733,7 +2733,7 @@ static void shim_joy_r3d_button_draw_circle(void* _jv_ctx, Jr3d r, RenderMesh m,
         return;
 }
 
-static bool shim_joy_r3d_button_is_hovered(void* _jv_ctx, Jr3d r, Jr3dButton btn, float mx, float my)
+static bool shim_joy_r3d_button_is_hovered(void* _jv_ctx, R3dRenderer r, R3dButton btn, float mx, float my)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2748,7 +2748,7 @@ static bool shim_joy_r3d_button_is_hovered(void* _jv_ctx, Jr3d r, Jr3dButton btn
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r3d_button_is_pressed(void* _jv_ctx, Jr3d r, Jr3dButton btn, bool mouse_down, float mx, float my)
+static bool shim_joy_r3d_button_is_pressed(void* _jv_ctx, R3dRenderer r, R3dButton btn, bool mouse_down, float mx, float my)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -2764,7 +2764,7 @@ static bool shim_joy_r3d_button_is_pressed(void* _jv_ctx, Jr3d r, Jr3dButton btn
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_button_release(void* _jv_ctx, Jr3d r, Jr3dButton btn, float mx, float my)
+static void shim_joy_r3d_button_release(void* _jv_ctx, R3dRenderer r, R3dButton btn, float mx, float my)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2780,7 +2780,7 @@ static void shim_joy_r3d_button_release(void* _jv_ctx, Jr3d r, Jr3dButton btn, f
         return;
 }
 
-static void shim_joy_r3d_button_destroy(void* _jv_ctx, Jr3dButton btn)
+static void shim_joy_r3d_button_destroy(void* _jv_ctx, R3dButton btn)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2793,7 +2793,7 @@ static void shim_joy_r3d_button_destroy(void* _jv_ctx, Jr3dButton btn)
         return;
 }
 
-static void shim_joy_r3d_draw_rect_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float x, float y, float w, float h, uint8_t cr, uint8_t cg, uint8_t cb, float winW, float winH)
+static void shim_joy_r3d_draw_rect_2d(void* _jv_ctx, R3dRenderer r, RenderMesh m, float x, float y, float w, float h, uint8_t cr, uint8_t cg, uint8_t cb, float winW, float winH)
 {
         joy_value_t _jv_args[11];
         joy_value_t _jv_r;
@@ -2816,7 +2816,7 @@ static void shim_joy_r3d_draw_rect_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float
         return;
 }
 
-static void shim_joy_r3d_draw_mesh_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float cx, float cy, float sx, float sy, uint8_t cr, uint8_t cg, uint8_t cb, float winW, float winH)
+static void shim_joy_r3d_draw_mesh_2d(void* _jv_ctx, R3dRenderer r, RenderMesh m, float cx, float cy, float sx, float sy, uint8_t cr, uint8_t cg, uint8_t cb, float winW, float winH)
 {
         joy_value_t _jv_args[11];
         joy_value_t _jv_r;
@@ -2839,7 +2839,7 @@ static void shim_joy_r3d_draw_mesh_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float
         return;
 }
 
-static void shim_joy_r3d_draw_tex_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float x, float y, float w, float h, GpuTexture tex, float winW, float winH)
+static void shim_joy_r3d_draw_tex_2d(void* _jv_ctx, R3dRenderer r, RenderMesh m, float x, float y, float w, float h, GpuTexture tex, float winW, float winH)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -2860,7 +2860,7 @@ static void shim_joy_r3d_draw_tex_2d(void* _jv_ctx, Jr3d r, RenderMesh m, float 
         return;
 }
 
-static void shim_joy_r3d_draw_ui_texture(void* _jv_ctx, Jr3d r, RenderMesh m, const char* path, float x, float y, float w, float h, float winW, float winH)
+static void shim_joy_r3d_draw_ui_texture(void* _jv_ctx, R3dRenderer r, RenderMesh m, const char* path, float x, float y, float w, float h, float winW, float winH)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -2881,12 +2881,12 @@ static void shim_joy_r3d_draw_ui_texture(void* _jv_ctx, Jr3d r, RenderMesh m, co
         return;
 }
 
-static Jr3dLabel shim_joy_r3d_label_create(void* _jv_ctx, float x, float y, float fontSize, uint8_t cr, uint8_t cg, uint8_t cb, const char* text)
+static R3dLabel shim_joy_r3d_label_create(void* _jv_ctx, float x, float y, float fontSize, uint8_t cr, uint8_t cg, uint8_t cb, const char* text)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr3dLabel _jv_out;
+        R3dLabel _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_f64(x);
         _jv_args[1] = joy_v_f64(y);
@@ -2900,7 +2900,7 @@ static Jr3dLabel shim_joy_r3d_label_create(void* _jv_ctx, float x, float y, floa
         return _jv_out;
 }
 
-static void shim_joy_r3d_label_set_text(void* _jv_ctx, Jr3dLabel l, const char* text)
+static void shim_joy_r3d_label_set_text(void* _jv_ctx, R3dLabel l, const char* text)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -2914,7 +2914,7 @@ static void shim_joy_r3d_label_set_text(void* _jv_ctx, Jr3dLabel l, const char* 
         return;
 }
 
-static void shim_joy_r3d_label_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dLabel l, float winW, float winH)
+static void shim_joy_r3d_label_draw(void* _jv_ctx, R3dRenderer r, RenderMesh m, R3dLabel l, float winW, float winH)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -2931,7 +2931,7 @@ static void shim_joy_r3d_label_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dLab
         return;
 }
 
-static void shim_joy_r3d_label_destroy(void* _jv_ctx, Jr3dLabel l)
+static void shim_joy_r3d_label_destroy(void* _jv_ctx, R3dLabel l)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -2944,12 +2944,12 @@ static void shim_joy_r3d_label_destroy(void* _jv_ctx, Jr3dLabel l)
         return;
 }
 
-static Jr3dInput shim_joy_r3d_input_create(void* _jv_ctx, float x, float y, float w, float h, float fontSize, uint8_t cr, uint8_t cg, uint8_t cb, const char* text)
+static R3dInput shim_joy_r3d_input_create(void* _jv_ctx, float x, float y, float w, float h, float fontSize, uint8_t cr, uint8_t cg, uint8_t cb, const char* text)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr3dInput _jv_out;
+        R3dInput _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_f64(x);
         _jv_args[1] = joy_v_f64(y);
@@ -2965,7 +2965,7 @@ static Jr3dInput shim_joy_r3d_input_create(void* _jv_ctx, float x, float y, floa
         return _jv_out;
 }
 
-static void shim_joy_r3d_input_set_text(void* _jv_ctx, Jr3dInput inp, const char* text)
+static void shim_joy_r3d_input_set_text(void* _jv_ctx, R3dInput inp, const char* text)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -2979,7 +2979,7 @@ static void shim_joy_r3d_input_set_text(void* _jv_ctx, Jr3dInput inp, const char
         return;
 }
 
-static bool shim_joy_r3d_input_is_hovered(void* _jv_ctx, Jr3d r, Jr3dInput inp, float mx, float my)
+static bool shim_joy_r3d_input_is_hovered(void* _jv_ctx, R3dRenderer r, R3dInput inp, float mx, float my)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -2994,7 +2994,7 @@ static bool shim_joy_r3d_input_is_hovered(void* _jv_ctx, Jr3d r, Jr3dInput inp, 
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_input_focus(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_focus(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3007,7 +3007,7 @@ static void shim_joy_r3d_input_focus(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static void shim_joy_r3d_input_defocus(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_defocus(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3020,7 +3020,7 @@ static void shim_joy_r3d_input_defocus(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static bool shim_joy_r3d_input_is_focused(void* _jv_ctx, Jr3dInput inp)
+static bool shim_joy_r3d_input_is_focused(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3032,7 +3032,7 @@ static bool shim_joy_r3d_input_is_focused(void* _jv_ctx, Jr3dInput inp)
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_input_start_text_input(void* _jv_ctx, Jr3d r, Jr3dInput inp)
+static void shim_joy_r3d_input_start_text_input(void* _jv_ctx, R3dRenderer r, R3dInput inp)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3046,7 +3046,7 @@ static void shim_joy_r3d_input_start_text_input(void* _jv_ctx, Jr3d r, Jr3dInput
         return;
 }
 
-static void shim_joy_r3d_input_stop_text_input(void* _jv_ctx, Jr3d r, Jr3dInput inp)
+static void shim_joy_r3d_input_stop_text_input(void* _jv_ctx, R3dRenderer r, R3dInput inp)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3060,7 +3060,7 @@ static void shim_joy_r3d_input_stop_text_input(void* _jv_ctx, Jr3d r, Jr3dInput 
         return;
 }
 
-static void shim_joy_r3d_input_insert(void* _jv_ctx, Jr3dInput inp, const char* s)
+static void shim_joy_r3d_input_insert(void* _jv_ctx, R3dInput inp, const char* s)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3074,7 +3074,7 @@ static void shim_joy_r3d_input_insert(void* _jv_ctx, Jr3dInput inp, const char* 
         return;
 }
 
-static void shim_joy_r3d_input_backspace(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_backspace(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3087,7 +3087,7 @@ static void shim_joy_r3d_input_backspace(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static void shim_joy_r3d_input_delete(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_delete(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3100,7 +3100,7 @@ static void shim_joy_r3d_input_delete(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static void shim_joy_r3d_input_cursor_left(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_cursor_left(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3113,7 +3113,7 @@ static void shim_joy_r3d_input_cursor_left(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static void shim_joy_r3d_input_cursor_right(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_cursor_right(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3126,7 +3126,7 @@ static void shim_joy_r3d_input_cursor_right(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static void shim_joy_r3d_input_cursor_home(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_cursor_home(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3139,7 +3139,7 @@ static void shim_joy_r3d_input_cursor_home(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static void shim_joy_r3d_input_cursor_end(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_cursor_end(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3152,7 +3152,7 @@ static void shim_joy_r3d_input_cursor_end(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static void shim_joy_r3d_input_click(void* _jv_ctx, Jr3d r, Jr3dInput inp, float mx, float my)
+static void shim_joy_r3d_input_click(void* _jv_ctx, R3dRenderer r, R3dInput inp, float mx, float my)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3168,7 +3168,7 @@ static void shim_joy_r3d_input_click(void* _jv_ctx, Jr3d r, Jr3dInput inp, float
         return;
 }
 
-static bool shim_joy_r3d_input_handle_event(void* _jv_ctx, Jr3d r, Jr3dInput inp, SdlEvent event)
+static bool shim_joy_r3d_input_handle_event(void* _jv_ctx, R3dRenderer r, R3dInput inp, SdlEvent event)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -3182,7 +3182,7 @@ static bool shim_joy_r3d_input_handle_event(void* _jv_ctx, Jr3d r, Jr3dInput inp
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_input_submit(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_submit(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3195,7 +3195,7 @@ static void shim_joy_r3d_input_submit(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static void shim_joy_r3d_input_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dInput inp, float winW, float winH)
+static void shim_joy_r3d_input_draw(void* _jv_ctx, R3dRenderer r, RenderMesh m, R3dInput inp, float winW, float winH)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -3212,7 +3212,7 @@ static void shim_joy_r3d_input_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dInp
         return;
 }
 
-static void shim_joy_r3d_input_destroy(void* _jv_ctx, Jr3dInput inp)
+static void shim_joy_r3d_input_destroy(void* _jv_ctx, R3dInput inp)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3225,12 +3225,12 @@ static void shim_joy_r3d_input_destroy(void* _jv_ctx, Jr3dInput inp)
         return;
 }
 
-static Jr3dComboboxInput shim_joy_r3d_combobox_input_create(void* _jv_ctx, float x, float y, float w, float h, float fontSize, uint8_t cr, uint8_t cg, uint8_t cb, const char* text)
+static R3dComboboxInput shim_joy_r3d_combobox_input_create(void* _jv_ctx, float x, float y, float w, float h, float fontSize, uint8_t cr, uint8_t cg, uint8_t cb, const char* text)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr3dComboboxInput _jv_out;
+        R3dComboboxInput _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_f64(x);
         _jv_args[1] = joy_v_f64(y);
@@ -3246,7 +3246,7 @@ static Jr3dComboboxInput shim_joy_r3d_combobox_input_create(void* _jv_ctx, float
         return _jv_out;
 }
 
-static void shim_joy_r3d_combobox_input_destroy(void* _jv_ctx, Jr3dComboboxInput ci)
+static void shim_joy_r3d_combobox_input_destroy(void* _jv_ctx, R3dComboboxInput ci)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3259,7 +3259,7 @@ static void shim_joy_r3d_combobox_input_destroy(void* _jv_ctx, Jr3dComboboxInput
         return;
 }
 
-static void shim_joy_r3d_combobox_input_add_item(void* _jv_ctx, Jr3dComboboxInput ci, const char* str)
+static void shim_joy_r3d_combobox_input_add_item(void* _jv_ctx, R3dComboboxInput ci, const char* str)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3273,7 +3273,7 @@ static void shim_joy_r3d_combobox_input_add_item(void* _jv_ctx, Jr3dComboboxInpu
         return;
 }
 
-static void shim_joy_r3d_combobox_input_clear_items(void* _jv_ctx, Jr3dComboboxInput ci)
+static void shim_joy_r3d_combobox_input_clear_items(void* _jv_ctx, R3dComboboxInput ci)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3286,7 +3286,7 @@ static void shim_joy_r3d_combobox_input_clear_items(void* _jv_ctx, Jr3dComboboxI
         return;
 }
 
-static void shim_joy_r3d_combobox_input_set_text(void* _jv_ctx, Jr3dComboboxInput ci, const char* str)
+static void shim_joy_r3d_combobox_input_set_text(void* _jv_ctx, R3dComboboxInput ci, const char* str)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3300,7 +3300,7 @@ static void shim_joy_r3d_combobox_input_set_text(void* _jv_ctx, Jr3dComboboxInpu
         return;
 }
 
-static int shim_joy_r3d_combobox_input_hit_item(void* _jv_ctx, Jr3dComboboxInput ci, float x, float y)
+static int shim_joy_r3d_combobox_input_hit_item(void* _jv_ctx, R3dComboboxInput ci, float x, float y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -3314,7 +3314,7 @@ static int shim_joy_r3d_combobox_input_hit_item(void* _jv_ctx, Jr3dComboboxInput
         return (int) _jv_r.as.i32;
 }
 
-static bool shim_joy_r3d_combobox_input_handle_event(void* _jv_ctx, Jr3d r, Jr3dComboboxInput ci, SdlEvent event)
+static bool shim_joy_r3d_combobox_input_handle_event(void* _jv_ctx, R3dRenderer r, R3dComboboxInput ci, SdlEvent event)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -3328,7 +3328,7 @@ static bool shim_joy_r3d_combobox_input_handle_event(void* _jv_ctx, Jr3d r, Jr3d
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_combobox_input_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dComboboxInput ci, float winW, float winH)
+static void shim_joy_r3d_combobox_input_draw(void* _jv_ctx, R3dRenderer r, RenderMesh m, R3dComboboxInput ci, float winW, float winH)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -3345,7 +3345,7 @@ static void shim_joy_r3d_combobox_input_draw(void* _jv_ctx, Jr3d r, RenderMesh m
         return;
 }
 
-static void shim_joy_r3d_combobox_input_draw_dropdown(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dComboboxInput ci, float winW, float winH)
+static void shim_joy_r3d_combobox_input_draw_dropdown(void* _jv_ctx, R3dRenderer r, RenderMesh m, R3dComboboxInput ci, float winW, float winH)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -3362,12 +3362,12 @@ static void shim_joy_r3d_combobox_input_draw_dropdown(void* _jv_ctx, Jr3d r, Ren
         return;
 }
 
-static Jr3dSlider shim_joy_r3d_slider_create(void* _jv_ctx, float x, float y, float w, float h, float min, float max, float initial)
+static R3dSlider shim_joy_r3d_slider_create(void* _jv_ctx, float x, float y, float w, float h, float min, float max, float initial)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr3dSlider _jv_out;
+        R3dSlider _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_f64(x);
         _jv_args[1] = joy_v_f64(y);
@@ -3381,7 +3381,7 @@ static Jr3dSlider shim_joy_r3d_slider_create(void* _jv_ctx, float x, float y, fl
         return _jv_out;
 }
 
-static void shim_joy_r3d_slider_destroy(void* _jv_ctx, Jr3dSlider s)
+static void shim_joy_r3d_slider_destroy(void* _jv_ctx, R3dSlider s)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3394,7 +3394,7 @@ static void shim_joy_r3d_slider_destroy(void* _jv_ctx, Jr3dSlider s)
         return;
 }
 
-static void shim_joy_r3d_slider_set_value(void* _jv_ctx, Jr3dSlider s, float v)
+static void shim_joy_r3d_slider_set_value(void* _jv_ctx, R3dSlider s, float v)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3408,7 +3408,7 @@ static void shim_joy_r3d_slider_set_value(void* _jv_ctx, Jr3dSlider s, float v)
         return;
 }
 
-static float shim_joy_r3d_slider_get_value(void* _jv_ctx, Jr3dSlider s)
+static float shim_joy_r3d_slider_get_value(void* _jv_ctx, R3dSlider s)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3420,7 +3420,7 @@ static float shim_joy_r3d_slider_get_value(void* _jv_ctx, Jr3dSlider s)
         return (float) _jv_r.as.f64;
 }
 
-static void shim_joy_r3d_slider_set_colors(void* _jv_ctx, Jr3dSlider s, uint8_t track_r, uint8_t track_g, uint8_t track_b, uint8_t track_a, uint8_t fill_r, uint8_t fill_g, uint8_t fill_b, uint8_t fill_a, uint8_t thumb_r, uint8_t thumb_g, uint8_t thumb_b, uint8_t thumb_a, uint8_t thumb_hover_r, uint8_t thumb_hover_g, uint8_t thumb_hover_b, uint8_t thumb_hover_a)
+static void shim_joy_r3d_slider_set_colors(void* _jv_ctx, R3dSlider s, uint8_t track_r, uint8_t track_g, uint8_t track_b, uint8_t track_a, uint8_t fill_r, uint8_t fill_g, uint8_t fill_b, uint8_t fill_a, uint8_t thumb_r, uint8_t thumb_g, uint8_t thumb_b, uint8_t thumb_a, uint8_t thumb_hover_r, uint8_t thumb_hover_g, uint8_t thumb_hover_b, uint8_t thumb_hover_a)
 {
         joy_value_t _jv_args[17];
         joy_value_t _jv_r;
@@ -3449,7 +3449,7 @@ static void shim_joy_r3d_slider_set_colors(void* _jv_ctx, Jr3dSlider s, uint8_t 
         return;
 }
 
-static void shim_joy_r3d_slider_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dSlider s, float winW, float winH)
+static void shim_joy_r3d_slider_draw(void* _jv_ctx, R3dRenderer r, RenderMesh m, R3dSlider s, float winW, float winH)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -3466,7 +3466,7 @@ static void shim_joy_r3d_slider_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dSl
         return;
 }
 
-static bool shim_joy_r3d_slider_is_pressed(void* _jv_ctx, Jr3d r, Jr3dSlider s, float x, float y)
+static bool shim_joy_r3d_slider_is_pressed(void* _jv_ctx, R3dRenderer r, R3dSlider s, float x, float y)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3481,7 +3481,7 @@ static bool shim_joy_r3d_slider_is_pressed(void* _jv_ctx, Jr3d r, Jr3dSlider s, 
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_slider_set_pressed(void* _jv_ctx, Jr3dSlider s, bool v)
+static void shim_joy_r3d_slider_set_pressed(void* _jv_ctx, R3dSlider s, bool v)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3495,7 +3495,7 @@ static void shim_joy_r3d_slider_set_pressed(void* _jv_ctx, Jr3dSlider s, bool v)
         return;
 }
 
-static void shim_joy_r3d_slider_drag_move(void* _jv_ctx, Jr3d r, Jr3dSlider s, float x, float y)
+static void shim_joy_r3d_slider_drag_move(void* _jv_ctx, R3dRenderer r, R3dSlider s, float x, float y)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3511,7 +3511,7 @@ static void shim_joy_r3d_slider_drag_move(void* _jv_ctx, Jr3d r, Jr3dSlider s, f
         return;
 }
 
-static bool shim_joy_r3d_slider_is_hovered(void* _jv_ctx, Jr3d r, Jr3dSlider s, float x, float y)
+static bool shim_joy_r3d_slider_is_hovered(void* _jv_ctx, R3dRenderer r, R3dSlider s, float x, float y)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3526,7 +3526,7 @@ static bool shim_joy_r3d_slider_is_hovered(void* _jv_ctx, Jr3d r, Jr3dSlider s, 
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_slider_set_hovered(void* _jv_ctx, Jr3dSlider s, bool v)
+static void shim_joy_r3d_slider_set_hovered(void* _jv_ctx, R3dSlider s, bool v)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3540,12 +3540,12 @@ static void shim_joy_r3d_slider_set_hovered(void* _jv_ctx, Jr3dSlider s, bool v)
         return;
 }
 
-static Jr3dCheckbox shim_joy_r3d_checkbox_create(void* _jv_ctx, float x, float y, float size, const char* label)
+static R3dCheckbox shim_joy_r3d_checkbox_create(void* _jv_ctx, float x, float y, float size, const char* label)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jr3dCheckbox _jv_out;
+        R3dCheckbox _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_f64(x);
         _jv_args[1] = joy_v_f64(y);
@@ -3556,7 +3556,7 @@ static Jr3dCheckbox shim_joy_r3d_checkbox_create(void* _jv_ctx, float x, float y
         return _jv_out;
 }
 
-static void shim_joy_r3d_checkbox_destroy(void* _jv_ctx, Jr3dCheckbox cb)
+static void shim_joy_r3d_checkbox_destroy(void* _jv_ctx, R3dCheckbox cb)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3569,7 +3569,7 @@ static void shim_joy_r3d_checkbox_destroy(void* _jv_ctx, Jr3dCheckbox cb)
         return;
 }
 
-static void shim_joy_r3d_checkbox_set_state(void* _jv_ctx, Jr3dCheckbox cb, int32_t state)
+static void shim_joy_r3d_checkbox_set_state(void* _jv_ctx, R3dCheckbox cb, int32_t state)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3583,7 +3583,7 @@ static void shim_joy_r3d_checkbox_set_state(void* _jv_ctx, Jr3dCheckbox cb, int3
         return;
 }
 
-static int32_t shim_joy_r3d_checkbox_get_state(void* _jv_ctx, Jr3dCheckbox cb)
+static int32_t shim_joy_r3d_checkbox_get_state(void* _jv_ctx, R3dCheckbox cb)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3595,7 +3595,7 @@ static int32_t shim_joy_r3d_checkbox_get_state(void* _jv_ctx, Jr3dCheckbox cb)
         return (joy_r3d_checkbox_state_t) _jv_r.as.i32;
 }
 
-static void shim_joy_r3d_checkbox_toggle(void* _jv_ctx, Jr3dCheckbox cb)
+static void shim_joy_r3d_checkbox_toggle(void* _jv_ctx, R3dCheckbox cb)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -3608,7 +3608,7 @@ static void shim_joy_r3d_checkbox_toggle(void* _jv_ctx, Jr3dCheckbox cb)
         return;
 }
 
-static bool shim_joy_r3d_checkbox_is_pressed(void* _jv_ctx, Jr3d r, Jr3dCheckbox cb, float x, float y)
+static bool shim_joy_r3d_checkbox_is_pressed(void* _jv_ctx, R3dRenderer r, R3dCheckbox cb, float x, float y)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3623,7 +3623,7 @@ static bool shim_joy_r3d_checkbox_is_pressed(void* _jv_ctx, Jr3d r, Jr3dCheckbox
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_checkbox_set_hovered(void* _jv_ctx, Jr3dCheckbox cb, bool v)
+static void shim_joy_r3d_checkbox_set_hovered(void* _jv_ctx, R3dCheckbox cb, bool v)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -3637,7 +3637,7 @@ static void shim_joy_r3d_checkbox_set_hovered(void* _jv_ctx, Jr3dCheckbox cb, bo
         return;
 }
 
-static bool shim_joy_r3d_checkbox_is_hovered(void* _jv_ctx, Jr3d r, Jr3dCheckbox cb, float x, float y)
+static bool shim_joy_r3d_checkbox_is_hovered(void* _jv_ctx, R3dRenderer r, R3dCheckbox cb, float x, float y)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3652,7 +3652,7 @@ static bool shim_joy_r3d_checkbox_is_hovered(void* _jv_ctx, Jr3d r, Jr3dCheckbox
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r3d_checkbox_set_colors(void* _jv_ctx, Jr3dCheckbox cb, uint8_t box_r, uint8_t box_g, uint8_t box_b, uint8_t box_a, uint8_t check_r, uint8_t check_g, uint8_t check_b, uint8_t check_a, uint8_t hover_r, uint8_t hover_g, uint8_t hover_b, uint8_t hover_a)
+static void shim_joy_r3d_checkbox_set_colors(void* _jv_ctx, R3dCheckbox cb, uint8_t box_r, uint8_t box_g, uint8_t box_b, uint8_t box_a, uint8_t check_r, uint8_t check_g, uint8_t check_b, uint8_t check_a, uint8_t hover_r, uint8_t hover_g, uint8_t hover_b, uint8_t hover_a)
 {
         joy_value_t _jv_args[13];
         joy_value_t _jv_r;
@@ -3677,7 +3677,7 @@ static void shim_joy_r3d_checkbox_set_colors(void* _jv_ctx, Jr3dCheckbox cb, uin
         return;
 }
 
-static void shim_joy_r3d_checkbox_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3dCheckbox cb, float winW, float winH)
+static void shim_joy_r3d_checkbox_draw(void* _jv_ctx, R3dRenderer r, RenderMesh m, R3dCheckbox cb, float winW, float winH)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -3694,7 +3694,7 @@ static void shim_joy_r3d_checkbox_draw(void* _jv_ctx, Jr3d r, RenderMesh m, Jr3d
         return;
 }
 
-static void shim_joy_r3d_draw_mesh(void* _jv_ctx, Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static void shim_joy_r3d_draw_mesh(void* _jv_ctx, R3dRenderer r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
         joy_value_t _jv_args[12];
         joy_value_t _jv_r;
@@ -3718,7 +3718,7 @@ static void shim_joy_r3d_draw_mesh(void* _jv_ctx, Jr3d r, RenderMesh m, float po
         return;
 }
 
-static void shim_joy_r3d_draw_mesh_tex(void* _jv_ctx, Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, GpuTexture tex)
+static void shim_joy_r3d_draw_mesh_tex(void* _jv_ctx, R3dRenderer r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, GpuTexture tex)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -3739,7 +3739,7 @@ static void shim_joy_r3d_draw_mesh_tex(void* _jv_ctx, Jr3d r, RenderMesh m, floa
         return;
 }
 
-static void shim_joy_r3d_draw_mesh_tex_basis(void* _jv_ctx, Jr3d r, RenderMesh m, float center_x, float center_y, float center_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size, GpuTexture tex)
+static void shim_joy_r3d_draw_mesh_tex_basis(void* _jv_ctx, R3dRenderer r, RenderMesh m, float center_x, float center_y, float center_z, float right_x, float right_y, float right_z, float up_x, float up_y, float up_z, float size, GpuTexture tex)
 {
         joy_value_t _jv_args[13];
         joy_value_t _jv_r;
@@ -3764,7 +3764,7 @@ static void shim_joy_r3d_draw_mesh_tex_basis(void* _jv_ctx, Jr3d r, RenderMesh m
         return;
 }
 
-static void shim_joy_r3d_draw_grid(void* _jv_ctx, Jr3d r, int slices, float spacing, float line_width)
+static void shim_joy_r3d_draw_grid(void* _jv_ctx, R3dRenderer r, int slices, float spacing, float line_width)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3780,7 +3780,7 @@ static void shim_joy_r3d_draw_grid(void* _jv_ctx, Jr3d r, int slices, float spac
         return;
 }
 
-static void shim_joy_r3d_draw_mesh_solid(void* _jv_ctx, Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static void shim_joy_r3d_draw_mesh_solid(void* _jv_ctx, R3dRenderer r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
         joy_value_t _jv_args[12];
         joy_value_t _jv_r;
@@ -3804,7 +3804,7 @@ static void shim_joy_r3d_draw_mesh_solid(void* _jv_ctx, Jr3d r, RenderMesh m, fl
         return;
 }
 
-static void shim_joy_r3d_draw_wire(void* _jv_ctx, Jr3d r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
+static void shim_joy_r3d_draw_wire(void* _jv_ctx, R3dRenderer r, RenderMesh m, float pos_x, float pos_y, float pos_z, float scale_x, float scale_y, float scale_z, uint8_t color_r, uint8_t color_g, uint8_t color_b, uint8_t color_a)
 {
         joy_value_t _jv_args[12];
         joy_value_t _jv_r;
@@ -3862,7 +3862,7 @@ static GpuPipeline shim_joy_r3d_create_lighting_pipeline(void* _jv_ctx, GpuDevic
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_cube_lit(void* _jv_ctx, Jr3d r, float w, float h, float d)
+static RenderMesh shim_joy_r3d_mesh_cube_lit(void* _jv_ctx, R3dRenderer r, float w, float h, float d)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3878,7 +3878,7 @@ static RenderMesh shim_joy_r3d_mesh_cube_lit(void* _jv_ctx, Jr3d r, float w, flo
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_sphere_lit(void* _jv_ctx, Jr3d r, float radius, int slices, int stacks)
+static RenderMesh shim_joy_r3d_mesh_sphere_lit(void* _jv_ctx, R3dRenderer r, float radius, int slices, int stacks)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3894,7 +3894,7 @@ static RenderMesh shim_joy_r3d_mesh_sphere_lit(void* _jv_ctx, Jr3d r, float radi
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_plane_lit(void* _jv_ctx, Jr3d r, float w, float d, int segs)
+static RenderMesh shim_joy_r3d_mesh_plane_lit(void* _jv_ctx, R3dRenderer r, float w, float d, int segs)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3910,7 +3910,7 @@ static RenderMesh shim_joy_r3d_mesh_plane_lit(void* _jv_ctx, Jr3d r, float w, fl
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_ramp_lit(void* _jv_ctx, Jr3d r, float w, float l, float h)
+static RenderMesh shim_joy_r3d_mesh_ramp_lit(void* _jv_ctx, R3dRenderer r, float w, float l, float h)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -3926,7 +3926,7 @@ static RenderMesh shim_joy_r3d_mesh_ramp_lit(void* _jv_ctx, Jr3d r, float w, flo
         return _jv_out;
 }
 
-static RenderMesh shim_joy_r3d_mesh_custom_lit(void* _jv_ctx, Jr3d r, JoyConstRaw verts, int vertex_count)
+static RenderMesh shim_joy_r3d_mesh_custom_lit(void* _jv_ctx, R3dRenderer r, JoyConstRaw verts, int vertex_count)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4642,12 +4642,12 @@ static Gjk3dCollider shim_joy_collision_gjk3d_init_cone(void* _jv_ctx, float pos
         return _jv_out;
 }
 
-static Janimator shim_joy_scene_animator_create(void* _jv_ctx, Jr2d r2d)
+static Animator shim_joy_scene_animator_create(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Janimator _jv_out;
+        Animator _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_r = joy_api_call("joy_scene_animator_create", _jv_args, 1, &_jv_st);
@@ -4655,7 +4655,7 @@ static Janimator shim_joy_scene_animator_create(void* _jv_ctx, Jr2d r2d)
         return _jv_out;
 }
 
-static void shim_joy_scene_animator_destroy(void* _jv_ctx, Janimator anim)
+static void shim_joy_scene_animator_destroy(void* _jv_ctx, Animator anim)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -4668,7 +4668,7 @@ static void shim_joy_scene_animator_destroy(void* _jv_ctx, Janimator anim)
         return;
 }
 
-static void shim_joy_scene_animator_set_float(void* _jv_ctx, Janimator anim, const char* name, float v)
+static void shim_joy_scene_animator_set_float(void* _jv_ctx, Animator anim, const char* name, float v)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4683,7 +4683,7 @@ static void shim_joy_scene_animator_set_float(void* _jv_ctx, Janimator anim, con
         return;
 }
 
-static void shim_joy_scene_animator_set_int(void* _jv_ctx, Janimator anim, const char* name, int v)
+static void shim_joy_scene_animator_set_int(void* _jv_ctx, Animator anim, const char* name, int v)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4698,7 +4698,7 @@ static void shim_joy_scene_animator_set_int(void* _jv_ctx, Janimator anim, const
         return;
 }
 
-static void shim_joy_scene_animator_set_bool(void* _jv_ctx, Janimator anim, const char* name, bool v)
+static void shim_joy_scene_animator_set_bool(void* _jv_ctx, Animator anim, const char* name, bool v)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4713,7 +4713,7 @@ static void shim_joy_scene_animator_set_bool(void* _jv_ctx, Janimator anim, cons
         return;
 }
 
-static void shim_joy_scene_animator_set_trigger(void* _jv_ctx, Janimator anim, const char* name)
+static void shim_joy_scene_animator_set_trigger(void* _jv_ctx, Animator anim, const char* name)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -4727,7 +4727,7 @@ static void shim_joy_scene_animator_set_trigger(void* _jv_ctx, Janimator anim, c
         return;
 }
 
-static float shim_joy_scene_animator_get_float(void* _jv_ctx, Janimator anim, const char* name)
+static float shim_joy_scene_animator_get_float(void* _jv_ctx, Animator anim, const char* name)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -4740,7 +4740,7 @@ static float shim_joy_scene_animator_get_float(void* _jv_ctx, Janimator anim, co
         return (float) _jv_r.as.f64;
 }
 
-static int shim_joy_scene_animator_get_int(void* _jv_ctx, Janimator anim, const char* name)
+static int shim_joy_scene_animator_get_int(void* _jv_ctx, Animator anim, const char* name)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -4753,7 +4753,7 @@ static int shim_joy_scene_animator_get_int(void* _jv_ctx, Janimator anim, const 
         return (int) _jv_r.as.i32;
 }
 
-static bool shim_joy_scene_animator_get_bool(void* _jv_ctx, Janimator anim, const char* name)
+static bool shim_joy_scene_animator_get_bool(void* _jv_ctx, Animator anim, const char* name)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -4766,7 +4766,7 @@ static bool shim_joy_scene_animator_get_bool(void* _jv_ctx, Janimator anim, cons
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_scene_animator_add_state(void* _jv_ctx, Janimator anim, const char* name)
+static void shim_joy_scene_animator_add_state(void* _jv_ctx, Animator anim, const char* name)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -4780,7 +4780,7 @@ static void shim_joy_scene_animator_add_state(void* _jv_ctx, Janimator anim, con
         return;
 }
 
-static void shim_joy_scene_animator_set_default_state(void* _jv_ctx, Janimator anim, const char* name)
+static void shim_joy_scene_animator_set_default_state(void* _jv_ctx, Animator anim, const char* name)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -4794,7 +4794,7 @@ static void shim_joy_scene_animator_set_default_state(void* _jv_ctx, Janimator a
         return;
 }
 
-static void shim_joy_scene_animator_state_add_clip(void* _jv_ctx, Janimator anim, const char* state_name, const char* image_path, float duration, float src_rect_x, float src_rect_y, float src_rect_w, float src_rect_h)
+static void shim_joy_scene_animator_state_add_clip(void* _jv_ctx, Animator anim, const char* state_name, const char* image_path, float duration, float src_rect_x, float src_rect_y, float src_rect_w, float src_rect_h)
 {
         joy_value_t _jv_args[8];
         joy_value_t _jv_r;
@@ -4814,7 +4814,7 @@ static void shim_joy_scene_animator_state_add_clip(void* _jv_ctx, Janimator anim
         return;
 }
 
-static void shim_joy_scene_animator_state_add_color(void* _jv_ctx, Janimator anim, const char* state_name, float duration, int w, int h, uint8_t r, uint8_t g, uint8_t b, uint8_t a)
+static void shim_joy_scene_animator_state_add_color(void* _jv_ctx, Animator anim, const char* state_name, float duration, int w, int h, uint8_t r, uint8_t g, uint8_t b, uint8_t a)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -4835,7 +4835,7 @@ static void shim_joy_scene_animator_state_add_color(void* _jv_ctx, Janimator ani
         return;
 }
 
-static void shim_joy_scene_animator_state_set_loop(void* _jv_ctx, Janimator anim, const char* state_name, bool loop)
+static void shim_joy_scene_animator_state_set_loop(void* _jv_ctx, Animator anim, const char* state_name, bool loop)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4850,7 +4850,7 @@ static void shim_joy_scene_animator_state_set_loop(void* _jv_ctx, Janimator anim
         return;
 }
 
-static void shim_joy_scene_animator_state_set_speed(void* _jv_ctx, Janimator anim, const char* state_name, float speed)
+static void shim_joy_scene_animator_state_set_speed(void* _jv_ctx, Animator anim, const char* state_name, float speed)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4865,7 +4865,7 @@ static void shim_joy_scene_animator_state_set_speed(void* _jv_ctx, Janimator ani
         return;
 }
 
-static void shim_joy_scene_animator_state_set_blend(void* _jv_ctx, Janimator anim, const char* state_name, const char* param_name)
+static void shim_joy_scene_animator_state_set_blend(void* _jv_ctx, Animator anim, const char* state_name, const char* param_name)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4880,7 +4880,7 @@ static void shim_joy_scene_animator_state_set_blend(void* _jv_ctx, Janimator ani
         return;
 }
 
-static void shim_joy_scene_animator_state_add_motion(void* _jv_ctx, Janimator anim, const char* state_name, const char* image_path, float duration, float src_rect_x, float src_rect_y, float src_rect_w, float src_rect_h, float threshold)
+static void shim_joy_scene_animator_state_add_motion(void* _jv_ctx, Animator anim, const char* state_name, const char* image_path, float duration, float src_rect_x, float src_rect_y, float src_rect_w, float src_rect_h, float threshold)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -4901,7 +4901,7 @@ static void shim_joy_scene_animator_state_add_motion(void* _jv_ctx, Janimator an
         return;
 }
 
-static int shim_joy_scene_animator_add_transition(void* _jv_ctx, Janimator anim, const char* from, const char* to)
+static int shim_joy_scene_animator_add_transition(void* _jv_ctx, Animator anim, const char* from, const char* to)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4915,7 +4915,7 @@ static int shim_joy_scene_animator_add_transition(void* _jv_ctx, Janimator anim,
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_scene_animator_add_any_transition(void* _jv_ctx, Janimator anim, const char* to)
+static int shim_joy_scene_animator_add_any_transition(void* _jv_ctx, Animator anim, const char* to)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -4928,7 +4928,7 @@ static int shim_joy_scene_animator_add_any_transition(void* _jv_ctx, Janimator a
         return (int) _jv_r.as.i32;
 }
 
-static void shim_joy_scene_animator_transition_add_cond(void* _jv_ctx, Janimator anim, int trans_idx, const char* param_name, int mode, float threshold)
+static void shim_joy_scene_animator_transition_add_cond(void* _jv_ctx, Animator anim, int trans_idx, const char* param_name, int mode, float threshold)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -4945,7 +4945,7 @@ static void shim_joy_scene_animator_transition_add_cond(void* _jv_ctx, Janimator
         return;
 }
 
-static void shim_joy_scene_animator_transition_set_exit_time(void* _jv_ctx, Janimator anim, int trans_idx, float seconds)
+static void shim_joy_scene_animator_transition_set_exit_time(void* _jv_ctx, Animator anim, int trans_idx, float seconds)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4960,7 +4960,7 @@ static void shim_joy_scene_animator_transition_set_exit_time(void* _jv_ctx, Jani
         return;
 }
 
-static void shim_joy_scene_animator_update(void* _jv_ctx, Janimator anim, float dt)
+static void shim_joy_scene_animator_update(void* _jv_ctx, Animator anim, float dt)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -4974,7 +4974,7 @@ static void shim_joy_scene_animator_update(void* _jv_ctx, Janimator anim, float 
         return;
 }
 
-static void shim_joy_scene_animator_draw(void* _jv_ctx, Janimator anim, float x, float y)
+static void shim_joy_scene_animator_draw(void* _jv_ctx, Animator anim, float x, float y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -4989,7 +4989,7 @@ static void shim_joy_scene_animator_draw(void* _jv_ctx, Janimator anim, float x,
         return;
 }
 
-static void shim_joy_scene_animator_set_flip_h(void* _jv_ctx, Janimator anim, bool flip)
+static void shim_joy_scene_animator_set_flip_h(void* _jv_ctx, Animator anim, bool flip)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5003,12 +5003,12 @@ static void shim_joy_scene_animator_set_flip_h(void* _jv_ctx, Janimator anim, bo
         return;
 }
 
-static JspineAsset shim_joy_r2d_spine_asset_load(void* _jv_ctx, Jr2d r2d, const char* atlas_path, const char* skeleton_path, float scale)
+static SpineAsset shim_joy_r2d_spine_asset_load(void* _jv_ctx, R2dRenderer r2d, const char* atlas_path, const char* skeleton_path, float scale)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JspineAsset _jv_out;
+        SpineAsset _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_str(atlas_path);
@@ -5019,7 +5019,7 @@ static JspineAsset shim_joy_r2d_spine_asset_load(void* _jv_ctx, Jr2d r2d, const 
         return _jv_out;
 }
 
-static void shim_joy_r2d_spine_asset_free(void* _jv_ctx, JspineAsset asset)
+static void shim_joy_r2d_spine_asset_free(void* _jv_ctx, SpineAsset asset)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -5032,7 +5032,7 @@ static void shim_joy_r2d_spine_asset_free(void* _jv_ctx, JspineAsset asset)
         return;
 }
 
-static int shim_joy_r2d_spine_asset_animation_count(void* _jv_ctx, JspineAsset asset)
+static int shim_joy_r2d_spine_asset_animation_count(void* _jv_ctx, SpineAsset asset)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -5044,7 +5044,7 @@ static int shim_joy_r2d_spine_asset_animation_count(void* _jv_ctx, JspineAsset a
         return (int) _jv_r.as.i32;
 }
 
-static float shim_joy_r2d_spine_asset_animation_duration(void* _jv_ctx, JspineAsset asset, int index)
+static float shim_joy_r2d_spine_asset_animation_duration(void* _jv_ctx, SpineAsset asset, int index)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5057,7 +5057,7 @@ static float shim_joy_r2d_spine_asset_animation_duration(void* _jv_ctx, JspineAs
         return (float) _jv_r.as.f64;
 }
 
-static bool shim_joy_r2d_spine_instance_init(void* _jv_ctx, JspineInstance inst, JspineAsset asset)
+static bool shim_joy_r2d_spine_instance_init(void* _jv_ctx, SpineInstance inst, SpineAsset asset)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5070,7 +5070,7 @@ static bool shim_joy_r2d_spine_instance_init(void* _jv_ctx, JspineInstance inst,
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_spine_instance_free(void* _jv_ctx, JspineInstance inst)
+static void shim_joy_r2d_spine_instance_free(void* _jv_ctx, SpineInstance inst)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -5083,7 +5083,7 @@ static void shim_joy_r2d_spine_instance_free(void* _jv_ctx, JspineInstance inst)
         return;
 }
 
-static void shim_joy_r2d_spine_instance_reset(void* _jv_ctx, JspineInstance inst)
+static void shim_joy_r2d_spine_instance_reset(void* _jv_ctx, SpineInstance inst)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -5096,7 +5096,7 @@ static void shim_joy_r2d_spine_instance_reset(void* _jv_ctx, JspineInstance inst
         return;
 }
 
-static bool shim_joy_r2d_spine_instance_set_animation(void* _jv_ctx, JspineInstance inst, int track, const char* name, bool loop)
+static bool shim_joy_r2d_spine_instance_set_animation(void* _jv_ctx, SpineInstance inst, int track, const char* name, bool loop)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -5111,7 +5111,7 @@ static bool shim_joy_r2d_spine_instance_set_animation(void* _jv_ctx, JspineInsta
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_spine_instance_add_animation(void* _jv_ctx, JspineInstance inst, int track, const char* name, bool loop, float delay)
+static bool shim_joy_r2d_spine_instance_add_animation(void* _jv_ctx, SpineInstance inst, int track, const char* name, bool loop, float delay)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -5127,7 +5127,7 @@ static bool shim_joy_r2d_spine_instance_add_animation(void* _jv_ctx, JspineInsta
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_spine_instance_update(void* _jv_ctx, JspineInstance inst, float dt)
+static void shim_joy_r2d_spine_instance_update(void* _jv_ctx, SpineInstance inst, float dt)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5141,7 +5141,7 @@ static void shim_joy_r2d_spine_instance_update(void* _jv_ctx, JspineInstance ins
         return;
 }
 
-static void shim_joy_r2d_spine_instance_sync(void* _jv_ctx, JspineInstance inst)
+static void shim_joy_r2d_spine_instance_sync(void* _jv_ctx, SpineInstance inst)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -5154,7 +5154,7 @@ static void shim_joy_r2d_spine_instance_sync(void* _jv_ctx, JspineInstance inst)
         return;
 }
 
-static void shim_joy_r2d_spine_instance_draw(void* _jv_ctx, Jr2d r2d, JspineInstance inst)
+static void shim_joy_r2d_spine_instance_draw(void* _jv_ctx, R2dRenderer r2d, SpineInstance inst)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5168,7 +5168,7 @@ static void shim_joy_r2d_spine_instance_draw(void* _jv_ctx, Jr2d r2d, JspineInst
         return;
 }
 
-static void shim_joy_r2d_spine_instance_set_position(void* _jv_ctx, JspineInstance inst, float x, float y)
+static void shim_joy_r2d_spine_instance_set_position(void* _jv_ctx, SpineInstance inst, float x, float y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -5183,7 +5183,7 @@ static void shim_joy_r2d_spine_instance_set_position(void* _jv_ctx, JspineInstan
         return;
 }
 
-static void shim_joy_r2d_spine_instance_set_scale(void* _jv_ctx, JspineInstance inst, float sx, float sy)
+static void shim_joy_r2d_spine_instance_set_scale(void* _jv_ctx, SpineInstance inst, float sx, float sy)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -5198,7 +5198,7 @@ static void shim_joy_r2d_spine_instance_set_scale(void* _jv_ctx, JspineInstance 
         return;
 }
 
-static void shim_joy_r2d_spine_instance_set_rotation(void* _jv_ctx, JspineInstance inst, float degrees)
+static void shim_joy_r2d_spine_instance_set_rotation(void* _jv_ctx, SpineInstance inst, float degrees)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5212,7 +5212,7 @@ static void shim_joy_r2d_spine_instance_set_rotation(void* _jv_ctx, JspineInstan
         return;
 }
 
-static void shim_joy_r2d_spine_instance_set_flip_x(void* _jv_ctx, JspineInstance inst, bool flip)
+static void shim_joy_r2d_spine_instance_set_flip_x(void* _jv_ctx, SpineInstance inst, bool flip)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5226,7 +5226,7 @@ static void shim_joy_r2d_spine_instance_set_flip_x(void* _jv_ctx, JspineInstance
         return;
 }
 
-static void shim_joy_r2d_spine_instance_set_alpha(void* _jv_ctx, JspineInstance inst, float alpha)
+static void shim_joy_r2d_spine_instance_set_alpha(void* _jv_ctx, SpineInstance inst, float alpha)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -5240,7 +5240,7 @@ static void shim_joy_r2d_spine_instance_set_alpha(void* _jv_ctx, JspineInstance 
         return;
 }
 
-static void shim_joy_r2d_spine_instance_set_tint(void* _jv_ctx, JspineInstance inst, uint8_t tint_r, uint8_t tint_g, uint8_t tint_b, uint8_t tint_a)
+static void shim_joy_r2d_spine_instance_set_tint(void* _jv_ctx, SpineInstance inst, uint8_t tint_r, uint8_t tint_g, uint8_t tint_b, uint8_t tint_a)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -5297,7 +5297,7 @@ static void shim_joy_r2d_label_process_event(void* _jv_ctx, Label label, SdlEven
         return;
 }
 
-static Button shim_joy_r2d_button_create(void* _jv_ctx, Jr2d r2d, float cx, float cy, float wf, float hf)
+static Button shim_joy_r2d_button_create(void* _jv_ctx, R2dRenderer r2d, float cx, float cy, float wf, float hf)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -5565,7 +5565,7 @@ static void shim_joy_r2d_button_process_event(void* _jv_ctx, Button btn, SdlEven
         return;
 }
 
-static Scrollview shim_joy_r2d_scrollview_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh)
+static Scrollview shim_joy_r2d_scrollview_create(void* _jv_ctx, R2dRenderer r2d, float fx, float fy, float fw, float fh)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -5758,7 +5758,7 @@ static bool shim_joy_r2d_scrollview_process_event(void* _jv_ctx, Scrollview v, S
         return (bool) _jv_r.as.b;
 }
 
-static Combobox shim_joy_r2d_combobox_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh)
+static Combobox shim_joy_r2d_combobox_create(void* _jv_ctx, R2dRenderer r2d, float fx, float fy, float fw, float fh)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -5954,7 +5954,7 @@ static void shim_joy_r2d_layout_grid_set_row(void* _jv_ctx, JoyLayoutGrid g, int
         return;
 }
 
-static ComboboxInput shim_joy_r2d_combobox_input_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, Font font, int buf_len)
+static ComboboxInput shim_joy_r2d_combobox_input_create(void* _jv_ctx, R2dRenderer r2d, float fx, float fy, float fw, float fh, Font font, int buf_len)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
@@ -6121,7 +6121,7 @@ static void shim_joy_r2d_combobox_input_set_open(void* _jv_ctx, ComboboxInput ci
         return;
 }
 
-static Datagrid shim_joy_r2d_datagrid_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, Font font)
+static Datagrid shim_joy_r2d_datagrid_create(void* _jv_ctx, R2dRenderer r2d, float fx, float fy, float fw, float fh, int col_count, bool has_header, Font font)
 {
         joy_value_t _jv_args[8];
         joy_value_t _jv_r;
@@ -6213,7 +6213,7 @@ static void shim_joy_r2d_datagrid_destroy(void* _jv_ctx, Datagrid grid)
         return;
 }
 
-static void shim_joy_r2d_datagrid_draw(void* _jv_ctx, Datagrid grid, Jr2d r2d)
+static void shim_joy_r2d_datagrid_draw(void* _jv_ctx, Datagrid grid, R2dRenderer r2d)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -6435,7 +6435,7 @@ static void shim_joy_r2d_checkbox_set_colors(void* _jv_ctx, Checkbox checkbox, u
         return;
 }
 
-static void shim_joy_r2d_checkbox_set_r2d(void* _jv_ctx, Checkbox checkbox, Jr2d r2d)
+static void shim_joy_r2d_checkbox_set_r2d(void* _jv_ctx, Checkbox checkbox, R2dRenderer r2d)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -6522,7 +6522,7 @@ static void shim_joy_r2d_checkbox_set_hovered(void* _jv_ctx, Checkbox cb, bool v
         return;
 }
 
-static void shim_joy_r2d_checkbox_draw(void* _jv_ctx, Checkbox cb, Jr2d r2d, Font font)
+static void shim_joy_r2d_checkbox_draw(void* _jv_ctx, Checkbox cb, R2dRenderer r2d, Font font)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -6551,7 +6551,7 @@ static void shim_joy_r2d_checkbox_process_event(void* _jv_ctx, Checkbox cb, SdlE
         return;
 }
 
-static Joystick shim_joy_r2d_joystick_create(void* _jv_ctx, Jr2d r2d, float cx, float cy, float radius_frac)
+static Joystick shim_joy_r2d_joystick_create(void* _jv_ctx, R2dRenderer r2d, float cx, float cy, float radius_frac)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -6776,7 +6776,7 @@ static void shim_joy_r2d_joystick_process_event(void* _jv_ctx, Joystick js, SdlE
         return;
 }
 
-static Inputbox shim_joy_r2d_inputbox_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, Font font)
+static Inputbox shim_joy_r2d_inputbox_create(void* _jv_ctx, R2dRenderer r2d, float fx, float fy, float fw, float fh, Font font)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -7123,7 +7123,7 @@ static void shim_joy_r2d_inputbox_process_event(void* _jv_ctx, Inputbox ti, SdlE
         return;
 }
 
-static Slider shim_joy_r2d_slider_create(void* _jv_ctx, Jr2d r2d, float fx, float fy, float fw, float fh, float min, float max, float initial)
+static Slider shim_joy_r2d_slider_create(void* _jv_ctx, R2dRenderer r2d, float fx, float fy, float fw, float fh, float min, float max, float initial)
 {
         joy_value_t _jv_args[8];
         joy_value_t _jv_r;
@@ -7341,7 +7341,7 @@ static void shim_joy_r2d_slider_process_event(void* _jv_ctx, Slider s, SdlEvent 
         return;
 }
 
-static Popup shim_joy_r2d_popup_create(void* _jv_ctx, Jr2d r2d, float fw, float fh)
+static Popup shim_joy_r2d_popup_create(void* _jv_ctx, R2dRenderer r2d, float fw, float fh)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -7526,7 +7526,7 @@ static void shim_joy_r2d_popup_process_event(void* _jv_ctx, Popup p, SdlEvent ev
         return;
 }
 
-static Tooltip shim_joy_r2d_tooltip_create(void* _jv_ctx, Jr2d r2d, const char* text)
+static Tooltip shim_joy_r2d_tooltip_create(void* _jv_ctx, R2dRenderer r2d, const char* text)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7638,12 +7638,12 @@ static void shim_joy_r2d_process_widget_event(void* _jv_ctx, JoyRaw widget, SdlE
         return;
 }
 
-static JuiCtx shim_joy_r2d_ctx_create(void* _jv_ctx, Jr2d r2d, Font font)
+static UiCtx shim_joy_r2d_ctx_create(void* _jv_ctx, R2dRenderer r2d, Font font)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JuiCtx _jv_out;
+        UiCtx _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(r2d.h);
         _jv_args[1] = joy_v_handle(font.h);
@@ -7652,7 +7652,7 @@ static JuiCtx shim_joy_r2d_ctx_create(void* _jv_ctx, Jr2d r2d, Font font)
         return _jv_out;
 }
 
-static void shim_joy_r2d_ctx_destroy(void* _jv_ctx, JuiCtx ctx)
+static void shim_joy_r2d_ctx_destroy(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7665,7 +7665,7 @@ static void shim_joy_r2d_ctx_destroy(void* _jv_ctx, JuiCtx ctx)
         return;
 }
 
-static void shim_joy_r2d_im_begin(void* _jv_ctx, JuiCtx ctx)
+static void shim_joy_r2d_im_begin(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7678,7 +7678,7 @@ static void shim_joy_r2d_im_begin(void* _jv_ctx, JuiCtx ctx)
         return;
 }
 
-static void shim_joy_r2d_im_end(void* _jv_ctx, JuiCtx ctx)
+static void shim_joy_r2d_im_end(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7691,7 +7691,7 @@ static void shim_joy_r2d_im_end(void* _jv_ctx, JuiCtx ctx)
         return;
 }
 
-static void shim_joy_r2d_input_motion(void* _jv_ctx, JuiCtx ctx, float win_x, float win_y)
+static void shim_joy_r2d_input_motion(void* _jv_ctx, UiCtx ctx, float win_x, float win_y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -7706,7 +7706,7 @@ static void shim_joy_r2d_input_motion(void* _jv_ctx, JuiCtx ctx, float win_x, fl
         return;
 }
 
-static void shim_joy_r2d_input_down(void* _jv_ctx, JuiCtx ctx, int button)
+static void shim_joy_r2d_input_down(void* _jv_ctx, UiCtx ctx, int button)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7720,7 +7720,7 @@ static void shim_joy_r2d_input_down(void* _jv_ctx, JuiCtx ctx, int button)
         return;
 }
 
-static void shim_joy_r2d_input_up(void* _jv_ctx, JuiCtx ctx, int button)
+static void shim_joy_r2d_input_up(void* _jv_ctx, UiCtx ctx, int button)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7734,7 +7734,7 @@ static void shim_joy_r2d_input_up(void* _jv_ctx, JuiCtx ctx, int button)
         return;
 }
 
-static void shim_joy_r2d_input_wheel(void* _jv_ctx, JuiCtx ctx, float dy)
+static void shim_joy_r2d_input_wheel(void* _jv_ctx, UiCtx ctx, float dy)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -7748,7 +7748,7 @@ static void shim_joy_r2d_input_wheel(void* _jv_ctx, JuiCtx ctx, float dy)
         return;
 }
 
-static void shim_joy_r2d_input_key(void* _jv_ctx, JuiCtx ctx, bool shift, bool ctrl)
+static void shim_joy_r2d_input_key(void* _jv_ctx, UiCtx ctx, bool shift, bool ctrl)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -7763,7 +7763,7 @@ static void shim_joy_r2d_input_key(void* _jv_ctx, JuiCtx ctx, bool shift, bool c
         return;
 }
 
-static bool shim_joy_r2d_is_down(void* _jv_ctx, JuiCtx ctx)
+static bool shim_joy_r2d_is_down(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7775,7 +7775,7 @@ static bool shim_joy_r2d_is_down(void* _jv_ctx, JuiCtx ctx)
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_is_pressed(void* _jv_ctx, JuiCtx ctx)
+static bool shim_joy_r2d_is_pressed(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7787,7 +7787,7 @@ static bool shim_joy_r2d_is_pressed(void* _jv_ctx, JuiCtx ctx)
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_is_released(void* _jv_ctx, JuiCtx ctx)
+static bool shim_joy_r2d_is_released(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7799,7 +7799,7 @@ static bool shim_joy_r2d_is_released(void* _jv_ctx, JuiCtx ctx)
         return (bool) _jv_r.as.b;
 }
 
-static float shim_joy_r2d_take_wheel(void* _jv_ctx, JuiCtx ctx)
+static float shim_joy_r2d_take_wheel(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7811,7 +7811,7 @@ static float shim_joy_r2d_take_wheel(void* _jv_ctx, JuiCtx ctx)
         return (float) _jv_r.as.f64;
 }
 
-static bool shim_joy_r2d_is_shift(void* _jv_ctx, JuiCtx ctx)
+static bool shim_joy_r2d_is_shift(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7823,7 +7823,7 @@ static bool shim_joy_r2d_is_shift(void* _jv_ctx, JuiCtx ctx)
         return (bool) _jv_r.as.b;
 }
 
-static bool shim_joy_r2d_is_ctrl(void* _jv_ctx, JuiCtx ctx)
+static bool shim_joy_r2d_is_ctrl(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7835,7 +7835,7 @@ static bool shim_joy_r2d_is_ctrl(void* _jv_ctx, JuiCtx ctx)
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_push_clip(void* _jv_ctx, JuiCtx ctx, float rect_x, float rect_y, float rect_w, float rect_h)
+static void shim_joy_r2d_push_clip(void* _jv_ctx, UiCtx ctx, float rect_x, float rect_y, float rect_w, float rect_h)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -7852,7 +7852,7 @@ static void shim_joy_r2d_push_clip(void* _jv_ctx, JuiCtx ctx, float rect_x, floa
         return;
 }
 
-static void shim_joy_r2d_pop_clip(void* _jv_ctx, JuiCtx ctx)
+static void shim_joy_r2d_pop_clip(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7865,7 +7865,7 @@ static void shim_joy_r2d_pop_clip(void* _jv_ctx, JuiCtx ctx)
         return;
 }
 
-static void shim_joy_r2d_reset_clip(void* _jv_ctx, JuiCtx ctx)
+static void shim_joy_r2d_reset_clip(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -7878,7 +7878,7 @@ static void shim_joy_r2d_reset_clip(void* _jv_ctx, JuiCtx ctx)
         return;
 }
 
-static bool shim_joy_r2d_hit(void* _jv_ctx, JuiCtx ctx, float rect_x, float rect_y, float rect_w, float rect_h)
+static bool shim_joy_r2d_hit(void* _jv_ctx, UiCtx ctx, float rect_x, float rect_y, float rect_w, float rect_h)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -7894,7 +7894,7 @@ static bool shim_joy_r2d_hit(void* _jv_ctx, JuiCtx ctx, float rect_x, float rect
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_r2d_fill_rect(void* _jv_ctx, JuiCtx ctx, float r_x, float r_y, float r_w, float r_h, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
+static void shim_joy_r2d_fill_rect(void* _jv_ctx, UiCtx ctx, float r_x, float r_y, float r_w, float r_h, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -7915,7 +7915,7 @@ static void shim_joy_r2d_fill_rect(void* _jv_ctx, JuiCtx ctx, float r_x, float r
         return;
 }
 
-static void shim_joy_r2d_stroke_rect(void* _jv_ctx, JuiCtx ctx, float r_x, float r_y, float r_w, float r_h, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
+static void shim_joy_r2d_stroke_rect(void* _jv_ctx, UiCtx ctx, float r_x, float r_y, float r_w, float r_h, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -7936,7 +7936,7 @@ static void shim_joy_r2d_stroke_rect(void* _jv_ctx, JuiCtx ctx, float r_x, float
         return;
 }
 
-static void shim_joy_r2d_line(void* _jv_ctx, JuiCtx ctx, float x1, float y1, float x2, float y2, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
+static void shim_joy_r2d_line(void* _jv_ctx, UiCtx ctx, float x1, float y1, float x2, float y2, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -7957,7 +7957,7 @@ static void shim_joy_r2d_line(void* _jv_ctx, JuiCtx ctx, float x1, float y1, flo
         return;
 }
 
-static int shim_joy_r2d_text(void* _jv_ctx, JuiCtx ctx, float x, float y, const char* s, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
+static int shim_joy_r2d_text(void* _jv_ctx, UiCtx ctx, float x, float y, const char* s, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
 {
         joy_value_t _jv_args[8];
         joy_value_t _jv_r;
@@ -7976,7 +7976,7 @@ static int shim_joy_r2d_text(void* _jv_ctx, JuiCtx ctx, float x, float y, const 
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_r2d_text_centered(void* _jv_ctx, JuiCtx ctx, float r_x, float r_y, float r_w, float r_h, const char* s, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
+static int shim_joy_r2d_text_centered(void* _jv_ctx, UiCtx ctx, float r_x, float r_y, float r_w, float r_h, const char* s, uint8_t c_r, uint8_t c_g, uint8_t c_b, uint8_t c_a)
 {
         joy_value_t _jv_args[10];
         joy_value_t _jv_r;
@@ -7997,7 +7997,7 @@ static int shim_joy_r2d_text_centered(void* _jv_ctx, JuiCtx ctx, float r_x, floa
         return (int) _jv_r.as.i32;
 }
 
-static void shim_joy_r2d_panel_begin(void* _jv_ctx, JuiCtx ctx, float r_x, float r_y, float r_w, float r_h, const char* title)
+static void shim_joy_r2d_panel_begin(void* _jv_ctx, UiCtx ctx, float r_x, float r_y, float r_w, float r_h, const char* title)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -8015,7 +8015,7 @@ static void shim_joy_r2d_panel_begin(void* _jv_ctx, JuiCtx ctx, float r_x, float
         return;
 }
 
-static void shim_joy_r2d_panel_end(void* _jv_ctx, JuiCtx ctx)
+static void shim_joy_r2d_panel_end(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -8028,7 +8028,7 @@ static void shim_joy_r2d_panel_end(void* _jv_ctx, JuiCtx ctx)
         return;
 }
 
-static void shim_joy_r2d_panel_frame(void* _jv_ctx, JuiCtx ctx, float r_x, float r_y, float r_w, float r_h)
+static void shim_joy_r2d_panel_frame(void* _jv_ctx, UiCtx ctx, float r_x, float r_y, float r_w, float r_h)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -8045,7 +8045,7 @@ static void shim_joy_r2d_panel_frame(void* _jv_ctx, JuiCtx ctx, float r_x, float
         return;
 }
 
-static float shim_joy_r2d_scroll_begin(void* _jv_ctx, JuiCtx ctx, int id, float view_x, float view_y, float view_w, float view_h, float content_h)
+static float shim_joy_r2d_scroll_begin(void* _jv_ctx, UiCtx ctx, int id, float view_x, float view_y, float view_w, float view_h, float content_h)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
@@ -8063,7 +8063,7 @@ static float shim_joy_r2d_scroll_begin(void* _jv_ctx, JuiCtx ctx, int id, float 
         return (float) _jv_r.as.f64;
 }
 
-static void shim_joy_r2d_scroll_end(void* _jv_ctx, JuiCtx ctx)
+static void shim_joy_r2d_scroll_end(void* _jv_ctx, UiCtx ctx)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -8076,7 +8076,7 @@ static void shim_joy_r2d_scroll_end(void* _jv_ctx, JuiCtx ctx)
         return;
 }
 
-static void shim_joy_r2d_scrollbar(void* _jv_ctx, JuiCtx ctx, float view_x, float view_y, float view_w, float view_h, float content_h, float off)
+static void shim_joy_r2d_scrollbar(void* _jv_ctx, UiCtx ctx, float view_x, float view_y, float view_w, float view_h, float content_h, float off)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
@@ -8095,7 +8095,7 @@ static void shim_joy_r2d_scrollbar(void* _jv_ctx, JuiCtx ctx, float view_x, floa
         return;
 }
 
-static void shim_joy_r2d_scroll_set_offset(void* _jv_ctx, JuiCtx ctx, int id, float off, float content_h, float view_h)
+static void shim_joy_r2d_scroll_set_offset(void* _jv_ctx, UiCtx ctx, int id, float off, float content_h, float view_h)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -8112,7 +8112,7 @@ static void shim_joy_r2d_scroll_set_offset(void* _jv_ctx, JuiCtx ctx, int id, fl
         return;
 }
 
-static bool shim_joy_r2d_button(void* _jv_ctx, JuiCtx ctx, int id, float r_x, float r_y, float r_w, float r_h, const char* text)
+static bool shim_joy_r2d_button(void* _jv_ctx, UiCtx ctx, int id, float r_x, float r_y, float r_w, float r_h, const char* text)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
@@ -8130,12 +8130,12 @@ static bool shim_joy_r2d_button(void* _jv_ctx, JuiCtx ctx, int id, float r_x, fl
         return (bool) _jv_r.as.b;
 }
 
-static Jtilemap shim_joy_scene_tilemap_load_file_json(void* _jv_ctx, const char* filename)
+static Tilemap shim_joy_scene_tilemap_load_file_json(void* _jv_ctx, const char* filename)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jtilemap _jv_out;
+        Tilemap _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_str(filename);
         _jv_r = joy_api_call("joy_scene_tilemap_load_file_json", _jv_args, 1, &_jv_st);
@@ -8143,7 +8143,7 @@ static Jtilemap shim_joy_scene_tilemap_load_file_json(void* _jv_ctx, const char*
         return _jv_out;
 }
 
-static void shim_joy_scene_tilemap_destroy(void* _jv_ctx, Jtilemap tm)
+static void shim_joy_scene_tilemap_destroy(void* _jv_ctx, Tilemap tm)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -8156,7 +8156,7 @@ static void shim_joy_scene_tilemap_destroy(void* _jv_ctx, Jtilemap tm)
         return;
 }
 
-static int shim_joy_scene_tilemap_get_width(void* _jv_ctx, Jtilemap tm)
+static int shim_joy_scene_tilemap_get_width(void* _jv_ctx, Tilemap tm)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -8168,7 +8168,7 @@ static int shim_joy_scene_tilemap_get_width(void* _jv_ctx, Jtilemap tm)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_scene_tilemap_get_height(void* _jv_ctx, Jtilemap tm)
+static int shim_joy_scene_tilemap_get_height(void* _jv_ctx, Tilemap tm)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -8180,7 +8180,7 @@ static int shim_joy_scene_tilemap_get_height(void* _jv_ctx, Jtilemap tm)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_scene_tilemap_get_tilewidth(void* _jv_ctx, Jtilemap tm)
+static int shim_joy_scene_tilemap_get_tilewidth(void* _jv_ctx, Tilemap tm)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -8192,7 +8192,7 @@ static int shim_joy_scene_tilemap_get_tilewidth(void* _jv_ctx, Jtilemap tm)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_scene_tilemap_get_tileheight(void* _jv_ctx, Jtilemap tm)
+static int shim_joy_scene_tilemap_get_tileheight(void* _jv_ctx, Tilemap tm)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -8204,7 +8204,7 @@ static int shim_joy_scene_tilemap_get_tileheight(void* _jv_ctx, Jtilemap tm)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_scene_tilemap_get_anim_tileid(void* _jv_ctx, Jtilemap tm, int gid, uint32_t time_ms)
+static int shim_joy_scene_tilemap_get_anim_tileid(void* _jv_ctx, Tilemap tm, int gid, uint32_t time_ms)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -8218,12 +8218,12 @@ static int shim_joy_scene_tilemap_get_anim_tileid(void* _jv_ctx, Jtilemap tm, in
         return (int) _jv_r.as.i32;
 }
 
-static JtilemapTileLayer shim_joy_scene_tilemap_find_tile_layer(void* _jv_ctx, Jtilemap tm, const char* name)
+static TilemapTileLayer shim_joy_scene_tilemap_find_tile_layer(void* _jv_ctx, Tilemap tm, const char* name)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JtilemapTileLayer _jv_out;
+        TilemapTileLayer _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(tm.h);
         _jv_args[1] = joy_v_str(name);
@@ -8232,12 +8232,12 @@ static JtilemapTileLayer shim_joy_scene_tilemap_find_tile_layer(void* _jv_ctx, J
         return _jv_out;
 }
 
-static JtilemapObjectLayer shim_joy_scene_tilemap_find_object_layer(void* _jv_ctx, Jtilemap tm, const char* name)
+static TilemapObjectLayer shim_joy_scene_tilemap_find_object_layer(void* _jv_ctx, Tilemap tm, const char* name)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JtilemapObjectLayer _jv_out;
+        TilemapObjectLayer _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(tm.h);
         _jv_args[1] = joy_v_str(name);
@@ -8246,7 +8246,7 @@ static JtilemapObjectLayer shim_joy_scene_tilemap_find_object_layer(void* _jv_ct
         return _jv_out;
 }
 
-static int shim_joy_scene_tilemap_get_tile(void* _jv_ctx, JtilemapTileLayer layer, int tx, int ty)
+static int shim_joy_scene_tilemap_get_tile(void* _jv_ctx, TilemapTileLayer layer, int tx, int ty)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -8260,12 +8260,12 @@ static int shim_joy_scene_tilemap_get_tile(void* _jv_ctx, JtilemapTileLayer laye
         return (int) _jv_r.as.i32;
 }
 
-static JtilemapRender shim_joy_scene_tilemap_render_create(void* _jv_ctx, Jr2d renderer, const char* asset_base_path, const char* remap_from, const char* remap_to)
+static TilemapRender shim_joy_scene_tilemap_render_create(void* _jv_ctx, R2dRenderer renderer, const char* asset_base_path, const char* remap_from, const char* remap_to)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JtilemapRender _jv_out;
+        TilemapRender _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_handle(renderer.h);
         _jv_args[1] = joy_v_str(asset_base_path);
@@ -8276,7 +8276,7 @@ static JtilemapRender shim_joy_scene_tilemap_render_create(void* _jv_ctx, Jr2d r
         return _jv_out;
 }
 
-static void shim_joy_scene_tilemap_render_all(void* _jv_ctx, JtilemapRender r, Jtilemap tm, float camera_x, float camera_y, uint32_t time_ms)
+static void shim_joy_scene_tilemap_render_all(void* _jv_ctx, TilemapRender r, Tilemap tm, float camera_x, float camera_y, uint32_t time_ms)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -8293,7 +8293,7 @@ static void shim_joy_scene_tilemap_render_all(void* _jv_ctx, JtilemapRender r, J
         return;
 }
 
-static void shim_joy_scene_tilemap_render_tiles(void* _jv_ctx, JtilemapRender r, Jtilemap tm, float camera_x, float camera_y, uint32_t time_ms)
+static void shim_joy_scene_tilemap_render_tiles(void* _jv_ctx, TilemapRender r, Tilemap tm, float camera_x, float camera_y, uint32_t time_ms)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -8310,7 +8310,7 @@ static void shim_joy_scene_tilemap_render_tiles(void* _jv_ctx, JtilemapRender r,
         return;
 }
 
-static void shim_joy_scene_tilemap_render_set_tile_px(void* _jv_ctx, JtilemapRender r, float px)
+static void shim_joy_scene_tilemap_render_set_tile_px(void* _jv_ctx, TilemapRender r, float px)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -8324,7 +8324,7 @@ static void shim_joy_scene_tilemap_render_set_tile_px(void* _jv_ctx, JtilemapRen
         return;
 }
 
-static bool shim_joy_scene_tilemap_render_layer(void* _jv_ctx, JtilemapRender r, Jtilemap tm, const char* layer_name, float camera_x, float camera_y, uint32_t time_ms)
+static bool shim_joy_scene_tilemap_render_layer(void* _jv_ctx, TilemapRender r, Tilemap tm, const char* layer_name, float camera_x, float camera_y, uint32_t time_ms)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -8341,7 +8341,7 @@ static bool shim_joy_scene_tilemap_render_layer(void* _jv_ctx, JtilemapRender r,
         return (bool) _jv_r.as.b;
 }
 
-static void shim_joy_scene_tilemap_render_destroy(void* _jv_ctx, JtilemapRender r)
+static void shim_joy_scene_tilemap_render_destroy(void* _jv_ctx, TilemapRender r)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -9732,12 +9732,12 @@ static int shim_joy_scene_manager_get_count(void* _jv_ctx, SceneManager mgr)
         return (int) _jv_r.as.i32;
 }
 
-static Jparticle shim_joy_r2d_particle_create(void* _jv_ctx, float cfg_x, float cfg_y, float cfg_spawn_radius, float cfg_direction, float cfg_spread, float cfg_speed_min, float cfg_speed_max, float cfg_lifetime_min, float cfg_lifetime_max, float cfg_size_start, float cfg_size_end, float cfg_r, float cfg_g, float cfg_b, float cfg_a, float cfg_fadeout, int cfg_burst, float cfg_rate, bool cfg_gravity, float cfg_gravity_y)
+static Particle shim_joy_r2d_particle_create(void* _jv_ctx, float cfg_x, float cfg_y, float cfg_spawn_radius, float cfg_direction, float cfg_spread, float cfg_speed_min, float cfg_speed_max, float cfg_lifetime_min, float cfg_lifetime_max, float cfg_size_start, float cfg_size_end, float cfg_r, float cfg_g, float cfg_b, float cfg_a, float cfg_fadeout, int cfg_burst, float cfg_rate, bool cfg_gravity, float cfg_gravity_y)
 {
         joy_value_t _jv_args[20];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jparticle _jv_out;
+        Particle _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_f64(cfg_x);
         _jv_args[1] = joy_v_f64(cfg_y);
@@ -9764,7 +9764,7 @@ static Jparticle shim_joy_r2d_particle_create(void* _jv_ctx, float cfg_x, float 
         return _jv_out;
 }
 
-static void shim_joy_r2d_particle_destroy(void* _jv_ctx, Jparticle p)
+static void shim_joy_r2d_particle_destroy(void* _jv_ctx, Particle p)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -9777,7 +9777,7 @@ static void shim_joy_r2d_particle_destroy(void* _jv_ctx, Jparticle p)
         return;
 }
 
-static void shim_joy_r2d_particle_set_position(void* _jv_ctx, Jparticle p, float x, float y)
+static void shim_joy_r2d_particle_set_position(void* _jv_ctx, Particle p, float x, float y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -9792,7 +9792,7 @@ static void shim_joy_r2d_particle_set_position(void* _jv_ctx, Jparticle p, float
         return;
 }
 
-static void shim_joy_r2d_particle_emit(void* _jv_ctx, Jparticle p)
+static void shim_joy_r2d_particle_emit(void* _jv_ctx, Particle p)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -9805,7 +9805,7 @@ static void shim_joy_r2d_particle_emit(void* _jv_ctx, Jparticle p)
         return;
 }
 
-static void shim_joy_r2d_particle_clear(void* _jv_ctx, Jparticle p)
+static void shim_joy_r2d_particle_clear(void* _jv_ctx, Particle p)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -9818,7 +9818,7 @@ static void shim_joy_r2d_particle_clear(void* _jv_ctx, Jparticle p)
         return;
 }
 
-static void shim_joy_r2d_particle_update(void* _jv_ctx, Jparticle p, float dt)
+static void shim_joy_r2d_particle_update(void* _jv_ctx, Particle p, float dt)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -9832,7 +9832,7 @@ static void shim_joy_r2d_particle_update(void* _jv_ctx, Jparticle p, float dt)
         return;
 }
 
-static void shim_joy_r2d_particle_render(void* _jv_ctx, Jparticle p, Jr2d r2d)
+static void shim_joy_r2d_particle_render(void* _jv_ctx, Particle p, R2dRenderer r2d)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -9846,7 +9846,7 @@ static void shim_joy_r2d_particle_render(void* _jv_ctx, Jparticle p, Jr2d r2d)
         return;
 }
 
-static int shim_joy_r2d_particle_count(void* _jv_ctx, Jparticle p)
+static int shim_joy_r2d_particle_count(void* _jv_ctx, Particle p)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -9858,7 +9858,7 @@ static int shim_joy_r2d_particle_count(void* _jv_ctx, Jparticle p)
         return (int) _jv_r.as.i32;
 }
 
-static bool shim_joy_r2d_particle_is_active(void* _jv_ctx, Jparticle p)
+static bool shim_joy_r2d_particle_is_active(void* _jv_ctx, Particle p)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -9870,12 +9870,12 @@ static bool shim_joy_r2d_particle_is_active(void* _jv_ctx, Jparticle p)
         return (bool) _jv_r.as.b;
 }
 
-static JlightSys shim_joy_r3d_light_sys_create(void* _jv_ctx, int width, int height)
+static LightSys shim_joy_r3d_light_sys_create(void* _jv_ctx, int width, int height)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        JlightSys _jv_out;
+        LightSys _jv_out;
         (void)_jv_ctx;
         _jv_args[0] = joy_v_i32(width);
         _jv_args[1] = joy_v_i32(height);
@@ -9884,7 +9884,7 @@ static JlightSys shim_joy_r3d_light_sys_create(void* _jv_ctx, int width, int hei
         return _jv_out;
 }
 
-static void shim_joy_r3d_light_sys_destroy(void* _jv_ctx, JlightSys sys)
+static void shim_joy_r3d_light_sys_destroy(void* _jv_ctx, LightSys sys)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -9897,7 +9897,7 @@ static void shim_joy_r3d_light_sys_destroy(void* _jv_ctx, JlightSys sys)
         return;
 }
 
-static void shim_joy_r3d_light_sys_resize(void* _jv_ctx, JlightSys sys, int width, int height)
+static void shim_joy_r3d_light_sys_resize(void* _jv_ctx, LightSys sys, int width, int height)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -9912,7 +9912,7 @@ static void shim_joy_r3d_light_sys_resize(void* _jv_ctx, JlightSys sys, int widt
         return;
 }
 
-static int shim_joy_r3d_light_add(void* _jv_ctx, JlightSys sys, float light_x, float light_y, float light_radius, float light_r, float light_g, float light_b, float light_intensity)
+static int shim_joy_r3d_light_add(void* _jv_ctx, LightSys sys, float light_x, float light_y, float light_radius, float light_r, float light_g, float light_b, float light_intensity)
 {
         joy_value_t _jv_args[8];
         joy_value_t _jv_r;
@@ -9931,7 +9931,7 @@ static int shim_joy_r3d_light_add(void* _jv_ctx, JlightSys sys, float light_x, f
         return (int) _jv_r.as.i32;
 }
 
-static void shim_joy_r3d_light_remove(void* _jv_ctx, JlightSys sys, int id)
+static void shim_joy_r3d_light_remove(void* _jv_ctx, LightSys sys, int id)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -9945,7 +9945,7 @@ static void shim_joy_r3d_light_remove(void* _jv_ctx, JlightSys sys, int id)
         return;
 }
 
-static void shim_joy_r3d_light_set(void* _jv_ctx, JlightSys sys, int id, float light_x, float light_y, float light_radius, float light_r, float light_g, float light_b, float light_intensity)
+static void shim_joy_r3d_light_set(void* _jv_ctx, LightSys sys, int id, float light_x, float light_y, float light_radius, float light_r, float light_g, float light_b, float light_intensity)
 {
         joy_value_t _jv_args[9];
         joy_value_t _jv_r;
@@ -9966,7 +9966,7 @@ static void shim_joy_r3d_light_set(void* _jv_ctx, JlightSys sys, int id, float l
         return;
 }
 
-static void shim_joy_r3d_light_clear(void* _jv_ctx, JlightSys sys)
+static void shim_joy_r3d_light_clear(void* _jv_ctx, LightSys sys)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -9979,7 +9979,7 @@ static void shim_joy_r3d_light_clear(void* _jv_ctx, JlightSys sys)
         return;
 }
 
-static int shim_joy_r3d_light_add_occluder(void* _jv_ctx, JlightSys sys, float x1, float y1, float x2, float y2)
+static int shim_joy_r3d_light_add_occluder(void* _jv_ctx, LightSys sys, float x1, float y1, float x2, float y2)
 {
         joy_value_t _jv_args[5];
         joy_value_t _jv_r;
@@ -9995,7 +9995,7 @@ static int shim_joy_r3d_light_add_occluder(void* _jv_ctx, JlightSys sys, float x
         return (int) _jv_r.as.i32;
 }
 
-static void shim_joy_r3d_light_clear_occluders(void* _jv_ctx, JlightSys sys)
+static void shim_joy_r3d_light_clear_occluders(void* _jv_ctx, LightSys sys)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -10008,7 +10008,7 @@ static void shim_joy_r3d_light_clear_occluders(void* _jv_ctx, JlightSys sys)
         return;
 }
 
-static void shim_joy_r3d_light_set_ambient(void* _jv_ctx, JlightSys sys, uint8_t r, uint8_t g, uint8_t b)
+static void shim_joy_r3d_light_set_ambient(void* _jv_ctx, LightSys sys, uint8_t r, uint8_t g, uint8_t b)
 {
         joy_value_t _jv_args[4];
         joy_value_t _jv_r;
@@ -10024,7 +10024,7 @@ static void shim_joy_r3d_light_set_ambient(void* _jv_ctx, JlightSys sys, uint8_t
         return;
 }
 
-static void shim_joy_r3d_light_render(void* _jv_ctx, JlightSys sys, Jr2d r2d)
+static void shim_joy_r3d_light_render(void* _jv_ctx, LightSys sys, R2dRenderer r2d)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -10637,7 +10637,7 @@ static double shim_joy_codec_msgpack_object_f64(void* _jv_ctx, JoyMsgpackConstOb
         return (double) _jv_r.as.f64;
 }
 
-static void shim_joy_r2d_image_draw_rect(void* _jv_ctx, Jr2d r2d, Image image, float x, float y, float w, float h)
+static void shim_joy_r2d_image_draw_rect(void* _jv_ctx, R2dRenderer r2d, Image image, float x, float y, float w, float h)
 {
         joy_value_t _jv_args[6];
         joy_value_t _jv_r;
@@ -14184,7 +14184,7 @@ static int shim_joy_net_netmessage_get_len(void* _jv_ctx, NetMessage msg)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_r2d_get_size_w(void* _jv_ctx, Jr2d r2d)
+static int shim_joy_r2d_get_size_w(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -14196,7 +14196,7 @@ static int shim_joy_r2d_get_size_w(void* _jv_ctx, Jr2d r2d)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_r2d_get_size_h(void* _jv_ctx, Jr2d r2d)
+static int shim_joy_r2d_get_size_h(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -14208,7 +14208,7 @@ static int shim_joy_r2d_get_size_h(void* _jv_ctx, Jr2d r2d)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_r2d_get_logical_w(void* _jv_ctx, Jr2d r2d)
+static int shim_joy_r2d_get_logical_w(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -14220,7 +14220,7 @@ static int shim_joy_r2d_get_logical_w(void* _jv_ctx, Jr2d r2d)
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_r2d_get_logical_h(void* _jv_ctx, Jr2d r2d)
+static int shim_joy_r2d_get_logical_h(void* _jv_ctx, R2dRenderer r2d)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -14232,7 +14232,7 @@ static int shim_joy_r2d_get_logical_h(void* _jv_ctx, Jr2d r2d)
         return (int) _jv_r.as.i32;
 }
 
-static float shim_joy_r2d_window_to_logical_x(void* _jv_ctx, Jr2d r2d, float x, float y)
+static float shim_joy_r2d_window_to_logical_x(void* _jv_ctx, R2dRenderer r2d, float x, float y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14246,7 +14246,7 @@ static float shim_joy_r2d_window_to_logical_x(void* _jv_ctx, Jr2d r2d, float x, 
         return (float) _jv_r.as.f64;
 }
 
-static float shim_joy_r2d_window_to_logical_y(void* _jv_ctx, Jr2d r2d, float x, float y)
+static float shim_joy_r2d_window_to_logical_y(void* _jv_ctx, R2dRenderer r2d, float x, float y)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14336,7 +14336,7 @@ static void shim_joy_r2d_checkbox_set_state_int(void* _jv_ctx, Checkbox checkbox
         return;
 }
 
-static void shim_joy_r2d_checkbox_draw_font(void* _jv_ctx, Checkbox cb, Jr2d r2d, Font font)
+static void shim_joy_r2d_checkbox_draw_font(void* _jv_ctx, Checkbox cb, R2dRenderer r2d, Font font)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14351,7 +14351,7 @@ static void shim_joy_r2d_checkbox_draw_font(void* _jv_ctx, Checkbox cb, Jr2d r2d
         return;
 }
 
-static int shim_joy_r2d_text_measure_w(void* _jv_ctx, Jr2d r2d, Font font, const char* str)
+static int shim_joy_r2d_text_measure_w(void* _jv_ctx, R2dRenderer r2d, Font font, const char* str)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14365,7 +14365,7 @@ static int shim_joy_r2d_text_measure_w(void* _jv_ctx, Jr2d r2d, Font font, const
         return (int) _jv_r.as.i32;
 }
 
-static int shim_joy_r2d_text_measure_h(void* _jv_ctx, Jr2d r2d, Font font, const char* str)
+static int shim_joy_r2d_text_measure_h(void* _jv_ctx, R2dRenderer r2d, Font font, const char* str)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14427,7 +14427,7 @@ static void shim_joy_r2d_image_draw_ex_scalar(void* _jv_ctx, Image image, float 
         return;
 }
 
-static JoyR2dSpineSkeletonData shim_joy_r2d_spine_asset_data(void* _jv_ctx, JspineAsset asset)
+static JoyR2dSpineSkeletonData shim_joy_r2d_spine_asset_data(void* _jv_ctx, SpineAsset asset)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -14803,7 +14803,7 @@ static int shim_joy_sys_get_local_ip_count(void* _jv_ctx)
         return (int) _jv_r.as.i32;
 }
 
-static void shim_joy_r2d_set_theme_u32(void* _jv_ctx, JuiCtx ctx, int field, uint32_t rgba)
+static void shim_joy_r2d_set_theme_u32(void* _jv_ctx, UiCtx ctx, int field, uint32_t rgba)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14818,7 +14818,7 @@ static void shim_joy_r2d_set_theme_u32(void* _jv_ctx, JuiCtx ctx, int field, uin
         return;
 }
 
-static uint32_t shim_joy_r2d_get_theme_u32(void* _jv_ctx, JuiCtx ctx, int field)
+static uint32_t shim_joy_r2d_get_theme_u32(void* _jv_ctx, UiCtx ctx, int field)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14831,19 +14831,19 @@ static uint32_t shim_joy_r2d_get_theme_u32(void* _jv_ctx, JuiCtx ctx, int field)
         return (uint32_t) _jv_r.as.u32;
 }
 
-static Jparticle shim_joy_r2d_particle_create_default(void* _jv_ctx)
+static Particle shim_joy_r2d_particle_create_default(void* _jv_ctx)
 {
         joy_value_t* _jv_args = NULL;
         joy_value_t _jv_r;
         joy_status_t _jv_st = JOY_OK;
-        Jparticle _jv_out;
+        Particle _jv_out;
         (void)_jv_ctx;
         _jv_r = joy_api_call("joy_r2d_particle_create_default", _jv_args, 0, &_jv_st);
         _jv_out.h = (_jv_st == JOY_OK && _jv_r.kind == JOY_V_HANDLE) ? _jv_r.as.handle : 0;
         return _jv_out;
 }
 
-static void shim_joy_r2d_particle_set_field(void* _jv_ctx, Jparticle p, int field, float value)
+static void shim_joy_r2d_particle_set_field(void* _jv_ctx, Particle p, int field, float value)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14858,7 +14858,7 @@ static void shim_joy_r2d_particle_set_field(void* _jv_ctx, Jparticle p, int fiel
         return;
 }
 
-static void shim_joy_r2d_particle_set_color_u32(void* _jv_ctx, Jparticle p, uint32_t rgba)
+static void shim_joy_r2d_particle_set_color_u32(void* _jv_ctx, Particle p, uint32_t rgba)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14872,7 +14872,7 @@ static void shim_joy_r2d_particle_set_color_u32(void* _jv_ctx, Jparticle p, uint
         return;
 }
 
-static void shim_joy_r2d_particle_set_gravity(void* _jv_ctx, Jparticle p, bool gravity)
+static void shim_joy_r2d_particle_set_gravity(void* _jv_ctx, Particle p, bool gravity)
 {
         joy_value_t _jv_args[2];
         joy_value_t _jv_r;
@@ -14901,7 +14901,7 @@ static void shim_joy_r2d_slider_set_color_u32(void* _jv_ctx, Slider s, int slot,
         return;
 }
 
-static void shim_joy_r3d_slider_set_color_u32(void* _jv_ctx, Jr3dSlider s, int slot, uint32_t rgba)
+static void shim_joy_r3d_slider_set_color_u32(void* _jv_ctx, R3dSlider s, int slot, uint32_t rgba)
 {
         joy_value_t _jv_args[3];
         joy_value_t _jv_r;
@@ -14916,7 +14916,7 @@ static void shim_joy_r3d_slider_set_color_u32(void* _jv_ctx, Jr3dSlider s, int s
         return;
 }
 
-static int shim_joy_scene_tilemap_object_layer_get_count(void* _jv_ctx, JtilemapObjectLayer ol)
+static int shim_joy_scene_tilemap_object_layer_get_count(void* _jv_ctx, TilemapObjectLayer ol)
 {
         joy_value_t _jv_args[1];
         joy_value_t _jv_r;
@@ -14928,7 +14928,7 @@ static int shim_joy_scene_tilemap_object_layer_get_count(void* _jv_ctx, Jtilemap
         return (int) _jv_r.as.i32;
 }
 
-static void shim_joy_scene_animator_draw_ex(void* _jv_ctx, Janimator anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y)
+static void shim_joy_scene_animator_draw_ex(void* _jv_ctx, Animator anim, float x, float y, float scale_x, float scale_y, float origin_x, float origin_y)
 {
         joy_value_t _jv_args[7];
         joy_value_t _jv_r;
@@ -16142,7 +16142,7 @@ const char* joy_api_vtable_selftest(void)
          * shim 应翻译成零值而不是崩溃（不触碰任何真实对象）。 */
         if (!api.WindowGetFullscreen) return "missing shim: WindowGetFullscreen";
         {
-                Jwindow _jv_bad = {0};
+                Window _jv_bad = {0};
                 if (api.WindowGetFullscreen(api.ctx, _jv_bad)) return "invalid handle accepted";
         }
         return NULL;

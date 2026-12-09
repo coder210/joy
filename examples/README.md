@@ -48,7 +48,7 @@ Emscripten 的 `--preload-file` 在**链接期**就要读到源文件，而桌�
 - 分辨率 480×320，逻辑分辨率固定，绘制按逻辑坐标。屏幕适配照
   `joy_topdown_template` 的做法放在应用层（见 `mobile_display.h`）：四份宿主在
   建窗口前设 `SDL_HINT_ORIENTATIONS` 固定横屏；四份示例在建好 renderer 后调
-  `Joy.R2d.Jr2d.SetLogicalPresentationMode(ren, 480, 320, LETTERBOX)`，覆盖 `joy_r2d_create()`
+  `Joy.R2d.R2dRenderer.SetLogicalPresentationMode(ren, 480, 320, LETTERBOX)`，覆盖 `joy_r2d_create()`
   默认的「窗口物理尺寸 + STRETCH」——Android 的 `SDL_CreateWindow` 会把窗口
   改成屏幕物理尺寸，拿它当逻辑分辨率时 480×320 的画面只会落在屏幕一角。
   `LETTERBOX` 等比缩放居中，任意屏宽比都不拉伸；桌面窗口本征 480×320，
@@ -141,7 +141,7 @@ SDL_UnloadObject(lib);
 `JoyApi` 由 `gen_bindings.js` 从 `joy.idl` 生成；DLL 只 include
 `generated/joy_api_vtable.h` 与 `joy_game_hooks.h`，不 include `joy.h`、
 不链接 SDL 库。表头 `abi_version` / `size` / `ctx` 三字段固定，DLL 侧
-校验版本即可前后兼容加 API。游戏侧用 `Jwindow` / `Jr2d` / `Font` / `Image`
+校验版本即可前后兼容加 API。游戏侧用 `Window` / `R2d` / `Font` / `Image`
 等强句柄薄包装，编译期不能混传。
 
 ### C#
@@ -156,9 +156,9 @@ csx_invoke_method(csx, on_frame, args);
 
 `JoyEntry.OnInit(int width, int height, int smokeFrames)` 由宿主取 UCO 函数指针直调（3 个标量参数）。
 **窗口与渲染器不传进来**：由 `GameApp` 自己用 `Joy.Core.Window.Create` /
-`Joy.R2d.Jr2d.Create` 创建。原因是生成链路用句柄表管理对象，C 宿主直接创建的裸指针不在表里，
-`Jr2d` 拿不到它。宿主因此不持有窗口/渲染器，也不再负责 `Joy.R2d.Jr2d.Begin` /
-`Joy.R2d.Jr2d.End`（这两步搬到了 `GameApp.Tick`）。
+`Joy.R2d.R2dRenderer.Create` 创建。原因是生成链路用句柄表管理对象，C 宿主直接创建的裸指针不在表里，
+`R2d` 拿不到它。宿主因此不持有窗口/渲染器，也不再负责 `Joy.R2d.R2dRenderer.Begin` /
+`Joy.R2d.R2dRenderer.End`（这两步搬到了 `GameApp.Tick`）。
 
 ### Lua
 
@@ -191,7 +191,7 @@ jsx_call_joy(js, "update", 1, dt);
 
 三个脚本后端都注册了 IDL 驱动的 `Joy.<域>.<类>.<方法>`，方法名三端一致：
 Lua 是 `Joy.Core.App.GetTicks()`，JS 同构（挂在全局 `Joy` 上），
-C# 是强类型包装 `Joy.Core.App.GetTicks()`（返回 `Jwindow` / `Jr2d` / `Font`，
+C# 是强类型包装 `Joy.Core.App.GetTicks()`（返回 `Window` / `R2d` / `Font`，
 不暴露 `IntPtr`）。
 
 **本示例的绘制与窗口全部走生成链路**，为此在 `api/idl/joy.idl` 里把这 6 条从
@@ -200,7 +200,7 @@ C# 是强类型包装 `Joy.Core.App.GetTicks()`（返回 `Jwindow` / `Jr2d` / `F
 | IDL 条目（P1 后的 C 名） | 脚本名（`class.method`） | 参数（展开后） |
 |---|---|---|
 | `joy_core_create_window` | `Joy.Core.Window.Create` | `(title, w, h)` → handle |
-| `joy_r2d_create` | `Joy.R2d.Jr2d.Create` | `(window)` → handle |
+| `joy_r2d_create` | `Joy.R2d.R2dRenderer.Create` | `(window)` → handle |
 | `joy_r2d_font_create` | `Joy.R2d.Font.Create` | `(path, size)` → handle |
 | `joy_r2d_image_create` | `Joy.R2d.Image.Create` | `(r2d, path)` → handle |
 | `joy_r2d_shape_draw_rectangle` | `Joy.R2d.Shape.DrawRectangle` | `(r2d, mode, x, y, w, h)`（`jrect_t` 按字段展开） |
@@ -208,8 +208,8 @@ C# 是强类型包装 `Joy.Core.App.GetTicks()`（返回 `Jwindow` / `Jr2d` / `F
 
 脚本层路径由 IDL 的 `class` / `method` 字段决定，C 名改了也不跟着变。
 
-配套用法：`Joy.R2d.Jr2d.SetColorf(...)` 先设颜色，再 `Joy.R2d.Shape.DrawRectangle(..., "fill")`
-画实心、`"line"` 画描边；`Joy.R2d.Jr2d.Begin` 用当前颜色清屏。
+配套用法：`Joy.R2d.R2dRenderer.SetColorf(...)` 先设颜色，再 `Joy.R2d.Shape.DrawRectangle(..., "fill")`
+画实心、`"line"` 画描边；`Joy.R2d.R2dRenderer.Begin` 用当前颜色清屏。
 
 **仍然只能走旧胶水 / 退化的两处**（`L3` 未开放，见第 5 节）：
 事件输入（`keypressed` / `mousepressed` 回调不在 IDL）、文字宽度测量

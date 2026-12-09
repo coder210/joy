@@ -28,10 +28,10 @@ namespace JoyGame
          * create_default + 三个 setter 的完整 thunk → C 实现链路。 */
         private static void CreateParticleAndDrop()
         {
-            var p = Joy.R2d.Jparticle.CreateDefault();
-            Joy.R2d.Jparticle.SetField(p, 1, 45f);          // direction
-            Joy.R2d.Jparticle.SetColor(p, 0xFF8800FFu);
-            Joy.R2d.Jparticle.SetGravity(p, true);
+            var p = Joy.R2d.Particle.CreateDefault();
+            Joy.R2d.Particle.SetField(p, 1, 45f);          // direction
+            Joy.R2d.Particle.SetColor(p, 0xFF8800FFu);
+            Joy.R2d.Particle.SetGravity(p, true);
         }
 
         /* 真正调用已开放的 L0 API 并校验返回值，而不只是「注册成功 + argc 守卫」。
@@ -40,7 +40,7 @@ namespace JoyGame
         private static bool CheckRealCalls()
         {
             // joy_scene_procmap_wave_seed(base, wave) = base + wave * 1000003（jprocmap.c:285）
-            uint seed = Joy.Scene.Jpm.WaveSeed(12345u, 2);
+            uint seed = Joy.Scene.Pm.WaveSeed(12345u, 2);
             bool seedOk = seed == 2012351u;
 
             ulong h1 = Joy.Core.App.Murmur3Hash("joy");

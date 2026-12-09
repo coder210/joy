@@ -7,7 +7,7 @@ namespace JoyGame
     /// <summary>
     /// C# 侧的绘制门面，全部走生成链路（Joy.<域>.<类>.<方法>）。
     ///
-    /// 生成链路里 Joy.R2d.Jr2d.SetColorf 是「设当前色」，Joy.R2d.Shape.DrawRectangle /
+    /// 生成链路里 Joy.R2d.R2dRenderer.SetColorf 是「设当前色」，Joy.R2d.Shape.DrawRectangle /
     /// Joy.R2d.Shape.DrawLine 都用这个当前色，所以每个绘制函数先设色再画。
     /// *_f 系列（Joy.R2d.Shape.DrawLineF 等）参数是归一化比例，会乘窗口宽高；这里所有
     /// 坐标都是像素，故一律用非 _f 版本。
@@ -18,21 +18,21 @@ namespace JoyGame
         public static void Fill(GameApp app, float x, float y, float w, float h,
                                 int r, int g, int b, int a = 255)
         {
-            Joy.R2d.Jr2d.SetColorf(app.R2d, r / 255f, g / 255f, b / 255f, a / 255f);
+            Joy.R2d.R2dRenderer.SetColorf(app.R2d, r / 255f, g / 255f, b / 255f, a / 255f);
             Joy.R2d.Shape.DrawRectangle(app.R2d, "fill", x, y, w, h);
         }
 
         public static void Stroke(GameApp app, float x, float y, float w, float h,
                                   int r, int g, int b, int a = 255)
         {
-            Joy.R2d.Jr2d.SetColorf(app.R2d, r / 255f, g / 255f, b / 255f, a / 255f);
+            Joy.R2d.R2dRenderer.SetColorf(app.R2d, r / 255f, g / 255f, b / 255f, a / 255f);
             Joy.R2d.Shape.DrawRectangle(app.R2d, "line", x, y, w, h);
         }
 
         public static void Line(GameApp app, float x1, float y1, float x2, float y2,
                                 int r, int g, int b, int a = 255)
         {
-            Joy.R2d.Jr2d.SetColorf(app.R2d, r / 255f, g / 255f, b / 255f, a / 255f);
+            Joy.R2d.R2dRenderer.SetColorf(app.R2d, r / 255f, g / 255f, b / 255f, a / 255f);
             Joy.R2d.Shape.DrawLine(app.R2d, x1, y1, x2, y2);
         }
 

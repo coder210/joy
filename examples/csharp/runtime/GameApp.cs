@@ -1,6 +1,6 @@
 using System;
-using Jwindow = Joy.Core.Jwindow;
-using Jr2d = Joy.R2d.Jr2d;
+using Window = Joy.Core.Window;
+using R2d = Joy.R2d.R2dRenderer;
 
 namespace JoyGame
 {
@@ -13,8 +13,8 @@ namespace JoyGame
     /// </summary>
     internal sealed class GameApp
     {
-        public Jwindow Window { get; }
-        public Jr2d R2d { get; }
+        public Window Window { get; }
+        public R2d R2d { get; }
         public int Width { get; }
         public int Height { get; }
         public int SmokeFrames { get; }
@@ -36,12 +36,12 @@ namespace JoyGame
             SmokeFrames = smokeFrames;
 
             Window = Joy.Core.Window.Create("Joy C# Topdown", width, height);
-            R2d = Joy.R2d.Jr2d.Create(Window);
+            R2d = Joy.R2d.R2dRenderer.Create(Window);
             // 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
             // joy_r2d_create 默认用窗口物理尺寸 + STRETCH，Android 全屏下 480x320 只占一角；
             // 覆盖为固定设计分辨率 + LETTERBOX（等比缩放居中、不拉伸）。
             // 2 == JOY_LOGICAL_PRESENTATION_LETTERBOX（见 include/joy/jdefs.h）
-            Joy.R2d.Jr2d.SetLogicalPresentationMode(R2d, width, height, 2);
+            Joy.R2d.R2dRenderer.SetLogicalPresentationMode(R2d, width, height, 2);
         }
 
         public void Start()
@@ -65,11 +65,11 @@ namespace JoyGame
             Input.BeginFrame();
             Scene.Update(dt);
 
-            // Joy.R2d.Jr2d.Begin 用当前颜色清屏，先铺底色再让场景自己画满
-            Joy.R2d.Jr2d.SetColorf(R2d, 0.06f, 0.07f, 0.10f, 1f);
-            Joy.R2d.Jr2d.Begin(R2d);
+            // Joy.R2d.R2dRenderer.Begin 用当前颜色清屏，先铺底色再让场景自己画满
+            Joy.R2d.R2dRenderer.SetColorf(R2d, 0.06f, 0.07f, 0.10f, 1f);
+            Joy.R2d.R2dRenderer.Begin(R2d);
             Scene.Render();
-            Joy.R2d.Jr2d.End(R2d);
+            Joy.R2d.R2dRenderer.End(R2d);
         }
     }
 }
