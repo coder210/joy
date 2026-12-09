@@ -15025,6 +15025,18 @@ static void shim_joy_r2d_combobox_input_backspace(void* _jv_ctx, ComboboxInput c
         return;
 }
 
+static int32_t shim_joy_math_fp_floor_to_int(void* _jv_ctx, int64_t value)
+{
+        joy_value_t _jv_args[1];
+        joy_value_t _jv_r;
+        joy_status_t _jv_st = JOY_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = joy_v_i64(value);
+        _jv_r = joy_api_call("joy_math_fp_floor_to_int", _jv_args, 1, &_jv_st);
+        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int32_t)0;
+        return (int32_t) _jv_r.as.i32;
+}
+
 int joy_api_vtable_init(JoyApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -16074,6 +16086,7 @@ int joy_api_vtable_init(JoyApi* api, void* ctx)
         api->ComboboxInputIsFocused = shim_joy_r2d_combobox_input_is_focused;
         api->ComboboxInputInsert = shim_joy_r2d_combobox_input_insert;
         api->ComboboxInputBackspace = shim_joy_r2d_combobox_input_backspace;
+        api->JoyMathFpFloorToInt = shim_joy_math_fp_floor_to_int;
         return 0;
 }
 

@@ -242,6 +242,7 @@ JOY_API float joy_math_vec3_div_x(float a_x, float a_y, float a_z, float s);
 JOY_API float joy_math_vec3_div_y(float a_x, float a_y, float a_z, float s);
 JOY_API float joy_math_vec3_div_z(float a_x, float a_y, float a_z, float s);
 JOY_API float joy_math_ft_radians(float degrees);
+JOY_API int32_t joy_math_fp_floor_to_int(int64_t value);
 
 #ifdef __cplusplus
 }

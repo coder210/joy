@@ -1213,6 +1213,7 @@ namespace Joy.Internal
         private static delegate* unmanaged[Cdecl]<ulong, byte> s_ComboboxInputIsFocused;
         private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_ComboboxInputInsert;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputBackspace;
+        private static delegate* unmanaged[Cdecl]<long, int> s_JoyMathFpFloorToInt;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -2866,6 +2867,7 @@ namespace Joy.Internal
             s_ComboboxInputIsFocused = (delegate* unmanaged[Cdecl]<ulong, byte>)NativeFuncs.Lookup("Joy.Internal.Native::ComboboxInputIsFocused");
             s_ComboboxInputInsert = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Joy.Internal.Native::ComboboxInputInsert");
             s_ComboboxInputBackspace = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Internal.Native::ComboboxInputBackspace");
+            s_JoyMathFpFloorToInt = (delegate* unmanaged[Cdecl]<long, int>)NativeFuncs.Lookup("Joy.Internal.Native::JoyMathFpFloorToInt");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Joy.Internal.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Internal.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Joy.Internal.Native::DebugDestroyCount");
@@ -9807,6 +9809,11 @@ namespace Joy.Internal
             s_ComboboxInputBackspace(ci);
         }
 
+        internal static int JoyMathFpFloorToInt(long value)
+        {
+            return s_JoyMathFpFloorToInt(value);
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -13360,6 +13367,10 @@ namespace Joy.Jmath
         public static long Pow(long b, long exp)
         {
             return Native.JoyMathFpPow(b, exp);
+        }
+        public static int FloorToInt(long value)
+        {
+            return Native.JoyMathFpFloorToInt(value);
         }
     }
 

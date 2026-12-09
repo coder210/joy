@@ -22181,6 +22181,17 @@ static joy_value_t t_joy_r2d_combobox_input_backspace(joy_value_t* a, int n, joy
         return joy_v_null();
 }
 
+static joy_value_t t_joy_math_fp_floor_to_int(joy_value_t* a, int n, joy_status_t* st)
+{
+        int64_t p0;
+        int32_t _r;
+        if (n != 1) return joy_v_err(st, JOY_ERR_ARGC, "joy_math_fp_floor_to_int");
+        if (a[0].kind != JOY_V_I64) return joy_v_err(st, JOY_ERR_TYPE, "joy_math_fp_floor_to_int.arg0");
+        p0 = (int64_t)a[0].as.i64;
+        _r = joy_math_fp_floor_to_int(p0);
+        return joy_v_i32((int32_t)_r);
+}
+
 static const joy_value_kind k_joy_core_utils_random_create[] = { JOY_V_U32 };
 static const joy_value_kind k_joy_core_utils_random_destroy[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_core_utils_random_next[] = { JOY_V_HANDLE };
@@ -23328,6 +23339,7 @@ static const joy_value_kind k_joy_r2d_combobox_input_blur[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_combobox_input_is_focused[] = { JOY_V_HANDLE };
 static const joy_value_kind k_joy_r2d_combobox_input_insert[] = { JOY_V_HANDLE, JOY_V_STR };
 static const joy_value_kind k_joy_r2d_combobox_input_backspace[] = { JOY_V_HANDLE };
+static const joy_value_kind k_joy_math_fp_floor_to_int[] = { JOY_V_I64 };
 
 static const joy_thunk_entry s_thunks[] = {
         { "core", "Core", "Utils", "RandomCreate", "joy_core_utils_random_create", "JoyCoreUtilsRandomCreate", t_joy_core_utils_random_create, 1, k_joy_core_utils_random_create, JOY_V_HANDLE },
@@ -24524,6 +24536,7 @@ static const joy_thunk_entry s_thunks[] = {
         { "r2d", "R2d", "ComboboxInput", "IsFocused", "joy_r2d_combobox_input_is_focused", "ComboboxInputIsFocused", t_joy_r2d_combobox_input_is_focused, 1, k_joy_r2d_combobox_input_is_focused, JOY_V_BOOL },
         { "r2d", "R2d", "ComboboxInput", "Insert", "joy_r2d_combobox_input_insert", "ComboboxInputInsert", t_joy_r2d_combobox_input_insert, 2, k_joy_r2d_combobox_input_insert, JOY_V_NULL },
         { "r2d", "R2d", "ComboboxInput", "Backspace", "joy_r2d_combobox_input_backspace", "ComboboxInputBackspace", t_joy_r2d_combobox_input_backspace, 1, k_joy_r2d_combobox_input_backspace, JOY_V_NULL },
+        { "math", "Jmath", "Fp", "FloorToInt", "joy_math_fp_floor_to_int", "JoyMathFpFloorToInt", t_joy_math_fp_floor_to_int, 1, k_joy_math_fp_floor_to_int, JOY_V_I32 },
 };
 
 const joy_thunk_entry* joy_thunks_table(int* count)
@@ -28126,6 +28139,9 @@ const char* joy_api_selftest(void)
         st = JOY_OK;
         joy_api_call("joy_r2d_combobox_input_backspace", NULL, 2, &st);
         if (st != JOY_ERR_ARGC) return "registry/joy_r2d_combobox_input_backspace";
+        st = JOY_OK;
+        joy_api_call("joy_math_fp_floor_to_int", NULL, 2, &st);
+        if (st != JOY_ERR_ARGC) return "registry/joy_math_fp_floor_to_int";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 joy 业务函数。 */

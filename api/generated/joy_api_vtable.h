@@ -1238,6 +1238,7 @@ typedef struct JoyApi {
         bool (*ComboboxInputIsFocused)(void* _jv_ctx, ComboboxInput ci);
         void (*ComboboxInputInsert)(void* _jv_ctx, ComboboxInput ci, const char* s);
         void (*ComboboxInputBackspace)(void* _jv_ctx, ComboboxInput ci);
+        int32_t (*JoyMathFpFloorToInt)(void* _jv_ctx, int64_t value);
 } JoyApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

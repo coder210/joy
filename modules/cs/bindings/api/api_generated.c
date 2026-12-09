@@ -18754,6 +18754,20 @@ static void icall_ComboboxInputBackspace(uint64_t p0)
         return;
 }
 
+static int32_t icall_JoyMathFpFloorToInt(int64_t p0)
+{
+        joy_status_t st = JOY_OK;
+        joy_value_t r;
+        joy_value_t args[1];
+        args[0] = joy_v_i64((int64_t)p0);
+        r = joy_api_call("joy_math_fp_floor_to_int", args, 1, &st);
+        if (st != JOY_OK) {
+                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_floor_to_int", joy_status_name(st), joy_last_error_where());
+                return 0;
+        }
+        return (int32_t)r.as.i32;
+}
+
 static int32_t icall_out_JoyCoreUtilsRandomGetState_ret(uint64_t h)
 {
         joy_status_t st = JOY_OK;
@@ -25026,6 +25040,7 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Internal.Native::ComboboxInputIsFocused", (const void*)icall_ComboboxInputIsFocused);
         csx_register_internal_call("Joy.Internal.Native::ComboboxInputInsert", (const void*)icall_ComboboxInputInsert);
         csx_register_internal_call("Joy.Internal.Native::ComboboxInputBackspace", (const void*)icall_ComboboxInputBackspace);
+        csx_register_internal_call("Joy.Internal.Native::JoyMathFpFloorToInt", (const void*)icall_JoyMathFpFloorToInt);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_ret", (const void*)icall_out_JoyCoreUtilsRandomGetState_ret);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_o1", (const void*)icall_out_JoyCoreUtilsRandomGetState_o1);
         csx_register_internal_call("Joy.Internal.Native::Out_JoyCoreUtilsRandomGetState_n1", (const void*)icall_out_JoyCoreUtilsRandomGetState_n1);

@@ -1753,5 +1753,12 @@ JOY_INLINE joy_mat44_t mat44_lookAt(joy_vec3_t eye, joy_vec3_t center, joy_vec3_
 	return result;
 }
 
+/* Fix64 的向下取整整数版：模板 movement_fp_floor_to_int 的同义 API。
+ * 放在文件末尾，生成的 joy_math_fp_floor_to_int 声明也排在新包装表末尾，
+ * 避免插入式改动让 jmath_wrappers.h 的行号整体漂移、IDL 产生无关 diff。 */
+JOY_INLINE int32_t fp_floor_to_int(joy_fp_t value)
+{
+	return (int32_t)(fp_floor(value) >> JOY_FP_FRACTIONAL_PLACES);
+}
 
 #endif //!JOY_JMATH_H

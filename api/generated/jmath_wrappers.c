@@ -2480,3 +2480,8 @@ float joy_math_ft_radians(float degrees)
 {
         return (float)ft_radians(degrees);
 }
+
+int32_t joy_math_fp_floor_to_int(int64_t value)
+{
+        return (int32_t)fp_floor_to_int(value);
+}
