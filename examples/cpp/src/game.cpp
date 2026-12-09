@@ -47,7 +47,7 @@ struct joy_rect_t { float x, y, w, h; };
 /* 引擎裸指针在 JoyApi 里是强句柄薄包装；用别名让游戏逻辑主体少改，
  * 空值判断统一用 .h（uint64_t），编译期仍不能混传不同类型的句柄。 */
 using joy_window_p = Window;
-using joy_r2d_p    = R2d;
+using joy_r2d_p    = R2dRenderer;
 using joy_image_p   = Image;
 using joy_font_p    = Font;
 
