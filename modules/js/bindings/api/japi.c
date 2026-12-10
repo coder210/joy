@@ -2,7 +2,7 @@
  * JavaScript(duktape) 后端薄适配（IDL 驱动）。
  *
  * 遍历 joy_thunks_table()，把每条开放 API 注册成嵌套对象
- * `Joy.<Ns>.<Cls>.<Method>`（如 Joy.Jmath.Fp.One / Joy.R2d.Image.DrawEx），
+ * `Joy.<Ns>.<Cls>.<Method>`（如 Joy.JMath.Fp.One / Joy.R2d.Image.DrawEx），
  * 与 cs / lua 端同名、同参数顺序、同句柄语义。
  *
  * 唯一和 JS 相关的只有三件事：

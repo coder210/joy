@@ -4,7 +4,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Joy.Core;
-using Joy.Jmath;
+using Joy.JMath;
 using Joy.Collision;
 using Joy.R2d;
 using Joy.R3d;
@@ -913,214 +913,214 @@ namespace Joy.Internal
         private static delegate* unmanaged[Cdecl]<int, int, float> s_JoyGamepadGetAxis;
         private static delegate* unmanaged[Cdecl]<int, int, byte> s_JoyGamepadGetButton;
         private static delegate* unmanaged[Cdecl]<void> s_JoyGamepadCloseAll;
-        private static delegate* unmanaged[Cdecl]<float, long> s_JmathFpFromFloat;
-        private static delegate* unmanaged[Cdecl]<long, float> s_JmathFpToFloat;
-        private static delegate* unmanaged[Cdecl]<uint, long> s_JmathFpFromUint;
-        private static delegate* unmanaged[Cdecl]<int, long> s_JmathFpFromInt;
-        private static delegate* unmanaged[Cdecl]<uint, long> s_JmathFpFromFraction;
-        private static delegate* unmanaged[Cdecl]<long> s_JmathFpMinValue;
-        private static delegate* unmanaged[Cdecl]<long> s_JmathFpMaxValue;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathFpAdd;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathFpSub;
-        private static delegate* unmanaged[Cdecl]<long> s_JmathFpZero;
-        private static delegate* unmanaged[Cdecl]<long> s_JmathFpHalf;
-        private static delegate* unmanaged[Cdecl]<long> s_JmathFpOne;
-        private static delegate* unmanaged[Cdecl]<long> s_JmathFpPi;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathFpMax;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathFpMin;
-        private static delegate* unmanaged[Cdecl]<long, long> s_JmathFpPow2;
-        private static delegate* unmanaged[Cdecl]<long, int> s_JmathFpSign;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathFpClamp;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathFpLerp;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fNegateX;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fNegateY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec2fDot;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec2fCross;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec2fCross2X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec2fCross2Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec2fCross3X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec2fCross3Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec2fAddX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec2fAddY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec2fSubX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec2fSubY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec2fScaleX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec2fScaleY;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fAbsX;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fAbsY;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fLengthSquared;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fLength;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fNormalizeX;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fNormalizeY;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fNormalX;
-        private static delegate* unmanaged[Cdecl]<long, long, long> s_JmathVec2fNormalY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec2fRotateX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec2fRotateY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long> s_JmathVec2fLerpX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long> s_JmathVec2fLerpY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec2fDistance;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fNegateX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fNegateY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fNegateZ;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fAddX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fAddY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fAddZ;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fSubX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fSubY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fSubZ;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec3fScaleX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec3fScaleY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathVec3fScaleZ;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fAbsX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fAbsY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fAbsZ;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fDot;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fCrossX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fCrossY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fCrossZ;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fSquareLength;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fLength;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fNormalizeX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fNormalizeY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JmathVec3fNormalizeZ;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long> s_JmathVec3fLerpX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long> s_JmathVec3fLerpY;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long> s_JmathVec3fLerpZ;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathVec3fDistance;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathMat22fMulVec2fX;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JmathMat22fMulVec2fY;
-        private static delegate* unmanaged[Cdecl]<long, long> s_JmathMat22fRotateCol1X;
-        private static delegate* unmanaged[Cdecl]<long, long> s_JmathMat22fRotateCol1Y;
-        private static delegate* unmanaged[Cdecl]<long, long> s_JmathMat22fRotateCol2X;
-        private static delegate* unmanaged[Cdecl]<long, long> s_JmathMat22fRotateCol2Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fTransposeCol1X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fTransposeCol1Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fTransposeCol2X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fTransposeCol2Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fInvertCol1X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fInvertCol1Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fInvertCol2X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fInvertCol2Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JmathMat22fAddCol1X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JmathMat22fAddCol1Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JmathMat22fAddCol2X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JmathMat22fAddCol2Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JmathMat22fMulCol1X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JmathMat22fMulCol1Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JmathMat22fMulCol2X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JmathMat22fMulCol2Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fAbsCol1X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fAbsCol1Y;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fAbsCol2X;
-        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JmathMat22fAbsCol2Y;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathFtFromFloat;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathFtToFloat;
-        private static delegate* unmanaged[Cdecl]<float> s_JmathFtMinValue;
-        private static delegate* unmanaged[Cdecl]<float> s_JmathFtMaxValue;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathFtAdd;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathFtSub;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathFtMul;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathFtDiv;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathFtAbs;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathFtSqrt;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathFtSin;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathFtCos;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathFtAtan2;
-        private static delegate* unmanaged[Cdecl]<float> s_JmathFtZero;
-        private static delegate* unmanaged[Cdecl]<float> s_JmathFtHalf;
-        private static delegate* unmanaged[Cdecl]<float> s_JmathFtOne;
-        private static delegate* unmanaged[Cdecl]<float> s_JmathFtPi;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathFtMax;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathFtMin;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathFtPow2;
-        private static delegate* unmanaged[Cdecl]<float, int> s_JmathFtSign;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathFtClamp;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathFtLerp;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NegateX;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NegateY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2Dot;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2Cross;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2Cross2X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2Cross2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2Cross3X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2Cross3Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2AddX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2AddY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2SubX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2SubY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2ScaleX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2ScaleY;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2AbsX;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2AbsY;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2LengthSquared;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2Length;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NormalizeX;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NormalizeY;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NormalX;
-        private static delegate* unmanaged[Cdecl]<float, float, float> s_JmathVec2NormalY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2RotateX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec2RotateY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float> s_JmathVec2LerpX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float> s_JmathVec2LerpY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec2Distance;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3NegateX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3NegateY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3NegateZ;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3AddX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3AddY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3AddZ;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3SubX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3SubY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3SubZ;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec3ScaleX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec3ScaleY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec3ScaleZ;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3AbsX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3AbsY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3AbsZ;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3Dot;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3CrossX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3CrossY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3CrossZ;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3SquareLength;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3Length;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3NormalizeX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3NormalizeY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JmathVec3NormalizeZ;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float> s_JmathVec3LerpX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float> s_JmathVec3LerpY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float> s_JmathVec3LerpZ;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathVec3Distance;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathMat22MulVec2X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JmathMat22MulVec2Y;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathMat22RotateCol1X;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathMat22RotateCol1Y;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathMat22RotateCol2X;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathMat22RotateCol2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22TransposeCol1X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22TransposeCol1Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22TransposeCol2X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22TransposeCol2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22InvertCol1X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22InvertCol1Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22InvertCol2X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22InvertCol2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JmathMat22AddCol1X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JmathMat22AddCol1Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JmathMat22AddCol2X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JmathMat22AddCol2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JmathMat22MulCol1X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JmathMat22MulCol1Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JmathMat22MulCol2X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JmathMat22MulCol2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22AbsCol1X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22AbsCol1Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22AbsCol2X;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathMat22AbsCol2Y;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec3DivX;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec3DivY;
-        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JmathVec3DivZ;
-        private static delegate* unmanaged[Cdecl]<float, float> s_JmathFtRadians;
+        private static delegate* unmanaged[Cdecl]<float, long> s_JMathFpFromFloat;
+        private static delegate* unmanaged[Cdecl]<long, float> s_JMathFpToFloat;
+        private static delegate* unmanaged[Cdecl]<uint, long> s_JMathFpFromUint;
+        private static delegate* unmanaged[Cdecl]<int, long> s_JMathFpFromInt;
+        private static delegate* unmanaged[Cdecl]<uint, long> s_JMathFpFromFraction;
+        private static delegate* unmanaged[Cdecl]<long> s_JMathFpMinValue;
+        private static delegate* unmanaged[Cdecl]<long> s_JMathFpMaxValue;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathFpAdd;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathFpSub;
+        private static delegate* unmanaged[Cdecl]<long> s_JMathFpZero;
+        private static delegate* unmanaged[Cdecl]<long> s_JMathFpHalf;
+        private static delegate* unmanaged[Cdecl]<long> s_JMathFpOne;
+        private static delegate* unmanaged[Cdecl]<long> s_JMathFpPi;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathFpMax;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathFpMin;
+        private static delegate* unmanaged[Cdecl]<long, long> s_JMathFpPow2;
+        private static delegate* unmanaged[Cdecl]<long, int> s_JMathFpSign;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathFpClamp;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathFpLerp;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fNegateX;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fNegateY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec2fDot;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec2fCross;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec2fCross2X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec2fCross2Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec2fCross3X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec2fCross3Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec2fAddX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec2fAddY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec2fSubX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec2fSubY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec2fScaleX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec2fScaleY;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fAbsX;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fAbsY;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fLengthSquared;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fLength;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fNormalizeX;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fNormalizeY;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fNormalX;
+        private static delegate* unmanaged[Cdecl]<long, long, long> s_JMathVec2fNormalY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec2fRotateX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec2fRotateY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long> s_JMathVec2fLerpX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long> s_JMathVec2fLerpY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec2fDistance;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fNegateX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fNegateY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fNegateZ;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fAddX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fAddY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fAddZ;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fSubX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fSubY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fSubZ;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec3fScaleX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec3fScaleY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathVec3fScaleZ;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fAbsX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fAbsY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fAbsZ;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fDot;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fCrossX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fCrossY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fCrossZ;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fSquareLength;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fLength;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fNormalizeX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fNormalizeY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long> s_JMathVec3fNormalizeZ;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long> s_JMathVec3fLerpX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long> s_JMathVec3fLerpY;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long> s_JMathVec3fLerpZ;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathVec3fDistance;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathMat22fMulVec2fX;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long> s_JMathMat22fMulVec2fY;
+        private static delegate* unmanaged[Cdecl]<long, long> s_JMathMat22fRotateCol1X;
+        private static delegate* unmanaged[Cdecl]<long, long> s_JMathMat22fRotateCol1Y;
+        private static delegate* unmanaged[Cdecl]<long, long> s_JMathMat22fRotateCol2X;
+        private static delegate* unmanaged[Cdecl]<long, long> s_JMathMat22fRotateCol2Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fTransposeCol1X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fTransposeCol1Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fTransposeCol2X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fTransposeCol2Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fInvertCol1X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fInvertCol1Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fInvertCol2X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fInvertCol2Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JMathMat22fAddCol1X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JMathMat22fAddCol1Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JMathMat22fAddCol2X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JMathMat22fAddCol2Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JMathMat22fMulCol1X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JMathMat22fMulCol1Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JMathMat22fMulCol2X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long> s_JMathMat22fMulCol2Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fAbsCol1X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fAbsCol1Y;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fAbsCol2X;
+        private static delegate* unmanaged[Cdecl]<long, long, long, long, long> s_JMathMat22fAbsCol2Y;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathFtFromFloat;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathFtToFloat;
+        private static delegate* unmanaged[Cdecl]<float> s_JMathFtMinValue;
+        private static delegate* unmanaged[Cdecl]<float> s_JMathFtMaxValue;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathFtAdd;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathFtSub;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathFtMul;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathFtDiv;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathFtAbs;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathFtSqrt;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathFtSin;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathFtCos;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathFtAtan2;
+        private static delegate* unmanaged[Cdecl]<float> s_JMathFtZero;
+        private static delegate* unmanaged[Cdecl]<float> s_JMathFtHalf;
+        private static delegate* unmanaged[Cdecl]<float> s_JMathFtOne;
+        private static delegate* unmanaged[Cdecl]<float> s_JMathFtPi;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathFtMax;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathFtMin;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathFtPow2;
+        private static delegate* unmanaged[Cdecl]<float, int> s_JMathFtSign;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathFtClamp;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathFtLerp;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2NegateX;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2NegateY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec2Dot;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec2Cross;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec2Cross2X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec2Cross2Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec2Cross3X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec2Cross3Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec2AddX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec2AddY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec2SubX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec2SubY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec2ScaleX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec2ScaleY;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2AbsX;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2AbsY;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2LengthSquared;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2Length;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2NormalizeX;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2NormalizeY;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2NormalX;
+        private static delegate* unmanaged[Cdecl]<float, float, float> s_JMathVec2NormalY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec2RotateX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec2RotateY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float> s_JMathVec2LerpX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float> s_JMathVec2LerpY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec2Distance;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3NegateX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3NegateY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3NegateZ;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3AddX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3AddY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3AddZ;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3SubX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3SubY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3SubZ;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec3ScaleX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec3ScaleY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec3ScaleZ;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3AbsX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3AbsY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3AbsZ;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3Dot;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3CrossX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3CrossY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3CrossZ;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3SquareLength;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3Length;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3NormalizeX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3NormalizeY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float> s_JMathVec3NormalizeZ;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float> s_JMathVec3LerpX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float> s_JMathVec3LerpY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float> s_JMathVec3LerpZ;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathVec3Distance;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathMat22MulVec2X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float> s_JMathMat22MulVec2Y;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathMat22RotateCol1X;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathMat22RotateCol1Y;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathMat22RotateCol2X;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathMat22RotateCol2Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22TransposeCol1X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22TransposeCol1Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22TransposeCol2X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22TransposeCol2Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22InvertCol1X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22InvertCol1Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22InvertCol2X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22InvertCol2Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JMathMat22AddCol1X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JMathMat22AddCol1Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JMathMat22AddCol2X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JMathMat22AddCol2Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JMathMat22MulCol1X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JMathMat22MulCol1Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JMathMat22MulCol2X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float> s_JMathMat22MulCol2Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22AbsCol1X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22AbsCol1Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22AbsCol2X;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathMat22AbsCol2Y;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec3DivX;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec3DivY;
+        private static delegate* unmanaged[Cdecl]<float, float, float, float, float> s_JMathVec3DivZ;
+        private static delegate* unmanaged[Cdecl]<float, float> s_JMathFtRadians;
         private static delegate* unmanaged[Cdecl]<long, long, long> s_JoyMathFpMul;
         private static delegate* unmanaged[Cdecl]<long, long, long> s_JoyMathFpDiv;
         private static delegate* unmanaged[Cdecl]<long, long> s_JoyMathFpAbs;
@@ -2567,214 +2567,214 @@ namespace Joy.Internal
             s_JoyGamepadGetAxis = (delegate* unmanaged[Cdecl]<int, int, float>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadGetAxis");
             s_JoyGamepadGetButton = (delegate* unmanaged[Cdecl]<int, int, byte>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadGetButton");
             s_JoyGamepadCloseAll = (delegate* unmanaged[Cdecl]<void>)NativeFuncs.Lookup("Joy.Internal.Native::JoyGamepadCloseAll");
-            s_JmathFpFromFloat = (delegate* unmanaged[Cdecl]<float, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpFromFloat");
-            s_JmathFpToFloat = (delegate* unmanaged[Cdecl]<long, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpToFloat");
-            s_JmathFpFromUint = (delegate* unmanaged[Cdecl]<uint, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpFromUint");
-            s_JmathFpFromInt = (delegate* unmanaged[Cdecl]<int, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpFromInt");
-            s_JmathFpFromFraction = (delegate* unmanaged[Cdecl]<uint, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpFromFraction");
-            s_JmathFpMinValue = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpMinValue");
-            s_JmathFpMaxValue = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpMaxValue");
-            s_JmathFpAdd = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpAdd");
-            s_JmathFpSub = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpSub");
-            s_JmathFpZero = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpZero");
-            s_JmathFpHalf = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpHalf");
-            s_JmathFpOne = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpOne");
-            s_JmathFpPi = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpPi");
-            s_JmathFpMax = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpMax");
-            s_JmathFpMin = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpMin");
-            s_JmathFpPow2 = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpPow2");
-            s_JmathFpSign = (delegate* unmanaged[Cdecl]<long, int>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpSign");
-            s_JmathFpClamp = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpClamp");
-            s_JmathFpLerp = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFpLerp");
-            s_JmathVec2fNegateX = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fNegateX");
-            s_JmathVec2fNegateY = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fNegateY");
-            s_JmathVec2fDot = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fDot");
-            s_JmathVec2fCross = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fCross");
-            s_JmathVec2fCross2X = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fCross2X");
-            s_JmathVec2fCross2Y = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fCross2Y");
-            s_JmathVec2fCross3X = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fCross3X");
-            s_JmathVec2fCross3Y = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fCross3Y");
-            s_JmathVec2fAddX = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fAddX");
-            s_JmathVec2fAddY = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fAddY");
-            s_JmathVec2fSubX = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fSubX");
-            s_JmathVec2fSubY = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fSubY");
-            s_JmathVec2fScaleX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fScaleX");
-            s_JmathVec2fScaleY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fScaleY");
-            s_JmathVec2fAbsX = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fAbsX");
-            s_JmathVec2fAbsY = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fAbsY");
-            s_JmathVec2fLengthSquared = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fLengthSquared");
-            s_JmathVec2fLength = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fLength");
-            s_JmathVec2fNormalizeX = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fNormalizeX");
-            s_JmathVec2fNormalizeY = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fNormalizeY");
-            s_JmathVec2fNormalX = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fNormalX");
-            s_JmathVec2fNormalY = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fNormalY");
-            s_JmathVec2fRotateX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fRotateX");
-            s_JmathVec2fRotateY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fRotateY");
-            s_JmathVec2fLerpX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fLerpX");
-            s_JmathVec2fLerpY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fLerpY");
-            s_JmathVec2fDistance = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2fDistance");
-            s_JmathVec3fNegateX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fNegateX");
-            s_JmathVec3fNegateY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fNegateY");
-            s_JmathVec3fNegateZ = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fNegateZ");
-            s_JmathVec3fAddX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fAddX");
-            s_JmathVec3fAddY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fAddY");
-            s_JmathVec3fAddZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fAddZ");
-            s_JmathVec3fSubX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fSubX");
-            s_JmathVec3fSubY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fSubY");
-            s_JmathVec3fSubZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fSubZ");
-            s_JmathVec3fScaleX = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fScaleX");
-            s_JmathVec3fScaleY = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fScaleY");
-            s_JmathVec3fScaleZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fScaleZ");
-            s_JmathVec3fAbsX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fAbsX");
-            s_JmathVec3fAbsY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fAbsY");
-            s_JmathVec3fAbsZ = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fAbsZ");
-            s_JmathVec3fDot = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fDot");
-            s_JmathVec3fCrossX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fCrossX");
-            s_JmathVec3fCrossY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fCrossY");
-            s_JmathVec3fCrossZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fCrossZ");
-            s_JmathVec3fSquareLength = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fSquareLength");
-            s_JmathVec3fLength = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fLength");
-            s_JmathVec3fNormalizeX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fNormalizeX");
-            s_JmathVec3fNormalizeY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fNormalizeY");
-            s_JmathVec3fNormalizeZ = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fNormalizeZ");
-            s_JmathVec3fLerpX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fLerpX");
-            s_JmathVec3fLerpY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fLerpY");
-            s_JmathVec3fLerpZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fLerpZ");
-            s_JmathVec3fDistance = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3fDistance");
-            s_JmathMat22fMulVec2fX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fMulVec2fX");
-            s_JmathMat22fMulVec2fY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fMulVec2fY");
-            s_JmathMat22fRotateCol1X = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fRotateCol1X");
-            s_JmathMat22fRotateCol1Y = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fRotateCol1Y");
-            s_JmathMat22fRotateCol2X = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fRotateCol2X");
-            s_JmathMat22fRotateCol2Y = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fRotateCol2Y");
-            s_JmathMat22fTransposeCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fTransposeCol1X");
-            s_JmathMat22fTransposeCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fTransposeCol1Y");
-            s_JmathMat22fTransposeCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fTransposeCol2X");
-            s_JmathMat22fTransposeCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fTransposeCol2Y");
-            s_JmathMat22fInvertCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fInvertCol1X");
-            s_JmathMat22fInvertCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fInvertCol1Y");
-            s_JmathMat22fInvertCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fInvertCol2X");
-            s_JmathMat22fInvertCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fInvertCol2Y");
-            s_JmathMat22fAddCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fAddCol1X");
-            s_JmathMat22fAddCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fAddCol1Y");
-            s_JmathMat22fAddCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fAddCol2X");
-            s_JmathMat22fAddCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fAddCol2Y");
-            s_JmathMat22fMulCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fMulCol1X");
-            s_JmathMat22fMulCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fMulCol1Y");
-            s_JmathMat22fMulCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fMulCol2X");
-            s_JmathMat22fMulCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fMulCol2Y");
-            s_JmathMat22fAbsCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fAbsCol1X");
-            s_JmathMat22fAbsCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fAbsCol1Y");
-            s_JmathMat22fAbsCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fAbsCol2X");
-            s_JmathMat22fAbsCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22fAbsCol2Y");
-            s_JmathFtFromFloat = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtFromFloat");
-            s_JmathFtToFloat = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtToFloat");
-            s_JmathFtMinValue = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtMinValue");
-            s_JmathFtMaxValue = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtMaxValue");
-            s_JmathFtAdd = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtAdd");
-            s_JmathFtSub = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtSub");
-            s_JmathFtMul = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtMul");
-            s_JmathFtDiv = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtDiv");
-            s_JmathFtAbs = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtAbs");
-            s_JmathFtSqrt = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtSqrt");
-            s_JmathFtSin = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtSin");
-            s_JmathFtCos = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtCos");
-            s_JmathFtAtan2 = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtAtan2");
-            s_JmathFtZero = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtZero");
-            s_JmathFtHalf = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtHalf");
-            s_JmathFtOne = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtOne");
-            s_JmathFtPi = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtPi");
-            s_JmathFtMax = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtMax");
-            s_JmathFtMin = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtMin");
-            s_JmathFtPow2 = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtPow2");
-            s_JmathFtSign = (delegate* unmanaged[Cdecl]<float, int>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtSign");
-            s_JmathFtClamp = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtClamp");
-            s_JmathFtLerp = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtLerp");
-            s_JmathVec2NegateX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2NegateX");
-            s_JmathVec2NegateY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2NegateY");
-            s_JmathVec2Dot = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2Dot");
-            s_JmathVec2Cross = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2Cross");
-            s_JmathVec2Cross2X = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2Cross2X");
-            s_JmathVec2Cross2Y = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2Cross2Y");
-            s_JmathVec2Cross3X = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2Cross3X");
-            s_JmathVec2Cross3Y = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2Cross3Y");
-            s_JmathVec2AddX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2AddX");
-            s_JmathVec2AddY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2AddY");
-            s_JmathVec2SubX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2SubX");
-            s_JmathVec2SubY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2SubY");
-            s_JmathVec2ScaleX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2ScaleX");
-            s_JmathVec2ScaleY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2ScaleY");
-            s_JmathVec2AbsX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2AbsX");
-            s_JmathVec2AbsY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2AbsY");
-            s_JmathVec2LengthSquared = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2LengthSquared");
-            s_JmathVec2Length = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2Length");
-            s_JmathVec2NormalizeX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2NormalizeX");
-            s_JmathVec2NormalizeY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2NormalizeY");
-            s_JmathVec2NormalX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2NormalX");
-            s_JmathVec2NormalY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2NormalY");
-            s_JmathVec2RotateX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2RotateX");
-            s_JmathVec2RotateY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2RotateY");
-            s_JmathVec2LerpX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2LerpX");
-            s_JmathVec2LerpY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2LerpY");
-            s_JmathVec2Distance = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec2Distance");
-            s_JmathVec3NegateX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3NegateX");
-            s_JmathVec3NegateY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3NegateY");
-            s_JmathVec3NegateZ = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3NegateZ");
-            s_JmathVec3AddX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3AddX");
-            s_JmathVec3AddY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3AddY");
-            s_JmathVec3AddZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3AddZ");
-            s_JmathVec3SubX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3SubX");
-            s_JmathVec3SubY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3SubY");
-            s_JmathVec3SubZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3SubZ");
-            s_JmathVec3ScaleX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3ScaleX");
-            s_JmathVec3ScaleY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3ScaleY");
-            s_JmathVec3ScaleZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3ScaleZ");
-            s_JmathVec3AbsX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3AbsX");
-            s_JmathVec3AbsY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3AbsY");
-            s_JmathVec3AbsZ = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3AbsZ");
-            s_JmathVec3Dot = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3Dot");
-            s_JmathVec3CrossX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3CrossX");
-            s_JmathVec3CrossY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3CrossY");
-            s_JmathVec3CrossZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3CrossZ");
-            s_JmathVec3SquareLength = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3SquareLength");
-            s_JmathVec3Length = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3Length");
-            s_JmathVec3NormalizeX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3NormalizeX");
-            s_JmathVec3NormalizeY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3NormalizeY");
-            s_JmathVec3NormalizeZ = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3NormalizeZ");
-            s_JmathVec3LerpX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3LerpX");
-            s_JmathVec3LerpY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3LerpY");
-            s_JmathVec3LerpZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3LerpZ");
-            s_JmathVec3Distance = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3Distance");
-            s_JmathMat22MulVec2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22MulVec2X");
-            s_JmathMat22MulVec2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22MulVec2Y");
-            s_JmathMat22RotateCol1X = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22RotateCol1X");
-            s_JmathMat22RotateCol1Y = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22RotateCol1Y");
-            s_JmathMat22RotateCol2X = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22RotateCol2X");
-            s_JmathMat22RotateCol2Y = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22RotateCol2Y");
-            s_JmathMat22TransposeCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22TransposeCol1X");
-            s_JmathMat22TransposeCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22TransposeCol1Y");
-            s_JmathMat22TransposeCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22TransposeCol2X");
-            s_JmathMat22TransposeCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22TransposeCol2Y");
-            s_JmathMat22InvertCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22InvertCol1X");
-            s_JmathMat22InvertCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22InvertCol1Y");
-            s_JmathMat22InvertCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22InvertCol2X");
-            s_JmathMat22InvertCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22InvertCol2Y");
-            s_JmathMat22AddCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22AddCol1X");
-            s_JmathMat22AddCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22AddCol1Y");
-            s_JmathMat22AddCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22AddCol2X");
-            s_JmathMat22AddCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22AddCol2Y");
-            s_JmathMat22MulCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22MulCol1X");
-            s_JmathMat22MulCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22MulCol1Y");
-            s_JmathMat22MulCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22MulCol2X");
-            s_JmathMat22MulCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22MulCol2Y");
-            s_JmathMat22AbsCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22AbsCol1X");
-            s_JmathMat22AbsCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22AbsCol1Y");
-            s_JmathMat22AbsCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22AbsCol2X");
-            s_JmathMat22AbsCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathMat22AbsCol2Y");
-            s_JmathVec3DivX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3DivX");
-            s_JmathVec3DivY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3DivY");
-            s_JmathVec3DivZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathVec3DivZ");
-            s_JmathFtRadians = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JmathFtRadians");
+            s_JMathFpFromFloat = (delegate* unmanaged[Cdecl]<float, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpFromFloat");
+            s_JMathFpToFloat = (delegate* unmanaged[Cdecl]<long, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpToFloat");
+            s_JMathFpFromUint = (delegate* unmanaged[Cdecl]<uint, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpFromUint");
+            s_JMathFpFromInt = (delegate* unmanaged[Cdecl]<int, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpFromInt");
+            s_JMathFpFromFraction = (delegate* unmanaged[Cdecl]<uint, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpFromFraction");
+            s_JMathFpMinValue = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpMinValue");
+            s_JMathFpMaxValue = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpMaxValue");
+            s_JMathFpAdd = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpAdd");
+            s_JMathFpSub = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpSub");
+            s_JMathFpZero = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpZero");
+            s_JMathFpHalf = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpHalf");
+            s_JMathFpOne = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpOne");
+            s_JMathFpPi = (delegate* unmanaged[Cdecl]<long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpPi");
+            s_JMathFpMax = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpMax");
+            s_JMathFpMin = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpMin");
+            s_JMathFpPow2 = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpPow2");
+            s_JMathFpSign = (delegate* unmanaged[Cdecl]<long, int>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpSign");
+            s_JMathFpClamp = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpClamp");
+            s_JMathFpLerp = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFpLerp");
+            s_JMathVec2fNegateX = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fNegateX");
+            s_JMathVec2fNegateY = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fNegateY");
+            s_JMathVec2fDot = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fDot");
+            s_JMathVec2fCross = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fCross");
+            s_JMathVec2fCross2X = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fCross2X");
+            s_JMathVec2fCross2Y = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fCross2Y");
+            s_JMathVec2fCross3X = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fCross3X");
+            s_JMathVec2fCross3Y = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fCross3Y");
+            s_JMathVec2fAddX = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fAddX");
+            s_JMathVec2fAddY = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fAddY");
+            s_JMathVec2fSubX = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fSubX");
+            s_JMathVec2fSubY = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fSubY");
+            s_JMathVec2fScaleX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fScaleX");
+            s_JMathVec2fScaleY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fScaleY");
+            s_JMathVec2fAbsX = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fAbsX");
+            s_JMathVec2fAbsY = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fAbsY");
+            s_JMathVec2fLengthSquared = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fLengthSquared");
+            s_JMathVec2fLength = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fLength");
+            s_JMathVec2fNormalizeX = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fNormalizeX");
+            s_JMathVec2fNormalizeY = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fNormalizeY");
+            s_JMathVec2fNormalX = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fNormalX");
+            s_JMathVec2fNormalY = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fNormalY");
+            s_JMathVec2fRotateX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fRotateX");
+            s_JMathVec2fRotateY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fRotateY");
+            s_JMathVec2fLerpX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fLerpX");
+            s_JMathVec2fLerpY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fLerpY");
+            s_JMathVec2fDistance = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2fDistance");
+            s_JMathVec3fNegateX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fNegateX");
+            s_JMathVec3fNegateY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fNegateY");
+            s_JMathVec3fNegateZ = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fNegateZ");
+            s_JMathVec3fAddX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fAddX");
+            s_JMathVec3fAddY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fAddY");
+            s_JMathVec3fAddZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fAddZ");
+            s_JMathVec3fSubX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fSubX");
+            s_JMathVec3fSubY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fSubY");
+            s_JMathVec3fSubZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fSubZ");
+            s_JMathVec3fScaleX = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fScaleX");
+            s_JMathVec3fScaleY = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fScaleY");
+            s_JMathVec3fScaleZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fScaleZ");
+            s_JMathVec3fAbsX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fAbsX");
+            s_JMathVec3fAbsY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fAbsY");
+            s_JMathVec3fAbsZ = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fAbsZ");
+            s_JMathVec3fDot = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fDot");
+            s_JMathVec3fCrossX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fCrossX");
+            s_JMathVec3fCrossY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fCrossY");
+            s_JMathVec3fCrossZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fCrossZ");
+            s_JMathVec3fSquareLength = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fSquareLength");
+            s_JMathVec3fLength = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fLength");
+            s_JMathVec3fNormalizeX = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fNormalizeX");
+            s_JMathVec3fNormalizeY = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fNormalizeY");
+            s_JMathVec3fNormalizeZ = (delegate* unmanaged[Cdecl]<long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fNormalizeZ");
+            s_JMathVec3fLerpX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fLerpX");
+            s_JMathVec3fLerpY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fLerpY");
+            s_JMathVec3fLerpZ = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fLerpZ");
+            s_JMathVec3fDistance = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3fDistance");
+            s_JMathMat22fMulVec2fX = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fMulVec2fX");
+            s_JMathMat22fMulVec2fY = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fMulVec2fY");
+            s_JMathMat22fRotateCol1X = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fRotateCol1X");
+            s_JMathMat22fRotateCol1Y = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fRotateCol1Y");
+            s_JMathMat22fRotateCol2X = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fRotateCol2X");
+            s_JMathMat22fRotateCol2Y = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fRotateCol2Y");
+            s_JMathMat22fTransposeCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fTransposeCol1X");
+            s_JMathMat22fTransposeCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fTransposeCol1Y");
+            s_JMathMat22fTransposeCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fTransposeCol2X");
+            s_JMathMat22fTransposeCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fTransposeCol2Y");
+            s_JMathMat22fInvertCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fInvertCol1X");
+            s_JMathMat22fInvertCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fInvertCol1Y");
+            s_JMathMat22fInvertCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fInvertCol2X");
+            s_JMathMat22fInvertCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fInvertCol2Y");
+            s_JMathMat22fAddCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fAddCol1X");
+            s_JMathMat22fAddCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fAddCol1Y");
+            s_JMathMat22fAddCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fAddCol2X");
+            s_JMathMat22fAddCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fAddCol2Y");
+            s_JMathMat22fMulCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fMulCol1X");
+            s_JMathMat22fMulCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fMulCol1Y");
+            s_JMathMat22fMulCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fMulCol2X");
+            s_JMathMat22fMulCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fMulCol2Y");
+            s_JMathMat22fAbsCol1X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fAbsCol1X");
+            s_JMathMat22fAbsCol1Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fAbsCol1Y");
+            s_JMathMat22fAbsCol2X = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fAbsCol2X");
+            s_JMathMat22fAbsCol2Y = (delegate* unmanaged[Cdecl]<long, long, long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22fAbsCol2Y");
+            s_JMathFtFromFloat = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtFromFloat");
+            s_JMathFtToFloat = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtToFloat");
+            s_JMathFtMinValue = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtMinValue");
+            s_JMathFtMaxValue = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtMaxValue");
+            s_JMathFtAdd = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtAdd");
+            s_JMathFtSub = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtSub");
+            s_JMathFtMul = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtMul");
+            s_JMathFtDiv = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtDiv");
+            s_JMathFtAbs = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtAbs");
+            s_JMathFtSqrt = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtSqrt");
+            s_JMathFtSin = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtSin");
+            s_JMathFtCos = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtCos");
+            s_JMathFtAtan2 = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtAtan2");
+            s_JMathFtZero = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtZero");
+            s_JMathFtHalf = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtHalf");
+            s_JMathFtOne = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtOne");
+            s_JMathFtPi = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtPi");
+            s_JMathFtMax = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtMax");
+            s_JMathFtMin = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtMin");
+            s_JMathFtPow2 = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtPow2");
+            s_JMathFtSign = (delegate* unmanaged[Cdecl]<float, int>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtSign");
+            s_JMathFtClamp = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtClamp");
+            s_JMathFtLerp = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtLerp");
+            s_JMathVec2NegateX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2NegateX");
+            s_JMathVec2NegateY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2NegateY");
+            s_JMathVec2Dot = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2Dot");
+            s_JMathVec2Cross = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2Cross");
+            s_JMathVec2Cross2X = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2Cross2X");
+            s_JMathVec2Cross2Y = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2Cross2Y");
+            s_JMathVec2Cross3X = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2Cross3X");
+            s_JMathVec2Cross3Y = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2Cross3Y");
+            s_JMathVec2AddX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2AddX");
+            s_JMathVec2AddY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2AddY");
+            s_JMathVec2SubX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2SubX");
+            s_JMathVec2SubY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2SubY");
+            s_JMathVec2ScaleX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2ScaleX");
+            s_JMathVec2ScaleY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2ScaleY");
+            s_JMathVec2AbsX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2AbsX");
+            s_JMathVec2AbsY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2AbsY");
+            s_JMathVec2LengthSquared = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2LengthSquared");
+            s_JMathVec2Length = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2Length");
+            s_JMathVec2NormalizeX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2NormalizeX");
+            s_JMathVec2NormalizeY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2NormalizeY");
+            s_JMathVec2NormalX = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2NormalX");
+            s_JMathVec2NormalY = (delegate* unmanaged[Cdecl]<float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2NormalY");
+            s_JMathVec2RotateX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2RotateX");
+            s_JMathVec2RotateY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2RotateY");
+            s_JMathVec2LerpX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2LerpX");
+            s_JMathVec2LerpY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2LerpY");
+            s_JMathVec2Distance = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec2Distance");
+            s_JMathVec3NegateX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3NegateX");
+            s_JMathVec3NegateY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3NegateY");
+            s_JMathVec3NegateZ = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3NegateZ");
+            s_JMathVec3AddX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3AddX");
+            s_JMathVec3AddY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3AddY");
+            s_JMathVec3AddZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3AddZ");
+            s_JMathVec3SubX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3SubX");
+            s_JMathVec3SubY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3SubY");
+            s_JMathVec3SubZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3SubZ");
+            s_JMathVec3ScaleX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3ScaleX");
+            s_JMathVec3ScaleY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3ScaleY");
+            s_JMathVec3ScaleZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3ScaleZ");
+            s_JMathVec3AbsX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3AbsX");
+            s_JMathVec3AbsY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3AbsY");
+            s_JMathVec3AbsZ = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3AbsZ");
+            s_JMathVec3Dot = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3Dot");
+            s_JMathVec3CrossX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3CrossX");
+            s_JMathVec3CrossY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3CrossY");
+            s_JMathVec3CrossZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3CrossZ");
+            s_JMathVec3SquareLength = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3SquareLength");
+            s_JMathVec3Length = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3Length");
+            s_JMathVec3NormalizeX = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3NormalizeX");
+            s_JMathVec3NormalizeY = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3NormalizeY");
+            s_JMathVec3NormalizeZ = (delegate* unmanaged[Cdecl]<float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3NormalizeZ");
+            s_JMathVec3LerpX = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3LerpX");
+            s_JMathVec3LerpY = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3LerpY");
+            s_JMathVec3LerpZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3LerpZ");
+            s_JMathVec3Distance = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3Distance");
+            s_JMathMat22MulVec2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22MulVec2X");
+            s_JMathMat22MulVec2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22MulVec2Y");
+            s_JMathMat22RotateCol1X = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22RotateCol1X");
+            s_JMathMat22RotateCol1Y = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22RotateCol1Y");
+            s_JMathMat22RotateCol2X = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22RotateCol2X");
+            s_JMathMat22RotateCol2Y = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22RotateCol2Y");
+            s_JMathMat22TransposeCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22TransposeCol1X");
+            s_JMathMat22TransposeCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22TransposeCol1Y");
+            s_JMathMat22TransposeCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22TransposeCol2X");
+            s_JMathMat22TransposeCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22TransposeCol2Y");
+            s_JMathMat22InvertCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22InvertCol1X");
+            s_JMathMat22InvertCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22InvertCol1Y");
+            s_JMathMat22InvertCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22InvertCol2X");
+            s_JMathMat22InvertCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22InvertCol2Y");
+            s_JMathMat22AddCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22AddCol1X");
+            s_JMathMat22AddCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22AddCol1Y");
+            s_JMathMat22AddCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22AddCol2X");
+            s_JMathMat22AddCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22AddCol2Y");
+            s_JMathMat22MulCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22MulCol1X");
+            s_JMathMat22MulCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22MulCol1Y");
+            s_JMathMat22MulCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22MulCol2X");
+            s_JMathMat22MulCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22MulCol2Y");
+            s_JMathMat22AbsCol1X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22AbsCol1X");
+            s_JMathMat22AbsCol1Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22AbsCol1Y");
+            s_JMathMat22AbsCol2X = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22AbsCol2X");
+            s_JMathMat22AbsCol2Y = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathMat22AbsCol2Y");
+            s_JMathVec3DivX = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3DivX");
+            s_JMathVec3DivY = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3DivY");
+            s_JMathVec3DivZ = (delegate* unmanaged[Cdecl]<float, float, float, float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathVec3DivZ");
+            s_JMathFtRadians = (delegate* unmanaged[Cdecl]<float, float>)NativeFuncs.Lookup("Joy.Internal.Native::JMathFtRadians");
             s_JoyMathFpMul = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JoyMathFpMul");
             s_JoyMathFpDiv = (delegate* unmanaged[Cdecl]<long, long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JoyMathFpDiv");
             s_JoyMathFpAbs = (delegate* unmanaged[Cdecl]<long, long>)NativeFuncs.Lookup("Joy.Internal.Native::JoyMathFpAbs");
@@ -8278,1044 +8278,1044 @@ namespace Joy.Internal
             s_JoyGamepadCloseAll();
         }
 
-        internal static long JmathFpFromFloat(float a)
+        internal static long JMathFpFromFloat(float a)
         {
-            return s_JmathFpFromFloat(a);
+            return s_JMathFpFromFloat(a);
         }
 
-        internal static float JmathFpToFloat(long a)
+        internal static float JMathFpToFloat(long a)
         {
-            return s_JmathFpToFloat(a);
+            return s_JMathFpToFloat(a);
         }
 
-        internal static long JmathFpFromUint(uint a)
+        internal static long JMathFpFromUint(uint a)
         {
-            return s_JmathFpFromUint(a);
+            return s_JMathFpFromUint(a);
         }
 
-        internal static long JmathFpFromInt(int a)
+        internal static long JMathFpFromInt(int a)
         {
-            return s_JmathFpFromInt(a);
+            return s_JMathFpFromInt(a);
         }
 
-        internal static long JmathFpFromFraction(uint a)
+        internal static long JMathFpFromFraction(uint a)
         {
-            return s_JmathFpFromFraction(a);
+            return s_JMathFpFromFraction(a);
         }
 
-        internal static long JmathFpMinValue()
+        internal static long JMathFpMinValue()
         {
-            return s_JmathFpMinValue();
+            return s_JMathFpMinValue();
         }
 
-        internal static long JmathFpMaxValue()
+        internal static long JMathFpMaxValue()
         {
-            return s_JmathFpMaxValue();
+            return s_JMathFpMaxValue();
         }
 
-        internal static long JmathFpAdd(long a, long b)
+        internal static long JMathFpAdd(long a, long b)
         {
-            return s_JmathFpAdd(a, b);
+            return s_JMathFpAdd(a, b);
         }
 
-        internal static long JmathFpSub(long a, long b)
+        internal static long JMathFpSub(long a, long b)
         {
-            return s_JmathFpSub(a, b);
+            return s_JMathFpSub(a, b);
         }
 
-        internal static long JmathFpZero()
+        internal static long JMathFpZero()
         {
-            return s_JmathFpZero();
+            return s_JMathFpZero();
         }
 
-        internal static long JmathFpHalf()
+        internal static long JMathFpHalf()
         {
-            return s_JmathFpHalf();
+            return s_JMathFpHalf();
         }
 
-        internal static long JmathFpOne()
+        internal static long JMathFpOne()
         {
-            return s_JmathFpOne();
+            return s_JMathFpOne();
         }
 
-        internal static long JmathFpPi()
+        internal static long JMathFpPi()
         {
-            return s_JmathFpPi();
+            return s_JMathFpPi();
         }
 
-        internal static long JmathFpMax(long a, long b)
+        internal static long JMathFpMax(long a, long b)
         {
-            return s_JmathFpMax(a, b);
+            return s_JMathFpMax(a, b);
         }
 
-        internal static long JmathFpMin(long a, long b)
+        internal static long JMathFpMin(long a, long b)
         {
-            return s_JmathFpMin(a, b);
+            return s_JMathFpMin(a, b);
         }
 
-        internal static long JmathFpPow2(long x)
+        internal static long JMathFpPow2(long x)
         {
-            return s_JmathFpPow2(x);
+            return s_JMathFpPow2(x);
         }
 
-        internal static int JmathFpSign(long x)
+        internal static int JMathFpSign(long x)
         {
-            return s_JmathFpSign(x);
+            return s_JMathFpSign(x);
         }
 
-        internal static long JmathFpClamp(long a, long low, long high)
+        internal static long JMathFpClamp(long a, long low, long high)
         {
-            return s_JmathFpClamp(a, low, high);
+            return s_JMathFpClamp(a, low, high);
         }
 
-        internal static long JmathFpLerp(long a, long b, long t)
+        internal static long JMathFpLerp(long a, long b, long t)
         {
-            return s_JmathFpLerp(a, b, t);
+            return s_JMathFpLerp(a, b, t);
         }
 
-        internal static long JmathVec2fNegateX(long a_x, long a_y)
+        internal static long JMathVec2fNegateX(long a_x, long a_y)
         {
-            return s_JmathVec2fNegateX(a_x, a_y);
+            return s_JMathVec2fNegateX(a_x, a_y);
         }
 
-        internal static long JmathVec2fNegateY(long a_x, long a_y)
+        internal static long JMathVec2fNegateY(long a_x, long a_y)
         {
-            return s_JmathVec2fNegateY(a_x, a_y);
+            return s_JMathVec2fNegateY(a_x, a_y);
         }
 
-        internal static long JmathVec2fDot(long a_x, long a_y, long b_x, long b_y)
+        internal static long JMathVec2fDot(long a_x, long a_y, long b_x, long b_y)
         {
-            return s_JmathVec2fDot(a_x, a_y, b_x, b_y);
+            return s_JMathVec2fDot(a_x, a_y, b_x, b_y);
         }
 
-        internal static long JmathVec2fCross(long a_x, long a_y, long b_x, long b_y)
+        internal static long JMathVec2fCross(long a_x, long a_y, long b_x, long b_y)
         {
-            return s_JmathVec2fCross(a_x, a_y, b_x, b_y);
+            return s_JMathVec2fCross(a_x, a_y, b_x, b_y);
         }
 
-        internal static long JmathVec2fCross2X(long a_x, long a_y, long s)
+        internal static long JMathVec2fCross2X(long a_x, long a_y, long s)
         {
-            return s_JmathVec2fCross2X(a_x, a_y, s);
+            return s_JMathVec2fCross2X(a_x, a_y, s);
         }
 
-        internal static long JmathVec2fCross2Y(long a_x, long a_y, long s)
+        internal static long JMathVec2fCross2Y(long a_x, long a_y, long s)
         {
-            return s_JmathVec2fCross2Y(a_x, a_y, s);
+            return s_JMathVec2fCross2Y(a_x, a_y, s);
         }
 
-        internal static long JmathVec2fCross3X(long a_x, long a_y, long s)
+        internal static long JMathVec2fCross3X(long a_x, long a_y, long s)
         {
-            return s_JmathVec2fCross3X(a_x, a_y, s);
+            return s_JMathVec2fCross3X(a_x, a_y, s);
         }
 
-        internal static long JmathVec2fCross3Y(long a_x, long a_y, long s)
+        internal static long JMathVec2fCross3Y(long a_x, long a_y, long s)
         {
-            return s_JmathVec2fCross3Y(a_x, a_y, s);
+            return s_JMathVec2fCross3Y(a_x, a_y, s);
         }
 
-        internal static long JmathVec2fAddX(long a_x, long a_y, long b_x, long b_y)
+        internal static long JMathVec2fAddX(long a_x, long a_y, long b_x, long b_y)
         {
-            return s_JmathVec2fAddX(a_x, a_y, b_x, b_y);
+            return s_JMathVec2fAddX(a_x, a_y, b_x, b_y);
         }
 
-        internal static long JmathVec2fAddY(long a_x, long a_y, long b_x, long b_y)
+        internal static long JMathVec2fAddY(long a_x, long a_y, long b_x, long b_y)
         {
-            return s_JmathVec2fAddY(a_x, a_y, b_x, b_y);
+            return s_JMathVec2fAddY(a_x, a_y, b_x, b_y);
         }
 
-        internal static long JmathVec2fSubX(long a_x, long a_y, long b_x, long b_y)
+        internal static long JMathVec2fSubX(long a_x, long a_y, long b_x, long b_y)
         {
-            return s_JmathVec2fSubX(a_x, a_y, b_x, b_y);
+            return s_JMathVec2fSubX(a_x, a_y, b_x, b_y);
         }
 
-        internal static long JmathVec2fSubY(long a_x, long a_y, long b_x, long b_y)
+        internal static long JMathVec2fSubY(long a_x, long a_y, long b_x, long b_y)
         {
-            return s_JmathVec2fSubY(a_x, a_y, b_x, b_y);
+            return s_JMathVec2fSubY(a_x, a_y, b_x, b_y);
         }
 
-        internal static long JmathVec2fScaleX(long a_x, long a_y, long s)
+        internal static long JMathVec2fScaleX(long a_x, long a_y, long s)
         {
-            return s_JmathVec2fScaleX(a_x, a_y, s);
+            return s_JMathVec2fScaleX(a_x, a_y, s);
         }
 
-        internal static long JmathVec2fScaleY(long a_x, long a_y, long s)
+        internal static long JMathVec2fScaleY(long a_x, long a_y, long s)
         {
-            return s_JmathVec2fScaleY(a_x, a_y, s);
+            return s_JMathVec2fScaleY(a_x, a_y, s);
         }
 
-        internal static long JmathVec2fAbsX(long a_x, long a_y)
+        internal static long JMathVec2fAbsX(long a_x, long a_y)
         {
-            return s_JmathVec2fAbsX(a_x, a_y);
+            return s_JMathVec2fAbsX(a_x, a_y);
         }
 
-        internal static long JmathVec2fAbsY(long a_x, long a_y)
+        internal static long JMathVec2fAbsY(long a_x, long a_y)
         {
-            return s_JmathVec2fAbsY(a_x, a_y);
+            return s_JMathVec2fAbsY(a_x, a_y);
         }
 
-        internal static long JmathVec2fLengthSquared(long a_x, long a_y)
+        internal static long JMathVec2fLengthSquared(long a_x, long a_y)
         {
-            return s_JmathVec2fLengthSquared(a_x, a_y);
+            return s_JMathVec2fLengthSquared(a_x, a_y);
         }
 
-        internal static long JmathVec2fLength(long a_x, long a_y)
+        internal static long JMathVec2fLength(long a_x, long a_y)
         {
-            return s_JmathVec2fLength(a_x, a_y);
+            return s_JMathVec2fLength(a_x, a_y);
         }
 
-        internal static long JmathVec2fNormalizeX(long a_x, long a_y)
+        internal static long JMathVec2fNormalizeX(long a_x, long a_y)
         {
-            return s_JmathVec2fNormalizeX(a_x, a_y);
+            return s_JMathVec2fNormalizeX(a_x, a_y);
         }
 
-        internal static long JmathVec2fNormalizeY(long a_x, long a_y)
+        internal static long JMathVec2fNormalizeY(long a_x, long a_y)
         {
-            return s_JmathVec2fNormalizeY(a_x, a_y);
+            return s_JMathVec2fNormalizeY(a_x, a_y);
         }
 
-        internal static long JmathVec2fNormalX(long v_x, long v_y)
+        internal static long JMathVec2fNormalX(long v_x, long v_y)
         {
-            return s_JmathVec2fNormalX(v_x, v_y);
+            return s_JMathVec2fNormalX(v_x, v_y);
         }
 
-        internal static long JmathVec2fNormalY(long v_x, long v_y)
+        internal static long JMathVec2fNormalY(long v_x, long v_y)
         {
-            return s_JmathVec2fNormalY(v_x, v_y);
+            return s_JMathVec2fNormalY(v_x, v_y);
         }
 
-        internal static long JmathVec2fRotateX(long v_x, long v_y, long angle)
+        internal static long JMathVec2fRotateX(long v_x, long v_y, long angle)
         {
-            return s_JmathVec2fRotateX(v_x, v_y, angle);
+            return s_JMathVec2fRotateX(v_x, v_y, angle);
         }
 
-        internal static long JmathVec2fRotateY(long v_x, long v_y, long angle)
+        internal static long JMathVec2fRotateY(long v_x, long v_y, long angle)
         {
-            return s_JmathVec2fRotateY(v_x, v_y, angle);
+            return s_JMathVec2fRotateY(v_x, v_y, angle);
         }
 
-        internal static long JmathVec2fLerpX(long a_x, long a_y, long b_x, long b_y, long t)
+        internal static long JMathVec2fLerpX(long a_x, long a_y, long b_x, long b_y, long t)
         {
-            return s_JmathVec2fLerpX(a_x, a_y, b_x, b_y, t);
+            return s_JMathVec2fLerpX(a_x, a_y, b_x, b_y, t);
         }
 
-        internal static long JmathVec2fLerpY(long a_x, long a_y, long b_x, long b_y, long t)
+        internal static long JMathVec2fLerpY(long a_x, long a_y, long b_x, long b_y, long t)
         {
-            return s_JmathVec2fLerpY(a_x, a_y, b_x, b_y, t);
+            return s_JMathVec2fLerpY(a_x, a_y, b_x, b_y, t);
         }
 
-        internal static long JmathVec2fDistance(long a_x, long a_y, long b_x, long b_y)
+        internal static long JMathVec2fDistance(long a_x, long a_y, long b_x, long b_y)
         {
-            return s_JmathVec2fDistance(a_x, a_y, b_x, b_y);
+            return s_JMathVec2fDistance(a_x, a_y, b_x, b_y);
         }
 
-        internal static long JmathVec3fNegateX(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fNegateX(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fNegateX(a_x, a_y, a_z);
+            return s_JMathVec3fNegateX(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fNegateY(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fNegateY(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fNegateY(a_x, a_y, a_z);
+            return s_JMathVec3fNegateY(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fNegateZ(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fNegateZ(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fNegateZ(a_x, a_y, a_z);
+            return s_JMathVec3fNegateZ(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fAddX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fAddX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fAddX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fAddX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fAddY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fAddY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fAddY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fAddY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fAddZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fAddZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fAddZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fAddZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fSubX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fSubX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fSubX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fSubX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fSubY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fSubY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fSubY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fSubY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fSubZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fSubZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fSubZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fSubZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fScaleX(long a_x, long a_y, long a_z, long s)
+        internal static long JMathVec3fScaleX(long a_x, long a_y, long a_z, long s)
         {
-            return s_JmathVec3fScaleX(a_x, a_y, a_z, s);
+            return s_JMathVec3fScaleX(a_x, a_y, a_z, s);
         }
 
-        internal static long JmathVec3fScaleY(long a_x, long a_y, long a_z, long s)
+        internal static long JMathVec3fScaleY(long a_x, long a_y, long a_z, long s)
         {
-            return s_JmathVec3fScaleY(a_x, a_y, a_z, s);
+            return s_JMathVec3fScaleY(a_x, a_y, a_z, s);
         }
 
-        internal static long JmathVec3fScaleZ(long a_x, long a_y, long a_z, long s)
+        internal static long JMathVec3fScaleZ(long a_x, long a_y, long a_z, long s)
         {
-            return s_JmathVec3fScaleZ(a_x, a_y, a_z, s);
+            return s_JMathVec3fScaleZ(a_x, a_y, a_z, s);
         }
 
-        internal static long JmathVec3fAbsX(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fAbsX(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fAbsX(a_x, a_y, a_z);
+            return s_JMathVec3fAbsX(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fAbsY(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fAbsY(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fAbsY(a_x, a_y, a_z);
+            return s_JMathVec3fAbsY(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fAbsZ(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fAbsZ(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fAbsZ(a_x, a_y, a_z);
+            return s_JMathVec3fAbsZ(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fDot(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fDot(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fDot(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fDot(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fCrossX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fCrossX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fCrossX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fCrossX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fCrossY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fCrossY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fCrossY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fCrossY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fCrossZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fCrossZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fCrossZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fCrossZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathVec3fSquareLength(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fSquareLength(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fSquareLength(a_x, a_y, a_z);
+            return s_JMathVec3fSquareLength(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fLength(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fLength(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fLength(a_x, a_y, a_z);
+            return s_JMathVec3fLength(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fNormalizeX(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fNormalizeX(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fNormalizeX(a_x, a_y, a_z);
+            return s_JMathVec3fNormalizeX(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fNormalizeY(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fNormalizeY(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fNormalizeY(a_x, a_y, a_z);
+            return s_JMathVec3fNormalizeY(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fNormalizeZ(long a_x, long a_y, long a_z)
+        internal static long JMathVec3fNormalizeZ(long a_x, long a_y, long a_z)
         {
-            return s_JmathVec3fNormalizeZ(a_x, a_y, a_z);
+            return s_JMathVec3fNormalizeZ(a_x, a_y, a_z);
         }
 
-        internal static long JmathVec3fLerpX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
+        internal static long JMathVec3fLerpX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
         {
-            return s_JmathVec3fLerpX(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return s_JMathVec3fLerpX(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
 
-        internal static long JmathVec3fLerpY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
+        internal static long JMathVec3fLerpY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
         {
-            return s_JmathVec3fLerpY(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return s_JMathVec3fLerpY(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
 
-        internal static long JmathVec3fLerpZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
+        internal static long JMathVec3fLerpZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
         {
-            return s_JmathVec3fLerpZ(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return s_JMathVec3fLerpZ(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
 
-        internal static long JmathVec3fDistance(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
+        internal static long JMathVec3fDistance(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return s_JmathVec3fDistance(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3fDistance(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static long JmathMat22fMulVec2fX(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_x, long b_y)
+        internal static long JMathMat22fMulVec2fX(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_x, long b_y)
         {
-            return s_JmathMat22fMulVec2fX(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
+            return s_JMathMat22fMulVec2fX(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
 
-        internal static long JmathMat22fMulVec2fY(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_x, long b_y)
+        internal static long JMathMat22fMulVec2fY(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_x, long b_y)
         {
-            return s_JmathMat22fMulVec2fY(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
+            return s_JMathMat22fMulVec2fY(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
 
-        internal static long JmathMat22fRotateCol1X(long angle)
+        internal static long JMathMat22fRotateCol1X(long angle)
         {
-            return s_JmathMat22fRotateCol1X(angle);
+            return s_JMathMat22fRotateCol1X(angle);
         }
 
-        internal static long JmathMat22fRotateCol1Y(long angle)
+        internal static long JMathMat22fRotateCol1Y(long angle)
         {
-            return s_JmathMat22fRotateCol1Y(angle);
+            return s_JMathMat22fRotateCol1Y(angle);
         }
 
-        internal static long JmathMat22fRotateCol2X(long angle)
+        internal static long JMathMat22fRotateCol2X(long angle)
         {
-            return s_JmathMat22fRotateCol2X(angle);
+            return s_JMathMat22fRotateCol2X(angle);
         }
 
-        internal static long JmathMat22fRotateCol2Y(long angle)
+        internal static long JMathMat22fRotateCol2Y(long angle)
         {
-            return s_JmathMat22fRotateCol2Y(angle);
+            return s_JMathMat22fRotateCol2Y(angle);
         }
 
-        internal static long JmathMat22fTransposeCol1X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
+        internal static long JMathMat22fTransposeCol1X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return s_JmathMat22fTransposeCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22fTransposeCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static long JmathMat22fTransposeCol1Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
+        internal static long JMathMat22fTransposeCol1Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return s_JmathMat22fTransposeCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22fTransposeCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static long JmathMat22fTransposeCol2X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
+        internal static long JMathMat22fTransposeCol2X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return s_JmathMat22fTransposeCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22fTransposeCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static long JmathMat22fTransposeCol2Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
+        internal static long JMathMat22fTransposeCol2Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return s_JmathMat22fTransposeCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22fTransposeCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static long JmathMat22fInvertCol1X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
+        internal static long JMathMat22fInvertCol1X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return s_JmathMat22fInvertCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22fInvertCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static long JmathMat22fInvertCol1Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
+        internal static long JMathMat22fInvertCol1Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return s_JmathMat22fInvertCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22fInvertCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static long JmathMat22fInvertCol2X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
+        internal static long JMathMat22fInvertCol2X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return s_JmathMat22fInvertCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22fInvertCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static long JmathMat22fInvertCol2Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
+        internal static long JMathMat22fInvertCol2Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return s_JmathMat22fInvertCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22fInvertCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static long JmathMat22fAddCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
+        internal static long JMathMat22fAddCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return s_JmathMat22fAddCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22fAddCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static long JmathMat22fAddCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
+        internal static long JMathMat22fAddCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return s_JmathMat22fAddCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22fAddCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static long JmathMat22fAddCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
+        internal static long JMathMat22fAddCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return s_JmathMat22fAddCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22fAddCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static long JmathMat22fAddCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
+        internal static long JMathMat22fAddCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return s_JmathMat22fAddCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22fAddCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static long JmathMat22fMulCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
+        internal static long JMathMat22fMulCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return s_JmathMat22fMulCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22fMulCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static long JmathMat22fMulCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
+        internal static long JMathMat22fMulCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return s_JmathMat22fMulCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22fMulCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static long JmathMat22fMulCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
+        internal static long JMathMat22fMulCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return s_JmathMat22fMulCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22fMulCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static long JmathMat22fMulCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
+        internal static long JMathMat22fMulCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return s_JmathMat22fMulCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22fMulCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static long JmathMat22fAbsCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
+        internal static long JMathMat22fAbsCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
         {
-            return s_JmathMat22fAbsCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return s_JMathMat22fAbsCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
 
-        internal static long JmathMat22fAbsCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
+        internal static long JMathMat22fAbsCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
         {
-            return s_JmathMat22fAbsCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return s_JMathMat22fAbsCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
 
-        internal static long JmathMat22fAbsCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
+        internal static long JMathMat22fAbsCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
         {
-            return s_JmathMat22fAbsCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return s_JMathMat22fAbsCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
 
-        internal static long JmathMat22fAbsCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
+        internal static long JMathMat22fAbsCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
         {
-            return s_JmathMat22fAbsCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return s_JMathMat22fAbsCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
 
-        internal static float JmathFtFromFloat(float x)
+        internal static float JMathFtFromFloat(float x)
         {
-            return s_JmathFtFromFloat(x);
+            return s_JMathFtFromFloat(x);
         }
 
-        internal static float JmathFtToFloat(float x)
+        internal static float JMathFtToFloat(float x)
         {
-            return s_JmathFtToFloat(x);
+            return s_JMathFtToFloat(x);
         }
 
-        internal static float JmathFtMinValue()
+        internal static float JMathFtMinValue()
         {
-            return s_JmathFtMinValue();
+            return s_JMathFtMinValue();
         }
 
-        internal static float JmathFtMaxValue()
+        internal static float JMathFtMaxValue()
         {
-            return s_JmathFtMaxValue();
+            return s_JMathFtMaxValue();
         }
 
-        internal static float JmathFtAdd(float a, float b)
+        internal static float JMathFtAdd(float a, float b)
         {
-            return s_JmathFtAdd(a, b);
+            return s_JMathFtAdd(a, b);
         }
 
-        internal static float JmathFtSub(float a, float b)
+        internal static float JMathFtSub(float a, float b)
         {
-            return s_JmathFtSub(a, b);
+            return s_JMathFtSub(a, b);
         }
 
-        internal static float JmathFtMul(float a, float b)
+        internal static float JMathFtMul(float a, float b)
         {
-            return s_JmathFtMul(a, b);
+            return s_JMathFtMul(a, b);
         }
 
-        internal static float JmathFtDiv(float a, float b)
+        internal static float JMathFtDiv(float a, float b)
         {
-            return s_JmathFtDiv(a, b);
+            return s_JMathFtDiv(a, b);
         }
 
-        internal static float JmathFtAbs(float x)
+        internal static float JMathFtAbs(float x)
         {
-            return s_JmathFtAbs(x);
+            return s_JMathFtAbs(x);
         }
 
-        internal static float JmathFtSqrt(float x)
+        internal static float JMathFtSqrt(float x)
         {
-            return s_JmathFtSqrt(x);
+            return s_JMathFtSqrt(x);
         }
 
-        internal static float JmathFtSin(float x)
+        internal static float JMathFtSin(float x)
         {
-            return s_JmathFtSin(x);
+            return s_JMathFtSin(x);
         }
 
-        internal static float JmathFtCos(float x)
+        internal static float JMathFtCos(float x)
         {
-            return s_JmathFtCos(x);
+            return s_JMathFtCos(x);
         }
 
-        internal static float JmathFtAtan2(float y, float x)
+        internal static float JMathFtAtan2(float y, float x)
         {
-            return s_JmathFtAtan2(y, x);
+            return s_JMathFtAtan2(y, x);
         }
 
-        internal static float JmathFtZero()
+        internal static float JMathFtZero()
         {
-            return s_JmathFtZero();
+            return s_JMathFtZero();
         }
 
-        internal static float JmathFtHalf()
+        internal static float JMathFtHalf()
         {
-            return s_JmathFtHalf();
+            return s_JMathFtHalf();
         }
 
-        internal static float JmathFtOne()
+        internal static float JMathFtOne()
         {
-            return s_JmathFtOne();
+            return s_JMathFtOne();
         }
 
-        internal static float JmathFtPi()
+        internal static float JMathFtPi()
         {
-            return s_JmathFtPi();
+            return s_JMathFtPi();
         }
 
-        internal static float JmathFtMax(float a, float b)
+        internal static float JMathFtMax(float a, float b)
         {
-            return s_JmathFtMax(a, b);
+            return s_JMathFtMax(a, b);
         }
 
-        internal static float JmathFtMin(float a, float b)
+        internal static float JMathFtMin(float a, float b)
         {
-            return s_JmathFtMin(a, b);
+            return s_JMathFtMin(a, b);
         }
 
-        internal static float JmathFtPow2(float x)
+        internal static float JMathFtPow2(float x)
         {
-            return s_JmathFtPow2(x);
+            return s_JMathFtPow2(x);
         }
 
-        internal static int JmathFtSign(float x)
+        internal static int JMathFtSign(float x)
         {
-            return s_JmathFtSign(x);
+            return s_JMathFtSign(x);
         }
 
-        internal static float JmathFtClamp(float a, float low, float high)
+        internal static float JMathFtClamp(float a, float low, float high)
         {
-            return s_JmathFtClamp(a, low, high);
+            return s_JMathFtClamp(a, low, high);
         }
 
-        internal static float JmathFtLerp(float a, float b, float t)
+        internal static float JMathFtLerp(float a, float b, float t)
         {
-            return s_JmathFtLerp(a, b, t);
+            return s_JMathFtLerp(a, b, t);
         }
 
-        internal static float JmathVec2NegateX(float v_x, float v_y)
+        internal static float JMathVec2NegateX(float v_x, float v_y)
         {
-            return s_JmathVec2NegateX(v_x, v_y);
+            return s_JMathVec2NegateX(v_x, v_y);
         }
 
-        internal static float JmathVec2NegateY(float v_x, float v_y)
+        internal static float JMathVec2NegateY(float v_x, float v_y)
         {
-            return s_JmathVec2NegateY(v_x, v_y);
+            return s_JMathVec2NegateY(v_x, v_y);
         }
 
-        internal static float JmathVec2Dot(float a_x, float a_y, float b_x, float b_y)
+        internal static float JMathVec2Dot(float a_x, float a_y, float b_x, float b_y)
         {
-            return s_JmathVec2Dot(a_x, a_y, b_x, b_y);
+            return s_JMathVec2Dot(a_x, a_y, b_x, b_y);
         }
 
-        internal static float JmathVec2Cross(float a_x, float a_y, float b_x, float b_y)
+        internal static float JMathVec2Cross(float a_x, float a_y, float b_x, float b_y)
         {
-            return s_JmathVec2Cross(a_x, a_y, b_x, b_y);
+            return s_JMathVec2Cross(a_x, a_y, b_x, b_y);
         }
 
-        internal static float JmathVec2Cross2X(float a_x, float a_y, float s)
+        internal static float JMathVec2Cross2X(float a_x, float a_y, float s)
         {
-            return s_JmathVec2Cross2X(a_x, a_y, s);
+            return s_JMathVec2Cross2X(a_x, a_y, s);
         }
 
-        internal static float JmathVec2Cross2Y(float a_x, float a_y, float s)
+        internal static float JMathVec2Cross2Y(float a_x, float a_y, float s)
         {
-            return s_JmathVec2Cross2Y(a_x, a_y, s);
+            return s_JMathVec2Cross2Y(a_x, a_y, s);
         }
 
-        internal static float JmathVec2Cross3X(float s, float a_x, float a_y)
+        internal static float JMathVec2Cross3X(float s, float a_x, float a_y)
         {
-            return s_JmathVec2Cross3X(s, a_x, a_y);
+            return s_JMathVec2Cross3X(s, a_x, a_y);
         }
 
-        internal static float JmathVec2Cross3Y(float s, float a_x, float a_y)
+        internal static float JMathVec2Cross3Y(float s, float a_x, float a_y)
         {
-            return s_JmathVec2Cross3Y(s, a_x, a_y);
+            return s_JMathVec2Cross3Y(s, a_x, a_y);
         }
 
-        internal static float JmathVec2AddX(float a_x, float a_y, float b_x, float b_y)
+        internal static float JMathVec2AddX(float a_x, float a_y, float b_x, float b_y)
         {
-            return s_JmathVec2AddX(a_x, a_y, b_x, b_y);
+            return s_JMathVec2AddX(a_x, a_y, b_x, b_y);
         }
 
-        internal static float JmathVec2AddY(float a_x, float a_y, float b_x, float b_y)
+        internal static float JMathVec2AddY(float a_x, float a_y, float b_x, float b_y)
         {
-            return s_JmathVec2AddY(a_x, a_y, b_x, b_y);
+            return s_JMathVec2AddY(a_x, a_y, b_x, b_y);
         }
 
-        internal static float JmathVec2SubX(float a_x, float a_y, float b_x, float b_y)
+        internal static float JMathVec2SubX(float a_x, float a_y, float b_x, float b_y)
         {
-            return s_JmathVec2SubX(a_x, a_y, b_x, b_y);
+            return s_JMathVec2SubX(a_x, a_y, b_x, b_y);
         }
 
-        internal static float JmathVec2SubY(float a_x, float a_y, float b_x, float b_y)
+        internal static float JMathVec2SubY(float a_x, float a_y, float b_x, float b_y)
         {
-            return s_JmathVec2SubY(a_x, a_y, b_x, b_y);
+            return s_JMathVec2SubY(a_x, a_y, b_x, b_y);
         }
 
-        internal static float JmathVec2ScaleX(float a_x, float a_y, float s)
+        internal static float JMathVec2ScaleX(float a_x, float a_y, float s)
         {
-            return s_JmathVec2ScaleX(a_x, a_y, s);
+            return s_JMathVec2ScaleX(a_x, a_y, s);
         }
 
-        internal static float JmathVec2ScaleY(float a_x, float a_y, float s)
+        internal static float JMathVec2ScaleY(float a_x, float a_y, float s)
         {
-            return s_JmathVec2ScaleY(a_x, a_y, s);
+            return s_JMathVec2ScaleY(a_x, a_y, s);
         }
 
-        internal static float JmathVec2AbsX(float a_x, float a_y)
+        internal static float JMathVec2AbsX(float a_x, float a_y)
         {
-            return s_JmathVec2AbsX(a_x, a_y);
+            return s_JMathVec2AbsX(a_x, a_y);
         }
 
-        internal static float JmathVec2AbsY(float a_x, float a_y)
+        internal static float JMathVec2AbsY(float a_x, float a_y)
         {
-            return s_JmathVec2AbsY(a_x, a_y);
+            return s_JMathVec2AbsY(a_x, a_y);
         }
 
-        internal static float JmathVec2LengthSquared(float a_x, float a_y)
+        internal static float JMathVec2LengthSquared(float a_x, float a_y)
         {
-            return s_JmathVec2LengthSquared(a_x, a_y);
+            return s_JMathVec2LengthSquared(a_x, a_y);
         }
 
-        internal static float JmathVec2Length(float a_x, float a_y)
+        internal static float JMathVec2Length(float a_x, float a_y)
         {
-            return s_JmathVec2Length(a_x, a_y);
+            return s_JMathVec2Length(a_x, a_y);
         }
 
-        internal static float JmathVec2NormalizeX(float a_x, float a_y)
+        internal static float JMathVec2NormalizeX(float a_x, float a_y)
         {
-            return s_JmathVec2NormalizeX(a_x, a_y);
+            return s_JMathVec2NormalizeX(a_x, a_y);
         }
 
-        internal static float JmathVec2NormalizeY(float a_x, float a_y)
+        internal static float JMathVec2NormalizeY(float a_x, float a_y)
         {
-            return s_JmathVec2NormalizeY(a_x, a_y);
+            return s_JMathVec2NormalizeY(a_x, a_y);
         }
 
-        internal static float JmathVec2NormalX(float a_x, float a_y)
+        internal static float JMathVec2NormalX(float a_x, float a_y)
         {
-            return s_JmathVec2NormalX(a_x, a_y);
+            return s_JMathVec2NormalX(a_x, a_y);
         }
 
-        internal static float JmathVec2NormalY(float a_x, float a_y)
+        internal static float JMathVec2NormalY(float a_x, float a_y)
         {
-            return s_JmathVec2NormalY(a_x, a_y);
+            return s_JMathVec2NormalY(a_x, a_y);
         }
 
-        internal static float JmathVec2RotateX(float a_x, float a_y, float angle)
+        internal static float JMathVec2RotateX(float a_x, float a_y, float angle)
         {
-            return s_JmathVec2RotateX(a_x, a_y, angle);
+            return s_JMathVec2RotateX(a_x, a_y, angle);
         }
 
-        internal static float JmathVec2RotateY(float a_x, float a_y, float angle)
+        internal static float JMathVec2RotateY(float a_x, float a_y, float angle)
         {
-            return s_JmathVec2RotateY(a_x, a_y, angle);
+            return s_JMathVec2RotateY(a_x, a_y, angle);
         }
 
-        internal static float JmathVec2LerpX(float a_x, float a_y, float b_x, float b_y, float t)
+        internal static float JMathVec2LerpX(float a_x, float a_y, float b_x, float b_y, float t)
         {
-            return s_JmathVec2LerpX(a_x, a_y, b_x, b_y, t);
+            return s_JMathVec2LerpX(a_x, a_y, b_x, b_y, t);
         }
 
-        internal static float JmathVec2LerpY(float a_x, float a_y, float b_x, float b_y, float t)
+        internal static float JMathVec2LerpY(float a_x, float a_y, float b_x, float b_y, float t)
         {
-            return s_JmathVec2LerpY(a_x, a_y, b_x, b_y, t);
+            return s_JMathVec2LerpY(a_x, a_y, b_x, b_y, t);
         }
 
-        internal static float JmathVec2Distance(float a_x, float a_y, float b_x, float b_y)
+        internal static float JMathVec2Distance(float a_x, float a_y, float b_x, float b_y)
         {
-            return s_JmathVec2Distance(a_x, a_y, b_x, b_y);
+            return s_JMathVec2Distance(a_x, a_y, b_x, b_y);
         }
 
-        internal static float JmathVec3NegateX(float v_x, float v_y, float v_z)
+        internal static float JMathVec3NegateX(float v_x, float v_y, float v_z)
         {
-            return s_JmathVec3NegateX(v_x, v_y, v_z);
+            return s_JMathVec3NegateX(v_x, v_y, v_z);
         }
 
-        internal static float JmathVec3NegateY(float v_x, float v_y, float v_z)
+        internal static float JMathVec3NegateY(float v_x, float v_y, float v_z)
         {
-            return s_JmathVec3NegateY(v_x, v_y, v_z);
+            return s_JMathVec3NegateY(v_x, v_y, v_z);
         }
 
-        internal static float JmathVec3NegateZ(float v_x, float v_y, float v_z)
+        internal static float JMathVec3NegateZ(float v_x, float v_y, float v_z)
         {
-            return s_JmathVec3NegateZ(v_x, v_y, v_z);
+            return s_JMathVec3NegateZ(v_x, v_y, v_z);
         }
 
-        internal static float JmathVec3AddX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3AddX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3AddX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3AddX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3AddY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3AddY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3AddY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3AddY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3AddZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3AddZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3AddZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3AddZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3SubX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3SubX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3SubX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3SubX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3SubY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3SubY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3SubY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3SubY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3SubZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3SubZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3SubZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3SubZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3ScaleX(float a_x, float a_y, float a_z, float s)
+        internal static float JMathVec3ScaleX(float a_x, float a_y, float a_z, float s)
         {
-            return s_JmathVec3ScaleX(a_x, a_y, a_z, s);
+            return s_JMathVec3ScaleX(a_x, a_y, a_z, s);
         }
 
-        internal static float JmathVec3ScaleY(float a_x, float a_y, float a_z, float s)
+        internal static float JMathVec3ScaleY(float a_x, float a_y, float a_z, float s)
         {
-            return s_JmathVec3ScaleY(a_x, a_y, a_z, s);
+            return s_JMathVec3ScaleY(a_x, a_y, a_z, s);
         }
 
-        internal static float JmathVec3ScaleZ(float a_x, float a_y, float a_z, float s)
+        internal static float JMathVec3ScaleZ(float a_x, float a_y, float a_z, float s)
         {
-            return s_JmathVec3ScaleZ(a_x, a_y, a_z, s);
+            return s_JMathVec3ScaleZ(a_x, a_y, a_z, s);
         }
 
-        internal static float JmathVec3AbsX(float a_x, float a_y, float a_z)
+        internal static float JMathVec3AbsX(float a_x, float a_y, float a_z)
         {
-            return s_JmathVec3AbsX(a_x, a_y, a_z);
+            return s_JMathVec3AbsX(a_x, a_y, a_z);
         }
 
-        internal static float JmathVec3AbsY(float a_x, float a_y, float a_z)
+        internal static float JMathVec3AbsY(float a_x, float a_y, float a_z)
         {
-            return s_JmathVec3AbsY(a_x, a_y, a_z);
+            return s_JMathVec3AbsY(a_x, a_y, a_z);
         }
 
-        internal static float JmathVec3AbsZ(float a_x, float a_y, float a_z)
+        internal static float JMathVec3AbsZ(float a_x, float a_y, float a_z)
         {
-            return s_JmathVec3AbsZ(a_x, a_y, a_z);
+            return s_JMathVec3AbsZ(a_x, a_y, a_z);
         }
 
-        internal static float JmathVec3Dot(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3Dot(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3Dot(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3Dot(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3CrossX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3CrossX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3CrossX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3CrossX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3CrossY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3CrossY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3CrossY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3CrossY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3CrossZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3CrossZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3CrossZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3CrossZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathVec3SquareLength(float a_x, float a_y, float a_z)
+        internal static float JMathVec3SquareLength(float a_x, float a_y, float a_z)
         {
-            return s_JmathVec3SquareLength(a_x, a_y, a_z);
+            return s_JMathVec3SquareLength(a_x, a_y, a_z);
         }
 
-        internal static float JmathVec3Length(float a_x, float a_y, float a_z)
+        internal static float JMathVec3Length(float a_x, float a_y, float a_z)
         {
-            return s_JmathVec3Length(a_x, a_y, a_z);
+            return s_JMathVec3Length(a_x, a_y, a_z);
         }
 
-        internal static float JmathVec3NormalizeX(float a_x, float a_y, float a_z)
+        internal static float JMathVec3NormalizeX(float a_x, float a_y, float a_z)
         {
-            return s_JmathVec3NormalizeX(a_x, a_y, a_z);
+            return s_JMathVec3NormalizeX(a_x, a_y, a_z);
         }
 
-        internal static float JmathVec3NormalizeY(float a_x, float a_y, float a_z)
+        internal static float JMathVec3NormalizeY(float a_x, float a_y, float a_z)
         {
-            return s_JmathVec3NormalizeY(a_x, a_y, a_z);
+            return s_JMathVec3NormalizeY(a_x, a_y, a_z);
         }
 
-        internal static float JmathVec3NormalizeZ(float a_x, float a_y, float a_z)
+        internal static float JMathVec3NormalizeZ(float a_x, float a_y, float a_z)
         {
-            return s_JmathVec3NormalizeZ(a_x, a_y, a_z);
+            return s_JMathVec3NormalizeZ(a_x, a_y, a_z);
         }
 
-        internal static float JmathVec3LerpX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
+        internal static float JMathVec3LerpX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
         {
-            return s_JmathVec3LerpX(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return s_JMathVec3LerpX(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
 
-        internal static float JmathVec3LerpY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
+        internal static float JMathVec3LerpY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
         {
-            return s_JmathVec3LerpY(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return s_JMathVec3LerpY(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
 
-        internal static float JmathVec3LerpZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
+        internal static float JMathVec3LerpZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
         {
-            return s_JmathVec3LerpZ(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return s_JMathVec3LerpZ(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
 
-        internal static float JmathVec3Distance(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
+        internal static float JMathVec3Distance(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return s_JmathVec3Distance(a_x, a_y, a_z, b_x, b_y, b_z);
+            return s_JMathVec3Distance(a_x, a_y, a_z, b_x, b_y, b_z);
         }
 
-        internal static float JmathMat22MulVec2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
+        internal static float JMathMat22MulVec2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
         {
-            return s_JmathMat22MulVec2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
+            return s_JMathMat22MulVec2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
 
-        internal static float JmathMat22MulVec2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
+        internal static float JMathMat22MulVec2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
         {
-            return s_JmathMat22MulVec2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
+            return s_JMathMat22MulVec2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
 
-        internal static float JmathMat22RotateCol1X(float angle)
+        internal static float JMathMat22RotateCol1X(float angle)
         {
-            return s_JmathMat22RotateCol1X(angle);
+            return s_JMathMat22RotateCol1X(angle);
         }
 
-        internal static float JmathMat22RotateCol1Y(float angle)
+        internal static float JMathMat22RotateCol1Y(float angle)
         {
-            return s_JmathMat22RotateCol1Y(angle);
+            return s_JMathMat22RotateCol1Y(angle);
         }
 
-        internal static float JmathMat22RotateCol2X(float angle)
+        internal static float JMathMat22RotateCol2X(float angle)
         {
-            return s_JmathMat22RotateCol2X(angle);
+            return s_JMathMat22RotateCol2X(angle);
         }
 
-        internal static float JmathMat22RotateCol2Y(float angle)
+        internal static float JMathMat22RotateCol2Y(float angle)
         {
-            return s_JmathMat22RotateCol2Y(angle);
+            return s_JMathMat22RotateCol2Y(angle);
         }
 
-        internal static float JmathMat22TransposeCol1X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
+        internal static float JMathMat22TransposeCol1X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return s_JmathMat22TransposeCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22TransposeCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static float JmathMat22TransposeCol1Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
+        internal static float JMathMat22TransposeCol1Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return s_JmathMat22TransposeCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22TransposeCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static float JmathMat22TransposeCol2X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
+        internal static float JMathMat22TransposeCol2X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return s_JmathMat22TransposeCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22TransposeCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static float JmathMat22TransposeCol2Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
+        internal static float JMathMat22TransposeCol2Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return s_JmathMat22TransposeCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22TransposeCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static float JmathMat22InvertCol1X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
+        internal static float JMathMat22InvertCol1X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return s_JmathMat22InvertCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22InvertCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static float JmathMat22InvertCol1Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
+        internal static float JMathMat22InvertCol1Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return s_JmathMat22InvertCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22InvertCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static float JmathMat22InvertCol2X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
+        internal static float JMathMat22InvertCol2X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return s_JmathMat22InvertCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22InvertCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static float JmathMat22InvertCol2Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
+        internal static float JMathMat22InvertCol2Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return s_JmathMat22InvertCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return s_JMathMat22InvertCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
 
-        internal static float JmathMat22AddCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
+        internal static float JMathMat22AddCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return s_JmathMat22AddCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22AddCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static float JmathMat22AddCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
+        internal static float JMathMat22AddCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return s_JmathMat22AddCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22AddCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static float JmathMat22AddCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
+        internal static float JMathMat22AddCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return s_JmathMat22AddCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22AddCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static float JmathMat22AddCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
+        internal static float JMathMat22AddCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return s_JmathMat22AddCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22AddCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static float JmathMat22MulCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
+        internal static float JMathMat22MulCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return s_JmathMat22MulCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22MulCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static float JmathMat22MulCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
+        internal static float JMathMat22MulCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return s_JmathMat22MulCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22MulCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static float JmathMat22MulCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
+        internal static float JMathMat22MulCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return s_JmathMat22MulCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22MulCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static float JmathMat22MulCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
+        internal static float JMathMat22MulCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return s_JmathMat22MulCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return s_JMathMat22MulCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
 
-        internal static float JmathMat22AbsCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
+        internal static float JMathMat22AbsCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
         {
-            return s_JmathMat22AbsCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return s_JMathMat22AbsCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
 
-        internal static float JmathMat22AbsCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
+        internal static float JMathMat22AbsCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
         {
-            return s_JmathMat22AbsCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return s_JMathMat22AbsCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
 
-        internal static float JmathMat22AbsCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
+        internal static float JMathMat22AbsCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
         {
-            return s_JmathMat22AbsCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return s_JMathMat22AbsCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
 
-        internal static float JmathMat22AbsCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
+        internal static float JMathMat22AbsCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
         {
-            return s_JmathMat22AbsCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return s_JMathMat22AbsCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
 
-        internal static float JmathVec3DivX(float a_x, float a_y, float a_z, float s)
+        internal static float JMathVec3DivX(float a_x, float a_y, float a_z, float s)
         {
-            return s_JmathVec3DivX(a_x, a_y, a_z, s);
+            return s_JMathVec3DivX(a_x, a_y, a_z, s);
         }
 
-        internal static float JmathVec3DivY(float a_x, float a_y, float a_z, float s)
+        internal static float JMathVec3DivY(float a_x, float a_y, float a_z, float s)
         {
-            return s_JmathVec3DivY(a_x, a_y, a_z, s);
+            return s_JMathVec3DivY(a_x, a_y, a_z, s);
         }
 
-        internal static float JmathVec3DivZ(float a_x, float a_y, float a_z, float s)
+        internal static float JMathVec3DivZ(float a_x, float a_y, float a_z, float s)
         {
-            return s_JmathVec3DivZ(a_x, a_y, a_z, s);
+            return s_JMathVec3DivZ(a_x, a_y, a_z, s);
         }
 
-        internal static float JmathFtRadians(float degrees)
+        internal static float JMathFtRadians(float degrees)
         {
-            return s_JmathFtRadians(degrees);
+            return s_JMathFtRadians(degrees);
         }
 
         internal static long JoyMathFpMul(long a, long b)
@@ -13234,85 +13234,85 @@ namespace Joy.Core
 
 }
 
-namespace Joy.Jmath
+namespace Joy.JMath
 {
     public static class Fp
     {
         public static long FromFloat(float a)
         {
-            return Native.JmathFpFromFloat(a);
+            return Native.JMathFpFromFloat(a);
         }
         public static float ToFloat(long a)
         {
-            return Native.JmathFpToFloat(a);
+            return Native.JMathFpToFloat(a);
         }
         public static long FromUint(uint a)
         {
-            return Native.JmathFpFromUint(a);
+            return Native.JMathFpFromUint(a);
         }
         public static long FromInt(int a)
         {
-            return Native.JmathFpFromInt(a);
+            return Native.JMathFpFromInt(a);
         }
         public static long FromFraction(uint a)
         {
-            return Native.JmathFpFromFraction(a);
+            return Native.JMathFpFromFraction(a);
         }
         public static long MinValue()
         {
-            return Native.JmathFpMinValue();
+            return Native.JMathFpMinValue();
         }
         public static long MaxValue()
         {
-            return Native.JmathFpMaxValue();
+            return Native.JMathFpMaxValue();
         }
         public static long Add(long a, long b)
         {
-            return Native.JmathFpAdd(a, b);
+            return Native.JMathFpAdd(a, b);
         }
         public static long Sub(long a, long b)
         {
-            return Native.JmathFpSub(a, b);
+            return Native.JMathFpSub(a, b);
         }
         public static long Zero()
         {
-            return Native.JmathFpZero();
+            return Native.JMathFpZero();
         }
         public static long Half()
         {
-            return Native.JmathFpHalf();
+            return Native.JMathFpHalf();
         }
         public static long One()
         {
-            return Native.JmathFpOne();
+            return Native.JMathFpOne();
         }
         public static long Pi()
         {
-            return Native.JmathFpPi();
+            return Native.JMathFpPi();
         }
         public static long Max(long a, long b)
         {
-            return Native.JmathFpMax(a, b);
+            return Native.JMathFpMax(a, b);
         }
         public static long Min(long a, long b)
         {
-            return Native.JmathFpMin(a, b);
+            return Native.JMathFpMin(a, b);
         }
         public static long Pow2(long x)
         {
-            return Native.JmathFpPow2(x);
+            return Native.JMathFpPow2(x);
         }
         public static int Sign(long x)
         {
-            return Native.JmathFpSign(x);
+            return Native.JMathFpSign(x);
         }
         public static long Clamp(long a, long low, long high)
         {
-            return Native.JmathFpClamp(a, low, high);
+            return Native.JMathFpClamp(a, low, high);
         }
         public static long Lerp(long a, long b, long t)
         {
-            return Native.JmathFpLerp(a, b, t);
+            return Native.JMathFpLerp(a, b, t);
         }
         public static long Mul(long a, long b)
         {
@@ -13372,99 +13372,99 @@ namespace Joy.Jmath
     {
         public static float FromFloat(float x)
         {
-            return Native.JmathFtFromFloat(x);
+            return Native.JMathFtFromFloat(x);
         }
         public static float ToFloat(float x)
         {
-            return Native.JmathFtToFloat(x);
+            return Native.JMathFtToFloat(x);
         }
         public static float MinValue()
         {
-            return Native.JmathFtMinValue();
+            return Native.JMathFtMinValue();
         }
         public static float MaxValue()
         {
-            return Native.JmathFtMaxValue();
+            return Native.JMathFtMaxValue();
         }
         public static float Add(float a, float b)
         {
-            return Native.JmathFtAdd(a, b);
+            return Native.JMathFtAdd(a, b);
         }
         public static float Sub(float a, float b)
         {
-            return Native.JmathFtSub(a, b);
+            return Native.JMathFtSub(a, b);
         }
         public static float Mul(float a, float b)
         {
-            return Native.JmathFtMul(a, b);
+            return Native.JMathFtMul(a, b);
         }
         public static float Div(float a, float b)
         {
-            return Native.JmathFtDiv(a, b);
+            return Native.JMathFtDiv(a, b);
         }
         public static float Abs(float x)
         {
-            return Native.JmathFtAbs(x);
+            return Native.JMathFtAbs(x);
         }
         public static float Sqrt(float x)
         {
-            return Native.JmathFtSqrt(x);
+            return Native.JMathFtSqrt(x);
         }
         public static float Sin(float x)
         {
-            return Native.JmathFtSin(x);
+            return Native.JMathFtSin(x);
         }
         public static float Cos(float x)
         {
-            return Native.JmathFtCos(x);
+            return Native.JMathFtCos(x);
         }
         public static float Atan2(float y, float x)
         {
-            return Native.JmathFtAtan2(y, x);
+            return Native.JMathFtAtan2(y, x);
         }
         public static float Zero()
         {
-            return Native.JmathFtZero();
+            return Native.JMathFtZero();
         }
         public static float Half()
         {
-            return Native.JmathFtHalf();
+            return Native.JMathFtHalf();
         }
         public static float One()
         {
-            return Native.JmathFtOne();
+            return Native.JMathFtOne();
         }
         public static float Pi()
         {
-            return Native.JmathFtPi();
+            return Native.JMathFtPi();
         }
         public static float Max(float a, float b)
         {
-            return Native.JmathFtMax(a, b);
+            return Native.JMathFtMax(a, b);
         }
         public static float Min(float a, float b)
         {
-            return Native.JmathFtMin(a, b);
+            return Native.JMathFtMin(a, b);
         }
         public static float Pow2(float x)
         {
-            return Native.JmathFtPow2(x);
+            return Native.JMathFtPow2(x);
         }
         public static int Sign(float x)
         {
-            return Native.JmathFtSign(x);
+            return Native.JMathFtSign(x);
         }
         public static float Clamp(float a, float low, float high)
         {
-            return Native.JmathFtClamp(a, low, high);
+            return Native.JMathFtClamp(a, low, high);
         }
         public static float Lerp(float a, float b, float t)
         {
-            return Native.JmathFtLerp(a, b, t);
+            return Native.JMathFtLerp(a, b, t);
         }
         public static float Radians(float degrees)
         {
-            return Native.JmathFtRadians(degrees);
+            return Native.JMathFtRadians(degrees);
         }
     }
 
@@ -13472,107 +13472,107 @@ namespace Joy.Jmath
     {
         public static float MulVec2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
         {
-            return Native.JmathMat22MulVec2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
+            return Native.JMathMat22MulVec2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
         public static float MulVec2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
         {
-            return Native.JmathMat22MulVec2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
+            return Native.JMathMat22MulVec2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
         public static float RotateCol1X(float angle)
         {
-            return Native.JmathMat22RotateCol1X(angle);
+            return Native.JMathMat22RotateCol1X(angle);
         }
         public static float RotateCol1Y(float angle)
         {
-            return Native.JmathMat22RotateCol1Y(angle);
+            return Native.JMathMat22RotateCol1Y(angle);
         }
         public static float RotateCol2X(float angle)
         {
-            return Native.JmathMat22RotateCol2X(angle);
+            return Native.JMathMat22RotateCol2X(angle);
         }
         public static float RotateCol2Y(float angle)
         {
-            return Native.JmathMat22RotateCol2Y(angle);
+            return Native.JMathMat22RotateCol2Y(angle);
         }
         public static float TransposeCol1X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return Native.JmathMat22TransposeCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22TransposeCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static float TransposeCol1Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return Native.JmathMat22TransposeCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22TransposeCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static float TransposeCol2X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return Native.JmathMat22TransposeCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22TransposeCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static float TransposeCol2Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return Native.JmathMat22TransposeCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22TransposeCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static float InvertCol1X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return Native.JmathMat22InvertCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22InvertCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static float InvertCol1Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return Native.JmathMat22InvertCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22InvertCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static float InvertCol2X(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return Native.JmathMat22InvertCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22InvertCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static float InvertCol2Y(float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
         {
-            return Native.JmathMat22InvertCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22InvertCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static float AddCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return Native.JmathMat22AddCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22AddCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static float AddCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return Native.JmathMat22AddCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22AddCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static float AddCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return Native.JmathMat22AddCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22AddCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static float AddCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return Native.JmathMat22AddCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22AddCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static float MulCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return Native.JmathMat22MulCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22MulCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static float MulCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return Native.JmathMat22MulCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22MulCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static float MulCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return Native.JmathMat22MulCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22MulCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static float MulCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
         {
-            return Native.JmathMat22MulCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22MulCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static float AbsCol1X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
         {
-            return Native.JmathMat22AbsCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return Native.JMathMat22AbsCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
         public static float AbsCol1Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
         {
-            return Native.JmathMat22AbsCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return Native.JMathMat22AbsCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
         public static float AbsCol2X(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
         {
-            return Native.JmathMat22AbsCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return Native.JMathMat22AbsCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
         public static float AbsCol2Y(float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
         {
-            return Native.JmathMat22AbsCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return Native.JMathMat22AbsCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
     }
 
@@ -13580,107 +13580,107 @@ namespace Joy.Jmath
     {
         public static long MulVec2fX(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_x, long b_y)
         {
-            return Native.JmathMat22fMulVec2fX(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
+            return Native.JMathMat22fMulVec2fX(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
         public static long MulVec2fY(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_x, long b_y)
         {
-            return Native.JmathMat22fMulVec2fY(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
+            return Native.JMathMat22fMulVec2fY(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
         }
         public static long RotateCol1X(long angle)
         {
-            return Native.JmathMat22fRotateCol1X(angle);
+            return Native.JMathMat22fRotateCol1X(angle);
         }
         public static long RotateCol1Y(long angle)
         {
-            return Native.JmathMat22fRotateCol1Y(angle);
+            return Native.JMathMat22fRotateCol1Y(angle);
         }
         public static long RotateCol2X(long angle)
         {
-            return Native.JmathMat22fRotateCol2X(angle);
+            return Native.JMathMat22fRotateCol2X(angle);
         }
         public static long RotateCol2Y(long angle)
         {
-            return Native.JmathMat22fRotateCol2Y(angle);
+            return Native.JMathMat22fRotateCol2Y(angle);
         }
         public static long TransposeCol1X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return Native.JmathMat22fTransposeCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22fTransposeCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static long TransposeCol1Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return Native.JmathMat22fTransposeCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22fTransposeCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static long TransposeCol2X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return Native.JmathMat22fTransposeCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22fTransposeCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static long TransposeCol2Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return Native.JmathMat22fTransposeCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22fTransposeCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static long InvertCol1X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return Native.JmathMat22fInvertCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22fInvertCol1X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static long InvertCol1Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return Native.JmathMat22fInvertCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22fInvertCol1Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static long InvertCol2X(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return Native.JmathMat22fInvertCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22fInvertCol2X(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static long InvertCol2Y(long m_col1_x, long m_col1_y, long m_col2_x, long m_col2_y)
         {
-            return Native.JmathMat22fInvertCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
+            return Native.JMathMat22fInvertCol2Y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
         }
         public static long AddCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return Native.JmathMat22fAddCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22fAddCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static long AddCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return Native.JmathMat22fAddCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22fAddCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static long AddCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return Native.JmathMat22fAddCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22fAddCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static long AddCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return Native.JmathMat22fAddCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22fAddCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static long MulCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return Native.JmathMat22fMulCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22fMulCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static long MulCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return Native.JmathMat22fMulCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22fMulCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static long MulCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return Native.JmathMat22fMulCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22fMulCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static long MulCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y, long b_col1_x, long b_col1_y, long b_col2_x, long b_col2_y)
         {
-            return Native.JmathMat22fMulCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
+            return Native.JMathMat22fMulCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
         }
         public static long AbsCol1X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
         {
-            return Native.JmathMat22fAbsCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return Native.JMathMat22fAbsCol1X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
         public static long AbsCol1Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
         {
-            return Native.JmathMat22fAbsCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return Native.JMathMat22fAbsCol1Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
         public static long AbsCol2X(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
         {
-            return Native.JmathMat22fAbsCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return Native.JMathMat22fAbsCol2X(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
         public static long AbsCol2Y(long a_col1_x, long a_col1_y, long a_col2_x, long a_col2_y)
         {
-            return Native.JmathMat22fAbsCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
+            return Native.JMathMat22fAbsCol2Y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
         }
     }
 
@@ -13688,111 +13688,111 @@ namespace Joy.Jmath
     {
         public static float NegateX(float v_x, float v_y)
         {
-            return Native.JmathVec2NegateX(v_x, v_y);
+            return Native.JMathVec2NegateX(v_x, v_y);
         }
         public static float NegateY(float v_x, float v_y)
         {
-            return Native.JmathVec2NegateY(v_x, v_y);
+            return Native.JMathVec2NegateY(v_x, v_y);
         }
         public static float Dot(float a_x, float a_y, float b_x, float b_y)
         {
-            return Native.JmathVec2Dot(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2Dot(a_x, a_y, b_x, b_y);
         }
         public static float Cross(float a_x, float a_y, float b_x, float b_y)
         {
-            return Native.JmathVec2Cross(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2Cross(a_x, a_y, b_x, b_y);
         }
         public static float Cross2X(float a_x, float a_y, float s)
         {
-            return Native.JmathVec2Cross2X(a_x, a_y, s);
+            return Native.JMathVec2Cross2X(a_x, a_y, s);
         }
         public static float Cross2Y(float a_x, float a_y, float s)
         {
-            return Native.JmathVec2Cross2Y(a_x, a_y, s);
+            return Native.JMathVec2Cross2Y(a_x, a_y, s);
         }
         public static float Cross3X(float s, float a_x, float a_y)
         {
-            return Native.JmathVec2Cross3X(s, a_x, a_y);
+            return Native.JMathVec2Cross3X(s, a_x, a_y);
         }
         public static float Cross3Y(float s, float a_x, float a_y)
         {
-            return Native.JmathVec2Cross3Y(s, a_x, a_y);
+            return Native.JMathVec2Cross3Y(s, a_x, a_y);
         }
         public static float AddX(float a_x, float a_y, float b_x, float b_y)
         {
-            return Native.JmathVec2AddX(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2AddX(a_x, a_y, b_x, b_y);
         }
         public static float AddY(float a_x, float a_y, float b_x, float b_y)
         {
-            return Native.JmathVec2AddY(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2AddY(a_x, a_y, b_x, b_y);
         }
         public static float SubX(float a_x, float a_y, float b_x, float b_y)
         {
-            return Native.JmathVec2SubX(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2SubX(a_x, a_y, b_x, b_y);
         }
         public static float SubY(float a_x, float a_y, float b_x, float b_y)
         {
-            return Native.JmathVec2SubY(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2SubY(a_x, a_y, b_x, b_y);
         }
         public static float ScaleX(float a_x, float a_y, float s)
         {
-            return Native.JmathVec2ScaleX(a_x, a_y, s);
+            return Native.JMathVec2ScaleX(a_x, a_y, s);
         }
         public static float ScaleY(float a_x, float a_y, float s)
         {
-            return Native.JmathVec2ScaleY(a_x, a_y, s);
+            return Native.JMathVec2ScaleY(a_x, a_y, s);
         }
         public static float AbsX(float a_x, float a_y)
         {
-            return Native.JmathVec2AbsX(a_x, a_y);
+            return Native.JMathVec2AbsX(a_x, a_y);
         }
         public static float AbsY(float a_x, float a_y)
         {
-            return Native.JmathVec2AbsY(a_x, a_y);
+            return Native.JMathVec2AbsY(a_x, a_y);
         }
         public static float LengthSquared(float a_x, float a_y)
         {
-            return Native.JmathVec2LengthSquared(a_x, a_y);
+            return Native.JMathVec2LengthSquared(a_x, a_y);
         }
         public static float Length(float a_x, float a_y)
         {
-            return Native.JmathVec2Length(a_x, a_y);
+            return Native.JMathVec2Length(a_x, a_y);
         }
         public static float NormalizeX(float a_x, float a_y)
         {
-            return Native.JmathVec2NormalizeX(a_x, a_y);
+            return Native.JMathVec2NormalizeX(a_x, a_y);
         }
         public static float NormalizeY(float a_x, float a_y)
         {
-            return Native.JmathVec2NormalizeY(a_x, a_y);
+            return Native.JMathVec2NormalizeY(a_x, a_y);
         }
         public static float NormalX(float a_x, float a_y)
         {
-            return Native.JmathVec2NormalX(a_x, a_y);
+            return Native.JMathVec2NormalX(a_x, a_y);
         }
         public static float NormalY(float a_x, float a_y)
         {
-            return Native.JmathVec2NormalY(a_x, a_y);
+            return Native.JMathVec2NormalY(a_x, a_y);
         }
         public static float RotateX(float a_x, float a_y, float angle)
         {
-            return Native.JmathVec2RotateX(a_x, a_y, angle);
+            return Native.JMathVec2RotateX(a_x, a_y, angle);
         }
         public static float RotateY(float a_x, float a_y, float angle)
         {
-            return Native.JmathVec2RotateY(a_x, a_y, angle);
+            return Native.JMathVec2RotateY(a_x, a_y, angle);
         }
         public static float LerpX(float a_x, float a_y, float b_x, float b_y, float t)
         {
-            return Native.JmathVec2LerpX(a_x, a_y, b_x, b_y, t);
+            return Native.JMathVec2LerpX(a_x, a_y, b_x, b_y, t);
         }
         public static float LerpY(float a_x, float a_y, float b_x, float b_y, float t)
         {
-            return Native.JmathVec2LerpY(a_x, a_y, b_x, b_y, t);
+            return Native.JMathVec2LerpY(a_x, a_y, b_x, b_y, t);
         }
         public static float Distance(float a_x, float a_y, float b_x, float b_y)
         {
-            return Native.JmathVec2Distance(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2Distance(a_x, a_y, b_x, b_y);
         }
     }
 
@@ -13800,111 +13800,111 @@ namespace Joy.Jmath
     {
         public static long NegateX(long a_x, long a_y)
         {
-            return Native.JmathVec2fNegateX(a_x, a_y);
+            return Native.JMathVec2fNegateX(a_x, a_y);
         }
         public static long NegateY(long a_x, long a_y)
         {
-            return Native.JmathVec2fNegateY(a_x, a_y);
+            return Native.JMathVec2fNegateY(a_x, a_y);
         }
         public static long Dot(long a_x, long a_y, long b_x, long b_y)
         {
-            return Native.JmathVec2fDot(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2fDot(a_x, a_y, b_x, b_y);
         }
         public static long Cross(long a_x, long a_y, long b_x, long b_y)
         {
-            return Native.JmathVec2fCross(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2fCross(a_x, a_y, b_x, b_y);
         }
         public static long Cross2X(long a_x, long a_y, long s)
         {
-            return Native.JmathVec2fCross2X(a_x, a_y, s);
+            return Native.JMathVec2fCross2X(a_x, a_y, s);
         }
         public static long Cross2Y(long a_x, long a_y, long s)
         {
-            return Native.JmathVec2fCross2Y(a_x, a_y, s);
+            return Native.JMathVec2fCross2Y(a_x, a_y, s);
         }
         public static long Cross3X(long a_x, long a_y, long s)
         {
-            return Native.JmathVec2fCross3X(a_x, a_y, s);
+            return Native.JMathVec2fCross3X(a_x, a_y, s);
         }
         public static long Cross3Y(long a_x, long a_y, long s)
         {
-            return Native.JmathVec2fCross3Y(a_x, a_y, s);
+            return Native.JMathVec2fCross3Y(a_x, a_y, s);
         }
         public static long AddX(long a_x, long a_y, long b_x, long b_y)
         {
-            return Native.JmathVec2fAddX(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2fAddX(a_x, a_y, b_x, b_y);
         }
         public static long AddY(long a_x, long a_y, long b_x, long b_y)
         {
-            return Native.JmathVec2fAddY(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2fAddY(a_x, a_y, b_x, b_y);
         }
         public static long SubX(long a_x, long a_y, long b_x, long b_y)
         {
-            return Native.JmathVec2fSubX(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2fSubX(a_x, a_y, b_x, b_y);
         }
         public static long SubY(long a_x, long a_y, long b_x, long b_y)
         {
-            return Native.JmathVec2fSubY(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2fSubY(a_x, a_y, b_x, b_y);
         }
         public static long ScaleX(long a_x, long a_y, long s)
         {
-            return Native.JmathVec2fScaleX(a_x, a_y, s);
+            return Native.JMathVec2fScaleX(a_x, a_y, s);
         }
         public static long ScaleY(long a_x, long a_y, long s)
         {
-            return Native.JmathVec2fScaleY(a_x, a_y, s);
+            return Native.JMathVec2fScaleY(a_x, a_y, s);
         }
         public static long AbsX(long a_x, long a_y)
         {
-            return Native.JmathVec2fAbsX(a_x, a_y);
+            return Native.JMathVec2fAbsX(a_x, a_y);
         }
         public static long AbsY(long a_x, long a_y)
         {
-            return Native.JmathVec2fAbsY(a_x, a_y);
+            return Native.JMathVec2fAbsY(a_x, a_y);
         }
         public static long LengthSquared(long a_x, long a_y)
         {
-            return Native.JmathVec2fLengthSquared(a_x, a_y);
+            return Native.JMathVec2fLengthSquared(a_x, a_y);
         }
         public static long Length(long a_x, long a_y)
         {
-            return Native.JmathVec2fLength(a_x, a_y);
+            return Native.JMathVec2fLength(a_x, a_y);
         }
         public static long NormalizeX(long a_x, long a_y)
         {
-            return Native.JmathVec2fNormalizeX(a_x, a_y);
+            return Native.JMathVec2fNormalizeX(a_x, a_y);
         }
         public static long NormalizeY(long a_x, long a_y)
         {
-            return Native.JmathVec2fNormalizeY(a_x, a_y);
+            return Native.JMathVec2fNormalizeY(a_x, a_y);
         }
         public static long NormalX(long v_x, long v_y)
         {
-            return Native.JmathVec2fNormalX(v_x, v_y);
+            return Native.JMathVec2fNormalX(v_x, v_y);
         }
         public static long NormalY(long v_x, long v_y)
         {
-            return Native.JmathVec2fNormalY(v_x, v_y);
+            return Native.JMathVec2fNormalY(v_x, v_y);
         }
         public static long RotateX(long v_x, long v_y, long angle)
         {
-            return Native.JmathVec2fRotateX(v_x, v_y, angle);
+            return Native.JMathVec2fRotateX(v_x, v_y, angle);
         }
         public static long RotateY(long v_x, long v_y, long angle)
         {
-            return Native.JmathVec2fRotateY(v_x, v_y, angle);
+            return Native.JMathVec2fRotateY(v_x, v_y, angle);
         }
         public static long LerpX(long a_x, long a_y, long b_x, long b_y, long t)
         {
-            return Native.JmathVec2fLerpX(a_x, a_y, b_x, b_y, t);
+            return Native.JMathVec2fLerpX(a_x, a_y, b_x, b_y, t);
         }
         public static long LerpY(long a_x, long a_y, long b_x, long b_y, long t)
         {
-            return Native.JmathVec2fLerpY(a_x, a_y, b_x, b_y, t);
+            return Native.JMathVec2fLerpY(a_x, a_y, b_x, b_y, t);
         }
         public static long Distance(long a_x, long a_y, long b_x, long b_y)
         {
-            return Native.JmathVec2fDistance(a_x, a_y, b_x, b_y);
+            return Native.JMathVec2fDistance(a_x, a_y, b_x, b_y);
         }
     }
 
@@ -13912,127 +13912,127 @@ namespace Joy.Jmath
     {
         public static float NegateX(float v_x, float v_y, float v_z)
         {
-            return Native.JmathVec3NegateX(v_x, v_y, v_z);
+            return Native.JMathVec3NegateX(v_x, v_y, v_z);
         }
         public static float NegateY(float v_x, float v_y, float v_z)
         {
-            return Native.JmathVec3NegateY(v_x, v_y, v_z);
+            return Native.JMathVec3NegateY(v_x, v_y, v_z);
         }
         public static float NegateZ(float v_x, float v_y, float v_z)
         {
-            return Native.JmathVec3NegateZ(v_x, v_y, v_z);
+            return Native.JMathVec3NegateZ(v_x, v_y, v_z);
         }
         public static float AddX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3AddX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3AddX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float AddY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3AddY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3AddY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float AddZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3AddZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3AddZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float SubX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3SubX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3SubX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float SubY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3SubY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3SubY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float SubZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3SubZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3SubZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float ScaleX(float a_x, float a_y, float a_z, float s)
         {
-            return Native.JmathVec3ScaleX(a_x, a_y, a_z, s);
+            return Native.JMathVec3ScaleX(a_x, a_y, a_z, s);
         }
         public static float ScaleY(float a_x, float a_y, float a_z, float s)
         {
-            return Native.JmathVec3ScaleY(a_x, a_y, a_z, s);
+            return Native.JMathVec3ScaleY(a_x, a_y, a_z, s);
         }
         public static float ScaleZ(float a_x, float a_y, float a_z, float s)
         {
-            return Native.JmathVec3ScaleZ(a_x, a_y, a_z, s);
+            return Native.JMathVec3ScaleZ(a_x, a_y, a_z, s);
         }
         public static float AbsX(float a_x, float a_y, float a_z)
         {
-            return Native.JmathVec3AbsX(a_x, a_y, a_z);
+            return Native.JMathVec3AbsX(a_x, a_y, a_z);
         }
         public static float AbsY(float a_x, float a_y, float a_z)
         {
-            return Native.JmathVec3AbsY(a_x, a_y, a_z);
+            return Native.JMathVec3AbsY(a_x, a_y, a_z);
         }
         public static float AbsZ(float a_x, float a_y, float a_z)
         {
-            return Native.JmathVec3AbsZ(a_x, a_y, a_z);
+            return Native.JMathVec3AbsZ(a_x, a_y, a_z);
         }
         public static float Dot(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3Dot(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3Dot(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float CrossX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3CrossX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3CrossX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float CrossY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3CrossY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3CrossY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float CrossZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3CrossZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3CrossZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float SquareLength(float a_x, float a_y, float a_z)
         {
-            return Native.JmathVec3SquareLength(a_x, a_y, a_z);
+            return Native.JMathVec3SquareLength(a_x, a_y, a_z);
         }
         public static float Length(float a_x, float a_y, float a_z)
         {
-            return Native.JmathVec3Length(a_x, a_y, a_z);
+            return Native.JMathVec3Length(a_x, a_y, a_z);
         }
         public static float NormalizeX(float a_x, float a_y, float a_z)
         {
-            return Native.JmathVec3NormalizeX(a_x, a_y, a_z);
+            return Native.JMathVec3NormalizeX(a_x, a_y, a_z);
         }
         public static float NormalizeY(float a_x, float a_y, float a_z)
         {
-            return Native.JmathVec3NormalizeY(a_x, a_y, a_z);
+            return Native.JMathVec3NormalizeY(a_x, a_y, a_z);
         }
         public static float NormalizeZ(float a_x, float a_y, float a_z)
         {
-            return Native.JmathVec3NormalizeZ(a_x, a_y, a_z);
+            return Native.JMathVec3NormalizeZ(a_x, a_y, a_z);
         }
         public static float LerpX(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
         {
-            return Native.JmathVec3LerpX(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return Native.JMathVec3LerpX(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
         public static float LerpY(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
         {
-            return Native.JmathVec3LerpY(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return Native.JMathVec3LerpY(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
         public static float LerpZ(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
         {
-            return Native.JmathVec3LerpZ(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return Native.JMathVec3LerpZ(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
         public static float Distance(float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
         {
-            return Native.JmathVec3Distance(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3Distance(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static float DivX(float a_x, float a_y, float a_z, float s)
         {
-            return Native.JmathVec3DivX(a_x, a_y, a_z, s);
+            return Native.JMathVec3DivX(a_x, a_y, a_z, s);
         }
         public static float DivY(float a_x, float a_y, float a_z, float s)
         {
-            return Native.JmathVec3DivY(a_x, a_y, a_z, s);
+            return Native.JMathVec3DivY(a_x, a_y, a_z, s);
         }
         public static float DivZ(float a_x, float a_y, float a_z, float s)
         {
-            return Native.JmathVec3DivZ(a_x, a_y, a_z, s);
+            return Native.JMathVec3DivZ(a_x, a_y, a_z, s);
         }
     }
 
@@ -14040,115 +14040,115 @@ namespace Joy.Jmath
     {
         public static long NegateX(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fNegateX(a_x, a_y, a_z);
+            return Native.JMathVec3fNegateX(a_x, a_y, a_z);
         }
         public static long NegateY(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fNegateY(a_x, a_y, a_z);
+            return Native.JMathVec3fNegateY(a_x, a_y, a_z);
         }
         public static long NegateZ(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fNegateZ(a_x, a_y, a_z);
+            return Native.JMathVec3fNegateZ(a_x, a_y, a_z);
         }
         public static long AddX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fAddX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fAddX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long AddY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fAddY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fAddY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long AddZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fAddZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fAddZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long SubX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fSubX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fSubX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long SubY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fSubY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fSubY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long SubZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fSubZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fSubZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long ScaleX(long a_x, long a_y, long a_z, long s)
         {
-            return Native.JmathVec3fScaleX(a_x, a_y, a_z, s);
+            return Native.JMathVec3fScaleX(a_x, a_y, a_z, s);
         }
         public static long ScaleY(long a_x, long a_y, long a_z, long s)
         {
-            return Native.JmathVec3fScaleY(a_x, a_y, a_z, s);
+            return Native.JMathVec3fScaleY(a_x, a_y, a_z, s);
         }
         public static long ScaleZ(long a_x, long a_y, long a_z, long s)
         {
-            return Native.JmathVec3fScaleZ(a_x, a_y, a_z, s);
+            return Native.JMathVec3fScaleZ(a_x, a_y, a_z, s);
         }
         public static long AbsX(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fAbsX(a_x, a_y, a_z);
+            return Native.JMathVec3fAbsX(a_x, a_y, a_z);
         }
         public static long AbsY(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fAbsY(a_x, a_y, a_z);
+            return Native.JMathVec3fAbsY(a_x, a_y, a_z);
         }
         public static long AbsZ(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fAbsZ(a_x, a_y, a_z);
+            return Native.JMathVec3fAbsZ(a_x, a_y, a_z);
         }
         public static long Dot(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fDot(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fDot(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long CrossX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fCrossX(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fCrossX(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long CrossY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fCrossY(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fCrossY(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long CrossZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fCrossZ(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fCrossZ(a_x, a_y, a_z, b_x, b_y, b_z);
         }
         public static long SquareLength(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fSquareLength(a_x, a_y, a_z);
+            return Native.JMathVec3fSquareLength(a_x, a_y, a_z);
         }
         public static long Length(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fLength(a_x, a_y, a_z);
+            return Native.JMathVec3fLength(a_x, a_y, a_z);
         }
         public static long NormalizeX(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fNormalizeX(a_x, a_y, a_z);
+            return Native.JMathVec3fNormalizeX(a_x, a_y, a_z);
         }
         public static long NormalizeY(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fNormalizeY(a_x, a_y, a_z);
+            return Native.JMathVec3fNormalizeY(a_x, a_y, a_z);
         }
         public static long NormalizeZ(long a_x, long a_y, long a_z)
         {
-            return Native.JmathVec3fNormalizeZ(a_x, a_y, a_z);
+            return Native.JMathVec3fNormalizeZ(a_x, a_y, a_z);
         }
         public static long LerpX(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
         {
-            return Native.JmathVec3fLerpX(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return Native.JMathVec3fLerpX(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
         public static long LerpY(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
         {
-            return Native.JmathVec3fLerpY(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return Native.JMathVec3fLerpY(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
         public static long LerpZ(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z, long t)
         {
-            return Native.JmathVec3fLerpZ(a_x, a_y, a_z, b_x, b_y, b_z, t);
+            return Native.JMathVec3fLerpZ(a_x, a_y, a_z, b_x, b_y, b_z, t);
         }
         public static long Distance(long a_x, long a_y, long a_z, long b_x, long b_y, long b_z)
         {
-            return Native.JmathVec3fDistance(a_x, a_y, a_z, b_x, b_y, b_z);
+            return Native.JMathVec3fDistance(a_x, a_y, a_z, b_x, b_y, b_z);
         }
     }
 

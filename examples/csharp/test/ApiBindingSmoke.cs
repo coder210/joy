@@ -36,7 +36,7 @@ namespace JoyGame
 
         /* 真正调用已开放的 L0 API 并校验返回值，而不只是「注册成功 + argc 守卫」。
          * 这些都是纯标量、无句柄、无窗口上下文，可在 dummy 驱动下稳定复现；
-         * Jmath* 三条用于确认 jmath.h 的包装层确实能被脚本调用。 */
+         * JMath* 三条用于确认 jmath.h 的包装层确实能被脚本调用。 */
         private static bool CheckRealCalls()
         {
             // joy_scene_procmap_wave_seed(base, wave) = base + wave * 1000003（jprocmap.c:285）
@@ -49,9 +49,9 @@ namespace JoyGame
             bool hashOk = h1 != 0 && h1 == h2 && h1 != h3;
 
             // jmath.h 的 vec2_add / vec2_dot：{1,2} + {3,4} == {4,6}，点积 11
-            float vx = Joy.Jmath.Vec2.AddX(1f, 2f, 3f, 4f);
-            float vy = Joy.Jmath.Vec2.AddY(1f, 2f, 3f, 4f);
-            float dot = Joy.Jmath.Vec2.Dot(1f, 2f, 3f, 4f);
+            float vx = Joy.JMath.Vec2.AddX(1f, 2f, 3f, 4f);
+            float vy = Joy.JMath.Vec2.AddY(1f, 2f, 3f, 4f);
+            float dot = Joy.JMath.Vec2.Dot(1f, 2f, 3f, 4f);
             _vec2Detail = vx + "," + vy + " dot=" + dot;
             bool vec2Ok = System.Math.Abs(vx - 4f) < 0.001f
                        && System.Math.Abs(vy - 6f) < 0.001f

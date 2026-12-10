@@ -723,7 +723,7 @@ function emitOutBinding(e, mn, pubName = mn) {
 /* 域 → 次级命名空间映射与 Lua/JS 共用 naming.js 的 NAMESPACES。 */
 function csNsOf(e) { return nsOf(e.domain); }
 /* class / method 是 joy.idl 里手工冻结的分组字段。生成器不做字符串切分推导：
- * 历史名（JmathFpOne、ImageDrawEx）边界不统一，切出来必然有歧义。 */
+ * 历史名（JMathFpOne、ImageDrawEx）边界不统一，切出来必然有歧义。 */
 function csClsOf(e) { return e.class || 'App'; }
 function csMethodOf(e) { return e.method || methodName(e.name); }
 
@@ -810,7 +810,7 @@ function buildCs(open) {
   if (open.some(e => e.ret === 'char*')) L.push('using System.Runtime.InteropServices;');
   /* 公开 API 分散在 Joy.<域> 命名空间；句柄/结果结构体可能跨域引用，统一引入。
    * 各域的类型名互不重复（r3d 控件统一 R3d 前缀），不存在二义性。 */
-  for (const ns of ['Core', 'Jmath', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
+  for (const ns of ['Core', 'JMath', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
     L.push('using Joy.' + ns + ';');
   }
   L.push('using Joy.Internal;');
@@ -989,7 +989,7 @@ function buildCs(open) {
   for (const h of handles) {
     handleByKey.set((handleNs.get(h) || 'Core') + '.' + handleClass(h), h);
   }
-  for (const ns of ['Core', 'Jmath', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
+  for (const ns of ['Core', 'JMath', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
     const keys = new Set();
     for (const k of groups.keys()) if (k.slice(0, k.indexOf('.')) === ns) keys.add(k);
     for (const k of handleByKey.keys()) if (k.slice(0, k.indexOf('.')) === ns) keys.add(k);

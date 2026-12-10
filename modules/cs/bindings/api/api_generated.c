@@ -13958,7 +13958,7 @@ static void icall_JoyGamepadCloseAll(void)
         return;
 }
 
-static int64_t icall_JmathFpFromFloat(float p0)
+static int64_t icall_JMathFpFromFloat(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -13972,7 +13972,7 @@ static int64_t icall_JmathFpFromFloat(float p0)
         return (int64_t)r.as.i64;
 }
 
-static float icall_JmathFpToFloat(int64_t p0)
+static float icall_JMathFpToFloat(int64_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -13986,7 +13986,7 @@ static float icall_JmathFpToFloat(int64_t p0)
         return (float)r.as.f64;
 }
 
-static int64_t icall_JmathFpFromUint(uint32_t p0)
+static int64_t icall_JMathFpFromUint(uint32_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14000,7 +14000,7 @@ static int64_t icall_JmathFpFromUint(uint32_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpFromInt(int32_t p0)
+static int64_t icall_JMathFpFromInt(int32_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14014,7 +14014,7 @@ static int64_t icall_JmathFpFromInt(int32_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpFromFraction(uint32_t p0)
+static int64_t icall_JMathFpFromFraction(uint32_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14028,7 +14028,7 @@ static int64_t icall_JmathFpFromFraction(uint32_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpMinValue(void)
+static int64_t icall_JMathFpMinValue(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14040,7 +14040,7 @@ static int64_t icall_JmathFpMinValue(void)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpMaxValue(void)
+static int64_t icall_JMathFpMaxValue(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14052,7 +14052,7 @@ static int64_t icall_JmathFpMaxValue(void)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpAdd(int64_t p0, int64_t p1)
+static int64_t icall_JMathFpAdd(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14067,7 +14067,7 @@ static int64_t icall_JmathFpAdd(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpSub(int64_t p0, int64_t p1)
+static int64_t icall_JMathFpSub(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14082,7 +14082,7 @@ static int64_t icall_JmathFpSub(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpZero(void)
+static int64_t icall_JMathFpZero(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14094,7 +14094,7 @@ static int64_t icall_JmathFpZero(void)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpHalf(void)
+static int64_t icall_JMathFpHalf(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14106,7 +14106,7 @@ static int64_t icall_JmathFpHalf(void)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpOne(void)
+static int64_t icall_JMathFpOne(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14118,7 +14118,7 @@ static int64_t icall_JmathFpOne(void)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpPi(void)
+static int64_t icall_JMathFpPi(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14130,7 +14130,7 @@ static int64_t icall_JmathFpPi(void)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpMax(int64_t p0, int64_t p1)
+static int64_t icall_JMathFpMax(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14145,7 +14145,7 @@ static int64_t icall_JmathFpMax(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpMin(int64_t p0, int64_t p1)
+static int64_t icall_JMathFpMin(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14160,7 +14160,7 @@ static int64_t icall_JmathFpMin(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpPow2(int64_t p0)
+static int64_t icall_JMathFpPow2(int64_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14174,7 +14174,7 @@ static int64_t icall_JmathFpPow2(int64_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int32_t icall_JmathFpSign(int64_t p0)
+static int32_t icall_JMathFpSign(int64_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14188,7 +14188,7 @@ static int32_t icall_JmathFpSign(int64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int64_t icall_JmathFpClamp(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathFpClamp(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14204,7 +14204,7 @@ static int64_t icall_JmathFpClamp(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathFpLerp(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathFpLerp(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14220,7 +14220,7 @@ static int64_t icall_JmathFpLerp(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fNegateX(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fNegateX(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14235,7 +14235,7 @@ static int64_t icall_JmathVec2fNegateX(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fNegateY(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fNegateY(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14250,7 +14250,7 @@ static int64_t icall_JmathVec2fNegateY(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fDot(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec2fDot(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14267,7 +14267,7 @@ static int64_t icall_JmathVec2fDot(int64_t p0, int64_t p1, int64_t p2, int64_t p
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fCross(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec2fCross(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14284,7 +14284,7 @@ static int64_t icall_JmathVec2fCross(int64_t p0, int64_t p1, int64_t p2, int64_t
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fCross2X(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec2fCross2X(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14300,7 +14300,7 @@ static int64_t icall_JmathVec2fCross2X(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fCross2Y(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec2fCross2Y(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14316,7 +14316,7 @@ static int64_t icall_JmathVec2fCross2Y(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fCross3X(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec2fCross3X(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14332,7 +14332,7 @@ static int64_t icall_JmathVec2fCross3X(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fCross3Y(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec2fCross3Y(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14348,7 +14348,7 @@ static int64_t icall_JmathVec2fCross3Y(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fAddX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec2fAddX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14365,7 +14365,7 @@ static int64_t icall_JmathVec2fAddX(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fAddY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec2fAddY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14382,7 +14382,7 @@ static int64_t icall_JmathVec2fAddY(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fSubX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec2fSubX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14399,7 +14399,7 @@ static int64_t icall_JmathVec2fSubX(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fSubY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec2fSubY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14416,7 +14416,7 @@ static int64_t icall_JmathVec2fSubY(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fScaleX(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec2fScaleX(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14432,7 +14432,7 @@ static int64_t icall_JmathVec2fScaleX(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fScaleY(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec2fScaleY(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14448,7 +14448,7 @@ static int64_t icall_JmathVec2fScaleY(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fAbsX(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fAbsX(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14463,7 +14463,7 @@ static int64_t icall_JmathVec2fAbsX(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fAbsY(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fAbsY(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14478,7 +14478,7 @@ static int64_t icall_JmathVec2fAbsY(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fLengthSquared(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fLengthSquared(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14493,7 +14493,7 @@ static int64_t icall_JmathVec2fLengthSquared(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fLength(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fLength(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14508,7 +14508,7 @@ static int64_t icall_JmathVec2fLength(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fNormalizeX(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fNormalizeX(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14523,7 +14523,7 @@ static int64_t icall_JmathVec2fNormalizeX(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fNormalizeY(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fNormalizeY(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14538,7 +14538,7 @@ static int64_t icall_JmathVec2fNormalizeY(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fNormalX(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fNormalX(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14553,7 +14553,7 @@ static int64_t icall_JmathVec2fNormalX(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fNormalY(int64_t p0, int64_t p1)
+static int64_t icall_JMathVec2fNormalY(int64_t p0, int64_t p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14568,7 +14568,7 @@ static int64_t icall_JmathVec2fNormalY(int64_t p0, int64_t p1)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fRotateX(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec2fRotateX(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14584,7 +14584,7 @@ static int64_t icall_JmathVec2fRotateX(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fRotateY(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec2fRotateY(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14600,7 +14600,7 @@ static int64_t icall_JmathVec2fRotateY(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fLerpX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4)
+static int64_t icall_JMathVec2fLerpX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14618,7 +14618,7 @@ static int64_t icall_JmathVec2fLerpX(int64_t p0, int64_t p1, int64_t p2, int64_t
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fLerpY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4)
+static int64_t icall_JMathVec2fLerpY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14636,7 +14636,7 @@ static int64_t icall_JmathVec2fLerpY(int64_t p0, int64_t p1, int64_t p2, int64_t
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec2fDistance(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec2fDistance(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14653,7 +14653,7 @@ static int64_t icall_JmathVec2fDistance(int64_t p0, int64_t p1, int64_t p2, int6
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fNegateX(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fNegateX(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14669,7 +14669,7 @@ static int64_t icall_JmathVec3fNegateX(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fNegateY(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fNegateY(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14685,7 +14685,7 @@ static int64_t icall_JmathVec3fNegateY(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fNegateZ(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fNegateZ(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14701,7 +14701,7 @@ static int64_t icall_JmathVec3fNegateZ(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fAddX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fAddX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14720,7 +14720,7 @@ static int64_t icall_JmathVec3fAddX(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fAddY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fAddY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14739,7 +14739,7 @@ static int64_t icall_JmathVec3fAddY(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fAddZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fAddZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14758,7 +14758,7 @@ static int64_t icall_JmathVec3fAddZ(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fSubX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fSubX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14777,7 +14777,7 @@ static int64_t icall_JmathVec3fSubX(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fSubY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fSubY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14796,7 +14796,7 @@ static int64_t icall_JmathVec3fSubY(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fSubZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fSubZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14815,7 +14815,7 @@ static int64_t icall_JmathVec3fSubZ(int64_t p0, int64_t p1, int64_t p2, int64_t 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fScaleX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec3fScaleX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14832,7 +14832,7 @@ static int64_t icall_JmathVec3fScaleX(int64_t p0, int64_t p1, int64_t p2, int64_
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fScaleY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec3fScaleY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14849,7 +14849,7 @@ static int64_t icall_JmathVec3fScaleY(int64_t p0, int64_t p1, int64_t p2, int64_
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fScaleZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathVec3fScaleZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14866,7 +14866,7 @@ static int64_t icall_JmathVec3fScaleZ(int64_t p0, int64_t p1, int64_t p2, int64_
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fAbsX(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fAbsX(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14882,7 +14882,7 @@ static int64_t icall_JmathVec3fAbsX(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fAbsY(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fAbsY(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14898,7 +14898,7 @@ static int64_t icall_JmathVec3fAbsY(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fAbsZ(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fAbsZ(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14914,7 +14914,7 @@ static int64_t icall_JmathVec3fAbsZ(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fDot(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fDot(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14933,7 +14933,7 @@ static int64_t icall_JmathVec3fDot(int64_t p0, int64_t p1, int64_t p2, int64_t p
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fCrossX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fCrossX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14952,7 +14952,7 @@ static int64_t icall_JmathVec3fCrossX(int64_t p0, int64_t p1, int64_t p2, int64_
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fCrossY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fCrossY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14971,7 +14971,7 @@ static int64_t icall_JmathVec3fCrossY(int64_t p0, int64_t p1, int64_t p2, int64_
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fCrossZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fCrossZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -14990,7 +14990,7 @@ static int64_t icall_JmathVec3fCrossZ(int64_t p0, int64_t p1, int64_t p2, int64_
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fSquareLength(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fSquareLength(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15006,7 +15006,7 @@ static int64_t icall_JmathVec3fSquareLength(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fLength(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fLength(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15022,7 +15022,7 @@ static int64_t icall_JmathVec3fLength(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fNormalizeX(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fNormalizeX(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15038,7 +15038,7 @@ static int64_t icall_JmathVec3fNormalizeX(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fNormalizeY(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fNormalizeY(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15054,7 +15054,7 @@ static int64_t icall_JmathVec3fNormalizeY(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fNormalizeZ(int64_t p0, int64_t p1, int64_t p2)
+static int64_t icall_JMathVec3fNormalizeZ(int64_t p0, int64_t p1, int64_t p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15070,7 +15070,7 @@ static int64_t icall_JmathVec3fNormalizeZ(int64_t p0, int64_t p1, int64_t p2)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fLerpX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
+static int64_t icall_JMathVec3fLerpX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15090,7 +15090,7 @@ static int64_t icall_JmathVec3fLerpX(int64_t p0, int64_t p1, int64_t p2, int64_t
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fLerpY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
+static int64_t icall_JMathVec3fLerpY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15110,7 +15110,7 @@ static int64_t icall_JmathVec3fLerpY(int64_t p0, int64_t p1, int64_t p2, int64_t
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fLerpZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
+static int64_t icall_JMathVec3fLerpZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15130,7 +15130,7 @@ static int64_t icall_JmathVec3fLerpZ(int64_t p0, int64_t p1, int64_t p2, int64_t
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathVec3fDistance(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathVec3fDistance(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15149,7 +15149,7 @@ static int64_t icall_JmathVec3fDistance(int64_t p0, int64_t p1, int64_t p2, int6
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fMulVec2fX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathMat22fMulVec2fX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15168,7 +15168,7 @@ static int64_t icall_JmathMat22fMulVec2fX(int64_t p0, int64_t p1, int64_t p2, in
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fMulVec2fY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
+static int64_t icall_JMathMat22fMulVec2fY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15187,7 +15187,7 @@ static int64_t icall_JmathMat22fMulVec2fY(int64_t p0, int64_t p1, int64_t p2, in
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fRotateCol1X(int64_t p0)
+static int64_t icall_JMathMat22fRotateCol1X(int64_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15201,7 +15201,7 @@ static int64_t icall_JmathMat22fRotateCol1X(int64_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fRotateCol1Y(int64_t p0)
+static int64_t icall_JMathMat22fRotateCol1Y(int64_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15215,7 +15215,7 @@ static int64_t icall_JmathMat22fRotateCol1Y(int64_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fRotateCol2X(int64_t p0)
+static int64_t icall_JMathMat22fRotateCol2X(int64_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15229,7 +15229,7 @@ static int64_t icall_JmathMat22fRotateCol2X(int64_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fRotateCol2Y(int64_t p0)
+static int64_t icall_JMathMat22fRotateCol2Y(int64_t p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15243,7 +15243,7 @@ static int64_t icall_JmathMat22fRotateCol2Y(int64_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fTransposeCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fTransposeCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15260,7 +15260,7 @@ static int64_t icall_JmathMat22fTransposeCol1X(int64_t p0, int64_t p1, int64_t p
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fTransposeCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fTransposeCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15277,7 +15277,7 @@ static int64_t icall_JmathMat22fTransposeCol1Y(int64_t p0, int64_t p1, int64_t p
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fTransposeCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fTransposeCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15294,7 +15294,7 @@ static int64_t icall_JmathMat22fTransposeCol2X(int64_t p0, int64_t p1, int64_t p
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fTransposeCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fTransposeCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15311,7 +15311,7 @@ static int64_t icall_JmathMat22fTransposeCol2Y(int64_t p0, int64_t p1, int64_t p
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fInvertCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fInvertCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15328,7 +15328,7 @@ static int64_t icall_JmathMat22fInvertCol1X(int64_t p0, int64_t p1, int64_t p2, 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fInvertCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fInvertCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15345,7 +15345,7 @@ static int64_t icall_JmathMat22fInvertCol1Y(int64_t p0, int64_t p1, int64_t p2, 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fInvertCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fInvertCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15362,7 +15362,7 @@ static int64_t icall_JmathMat22fInvertCol2X(int64_t p0, int64_t p1, int64_t p2, 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fInvertCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fInvertCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15379,7 +15379,7 @@ static int64_t icall_JmathMat22fInvertCol2Y(int64_t p0, int64_t p1, int64_t p2, 
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fAddCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
+static int64_t icall_JMathMat22fAddCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15400,7 +15400,7 @@ static int64_t icall_JmathMat22fAddCol1X(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fAddCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
+static int64_t icall_JMathMat22fAddCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15421,7 +15421,7 @@ static int64_t icall_JmathMat22fAddCol1Y(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fAddCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
+static int64_t icall_JMathMat22fAddCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15442,7 +15442,7 @@ static int64_t icall_JmathMat22fAddCol2X(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fAddCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
+static int64_t icall_JMathMat22fAddCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15463,7 +15463,7 @@ static int64_t icall_JmathMat22fAddCol2Y(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fMulCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
+static int64_t icall_JMathMat22fMulCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15484,7 +15484,7 @@ static int64_t icall_JmathMat22fMulCol1X(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fMulCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
+static int64_t icall_JMathMat22fMulCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15505,7 +15505,7 @@ static int64_t icall_JmathMat22fMulCol1Y(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fMulCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
+static int64_t icall_JMathMat22fMulCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15526,7 +15526,7 @@ static int64_t icall_JmathMat22fMulCol2X(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fMulCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
+static int64_t icall_JMathMat22fMulCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15547,7 +15547,7 @@ static int64_t icall_JmathMat22fMulCol2Y(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fAbsCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fAbsCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15564,7 +15564,7 @@ static int64_t icall_JmathMat22fAbsCol1X(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fAbsCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fAbsCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15581,7 +15581,7 @@ static int64_t icall_JmathMat22fAbsCol1Y(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fAbsCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fAbsCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15598,7 +15598,7 @@ static int64_t icall_JmathMat22fAbsCol2X(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static int64_t icall_JmathMat22fAbsCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
+static int64_t icall_JMathMat22fAbsCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15615,7 +15615,7 @@ static int64_t icall_JmathMat22fAbsCol2Y(int64_t p0, int64_t p1, int64_t p2, int
         return (int64_t)r.as.i64;
 }
 
-static float icall_JmathFtFromFloat(float p0)
+static float icall_JMathFtFromFloat(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15629,7 +15629,7 @@ static float icall_JmathFtFromFloat(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtToFloat(float p0)
+static float icall_JMathFtToFloat(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15643,7 +15643,7 @@ static float icall_JmathFtToFloat(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtMinValue(void)
+static float icall_JMathFtMinValue(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15655,7 +15655,7 @@ static float icall_JmathFtMinValue(void)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtMaxValue(void)
+static float icall_JMathFtMaxValue(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15667,7 +15667,7 @@ static float icall_JmathFtMaxValue(void)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtAdd(float p0, float p1)
+static float icall_JMathFtAdd(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15682,7 +15682,7 @@ static float icall_JmathFtAdd(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtSub(float p0, float p1)
+static float icall_JMathFtSub(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15697,7 +15697,7 @@ static float icall_JmathFtSub(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtMul(float p0, float p1)
+static float icall_JMathFtMul(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15712,7 +15712,7 @@ static float icall_JmathFtMul(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtDiv(float p0, float p1)
+static float icall_JMathFtDiv(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15727,7 +15727,7 @@ static float icall_JmathFtDiv(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtAbs(float p0)
+static float icall_JMathFtAbs(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15741,7 +15741,7 @@ static float icall_JmathFtAbs(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtSqrt(float p0)
+static float icall_JMathFtSqrt(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15755,7 +15755,7 @@ static float icall_JmathFtSqrt(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtSin(float p0)
+static float icall_JMathFtSin(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15769,7 +15769,7 @@ static float icall_JmathFtSin(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtCos(float p0)
+static float icall_JMathFtCos(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15783,7 +15783,7 @@ static float icall_JmathFtCos(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtAtan2(float p0, float p1)
+static float icall_JMathFtAtan2(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15798,7 +15798,7 @@ static float icall_JmathFtAtan2(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtZero(void)
+static float icall_JMathFtZero(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15810,7 +15810,7 @@ static float icall_JmathFtZero(void)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtHalf(void)
+static float icall_JMathFtHalf(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15822,7 +15822,7 @@ static float icall_JmathFtHalf(void)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtOne(void)
+static float icall_JMathFtOne(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15834,7 +15834,7 @@ static float icall_JmathFtOne(void)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtPi(void)
+static float icall_JMathFtPi(void)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15846,7 +15846,7 @@ static float icall_JmathFtPi(void)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtMax(float p0, float p1)
+static float icall_JMathFtMax(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15861,7 +15861,7 @@ static float icall_JmathFtMax(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtMin(float p0, float p1)
+static float icall_JMathFtMin(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15876,7 +15876,7 @@ static float icall_JmathFtMin(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtPow2(float p0)
+static float icall_JMathFtPow2(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15890,7 +15890,7 @@ static float icall_JmathFtPow2(float p0)
         return (float)r.as.f64;
 }
 
-static int32_t icall_JmathFtSign(float p0)
+static int32_t icall_JMathFtSign(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15904,7 +15904,7 @@ static int32_t icall_JmathFtSign(float p0)
         return (int32_t)r.as.i32;
 }
 
-static float icall_JmathFtClamp(float p0, float p1, float p2)
+static float icall_JMathFtClamp(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15920,7 +15920,7 @@ static float icall_JmathFtClamp(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtLerp(float p0, float p1, float p2)
+static float icall_JMathFtLerp(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15936,7 +15936,7 @@ static float icall_JmathFtLerp(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2NegateX(float p0, float p1)
+static float icall_JMathVec2NegateX(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15951,7 +15951,7 @@ static float icall_JmathVec2NegateX(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2NegateY(float p0, float p1)
+static float icall_JMathVec2NegateY(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15966,7 +15966,7 @@ static float icall_JmathVec2NegateY(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2Dot(float p0, float p1, float p2, float p3)
+static float icall_JMathVec2Dot(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -15983,7 +15983,7 @@ static float icall_JmathVec2Dot(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2Cross(float p0, float p1, float p2, float p3)
+static float icall_JMathVec2Cross(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16000,7 +16000,7 @@ static float icall_JmathVec2Cross(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2Cross2X(float p0, float p1, float p2)
+static float icall_JMathVec2Cross2X(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16016,7 +16016,7 @@ static float icall_JmathVec2Cross2X(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2Cross2Y(float p0, float p1, float p2)
+static float icall_JMathVec2Cross2Y(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16032,7 +16032,7 @@ static float icall_JmathVec2Cross2Y(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2Cross3X(float p0, float p1, float p2)
+static float icall_JMathVec2Cross3X(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16048,7 +16048,7 @@ static float icall_JmathVec2Cross3X(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2Cross3Y(float p0, float p1, float p2)
+static float icall_JMathVec2Cross3Y(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16064,7 +16064,7 @@ static float icall_JmathVec2Cross3Y(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2AddX(float p0, float p1, float p2, float p3)
+static float icall_JMathVec2AddX(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16081,7 +16081,7 @@ static float icall_JmathVec2AddX(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2AddY(float p0, float p1, float p2, float p3)
+static float icall_JMathVec2AddY(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16098,7 +16098,7 @@ static float icall_JmathVec2AddY(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2SubX(float p0, float p1, float p2, float p3)
+static float icall_JMathVec2SubX(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16115,7 +16115,7 @@ static float icall_JmathVec2SubX(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2SubY(float p0, float p1, float p2, float p3)
+static float icall_JMathVec2SubY(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16132,7 +16132,7 @@ static float icall_JmathVec2SubY(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2ScaleX(float p0, float p1, float p2)
+static float icall_JMathVec2ScaleX(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16148,7 +16148,7 @@ static float icall_JmathVec2ScaleX(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2ScaleY(float p0, float p1, float p2)
+static float icall_JMathVec2ScaleY(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16164,7 +16164,7 @@ static float icall_JmathVec2ScaleY(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2AbsX(float p0, float p1)
+static float icall_JMathVec2AbsX(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16179,7 +16179,7 @@ static float icall_JmathVec2AbsX(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2AbsY(float p0, float p1)
+static float icall_JMathVec2AbsY(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16194,7 +16194,7 @@ static float icall_JmathVec2AbsY(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2LengthSquared(float p0, float p1)
+static float icall_JMathVec2LengthSquared(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16209,7 +16209,7 @@ static float icall_JmathVec2LengthSquared(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2Length(float p0, float p1)
+static float icall_JMathVec2Length(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16224,7 +16224,7 @@ static float icall_JmathVec2Length(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2NormalizeX(float p0, float p1)
+static float icall_JMathVec2NormalizeX(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16239,7 +16239,7 @@ static float icall_JmathVec2NormalizeX(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2NormalizeY(float p0, float p1)
+static float icall_JMathVec2NormalizeY(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16254,7 +16254,7 @@ static float icall_JmathVec2NormalizeY(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2NormalX(float p0, float p1)
+static float icall_JMathVec2NormalX(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16269,7 +16269,7 @@ static float icall_JmathVec2NormalX(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2NormalY(float p0, float p1)
+static float icall_JMathVec2NormalY(float p0, float p1)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16284,7 +16284,7 @@ static float icall_JmathVec2NormalY(float p0, float p1)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2RotateX(float p0, float p1, float p2)
+static float icall_JMathVec2RotateX(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16300,7 +16300,7 @@ static float icall_JmathVec2RotateX(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2RotateY(float p0, float p1, float p2)
+static float icall_JMathVec2RotateY(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16316,7 +16316,7 @@ static float icall_JmathVec2RotateY(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2LerpX(float p0, float p1, float p2, float p3, float p4)
+static float icall_JMathVec2LerpX(float p0, float p1, float p2, float p3, float p4)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16334,7 +16334,7 @@ static float icall_JmathVec2LerpX(float p0, float p1, float p2, float p3, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2LerpY(float p0, float p1, float p2, float p3, float p4)
+static float icall_JMathVec2LerpY(float p0, float p1, float p2, float p3, float p4)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16352,7 +16352,7 @@ static float icall_JmathVec2LerpY(float p0, float p1, float p2, float p3, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec2Distance(float p0, float p1, float p2, float p3)
+static float icall_JMathVec2Distance(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16369,7 +16369,7 @@ static float icall_JmathVec2Distance(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3NegateX(float p0, float p1, float p2)
+static float icall_JMathVec3NegateX(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16385,7 +16385,7 @@ static float icall_JmathVec3NegateX(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3NegateY(float p0, float p1, float p2)
+static float icall_JMathVec3NegateY(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16401,7 +16401,7 @@ static float icall_JmathVec3NegateY(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3NegateZ(float p0, float p1, float p2)
+static float icall_JMathVec3NegateZ(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16417,7 +16417,7 @@ static float icall_JmathVec3NegateZ(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3AddX(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3AddX(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16436,7 +16436,7 @@ static float icall_JmathVec3AddX(float p0, float p1, float p2, float p3, float p
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3AddY(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3AddY(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16455,7 +16455,7 @@ static float icall_JmathVec3AddY(float p0, float p1, float p2, float p3, float p
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3AddZ(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3AddZ(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16474,7 +16474,7 @@ static float icall_JmathVec3AddZ(float p0, float p1, float p2, float p3, float p
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3SubX(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3SubX(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16493,7 +16493,7 @@ static float icall_JmathVec3SubX(float p0, float p1, float p2, float p3, float p
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3SubY(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3SubY(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16512,7 +16512,7 @@ static float icall_JmathVec3SubY(float p0, float p1, float p2, float p3, float p
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3SubZ(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3SubZ(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16531,7 +16531,7 @@ static float icall_JmathVec3SubZ(float p0, float p1, float p2, float p3, float p
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3ScaleX(float p0, float p1, float p2, float p3)
+static float icall_JMathVec3ScaleX(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16548,7 +16548,7 @@ static float icall_JmathVec3ScaleX(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3ScaleY(float p0, float p1, float p2, float p3)
+static float icall_JMathVec3ScaleY(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16565,7 +16565,7 @@ static float icall_JmathVec3ScaleY(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3ScaleZ(float p0, float p1, float p2, float p3)
+static float icall_JMathVec3ScaleZ(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16582,7 +16582,7 @@ static float icall_JmathVec3ScaleZ(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3AbsX(float p0, float p1, float p2)
+static float icall_JMathVec3AbsX(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16598,7 +16598,7 @@ static float icall_JmathVec3AbsX(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3AbsY(float p0, float p1, float p2)
+static float icall_JMathVec3AbsY(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16614,7 +16614,7 @@ static float icall_JmathVec3AbsY(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3AbsZ(float p0, float p1, float p2)
+static float icall_JMathVec3AbsZ(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16630,7 +16630,7 @@ static float icall_JmathVec3AbsZ(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3Dot(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3Dot(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16649,7 +16649,7 @@ static float icall_JmathVec3Dot(float p0, float p1, float p2, float p3, float p4
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3CrossX(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3CrossX(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16668,7 +16668,7 @@ static float icall_JmathVec3CrossX(float p0, float p1, float p2, float p3, float
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3CrossY(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3CrossY(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16687,7 +16687,7 @@ static float icall_JmathVec3CrossY(float p0, float p1, float p2, float p3, float
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3CrossZ(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3CrossZ(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16706,7 +16706,7 @@ static float icall_JmathVec3CrossZ(float p0, float p1, float p2, float p3, float
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3SquareLength(float p0, float p1, float p2)
+static float icall_JMathVec3SquareLength(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16722,7 +16722,7 @@ static float icall_JmathVec3SquareLength(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3Length(float p0, float p1, float p2)
+static float icall_JMathVec3Length(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16738,7 +16738,7 @@ static float icall_JmathVec3Length(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3NormalizeX(float p0, float p1, float p2)
+static float icall_JMathVec3NormalizeX(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16754,7 +16754,7 @@ static float icall_JmathVec3NormalizeX(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3NormalizeY(float p0, float p1, float p2)
+static float icall_JMathVec3NormalizeY(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16770,7 +16770,7 @@ static float icall_JmathVec3NormalizeY(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3NormalizeZ(float p0, float p1, float p2)
+static float icall_JMathVec3NormalizeZ(float p0, float p1, float p2)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16786,7 +16786,7 @@ static float icall_JmathVec3NormalizeZ(float p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3LerpX(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
+static float icall_JMathVec3LerpX(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16806,7 +16806,7 @@ static float icall_JmathVec3LerpX(float p0, float p1, float p2, float p3, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3LerpY(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
+static float icall_JMathVec3LerpY(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16826,7 +16826,7 @@ static float icall_JmathVec3LerpY(float p0, float p1, float p2, float p3, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3LerpZ(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
+static float icall_JMathVec3LerpZ(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16846,7 +16846,7 @@ static float icall_JmathVec3LerpZ(float p0, float p1, float p2, float p3, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3Distance(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathVec3Distance(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16865,7 +16865,7 @@ static float icall_JmathVec3Distance(float p0, float p1, float p2, float p3, flo
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22MulVec2X(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathMat22MulVec2X(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16884,7 +16884,7 @@ static float icall_JmathMat22MulVec2X(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22MulVec2Y(float p0, float p1, float p2, float p3, float p4, float p5)
+static float icall_JMathMat22MulVec2Y(float p0, float p1, float p2, float p3, float p4, float p5)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16903,7 +16903,7 @@ static float icall_JmathMat22MulVec2Y(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22RotateCol1X(float p0)
+static float icall_JMathMat22RotateCol1X(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16917,7 +16917,7 @@ static float icall_JmathMat22RotateCol1X(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22RotateCol1Y(float p0)
+static float icall_JMathMat22RotateCol1Y(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16931,7 +16931,7 @@ static float icall_JmathMat22RotateCol1Y(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22RotateCol2X(float p0)
+static float icall_JMathMat22RotateCol2X(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16945,7 +16945,7 @@ static float icall_JmathMat22RotateCol2X(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22RotateCol2Y(float p0)
+static float icall_JMathMat22RotateCol2Y(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16959,7 +16959,7 @@ static float icall_JmathMat22RotateCol2Y(float p0)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22TransposeCol1X(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22TransposeCol1X(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16976,7 +16976,7 @@ static float icall_JmathMat22TransposeCol1X(float p0, float p1, float p2, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22TransposeCol1Y(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22TransposeCol1Y(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -16993,7 +16993,7 @@ static float icall_JmathMat22TransposeCol1Y(float p0, float p1, float p2, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22TransposeCol2X(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22TransposeCol2X(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17010,7 +17010,7 @@ static float icall_JmathMat22TransposeCol2X(float p0, float p1, float p2, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22TransposeCol2Y(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22TransposeCol2Y(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17027,7 +17027,7 @@ static float icall_JmathMat22TransposeCol2Y(float p0, float p1, float p2, float 
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22InvertCol1X(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22InvertCol1X(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17044,7 +17044,7 @@ static float icall_JmathMat22InvertCol1X(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22InvertCol1Y(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22InvertCol1Y(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17061,7 +17061,7 @@ static float icall_JmathMat22InvertCol1Y(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22InvertCol2X(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22InvertCol2X(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17078,7 +17078,7 @@ static float icall_JmathMat22InvertCol2X(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22InvertCol2Y(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22InvertCol2Y(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17095,7 +17095,7 @@ static float icall_JmathMat22InvertCol2Y(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22AddCol1X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static float icall_JMathMat22AddCol1X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17116,7 +17116,7 @@ static float icall_JmathMat22AddCol1X(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22AddCol1Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static float icall_JMathMat22AddCol1Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17137,7 +17137,7 @@ static float icall_JmathMat22AddCol1Y(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22AddCol2X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static float icall_JMathMat22AddCol2X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17158,7 +17158,7 @@ static float icall_JmathMat22AddCol2X(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22AddCol2Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static float icall_JMathMat22AddCol2Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17179,7 +17179,7 @@ static float icall_JmathMat22AddCol2Y(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22MulCol1X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static float icall_JMathMat22MulCol1X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17200,7 +17200,7 @@ static float icall_JmathMat22MulCol1X(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22MulCol1Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static float icall_JMathMat22MulCol1Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17221,7 +17221,7 @@ static float icall_JmathMat22MulCol1Y(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22MulCol2X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static float icall_JMathMat22MulCol2X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17242,7 +17242,7 @@ static float icall_JmathMat22MulCol2X(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22MulCol2Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static float icall_JMathMat22MulCol2Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17263,7 +17263,7 @@ static float icall_JmathMat22MulCol2Y(float p0, float p1, float p2, float p3, fl
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22AbsCol1X(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22AbsCol1X(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17280,7 +17280,7 @@ static float icall_JmathMat22AbsCol1X(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22AbsCol1Y(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22AbsCol1Y(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17297,7 +17297,7 @@ static float icall_JmathMat22AbsCol1Y(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22AbsCol2X(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22AbsCol2X(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17314,7 +17314,7 @@ static float icall_JmathMat22AbsCol2X(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathMat22AbsCol2Y(float p0, float p1, float p2, float p3)
+static float icall_JMathMat22AbsCol2Y(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17331,7 +17331,7 @@ static float icall_JmathMat22AbsCol2Y(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3DivX(float p0, float p1, float p2, float p3)
+static float icall_JMathVec3DivX(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17348,7 +17348,7 @@ static float icall_JmathVec3DivX(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3DivY(float p0, float p1, float p2, float p3)
+static float icall_JMathVec3DivY(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17365,7 +17365,7 @@ static float icall_JmathVec3DivY(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathVec3DivZ(float p0, float p1, float p2, float p3)
+static float icall_JMathVec3DivZ(float p0, float p1, float p2, float p3)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -17382,7 +17382,7 @@ static float icall_JmathVec3DivZ(float p0, float p1, float p2, float p3)
         return (float)r.as.f64;
 }
 
-static float icall_JmathFtRadians(float p0)
+static float icall_JMathFtRadians(float p0)
 {
         joy_status_t st = JOY_OK;
         joy_value_t r;
@@ -24740,214 +24740,214 @@ void csopen_api(void)
         csx_register_internal_call("Joy.Internal.Native::JoyGamepadGetAxis", (const void*)icall_JoyGamepadGetAxis);
         csx_register_internal_call("Joy.Internal.Native::JoyGamepadGetButton", (const void*)icall_JoyGamepadGetButton);
         csx_register_internal_call("Joy.Internal.Native::JoyGamepadCloseAll", (const void*)icall_JoyGamepadCloseAll);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpFromFloat", (const void*)icall_JmathFpFromFloat);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpToFloat", (const void*)icall_JmathFpToFloat);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpFromUint", (const void*)icall_JmathFpFromUint);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpFromInt", (const void*)icall_JmathFpFromInt);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpFromFraction", (const void*)icall_JmathFpFromFraction);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpMinValue", (const void*)icall_JmathFpMinValue);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpMaxValue", (const void*)icall_JmathFpMaxValue);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpAdd", (const void*)icall_JmathFpAdd);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpSub", (const void*)icall_JmathFpSub);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpZero", (const void*)icall_JmathFpZero);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpHalf", (const void*)icall_JmathFpHalf);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpOne", (const void*)icall_JmathFpOne);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpPi", (const void*)icall_JmathFpPi);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpMax", (const void*)icall_JmathFpMax);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpMin", (const void*)icall_JmathFpMin);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpPow2", (const void*)icall_JmathFpPow2);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpSign", (const void*)icall_JmathFpSign);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpClamp", (const void*)icall_JmathFpClamp);
-        csx_register_internal_call("Joy.Internal.Native::JmathFpLerp", (const void*)icall_JmathFpLerp);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fNegateX", (const void*)icall_JmathVec2fNegateX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fNegateY", (const void*)icall_JmathVec2fNegateY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fDot", (const void*)icall_JmathVec2fDot);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fCross", (const void*)icall_JmathVec2fCross);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fCross2X", (const void*)icall_JmathVec2fCross2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fCross2Y", (const void*)icall_JmathVec2fCross2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fCross3X", (const void*)icall_JmathVec2fCross3X);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fCross3Y", (const void*)icall_JmathVec2fCross3Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fAddX", (const void*)icall_JmathVec2fAddX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fAddY", (const void*)icall_JmathVec2fAddY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fSubX", (const void*)icall_JmathVec2fSubX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fSubY", (const void*)icall_JmathVec2fSubY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fScaleX", (const void*)icall_JmathVec2fScaleX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fScaleY", (const void*)icall_JmathVec2fScaleY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fAbsX", (const void*)icall_JmathVec2fAbsX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fAbsY", (const void*)icall_JmathVec2fAbsY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fLengthSquared", (const void*)icall_JmathVec2fLengthSquared);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fLength", (const void*)icall_JmathVec2fLength);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fNormalizeX", (const void*)icall_JmathVec2fNormalizeX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fNormalizeY", (const void*)icall_JmathVec2fNormalizeY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fNormalX", (const void*)icall_JmathVec2fNormalX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fNormalY", (const void*)icall_JmathVec2fNormalY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fRotateX", (const void*)icall_JmathVec2fRotateX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fRotateY", (const void*)icall_JmathVec2fRotateY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fLerpX", (const void*)icall_JmathVec2fLerpX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fLerpY", (const void*)icall_JmathVec2fLerpY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2fDistance", (const void*)icall_JmathVec2fDistance);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fNegateX", (const void*)icall_JmathVec3fNegateX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fNegateY", (const void*)icall_JmathVec3fNegateY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fNegateZ", (const void*)icall_JmathVec3fNegateZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fAddX", (const void*)icall_JmathVec3fAddX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fAddY", (const void*)icall_JmathVec3fAddY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fAddZ", (const void*)icall_JmathVec3fAddZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fSubX", (const void*)icall_JmathVec3fSubX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fSubY", (const void*)icall_JmathVec3fSubY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fSubZ", (const void*)icall_JmathVec3fSubZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fScaleX", (const void*)icall_JmathVec3fScaleX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fScaleY", (const void*)icall_JmathVec3fScaleY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fScaleZ", (const void*)icall_JmathVec3fScaleZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fAbsX", (const void*)icall_JmathVec3fAbsX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fAbsY", (const void*)icall_JmathVec3fAbsY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fAbsZ", (const void*)icall_JmathVec3fAbsZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fDot", (const void*)icall_JmathVec3fDot);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fCrossX", (const void*)icall_JmathVec3fCrossX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fCrossY", (const void*)icall_JmathVec3fCrossY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fCrossZ", (const void*)icall_JmathVec3fCrossZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fSquareLength", (const void*)icall_JmathVec3fSquareLength);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fLength", (const void*)icall_JmathVec3fLength);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fNormalizeX", (const void*)icall_JmathVec3fNormalizeX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fNormalizeY", (const void*)icall_JmathVec3fNormalizeY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fNormalizeZ", (const void*)icall_JmathVec3fNormalizeZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fLerpX", (const void*)icall_JmathVec3fLerpX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fLerpY", (const void*)icall_JmathVec3fLerpY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fLerpZ", (const void*)icall_JmathVec3fLerpZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3fDistance", (const void*)icall_JmathVec3fDistance);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fMulVec2fX", (const void*)icall_JmathMat22fMulVec2fX);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fMulVec2fY", (const void*)icall_JmathMat22fMulVec2fY);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fRotateCol1X", (const void*)icall_JmathMat22fRotateCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fRotateCol1Y", (const void*)icall_JmathMat22fRotateCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fRotateCol2X", (const void*)icall_JmathMat22fRotateCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fRotateCol2Y", (const void*)icall_JmathMat22fRotateCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fTransposeCol1X", (const void*)icall_JmathMat22fTransposeCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fTransposeCol1Y", (const void*)icall_JmathMat22fTransposeCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fTransposeCol2X", (const void*)icall_JmathMat22fTransposeCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fTransposeCol2Y", (const void*)icall_JmathMat22fTransposeCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fInvertCol1X", (const void*)icall_JmathMat22fInvertCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fInvertCol1Y", (const void*)icall_JmathMat22fInvertCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fInvertCol2X", (const void*)icall_JmathMat22fInvertCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fInvertCol2Y", (const void*)icall_JmathMat22fInvertCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fAddCol1X", (const void*)icall_JmathMat22fAddCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fAddCol1Y", (const void*)icall_JmathMat22fAddCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fAddCol2X", (const void*)icall_JmathMat22fAddCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fAddCol2Y", (const void*)icall_JmathMat22fAddCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fMulCol1X", (const void*)icall_JmathMat22fMulCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fMulCol1Y", (const void*)icall_JmathMat22fMulCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fMulCol2X", (const void*)icall_JmathMat22fMulCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fMulCol2Y", (const void*)icall_JmathMat22fMulCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fAbsCol1X", (const void*)icall_JmathMat22fAbsCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fAbsCol1Y", (const void*)icall_JmathMat22fAbsCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fAbsCol2X", (const void*)icall_JmathMat22fAbsCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22fAbsCol2Y", (const void*)icall_JmathMat22fAbsCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtFromFloat", (const void*)icall_JmathFtFromFloat);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtToFloat", (const void*)icall_JmathFtToFloat);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtMinValue", (const void*)icall_JmathFtMinValue);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtMaxValue", (const void*)icall_JmathFtMaxValue);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtAdd", (const void*)icall_JmathFtAdd);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtSub", (const void*)icall_JmathFtSub);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtMul", (const void*)icall_JmathFtMul);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtDiv", (const void*)icall_JmathFtDiv);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtAbs", (const void*)icall_JmathFtAbs);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtSqrt", (const void*)icall_JmathFtSqrt);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtSin", (const void*)icall_JmathFtSin);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtCos", (const void*)icall_JmathFtCos);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtAtan2", (const void*)icall_JmathFtAtan2);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtZero", (const void*)icall_JmathFtZero);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtHalf", (const void*)icall_JmathFtHalf);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtOne", (const void*)icall_JmathFtOne);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtPi", (const void*)icall_JmathFtPi);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtMax", (const void*)icall_JmathFtMax);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtMin", (const void*)icall_JmathFtMin);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtPow2", (const void*)icall_JmathFtPow2);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtSign", (const void*)icall_JmathFtSign);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtClamp", (const void*)icall_JmathFtClamp);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtLerp", (const void*)icall_JmathFtLerp);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2NegateX", (const void*)icall_JmathVec2NegateX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2NegateY", (const void*)icall_JmathVec2NegateY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2Dot", (const void*)icall_JmathVec2Dot);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2Cross", (const void*)icall_JmathVec2Cross);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2Cross2X", (const void*)icall_JmathVec2Cross2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2Cross2Y", (const void*)icall_JmathVec2Cross2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2Cross3X", (const void*)icall_JmathVec2Cross3X);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2Cross3Y", (const void*)icall_JmathVec2Cross3Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2AddX", (const void*)icall_JmathVec2AddX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2AddY", (const void*)icall_JmathVec2AddY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2SubX", (const void*)icall_JmathVec2SubX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2SubY", (const void*)icall_JmathVec2SubY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2ScaleX", (const void*)icall_JmathVec2ScaleX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2ScaleY", (const void*)icall_JmathVec2ScaleY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2AbsX", (const void*)icall_JmathVec2AbsX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2AbsY", (const void*)icall_JmathVec2AbsY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2LengthSquared", (const void*)icall_JmathVec2LengthSquared);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2Length", (const void*)icall_JmathVec2Length);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2NormalizeX", (const void*)icall_JmathVec2NormalizeX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2NormalizeY", (const void*)icall_JmathVec2NormalizeY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2NormalX", (const void*)icall_JmathVec2NormalX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2NormalY", (const void*)icall_JmathVec2NormalY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2RotateX", (const void*)icall_JmathVec2RotateX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2RotateY", (const void*)icall_JmathVec2RotateY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2LerpX", (const void*)icall_JmathVec2LerpX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2LerpY", (const void*)icall_JmathVec2LerpY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec2Distance", (const void*)icall_JmathVec2Distance);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3NegateX", (const void*)icall_JmathVec3NegateX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3NegateY", (const void*)icall_JmathVec3NegateY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3NegateZ", (const void*)icall_JmathVec3NegateZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3AddX", (const void*)icall_JmathVec3AddX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3AddY", (const void*)icall_JmathVec3AddY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3AddZ", (const void*)icall_JmathVec3AddZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3SubX", (const void*)icall_JmathVec3SubX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3SubY", (const void*)icall_JmathVec3SubY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3SubZ", (const void*)icall_JmathVec3SubZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3ScaleX", (const void*)icall_JmathVec3ScaleX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3ScaleY", (const void*)icall_JmathVec3ScaleY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3ScaleZ", (const void*)icall_JmathVec3ScaleZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3AbsX", (const void*)icall_JmathVec3AbsX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3AbsY", (const void*)icall_JmathVec3AbsY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3AbsZ", (const void*)icall_JmathVec3AbsZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3Dot", (const void*)icall_JmathVec3Dot);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3CrossX", (const void*)icall_JmathVec3CrossX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3CrossY", (const void*)icall_JmathVec3CrossY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3CrossZ", (const void*)icall_JmathVec3CrossZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3SquareLength", (const void*)icall_JmathVec3SquareLength);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3Length", (const void*)icall_JmathVec3Length);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3NormalizeX", (const void*)icall_JmathVec3NormalizeX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3NormalizeY", (const void*)icall_JmathVec3NormalizeY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3NormalizeZ", (const void*)icall_JmathVec3NormalizeZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3LerpX", (const void*)icall_JmathVec3LerpX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3LerpY", (const void*)icall_JmathVec3LerpY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3LerpZ", (const void*)icall_JmathVec3LerpZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3Distance", (const void*)icall_JmathVec3Distance);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22MulVec2X", (const void*)icall_JmathMat22MulVec2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22MulVec2Y", (const void*)icall_JmathMat22MulVec2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22RotateCol1X", (const void*)icall_JmathMat22RotateCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22RotateCol1Y", (const void*)icall_JmathMat22RotateCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22RotateCol2X", (const void*)icall_JmathMat22RotateCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22RotateCol2Y", (const void*)icall_JmathMat22RotateCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22TransposeCol1X", (const void*)icall_JmathMat22TransposeCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22TransposeCol1Y", (const void*)icall_JmathMat22TransposeCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22TransposeCol2X", (const void*)icall_JmathMat22TransposeCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22TransposeCol2Y", (const void*)icall_JmathMat22TransposeCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22InvertCol1X", (const void*)icall_JmathMat22InvertCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22InvertCol1Y", (const void*)icall_JmathMat22InvertCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22InvertCol2X", (const void*)icall_JmathMat22InvertCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22InvertCol2Y", (const void*)icall_JmathMat22InvertCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22AddCol1X", (const void*)icall_JmathMat22AddCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22AddCol1Y", (const void*)icall_JmathMat22AddCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22AddCol2X", (const void*)icall_JmathMat22AddCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22AddCol2Y", (const void*)icall_JmathMat22AddCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22MulCol1X", (const void*)icall_JmathMat22MulCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22MulCol1Y", (const void*)icall_JmathMat22MulCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22MulCol2X", (const void*)icall_JmathMat22MulCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22MulCol2Y", (const void*)icall_JmathMat22MulCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22AbsCol1X", (const void*)icall_JmathMat22AbsCol1X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22AbsCol1Y", (const void*)icall_JmathMat22AbsCol1Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22AbsCol2X", (const void*)icall_JmathMat22AbsCol2X);
-        csx_register_internal_call("Joy.Internal.Native::JmathMat22AbsCol2Y", (const void*)icall_JmathMat22AbsCol2Y);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3DivX", (const void*)icall_JmathVec3DivX);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3DivY", (const void*)icall_JmathVec3DivY);
-        csx_register_internal_call("Joy.Internal.Native::JmathVec3DivZ", (const void*)icall_JmathVec3DivZ);
-        csx_register_internal_call("Joy.Internal.Native::JmathFtRadians", (const void*)icall_JmathFtRadians);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpFromFloat", (const void*)icall_JMathFpFromFloat);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpToFloat", (const void*)icall_JMathFpToFloat);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpFromUint", (const void*)icall_JMathFpFromUint);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpFromInt", (const void*)icall_JMathFpFromInt);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpFromFraction", (const void*)icall_JMathFpFromFraction);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpMinValue", (const void*)icall_JMathFpMinValue);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpMaxValue", (const void*)icall_JMathFpMaxValue);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpAdd", (const void*)icall_JMathFpAdd);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpSub", (const void*)icall_JMathFpSub);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpZero", (const void*)icall_JMathFpZero);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpHalf", (const void*)icall_JMathFpHalf);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpOne", (const void*)icall_JMathFpOne);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpPi", (const void*)icall_JMathFpPi);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpMax", (const void*)icall_JMathFpMax);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpMin", (const void*)icall_JMathFpMin);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpPow2", (const void*)icall_JMathFpPow2);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpSign", (const void*)icall_JMathFpSign);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpClamp", (const void*)icall_JMathFpClamp);
+        csx_register_internal_call("Joy.Internal.Native::JMathFpLerp", (const void*)icall_JMathFpLerp);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fNegateX", (const void*)icall_JMathVec2fNegateX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fNegateY", (const void*)icall_JMathVec2fNegateY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fDot", (const void*)icall_JMathVec2fDot);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fCross", (const void*)icall_JMathVec2fCross);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fCross2X", (const void*)icall_JMathVec2fCross2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fCross2Y", (const void*)icall_JMathVec2fCross2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fCross3X", (const void*)icall_JMathVec2fCross3X);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fCross3Y", (const void*)icall_JMathVec2fCross3Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fAddX", (const void*)icall_JMathVec2fAddX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fAddY", (const void*)icall_JMathVec2fAddY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fSubX", (const void*)icall_JMathVec2fSubX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fSubY", (const void*)icall_JMathVec2fSubY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fScaleX", (const void*)icall_JMathVec2fScaleX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fScaleY", (const void*)icall_JMathVec2fScaleY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fAbsX", (const void*)icall_JMathVec2fAbsX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fAbsY", (const void*)icall_JMathVec2fAbsY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fLengthSquared", (const void*)icall_JMathVec2fLengthSquared);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fLength", (const void*)icall_JMathVec2fLength);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fNormalizeX", (const void*)icall_JMathVec2fNormalizeX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fNormalizeY", (const void*)icall_JMathVec2fNormalizeY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fNormalX", (const void*)icall_JMathVec2fNormalX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fNormalY", (const void*)icall_JMathVec2fNormalY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fRotateX", (const void*)icall_JMathVec2fRotateX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fRotateY", (const void*)icall_JMathVec2fRotateY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fLerpX", (const void*)icall_JMathVec2fLerpX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fLerpY", (const void*)icall_JMathVec2fLerpY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2fDistance", (const void*)icall_JMathVec2fDistance);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fNegateX", (const void*)icall_JMathVec3fNegateX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fNegateY", (const void*)icall_JMathVec3fNegateY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fNegateZ", (const void*)icall_JMathVec3fNegateZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fAddX", (const void*)icall_JMathVec3fAddX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fAddY", (const void*)icall_JMathVec3fAddY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fAddZ", (const void*)icall_JMathVec3fAddZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fSubX", (const void*)icall_JMathVec3fSubX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fSubY", (const void*)icall_JMathVec3fSubY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fSubZ", (const void*)icall_JMathVec3fSubZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fScaleX", (const void*)icall_JMathVec3fScaleX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fScaleY", (const void*)icall_JMathVec3fScaleY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fScaleZ", (const void*)icall_JMathVec3fScaleZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fAbsX", (const void*)icall_JMathVec3fAbsX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fAbsY", (const void*)icall_JMathVec3fAbsY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fAbsZ", (const void*)icall_JMathVec3fAbsZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fDot", (const void*)icall_JMathVec3fDot);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fCrossX", (const void*)icall_JMathVec3fCrossX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fCrossY", (const void*)icall_JMathVec3fCrossY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fCrossZ", (const void*)icall_JMathVec3fCrossZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fSquareLength", (const void*)icall_JMathVec3fSquareLength);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fLength", (const void*)icall_JMathVec3fLength);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fNormalizeX", (const void*)icall_JMathVec3fNormalizeX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fNormalizeY", (const void*)icall_JMathVec3fNormalizeY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fNormalizeZ", (const void*)icall_JMathVec3fNormalizeZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fLerpX", (const void*)icall_JMathVec3fLerpX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fLerpY", (const void*)icall_JMathVec3fLerpY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fLerpZ", (const void*)icall_JMathVec3fLerpZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3fDistance", (const void*)icall_JMathVec3fDistance);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fMulVec2fX", (const void*)icall_JMathMat22fMulVec2fX);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fMulVec2fY", (const void*)icall_JMathMat22fMulVec2fY);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fRotateCol1X", (const void*)icall_JMathMat22fRotateCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fRotateCol1Y", (const void*)icall_JMathMat22fRotateCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fRotateCol2X", (const void*)icall_JMathMat22fRotateCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fRotateCol2Y", (const void*)icall_JMathMat22fRotateCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fTransposeCol1X", (const void*)icall_JMathMat22fTransposeCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fTransposeCol1Y", (const void*)icall_JMathMat22fTransposeCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fTransposeCol2X", (const void*)icall_JMathMat22fTransposeCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fTransposeCol2Y", (const void*)icall_JMathMat22fTransposeCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fInvertCol1X", (const void*)icall_JMathMat22fInvertCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fInvertCol1Y", (const void*)icall_JMathMat22fInvertCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fInvertCol2X", (const void*)icall_JMathMat22fInvertCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fInvertCol2Y", (const void*)icall_JMathMat22fInvertCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fAddCol1X", (const void*)icall_JMathMat22fAddCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fAddCol1Y", (const void*)icall_JMathMat22fAddCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fAddCol2X", (const void*)icall_JMathMat22fAddCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fAddCol2Y", (const void*)icall_JMathMat22fAddCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fMulCol1X", (const void*)icall_JMathMat22fMulCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fMulCol1Y", (const void*)icall_JMathMat22fMulCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fMulCol2X", (const void*)icall_JMathMat22fMulCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fMulCol2Y", (const void*)icall_JMathMat22fMulCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fAbsCol1X", (const void*)icall_JMathMat22fAbsCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fAbsCol1Y", (const void*)icall_JMathMat22fAbsCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fAbsCol2X", (const void*)icall_JMathMat22fAbsCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22fAbsCol2Y", (const void*)icall_JMathMat22fAbsCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtFromFloat", (const void*)icall_JMathFtFromFloat);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtToFloat", (const void*)icall_JMathFtToFloat);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtMinValue", (const void*)icall_JMathFtMinValue);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtMaxValue", (const void*)icall_JMathFtMaxValue);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtAdd", (const void*)icall_JMathFtAdd);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtSub", (const void*)icall_JMathFtSub);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtMul", (const void*)icall_JMathFtMul);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtDiv", (const void*)icall_JMathFtDiv);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtAbs", (const void*)icall_JMathFtAbs);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtSqrt", (const void*)icall_JMathFtSqrt);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtSin", (const void*)icall_JMathFtSin);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtCos", (const void*)icall_JMathFtCos);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtAtan2", (const void*)icall_JMathFtAtan2);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtZero", (const void*)icall_JMathFtZero);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtHalf", (const void*)icall_JMathFtHalf);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtOne", (const void*)icall_JMathFtOne);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtPi", (const void*)icall_JMathFtPi);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtMax", (const void*)icall_JMathFtMax);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtMin", (const void*)icall_JMathFtMin);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtPow2", (const void*)icall_JMathFtPow2);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtSign", (const void*)icall_JMathFtSign);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtClamp", (const void*)icall_JMathFtClamp);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtLerp", (const void*)icall_JMathFtLerp);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2NegateX", (const void*)icall_JMathVec2NegateX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2NegateY", (const void*)icall_JMathVec2NegateY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2Dot", (const void*)icall_JMathVec2Dot);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2Cross", (const void*)icall_JMathVec2Cross);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2Cross2X", (const void*)icall_JMathVec2Cross2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2Cross2Y", (const void*)icall_JMathVec2Cross2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2Cross3X", (const void*)icall_JMathVec2Cross3X);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2Cross3Y", (const void*)icall_JMathVec2Cross3Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2AddX", (const void*)icall_JMathVec2AddX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2AddY", (const void*)icall_JMathVec2AddY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2SubX", (const void*)icall_JMathVec2SubX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2SubY", (const void*)icall_JMathVec2SubY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2ScaleX", (const void*)icall_JMathVec2ScaleX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2ScaleY", (const void*)icall_JMathVec2ScaleY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2AbsX", (const void*)icall_JMathVec2AbsX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2AbsY", (const void*)icall_JMathVec2AbsY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2LengthSquared", (const void*)icall_JMathVec2LengthSquared);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2Length", (const void*)icall_JMathVec2Length);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2NormalizeX", (const void*)icall_JMathVec2NormalizeX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2NormalizeY", (const void*)icall_JMathVec2NormalizeY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2NormalX", (const void*)icall_JMathVec2NormalX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2NormalY", (const void*)icall_JMathVec2NormalY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2RotateX", (const void*)icall_JMathVec2RotateX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2RotateY", (const void*)icall_JMathVec2RotateY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2LerpX", (const void*)icall_JMathVec2LerpX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2LerpY", (const void*)icall_JMathVec2LerpY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec2Distance", (const void*)icall_JMathVec2Distance);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3NegateX", (const void*)icall_JMathVec3NegateX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3NegateY", (const void*)icall_JMathVec3NegateY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3NegateZ", (const void*)icall_JMathVec3NegateZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3AddX", (const void*)icall_JMathVec3AddX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3AddY", (const void*)icall_JMathVec3AddY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3AddZ", (const void*)icall_JMathVec3AddZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3SubX", (const void*)icall_JMathVec3SubX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3SubY", (const void*)icall_JMathVec3SubY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3SubZ", (const void*)icall_JMathVec3SubZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3ScaleX", (const void*)icall_JMathVec3ScaleX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3ScaleY", (const void*)icall_JMathVec3ScaleY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3ScaleZ", (const void*)icall_JMathVec3ScaleZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3AbsX", (const void*)icall_JMathVec3AbsX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3AbsY", (const void*)icall_JMathVec3AbsY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3AbsZ", (const void*)icall_JMathVec3AbsZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3Dot", (const void*)icall_JMathVec3Dot);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3CrossX", (const void*)icall_JMathVec3CrossX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3CrossY", (const void*)icall_JMathVec3CrossY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3CrossZ", (const void*)icall_JMathVec3CrossZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3SquareLength", (const void*)icall_JMathVec3SquareLength);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3Length", (const void*)icall_JMathVec3Length);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3NormalizeX", (const void*)icall_JMathVec3NormalizeX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3NormalizeY", (const void*)icall_JMathVec3NormalizeY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3NormalizeZ", (const void*)icall_JMathVec3NormalizeZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3LerpX", (const void*)icall_JMathVec3LerpX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3LerpY", (const void*)icall_JMathVec3LerpY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3LerpZ", (const void*)icall_JMathVec3LerpZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3Distance", (const void*)icall_JMathVec3Distance);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22MulVec2X", (const void*)icall_JMathMat22MulVec2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22MulVec2Y", (const void*)icall_JMathMat22MulVec2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22RotateCol1X", (const void*)icall_JMathMat22RotateCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22RotateCol1Y", (const void*)icall_JMathMat22RotateCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22RotateCol2X", (const void*)icall_JMathMat22RotateCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22RotateCol2Y", (const void*)icall_JMathMat22RotateCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22TransposeCol1X", (const void*)icall_JMathMat22TransposeCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22TransposeCol1Y", (const void*)icall_JMathMat22TransposeCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22TransposeCol2X", (const void*)icall_JMathMat22TransposeCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22TransposeCol2Y", (const void*)icall_JMathMat22TransposeCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22InvertCol1X", (const void*)icall_JMathMat22InvertCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22InvertCol1Y", (const void*)icall_JMathMat22InvertCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22InvertCol2X", (const void*)icall_JMathMat22InvertCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22InvertCol2Y", (const void*)icall_JMathMat22InvertCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22AddCol1X", (const void*)icall_JMathMat22AddCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22AddCol1Y", (const void*)icall_JMathMat22AddCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22AddCol2X", (const void*)icall_JMathMat22AddCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22AddCol2Y", (const void*)icall_JMathMat22AddCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22MulCol1X", (const void*)icall_JMathMat22MulCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22MulCol1Y", (const void*)icall_JMathMat22MulCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22MulCol2X", (const void*)icall_JMathMat22MulCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22MulCol2Y", (const void*)icall_JMathMat22MulCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22AbsCol1X", (const void*)icall_JMathMat22AbsCol1X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22AbsCol1Y", (const void*)icall_JMathMat22AbsCol1Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22AbsCol2X", (const void*)icall_JMathMat22AbsCol2X);
+        csx_register_internal_call("Joy.Internal.Native::JMathMat22AbsCol2Y", (const void*)icall_JMathMat22AbsCol2Y);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3DivX", (const void*)icall_JMathVec3DivX);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3DivY", (const void*)icall_JMathVec3DivY);
+        csx_register_internal_call("Joy.Internal.Native::JMathVec3DivZ", (const void*)icall_JMathVec3DivZ);
+        csx_register_internal_call("Joy.Internal.Native::JMathFtRadians", (const void*)icall_JMathFtRadians);
         csx_register_internal_call("Joy.Internal.Native::JoyMathFpMul", (const void*)icall_JoyMathFpMul);
         csx_register_internal_call("Joy.Internal.Native::JoyMathFpDiv", (const void*)icall_JoyMathFpDiv);
         csx_register_internal_call("Joy.Internal.Native::JoyMathFpAbs", (const void*)icall_JoyMathFpAbs);

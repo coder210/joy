@@ -236,7 +236,7 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
   vtable）。改名点是 `jmath_wrap.js` 里 3 处 `jmath_' + f.name` →
   `joy_math_' + f.name`，重生成后 IDL 名变成 `joy_math_*`，按 `math` 域收敛
   （顺带把原本不在白名单里的 `jmath` 域也纠正成 `math`）。脚本层名用 ALIASES
-  冻结为 `Jmath*`，`jmath_wrappers.c/.h` 已用新名重生成；`src/jgjk.c` /
+  冻结为 `JMath*`，`jmath_wrappers.c/.h` 已用新名重生成；`src/jgjk.c` /
   `jbox2d.c` / `jcollision.c` 等旧名调用点也同步改名。`math` 域 313 条。
 - **P1 收尾（真正改名）**：前 15 批只改了 `api.h` / `defs.h` / 生成物里的声明，
   `src/*.c` 与各模块定义、调用点仍写旧名，靠 `compat.h` 的 `#define` 在预处理期

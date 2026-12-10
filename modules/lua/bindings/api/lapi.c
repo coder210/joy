@@ -2,7 +2,7 @@
  * Lua 后端薄适配（IDL 驱动）。
  *
  * 遍历 joy_thunks_table()，把每条开放 API 注册成嵌套表
- * `Joy.<Ns>.<Cls>.<Method>`（如 Joy.Jmath.Fp.One / Joy.R2d.Image.DrawEx），
+ * `Joy.<Ns>.<Cls>.<Method>`（如 Joy.JMath.Fp.One / Joy.R2d.Image.DrawEx），
  * 与 cs / js 端同名、同参数顺序、同句柄语义。
  *
  * 唯一和 Lua 相关的只有三件事：
@@ -240,14 +240,14 @@ const char* luax_api_selftest(void)
                 "assert(a ~= b, 'lcg')\n"
                 "local ok = pcall(Joy.Core.Lcg.RandomNext, 1)\n"
                 "assert(not ok, 'type guard')\n"
-                "local vx = Joy.Jmath.Vec2.AddX(1, 2, 3, 4)\n"
-                "local vy = Joy.Jmath.Vec2.AddY(1, 2, 3, 4)\n"
+                "local vx = Joy.JMath.Vec2.AddX(1, 2, 3, 4)\n"
+                "local vy = Joy.JMath.Vec2.AddY(1, 2, 3, 4)\n"
                 "assert(vx == 4 and vy == 6, 'jmath/vec2_add')\n"
-                "assert(Joy.Jmath.Vec2.Dot(1, 2, 3, 4) == 11, 'jmath/vec2_dot')\n"
-                "assert(math.abs(Joy.Jmath.Vec2.Length(3, 4) - 5) < 0.001, 'jmath/vec2_length')\n"
-                "assert(Joy.Jmath.Ft.Clamp(5, 0, 3) == 3, 'jmath/ft_clamp')\n"
-                "assert(Joy.Jmath.Vec3.CrossZ(1, 0, 0, 0, 1, 0) == 1, 'jmath/vec3_cross')\n"
-                "assert(math.abs(Joy.Jmath.Vec2.NormalizeX(3, 4) - 0.6) < 0.01, 'jmath/normalize')\n"
+                "assert(Joy.JMath.Vec2.Dot(1, 2, 3, 4) == 11, 'jmath/vec2_dot')\n"
+                "assert(math.abs(Joy.JMath.Vec2.Length(3, 4) - 5) < 0.001, 'jmath/vec2_length')\n"
+                "assert(Joy.JMath.Ft.Clamp(5, 0, 3) == 3, 'jmath/ft_clamp')\n"
+                "assert(Joy.JMath.Vec3.CrossZ(1, 0, 0, 0, 1, 0) == 1, 'jmath/vec3_cross')\n"
+                "assert(math.abs(Joy.JMath.Vec2.NormalizeX(3, 4) - 0.6) < 0.01, 'jmath/normalize')\n"
                 /* 状态是单个 uint64，直接返回数字。 */
                 "local st = Joy.Core.Lcg.RandomGetState(r)\n"
                 "assert(type(st) == 'number', 'lcg/state')\n"

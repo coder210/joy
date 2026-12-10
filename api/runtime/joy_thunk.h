@@ -17,7 +17,7 @@ typedef joy_value_t (*joy_thunk_fn)(joy_value_t* args, int argc, joy_status_t* s
 
 typedef struct joy_thunk_entry {
         const char* domain;
-        const char* ns;           /* 脚本层次级命名空间（Core / Jmath / R2d ...） */
+        const char* ns;           /* 脚本层次级命名空间（Core / JMath / R2d ...） */
         const char* cls;          /* 分组类名（IDL 的 class 字段） */
         const char* method;       /* 公开短方法名（IDL 的 method 字段） */
         const char* name;         /* C API 名（snake_case），供 joy_api_call 查表 */
