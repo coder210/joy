@@ -2,7 +2,7 @@
  * Lua 后端薄适配（IDL 驱动）。
  *
  * 遍历 joy_thunks_table()，把每条开放 API 注册成嵌套表
- * `Joy.<Ns>.<Cls>.<Method>`（如 Joy.JMath.Fp.One / Joy.R2d.Image.DrawEx），
+ * `Joy.<Ns>.<Cls>.<Method>`（如 Joy.JMath.Fixed.One / Joy.R2d.Image.DrawEx），
  * 与 cs / js 端同名、同参数顺序、同句柄语义。
  *
  * 唯一和 Lua 相关的只有三件事：

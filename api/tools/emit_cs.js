@@ -31,7 +31,9 @@ const MAP = {
   'double':        { cs: 'double', c: 'double',   kind: 'JOY_V_F64',  acc: 'as.f64',  wrap: 'joy_v_f64',  cast: '(double)' },
   /* jmath.h 的宏别名：与 emit_thunks.SCALAR 保持同源，否则分级与生成结论不一致。 */
   'joy_ft_t':      { cs: 'float',  c: 'float',    kind: 'JOY_V_F64',  acc: 'as.f64',  wrap: 'joy_v_f64',  cast: '(double)' },
-  'joy_fp_t':      { cs: 'long',   c: 'int64_t',  kind: 'JOY_V_I64',  acc: 'as.i64',  wrap: 'joy_v_i64',  cast: '(int64_t)' },
+  /* C 的 joy_fp_t 在 C# 侧用别名 Fp 表示，强调这是定点数而不是普通 int64。
+   * 别名在生成文件头部以 global using 声明，业务代码可直接使用。 */
+  'joy_fp_t':      { cs: 'Fp',     c: 'int64_t',  kind: 'JOY_V_I64',  acc: 'as.i64',  wrap: 'joy_v_i64',  cast: '(int64_t)' },
   /* 枚举：C 侧底层 int，C# 侧用 int 承载（生成器不知道枚举成员，不伪造 enum 类型）。 */
   'joy_checkbox_state_t':     { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
   'joy_r3d_checkbox_state_t': { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
@@ -51,11 +53,24 @@ const { collectStructs, canExpand, expandParams, effectiveEntry, arrayElemInfo,
   structTopLayout, arrayCountFieldOf } = require('./structs');
 const { outSlots, inputParams, outBundleName, structRetOf, hasOutBundle, structSigOk, rawArrayOk } = require('./emit_thunks');
 const LAYOUTS = collectStructs();
-function paramsOf(e) { return expandParams(e, LAYOUTS); }
+function paramsOf(e) {
+  /* 结构体字段展开后，C# 侧用 srcCtype（如 joy_fp_t）替代归一化的 int64_t，
+   * 让定点数在签名里显示为 Fp 别名；MAP 认得别名时才替换。 */
+  return withSrcCtype(expandParams(e, LAYOUTS));
+}
+/* 把字段的原始拼写还原到 ctype，供所有签名/包装体统一取用。
+ * 出参 bundle 路径的实参来自 inputParams，同样要过这一层。 */
+function withSrcCtype(ps) {
+  return ps.map(p =>
+    (p.srcCtype && MAP[p.srcCtype]) ? { ...p, ctype: p.srcCtype } : p);
+}
 function rawArrayElem(p) { return arrayElemInfo(p, LAYOUTS); }
 /* 裸数组入参在 C# 侧收一维托管数组：元素是结构体时用其统一叶子标量类型，
  * 按 C 的 AoS 内存布局直接固定（vec2 的 float[2N] 与 joy_vec2_t[N] 同布局）。 */
-function arrayCsElem(p) { return infoOf(rawArrayElem(p).elemCtype).cs; }
+function arrayCsElem(p) {
+  const e = rawArrayElem(p);
+  return infoOf(e.elemSrcCtype || e.elemCtype).cs;
+}
 function q(s) { return '"' + s + '"'; }
 
 /* C# 关键字不能直接做形参名：joy 的 `event` 参数会生成 `JoyConstRaw event`，
@@ -163,7 +178,7 @@ function outFields(e) {
           fields.push({ key: 'ret_' + f.name, ctype: f.ctype, array: true, bulk: true,
             arrayLen: f.arrayLen, expr: 'b->ret.' + f.name, name: 'ret_' + f.name });
         } else {
-          fields.push({ key: 'ret_' + f.name, ctype: f.ctype,
+          fields.push({ key: 'ret_' + f.name, ctype: f.ctype, srcCtype: f.srcCtype,
             expr: 'b->ret.' + f.path.join('.'), name: 'ret_' + f.name, isRet: false });
         }
       }
@@ -179,7 +194,7 @@ function outFields(e) {
     } else if (lf) {
       /* 结构体按值返回：bundle 里是一个结构体字段，这里按叶子摊成多个出参。 */
       for (const f of lf) {
-        fields.push({ key: 'ret_' + f.name, ctype: f.ctype,
+        fields.push({ key: 'ret_' + f.name, ctype: f.ctype, srcCtype: f.srcCtype,
           expr: 'b->ret.' + f.path.join('.'), name: 'ret_' + f.name, isRet: false });
       }
     } else if (e.retBytes) {
@@ -218,7 +233,7 @@ function outFields(e) {
         isRet: false, hidden: !!s.hidden });
     } else {
       for (const f of s.leaf) {
-        fields.push({ key: s.key + '_' + f.name, ctype: f.ctype,
+        fields.push({ key: s.key + '_' + f.name, ctype: f.ctype, srcCtype: f.srcCtype,
           expr: 'b->' + s.key + '.' + f.path.join('.'), name: s.param.name + '_' + f.name, isRet: false });
       }
     }
@@ -265,7 +280,7 @@ function accFnPtrType(a) {
 }
 
 function emitOutIcall(e) {
-  const flat = inputParams(e, LAYOUTS);
+  const flat = withSrcCtype(inputParams(e, LAYOUTS));
   const n = flat.length;
   const mn = methodName(e.name);
   const decl = flat.map((p, i) => (p.rawArray ? 'const void*' : infoOf(p.ctype).c) + ' p' + i).join(', ');
@@ -527,7 +542,8 @@ function resultFieldType(e, f) {
   if (f.bulk) return accCsType(f.ctype) + '[]';
   if (f.isRet && f.handle) return handleClass(e.ret);
   if (f.ctype === 'bool') return 'bool';
-  return infoOf(f.ctype).cs;
+  /* srcCtype 是结构体字段折叠别名前的拼写（如 joy_fp_t），据此显示 Fp 而不是 long。 */
+  return infoOf(f.srcCtype || f.ctype).cs;
 }
 
 /* ret_ok / ret_ms_ticks / ip → Ok / MsTicks / Ip。结构体字段名统一 PascalCase。 */
@@ -565,7 +581,7 @@ function emitResultStruct(e, info) {
 
 function emitOutBinding(e, mn, pubName = mn) {
   const L = [];
-  const ins = inputParams(e, LAYOUTS).filter(p => !p.byteBlobLen && !p.rawArrayLen);
+  const ins = withSrcCtype(inputParams(e, LAYOUTS)).filter(p => !p.byteBlobLen && !p.rawArrayLen);
   const info = outBindingInfo(e);
   const { arrays, ret, outs, sfields, structMode, sname, fastArray } = info;
   const targetOf = f => structMode ? '__v_' + f.key : csIdent({ name: f.name }, 0);
@@ -586,14 +602,14 @@ function emitOutBinding(e, mn, pubName = mn) {
     if (f.bulk) {
       return 'out ' + accCsType(f.ctype) + '[] ' + csIdent({ name: f.name }, 0);
     }
-    const t = f.ctype === 'bool' ? 'bool' : infoOf(f.ctype).cs;
+    const t = f.ctype === 'bool' ? 'bool' : infoOf(f.srcCtype || f.ctype).cs;
     return 'out ' + t + ' ' + csIdent({ name: f.name }, 0);
   });
   const pubRet = structMode ? sname
     : !ret ? 'void'
       : ret.bytes ? 'byte[]'
         : ret.handle ? handleClass(e.ret)
-          : (ret.ctype === 'bool' ? 'bool' : infoOf(ret.ctype).cs);
+          : (ret.ctype === 'bool' ? 'bool' : infoOf(ret.srcCtype || ret.ctype).cs);
 
   const decls = structMode ? inDecl : inDecl.concat(outDecl);
   L.push('        public static ' + pubRet + ' ' + pubName + '(' + decls.join(', ') + ')');
@@ -804,6 +820,9 @@ function buildCs(open) {
   const L = [];
   L.push('// <auto-generated> node api/tools/gen_bindings.js --emit </auto-generated>');
   L.push('// 强类型包装：脚本层只见对象，不见 IntPtr / 裸句柄。');
+  /* 定点数别名：C 的 joy_fp_t 是 Q32.32 定点，C# 侧统一写 Fp，避免与普通 long 混淆。
+   * global using 作用于 Joy 程序集的全部文件；游戏程序集需要自己的 using 才能使用。 */
+  L.push('global using Fp = global::System.Int64;');
   L.push('using System;');
   L.push('using System.Runtime.CompilerServices;');
   /* borrowed char* 返回需要 Marshal.PtrToStringUTF8 拷成托管字符串。 */
@@ -824,7 +843,7 @@ function buildCs(open) {
       mn: methodName(e.name),
       ret: e.ret,
       out: bundle,
-      params: bundle ? inputParams(e, LAYOUTS) : paramsOf(e),
+      params: bundle ? withSrcCtype(inputParams(e, LAYOUTS)) : paramsOf(e),
       entry: e,
     };
   });

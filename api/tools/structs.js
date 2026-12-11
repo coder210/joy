@@ -25,11 +25,18 @@ function stripComments(src) {
  * joy_vec2_t / mat*.h 判成「布局不可展开」。 */
 const TYPE_ALIASES = { 'joy_ft_t': 'float', 'joy_fp_t': 'int64_t' };
 
-function normType(t) {
-  const n = t.replace(/\bconst\b/g, ' ')
+function normSpelling(t) {
+  return t.replace(/\bconst\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/\s*\*\s*/g, '*');
+}
+
+/* 归一化后的类型名（别名折叠成标准 C 类型，供布局/等级判定使用）。
+ * 字段同时保留 srcCtype（折叠前的拼写，如 joy_fp_t），C# 侧据此把定点数
+ * 显示成 Fp 别名，而不是普通 long。 */
+function normType(t) {
+  const n = normSpelling(t);
   return TYPE_ALIASES[n] || n;
 }
 
@@ -73,14 +80,20 @@ function parseRawStructs() {
         if (!fm || /[\[\]*()]/.test(fm[1]) || (fm[3] !== undefined && +fm[3] <= 0)) {
           ok = false; break;
         }
-        const ctype = normType(fm[1]);
+        const src = normSpelling(fm[1]);
+        const ctype = TYPE_ALIASES[src] || src;
+        const srcCtype = src !== ctype ? src : undefined;
         const arrayLen = fm[3] !== undefined ? +fm[3] : undefined;
-        fields.push(arrayLen ? { name: fm[2], ctype, arrayLen } : { name: fm[2], ctype });
+        fields.push(arrayLen
+          ? { name: fm[2], ctype, srcCtype, arrayLen }
+          : { name: fm[2], ctype, srcCtype });
         for (let i = 1; i < parts.length; ++i) {
           const am = parts[i].match(/^([A-Za-z_]\w*)(?:\s*\[\s*(\d+)\s*\])?$/);
           if (!am || (am[2] !== undefined && +am[2] <= 0)) { ok = false; break; }
           const al = am[2] !== undefined ? +am[2] : undefined;
-          fields.push(al ? { name: am[1], ctype, arrayLen: al } : { name: am[1], ctype });
+          fields.push(al
+            ? { name: am[1], ctype, srcCtype, arrayLen: al }
+            : { name: am[1], ctype, srcCtype });
         }
         if (!ok) break;
       }
@@ -111,13 +124,13 @@ function flattenStructs(raw) {
         for (let i = 0; i < f.arrayLen; ++i) {
           const elemPath = [f.name + '[' + i + ']'];
           if (SCALARS.has(f.ctype)) {
-            out.push({ name: f.name + '_' + i, ctype: f.ctype, path: elemPath });
+            out.push({ name: f.name + '_' + i, ctype: f.ctype, srcCtype: f.srcCtype, path: elemPath });
             continue;
           }
           const subElem = raw.has(f.ctype) ? resolve(f.ctype) : null;
           if (!subElem) { ok = false; break; }
           for (const s of subElem) {
-            out.push({ name: f.name + '_' + i + '_' + s.name, ctype: s.ctype,
+            out.push({ name: f.name + '_' + i + '_' + s.name, ctype: s.ctype, srcCtype: s.srcCtype,
               path: elemPath.concat(s.path) });
           }
         }
@@ -125,13 +138,14 @@ function flattenStructs(raw) {
         continue;
       }
       if (SCALARS.has(f.ctype)) {
-        out.push({ name: f.name, ctype: f.ctype, path: [f.name] });
+        out.push({ name: f.name, ctype: f.ctype, srcCtype: f.srcCtype, path: [f.name] });
         continue;
       }
       const sub = raw.has(f.ctype) ? resolve(f.ctype) : null;
       if (!sub) { ok = false; break; }
       for (const s of sub) {
-        out.push({ name: f.name + '_' + s.name, ctype: s.ctype, path: [f.name].concat(s.path) });
+        out.push({ name: f.name + '_' + s.name, ctype: s.ctype, srcCtype: s.srcCtype,
+          path: [f.name].concat(s.path) });
       }
     }
     resolving.delete(name);
@@ -169,17 +183,17 @@ function structTopLayout(name) {
   for (const f of fields) {
     if (f.arrayLen) {
       if (!SCALARS.has(f.ctype)) return null;   /* 结构体数组暂不批量展开 */
-      out.push({ name: f.name, ctype: f.ctype, arrayLen: f.arrayLen, path: [f.name] });
+      out.push({ name: f.name, ctype: f.ctype, srcCtype: f.srcCtype, arrayLen: f.arrayLen, path: [f.name] });
       continue;
     }
     if (SCALARS.has(f.ctype)) {
-      out.push({ name: f.name, ctype: f.ctype, path: [f.name] });
+      out.push({ name: f.name, ctype: f.ctype, srcCtype: f.srcCtype, path: [f.name] });
       continue;
     }
     const sub = flat.get(f.ctype);
     if (!sub || !sub.length) return null;
     for (const s of sub) {
-      out.push({ name: f.name + '_' + s.name, ctype: s.ctype, path: [f.name].concat(s.path) });
+      out.push({ name: f.name + '_' + s.name, ctype: s.ctype, srcCtype: s.srcCtype, path: [f.name].concat(s.path) });
     }
   }
   return out.length ? out : null;
@@ -333,7 +347,10 @@ function arrayElemInfo(p, layouts) {
   if (!f || !f.length) return null;
   const t0 = f[0].ctype;
   if (!f.every(x => x.ctype === t0)) return null;
-  return { base, elemCtype: t0, n: f.length, leaves: f };
+  /* 全体叶子拼写一致时保留原始拼写（如 joy_fp_t），C# 侧据此显示 Fp[]。 */
+  const s0 = f[0].srcCtype;
+  const elemSrcCtype = f.every(x => x.srcCtype === s0) ? s0 : undefined;
+  return { base, elemCtype: t0, elemSrcCtype, n: f.length, leaves: f };
 }
 
 function expandParams(e, layouts) {
@@ -344,8 +361,8 @@ function expandParams(e, layouts) {
     const sl = structLayoutOf(p, layouts, params.slice(i + 1));
     if (sl) {
       for (const fld of sl.f) {
-        out.push({ name: p.name + '_' + fld.name, ctype: fld.ctype, isConst: false,
-          field: fld.name, base: p.name, path: fld.path, byPtr: sl.byPtr });
+        out.push({ name: p.name + '_' + fld.name, ctype: fld.ctype, srcCtype: fld.srcCtype,
+          isConst: false, field: fld.name, base: p.name, path: fld.path, byPtr: sl.byPtr });
       }
     } else {
       /* 保留 cpText / byteBlob / byteBlobLen 等人工签名标记，

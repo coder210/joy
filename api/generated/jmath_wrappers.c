@@ -5,182 +5,182 @@
 #include "joy.h"
 #include <string.h>
 
-int64_t joy_math_fp_from_float(float a)
+joy_fp_t joy_math_fp_from_float(float a)
 {
-        return (int64_t)fp_from_float(a);
+        return (joy_fp_t)fp_from_float(a);
 }
 
-float joy_math_fp_to_float(int64_t a)
+float joy_math_fp_to_float(joy_fp_t a)
 {
         return (float)fp_to_float(a);
 }
 
-int64_t joy_math_fp_from_uint(uint32_t a)
+joy_fp_t joy_math_fp_from_uint(uint32_t a)
 {
-        return (int64_t)fp_from_uint(a);
+        return (joy_fp_t)fp_from_uint(a);
 }
 
-int64_t joy_math_fp_from_int(int32_t a)
+joy_fp_t joy_math_fp_from_int(int32_t a)
 {
-        return (int64_t)fp_from_int(a);
+        return (joy_fp_t)fp_from_int(a);
 }
 
-int64_t joy_math_fp_from_fraction(uint32_t a)
+joy_fp_t joy_math_fp_from_fraction(uint32_t a)
 {
-        return (int64_t)fp_from_fraction(a);
+        return (joy_fp_t)fp_from_fraction(a);
 }
 
-int64_t joy_math_fp_min_value(void)
+joy_fp_t joy_math_fp_min_value(void)
 {
-        return (int64_t)fp_min_value();
+        return (joy_fp_t)fp_min_value();
 }
 
-int64_t joy_math_fp_max_value(void)
+joy_fp_t joy_math_fp_max_value(void)
 {
-        return (int64_t)fp_max_value();
+        return (joy_fp_t)fp_max_value();
 }
 
-int64_t joy_math_fp_add(int64_t a, int64_t b)
+joy_fp_t joy_math_fp_add(joy_fp_t a, joy_fp_t b)
 {
-        return (int64_t)fp_add(a, b);
+        return (joy_fp_t)fp_add(a, b);
 }
 
-int64_t joy_math_fp_sub(int64_t a, int64_t b)
+joy_fp_t joy_math_fp_sub(joy_fp_t a, joy_fp_t b)
 {
-        return (int64_t)fp_sub(a, b);
+        return (joy_fp_t)fp_sub(a, b);
 }
 
-int64_t joy_math_fp_mul(int64_t a, int64_t b)
+joy_fp_t joy_math_fp_mul(joy_fp_t a, joy_fp_t b)
 {
-        return (int64_t)fp_mul(a, b);
+        return (joy_fp_t)fp_mul(a, b);
 }
 
-int64_t joy_math_fp_div(int64_t a, int64_t b)
+joy_fp_t joy_math_fp_div(joy_fp_t a, joy_fp_t b)
 {
-        return (int64_t)fp_div(a, b);
+        return (joy_fp_t)fp_div(a, b);
 }
 
-int64_t joy_math_fp_abs(int64_t x)
+joy_fp_t joy_math_fp_abs(joy_fp_t x)
 {
-        return (int64_t)fp_abs(x);
+        return (joy_fp_t)fp_abs(x);
 }
 
-int64_t joy_math_fp_sqrt(int64_t x)
+joy_fp_t joy_math_fp_sqrt(joy_fp_t x)
 {
-        return (int64_t)fp_sqrt(x);
+        return (joy_fp_t)fp_sqrt(x);
 }
 
-int64_t joy_math_fp_sin(int64_t x)
+joy_fp_t joy_math_fp_sin(joy_fp_t x)
 {
-        return (int64_t)fp_sin(x);
+        return (joy_fp_t)fp_sin(x);
 }
 
-int64_t joy_math_fp_cos(int64_t x)
+joy_fp_t joy_math_fp_cos(joy_fp_t x)
 {
-        return (int64_t)fp_cos(x);
+        return (joy_fp_t)fp_cos(x);
 }
 
-int64_t joy_math_fp_zero(void)
+joy_fp_t joy_math_fp_zero(void)
 {
-        return (int64_t)fp_zero();
+        return (joy_fp_t)fp_zero();
 }
 
-int64_t joy_math_fp_half(void)
+joy_fp_t joy_math_fp_half(void)
 {
-        return (int64_t)fp_half();
+        return (joy_fp_t)fp_half();
 }
 
-int64_t joy_math_fp_one(void)
+joy_fp_t joy_math_fp_one(void)
 {
-        return (int64_t)fp_one();
+        return (joy_fp_t)fp_one();
 }
 
-int64_t joy_math_fp_pi(void)
+joy_fp_t joy_math_fp_pi(void)
 {
-        return (int64_t)fp_pi();
+        return (joy_fp_t)fp_pi();
 }
 
-int64_t joy_math_fp_max(int64_t a, int64_t b)
+joy_fp_t joy_math_fp_max(joy_fp_t a, joy_fp_t b)
 {
-        return (int64_t)fp_max(a, b);
+        return (joy_fp_t)fp_max(a, b);
 }
 
-int64_t joy_math_fp_min(int64_t a, int64_t b)
+joy_fp_t joy_math_fp_min(joy_fp_t a, joy_fp_t b)
 {
-        return (int64_t)fp_min(a, b);
+        return (joy_fp_t)fp_min(a, b);
 }
 
-int64_t joy_math_fp_pow2(int64_t x)
+joy_fp_t joy_math_fp_pow2(joy_fp_t x)
 {
-        return (int64_t)fp_pow2(x);
+        return (joy_fp_t)fp_pow2(x);
 }
 
-int32_t joy_math_fp_sign(int64_t x)
+int32_t joy_math_fp_sign(joy_fp_t x)
 {
         return (int32_t)fp_sign(x);
 }
 
-int64_t joy_math_fp_clamp(int64_t a, int64_t low, int64_t high)
+joy_fp_t joy_math_fp_clamp(joy_fp_t a, joy_fp_t low, joy_fp_t high)
 {
-        return (int64_t)fp_clamp(a, low, high);
+        return (joy_fp_t)fp_clamp(a, low, high);
 }
 
-int64_t joy_math_fp_lerp(int64_t a, int64_t b, int64_t t)
+joy_fp_t joy_math_fp_lerp(joy_fp_t a, joy_fp_t b, joy_fp_t t)
 {
-        return (int64_t)fp_lerp(a, b, t);
+        return (joy_fp_t)fp_lerp(a, b, t);
 }
 
-int64_t joy_math_fp_round(int64_t value)
+joy_fp_t joy_math_fp_round(joy_fp_t value)
 {
-        return (int64_t)fp_round(value);
+        return (joy_fp_t)fp_round(value);
 }
 
-int64_t joy_math_fp_atan(int64_t z)
+joy_fp_t joy_math_fp_atan(joy_fp_t z)
 {
-        return (int64_t)fp_atan(z);
+        return (joy_fp_t)fp_atan(z);
 }
 
-int64_t joy_math_fp_atan2(int64_t y, int64_t x)
+joy_fp_t joy_math_fp_atan2(joy_fp_t y, joy_fp_t x)
 {
-        return (int64_t)fp_atan2(y, x);
+        return (joy_fp_t)fp_atan2(y, x);
 }
 
-int64_t joy_math_fp_exp(int64_t x)
+joy_fp_t joy_math_fp_exp(joy_fp_t x)
 {
-        return (int64_t)fp_exp(x);
+        return (joy_fp_t)fp_exp(x);
 }
 
-int64_t joy_math_fp_ln(int64_t x)
+joy_fp_t joy_math_fp_ln(joy_fp_t x)
 {
-        return (int64_t)fp_ln(x);
+        return (joy_fp_t)fp_ln(x);
 }
 
-int64_t joy_math_fp_pow(int64_t b, int64_t exp)
+joy_fp_t joy_math_fp_pow(joy_fp_t b, joy_fp_t exp)
 {
-        return (int64_t)fp_pow(b, exp);
+        return (joy_fp_t)fp_pow(b, exp);
 }
 
-int64_t joy_math_vec2f_negate_x(int64_t a_x, int64_t a_y)
-{
-        joy_vec2f_t a;
-        a.x = a_x;
-        a.y = a_y;
-        joy_vec2f_t _r;
-        _r = vec2f_negate(a);
-        return (int64_t)_r.x;
-}
-
-int64_t joy_math_vec2f_negate_y(int64_t a_x, int64_t a_y)
+joy_fp_t joy_math_vec2f_negate_x(joy_fp_t a_x, joy_fp_t a_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_negate(a);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_dot(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_vec2f_negate_y(joy_fp_t a_x, joy_fp_t a_y)
+{
+        joy_vec2f_t a;
+        a.x = a_x;
+        a.y = a_y;
+        joy_vec2f_t _r;
+        _r = vec2f_negate(a);
+        return (joy_fp_t)_r.y;
+}
+
+joy_fp_t joy_math_vec2f_dot(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -188,10 +188,10 @@ int64_t joy_math_vec2f_dot(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
         joy_vec2f_t b;
         b.x = b_x;
         b.y = b_y;
-        return (int64_t)vec2f_dot(a, b);
+        return (joy_fp_t)vec2f_dot(a, b);
 }
 
-int64_t joy_math_vec2f_cross(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_vec2f_cross(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -199,50 +199,50 @@ int64_t joy_math_vec2f_cross(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
         joy_vec2f_t b;
         b.x = b_x;
         b.y = b_y;
-        return (int64_t)vec2f_cross(a, b);
+        return (joy_fp_t)vec2f_cross(a, b);
 }
 
-int64_t joy_math_vec2f_cross2_x(int64_t a_x, int64_t a_y, int64_t s)
+joy_fp_t joy_math_vec2f_cross2_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t s)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_cross2(a, s);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_cross2_y(int64_t a_x, int64_t a_y, int64_t s)
+joy_fp_t joy_math_vec2f_cross2_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t s)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_cross2(a, s);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_cross3_x(int64_t a_x, int64_t a_y, int64_t s)
+joy_fp_t joy_math_vec2f_cross3_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t s)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_cross3(a, s);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_cross3_y(int64_t a_x, int64_t a_y, int64_t s)
+joy_fp_t joy_math_vec2f_cross3_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t s)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_cross3(a, s);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_add_x(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_vec2f_add_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -252,10 +252,10 @@ int64_t joy_math_vec2f_add_x(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
         b.y = b_y;
         joy_vec2f_t _r;
         _r = vec2f_add(a, b);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_add_y(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_vec2f_add_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -265,10 +265,10 @@ int64_t joy_math_vec2f_add_y(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
         b.y = b_y;
         joy_vec2f_t _r;
         _r = vec2f_add(a, b);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_sub_x(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_vec2f_sub_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -278,10 +278,10 @@ int64_t joy_math_vec2f_sub_x(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
         b.y = b_y;
         joy_vec2f_t _r;
         _r = vec2f_sub(a, b);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_sub_y(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_vec2f_sub_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -291,126 +291,126 @@ int64_t joy_math_vec2f_sub_y(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
         b.y = b_y;
         joy_vec2f_t _r;
         _r = vec2f_sub(a, b);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_scale_x(int64_t a_x, int64_t a_y, int64_t s)
+joy_fp_t joy_math_vec2f_scale_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t s)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_scale(a, s);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_scale_y(int64_t a_x, int64_t a_y, int64_t s)
+joy_fp_t joy_math_vec2f_scale_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t s)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_scale(a, s);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_abs_x(int64_t a_x, int64_t a_y)
+joy_fp_t joy_math_vec2f_abs_x(joy_fp_t a_x, joy_fp_t a_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_abs(a);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_abs_y(int64_t a_x, int64_t a_y)
+joy_fp_t joy_math_vec2f_abs_y(joy_fp_t a_x, joy_fp_t a_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_abs(a);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_length_squared(int64_t a_x, int64_t a_y)
+joy_fp_t joy_math_vec2f_length_squared(joy_fp_t a_x, joy_fp_t a_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
-        return (int64_t)vec2f_length_squared(a);
+        return (joy_fp_t)vec2f_length_squared(a);
 }
 
-int64_t joy_math_vec2f_length(int64_t a_x, int64_t a_y)
+joy_fp_t joy_math_vec2f_length(joy_fp_t a_x, joy_fp_t a_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
-        return (int64_t)vec2f_length(a);
+        return (joy_fp_t)vec2f_length(a);
 }
 
-int64_t joy_math_vec2f_normalize_x(int64_t a_x, int64_t a_y)
-{
-        joy_vec2f_t a;
-        a.x = a_x;
-        a.y = a_y;
-        joy_vec2f_t _r;
-        _r = vec2f_normalize(a);
-        return (int64_t)_r.x;
-}
-
-int64_t joy_math_vec2f_normalize_y(int64_t a_x, int64_t a_y)
+joy_fp_t joy_math_vec2f_normalize_x(joy_fp_t a_x, joy_fp_t a_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
         a.y = a_y;
         joy_vec2f_t _r;
         _r = vec2f_normalize(a);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_normal_x(int64_t v_x, int64_t v_y)
+joy_fp_t joy_math_vec2f_normalize_y(joy_fp_t a_x, joy_fp_t a_y)
+{
+        joy_vec2f_t a;
+        a.x = a_x;
+        a.y = a_y;
+        joy_vec2f_t _r;
+        _r = vec2f_normalize(a);
+        return (joy_fp_t)_r.y;
+}
+
+joy_fp_t joy_math_vec2f_normal_x(joy_fp_t v_x, joy_fp_t v_y)
 {
         joy_vec2f_t v;
         v.x = v_x;
         v.y = v_y;
         joy_vec2f_t _r;
         _r = vec2f_normal(v);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_normal_y(int64_t v_x, int64_t v_y)
+joy_fp_t joy_math_vec2f_normal_y(joy_fp_t v_x, joy_fp_t v_y)
 {
         joy_vec2f_t v;
         v.x = v_x;
         v.y = v_y;
         joy_vec2f_t _r;
         _r = vec2f_normal(v);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_rotate_x(int64_t v_x, int64_t v_y, int64_t angle)
+joy_fp_t joy_math_vec2f_rotate_x(joy_fp_t v_x, joy_fp_t v_y, joy_fp_t angle)
 {
         joy_vec2f_t v;
         v.x = v_x;
         v.y = v_y;
         joy_vec2f_t _r;
         _r = vec2f_rotate(v, angle);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_rotate_y(int64_t v_x, int64_t v_y, int64_t angle)
+joy_fp_t joy_math_vec2f_rotate_y(joy_fp_t v_x, joy_fp_t v_y, joy_fp_t angle)
 {
         joy_vec2f_t v;
         v.x = v_x;
         v.y = v_y;
         joy_vec2f_t _r;
         _r = vec2f_rotate(v, angle);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_lerp_x(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y, int64_t t)
+joy_fp_t joy_math_vec2f_lerp_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t t)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -420,10 +420,10 @@ int64_t joy_math_vec2f_lerp_x(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y
         b.y = b_y;
         joy_vec2f_t _r;
         _r = vec2f_lerp(a, b, t);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec2f_lerp_y(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y, int64_t t)
+joy_fp_t joy_math_vec2f_lerp_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t t)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -433,10 +433,10 @@ int64_t joy_math_vec2f_lerp_y(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y
         b.y = b_y;
         joy_vec2f_t _r;
         _r = vec2f_lerp(a, b, t);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec2f_distance(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_vec2f_distance(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_vec2f_t a;
         a.x = a_x;
@@ -444,10 +444,10 @@ int64_t joy_math_vec2f_distance(int64_t a_x, int64_t a_y, int64_t b_x, int64_t b
         joy_vec2f_t b;
         b.x = b_x;
         b.y = b_y;
-        return (int64_t)vec2f_distance(a, b);
+        return (joy_fp_t)vec2f_distance(a, b);
 }
 
-int64_t joy_math_vec3f_negate_x(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_negate_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -455,10 +455,10 @@ int64_t joy_math_vec3f_negate_x(int64_t a_x, int64_t a_y, int64_t a_z)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_negate(a);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec3f_negate_y(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_negate_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -466,10 +466,10 @@ int64_t joy_math_vec3f_negate_y(int64_t a_x, int64_t a_y, int64_t a_z)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_negate(a);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec3f_negate_z(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_negate_z(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -477,10 +477,10 @@ int64_t joy_math_vec3f_negate_z(int64_t a_x, int64_t a_y, int64_t a_z)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_negate(a);
-        return (int64_t)_r.z;
+        return (joy_fp_t)_r.z;
 }
 
-int64_t joy_math_vec3f_add_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_add_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -492,10 +492,10 @@ int64_t joy_math_vec3f_add_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x,
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_add(a, b);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec3f_add_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_add_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -507,10 +507,10 @@ int64_t joy_math_vec3f_add_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x,
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_add(a, b);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec3f_add_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_add_z(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -522,10 +522,10 @@ int64_t joy_math_vec3f_add_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x,
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_add(a, b);
-        return (int64_t)_r.z;
+        return (joy_fp_t)_r.z;
 }
 
-int64_t joy_math_vec3f_sub_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_sub_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -537,10 +537,10 @@ int64_t joy_math_vec3f_sub_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x,
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_sub(a, b);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec3f_sub_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_sub_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -552,10 +552,10 @@ int64_t joy_math_vec3f_sub_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x,
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_sub(a, b);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec3f_sub_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_sub_z(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -567,10 +567,10 @@ int64_t joy_math_vec3f_sub_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x,
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_sub(a, b);
-        return (int64_t)_r.z;
+        return (joy_fp_t)_r.z;
 }
 
-int64_t joy_math_vec3f_scale_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
+joy_fp_t joy_math_vec3f_scale_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t s)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -578,10 +578,10 @@ int64_t joy_math_vec3f_scale_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_scale(a, s);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec3f_scale_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
+joy_fp_t joy_math_vec3f_scale_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t s)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -589,10 +589,10 @@ int64_t joy_math_vec3f_scale_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_scale(a, s);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec3f_scale_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
+joy_fp_t joy_math_vec3f_scale_z(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t s)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -600,10 +600,10 @@ int64_t joy_math_vec3f_scale_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_scale(a, s);
-        return (int64_t)_r.z;
+        return (joy_fp_t)_r.z;
 }
 
-int64_t joy_math_vec3f_abs_x(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_abs_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -611,10 +611,10 @@ int64_t joy_math_vec3f_abs_x(int64_t a_x, int64_t a_y, int64_t a_z)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_abs(a);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec3f_abs_y(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_abs_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -622,10 +622,10 @@ int64_t joy_math_vec3f_abs_y(int64_t a_x, int64_t a_y, int64_t a_z)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_abs(a);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec3f_abs_z(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_abs_z(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -633,10 +633,10 @@ int64_t joy_math_vec3f_abs_z(int64_t a_x, int64_t a_y, int64_t a_z)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_abs(a);
-        return (int64_t)_r.z;
+        return (joy_fp_t)_r.z;
 }
 
-int64_t joy_math_vec3f_dot(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_dot(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -646,10 +646,10 @@ int64_t joy_math_vec3f_dot(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, i
         b.x = b_x;
         b.y = b_y;
         b.z = b_z;
-        return (int64_t)vec3f_dot(a, b);
+        return (joy_fp_t)vec3f_dot(a, b);
 }
 
-int64_t joy_math_vec3f_cross_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_cross_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -661,10 +661,10 @@ int64_t joy_math_vec3f_cross_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_cross(a, b);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec3f_cross_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_cross_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -676,10 +676,10 @@ int64_t joy_math_vec3f_cross_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_cross(a, b);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec3f_cross_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_cross_z(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -691,39 +691,28 @@ int64_t joy_math_vec3f_cross_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_cross(a, b);
-        return (int64_t)_r.z;
+        return (joy_fp_t)_r.z;
 }
 
-int64_t joy_math_vec3f_square_length(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_square_length(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
         a.y = a_y;
         a.z = a_z;
-        return (int64_t)vec3f_square_length(a);
+        return (joy_fp_t)vec3f_square_length(a);
 }
 
-int64_t joy_math_vec3f_length(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_length(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
         a.y = a_y;
         a.z = a_z;
-        return (int64_t)vec3f_length(a);
+        return (joy_fp_t)vec3f_length(a);
 }
 
-int64_t joy_math_vec3f_normalize_x(int64_t a_x, int64_t a_y, int64_t a_z)
-{
-        joy_vec3f_t a;
-        a.x = a_x;
-        a.y = a_y;
-        a.z = a_z;
-        joy_vec3f_t _r;
-        _r = vec3f_normalize(a);
-        return (int64_t)_r.x;
-}
-
-int64_t joy_math_vec3f_normalize_y(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_normalize_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -731,10 +720,10 @@ int64_t joy_math_vec3f_normalize_y(int64_t a_x, int64_t a_y, int64_t a_z)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_normalize(a);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec3f_normalize_z(int64_t a_x, int64_t a_y, int64_t a_z)
+joy_fp_t joy_math_vec3f_normalize_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -742,10 +731,21 @@ int64_t joy_math_vec3f_normalize_z(int64_t a_x, int64_t a_y, int64_t a_z)
         a.z = a_z;
         joy_vec3f_t _r;
         _r = vec3f_normalize(a);
-        return (int64_t)_r.z;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec3f_lerp_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z, int64_t t)
+joy_fp_t joy_math_vec3f_normalize_z(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z)
+{
+        joy_vec3f_t a;
+        a.x = a_x;
+        a.y = a_y;
+        a.z = a_z;
+        joy_vec3f_t _r;
+        _r = vec3f_normalize(a);
+        return (joy_fp_t)_r.z;
+}
+
+joy_fp_t joy_math_vec3f_lerp_x(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z, joy_fp_t t)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -757,10 +757,10 @@ int64_t joy_math_vec3f_lerp_x(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_lerp(a, b, t);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_vec3f_lerp_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z, int64_t t)
+joy_fp_t joy_math_vec3f_lerp_y(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z, joy_fp_t t)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -772,10 +772,10 @@ int64_t joy_math_vec3f_lerp_y(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_lerp(a, b, t);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_vec3f_lerp_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z, int64_t t)
+joy_fp_t joy_math_vec3f_lerp_z(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z, joy_fp_t t)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -787,10 +787,10 @@ int64_t joy_math_vec3f_lerp_z(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x
         b.z = b_z;
         joy_vec3f_t _r;
         _r = vec3f_lerp(a, b, t);
-        return (int64_t)_r.z;
+        return (joy_fp_t)_r.z;
 }
 
-int64_t joy_math_vec3f_distance(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
+joy_fp_t joy_math_vec3f_distance(joy_fp_t a_x, joy_fp_t a_y, joy_fp_t a_z, joy_fp_t b_x, joy_fp_t b_y, joy_fp_t b_z)
 {
         joy_vec3f_t a;
         a.x = a_x;
@@ -800,10 +800,10 @@ int64_t joy_math_vec3f_distance(int64_t a_x, int64_t a_y, int64_t a_z, int64_t b
         b.x = b_x;
         b.y = b_y;
         b.z = b_z;
-        return (int64_t)vec3f_distance(a, b);
+        return (joy_fp_t)vec3f_distance(a, b);
 }
 
-int64_t joy_math_mat22f_mul_vec2f_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_mat22f_mul_vec2f_x(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -815,10 +815,10 @@ int64_t joy_math_mat22f_mul_vec2f_x(int64_t a_col1_x, int64_t a_col1_y, int64_t 
         b.y = b_y;
         joy_vec2f_t _r;
         _r = mat22f_mul_vec2f(a, b);
-        return (int64_t)_r.x;
+        return (joy_fp_t)_r.x;
 }
 
-int64_t joy_math_mat22f_mul_vec2f_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_x, int64_t b_y)
+joy_fp_t joy_math_mat22f_mul_vec2f_y(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_x, joy_fp_t b_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -830,38 +830,38 @@ int64_t joy_math_mat22f_mul_vec2f_y(int64_t a_col1_x, int64_t a_col1_y, int64_t 
         b.y = b_y;
         joy_vec2f_t _r;
         _r = mat22f_mul_vec2f(a, b);
-        return (int64_t)_r.y;
+        return (joy_fp_t)_r.y;
 }
 
-int64_t joy_math_mat22f_rotate_col1_x(int64_t angle)
+joy_fp_t joy_math_mat22f_rotate_col1_x(joy_fp_t angle)
 {
         joy_mat22f_t _r;
         _r = mat22f_rotate(angle);
-        return (int64_t)_r.col1.x;
+        return (joy_fp_t)_r.col1.x;
 }
 
-int64_t joy_math_mat22f_rotate_col1_y(int64_t angle)
+joy_fp_t joy_math_mat22f_rotate_col1_y(joy_fp_t angle)
 {
         joy_mat22f_t _r;
         _r = mat22f_rotate(angle);
-        return (int64_t)_r.col1.y;
+        return (joy_fp_t)_r.col1.y;
 }
 
-int64_t joy_math_mat22f_rotate_col2_x(int64_t angle)
+joy_fp_t joy_math_mat22f_rotate_col2_x(joy_fp_t angle)
 {
         joy_mat22f_t _r;
         _r = mat22f_rotate(angle);
-        return (int64_t)_r.col2.x;
+        return (joy_fp_t)_r.col2.x;
 }
 
-int64_t joy_math_mat22f_rotate_col2_y(int64_t angle)
+joy_fp_t joy_math_mat22f_rotate_col2_y(joy_fp_t angle)
 {
         joy_mat22f_t _r;
         _r = mat22f_rotate(angle);
-        return (int64_t)_r.col2.y;
+        return (joy_fp_t)_r.col2.y;
 }
 
-int64_t joy_math_mat22f_transpose_col1_x(int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
+joy_fp_t joy_math_mat22f_transpose_col1_x(joy_fp_t m_col1_x, joy_fp_t m_col1_y, joy_fp_t m_col2_x, joy_fp_t m_col2_y)
 {
         joy_mat22f_t m;
         m.col1.x = m_col1_x;
@@ -870,10 +870,10 @@ int64_t joy_math_mat22f_transpose_col1_x(int64_t m_col1_x, int64_t m_col1_y, int
         m.col2.y = m_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_transpose(m);
-        return (int64_t)_r.col1.x;
+        return (joy_fp_t)_r.col1.x;
 }
 
-int64_t joy_math_mat22f_transpose_col1_y(int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
+joy_fp_t joy_math_mat22f_transpose_col1_y(joy_fp_t m_col1_x, joy_fp_t m_col1_y, joy_fp_t m_col2_x, joy_fp_t m_col2_y)
 {
         joy_mat22f_t m;
         m.col1.x = m_col1_x;
@@ -882,10 +882,10 @@ int64_t joy_math_mat22f_transpose_col1_y(int64_t m_col1_x, int64_t m_col1_y, int
         m.col2.y = m_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_transpose(m);
-        return (int64_t)_r.col1.y;
+        return (joy_fp_t)_r.col1.y;
 }
 
-int64_t joy_math_mat22f_transpose_col2_x(int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
+joy_fp_t joy_math_mat22f_transpose_col2_x(joy_fp_t m_col1_x, joy_fp_t m_col1_y, joy_fp_t m_col2_x, joy_fp_t m_col2_y)
 {
         joy_mat22f_t m;
         m.col1.x = m_col1_x;
@@ -894,10 +894,10 @@ int64_t joy_math_mat22f_transpose_col2_x(int64_t m_col1_x, int64_t m_col1_y, int
         m.col2.y = m_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_transpose(m);
-        return (int64_t)_r.col2.x;
+        return (joy_fp_t)_r.col2.x;
 }
 
-int64_t joy_math_mat22f_transpose_col2_y(int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
+joy_fp_t joy_math_mat22f_transpose_col2_y(joy_fp_t m_col1_x, joy_fp_t m_col1_y, joy_fp_t m_col2_x, joy_fp_t m_col2_y)
 {
         joy_mat22f_t m;
         m.col1.x = m_col1_x;
@@ -906,10 +906,10 @@ int64_t joy_math_mat22f_transpose_col2_y(int64_t m_col1_x, int64_t m_col1_y, int
         m.col2.y = m_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_transpose(m);
-        return (int64_t)_r.col2.y;
+        return (joy_fp_t)_r.col2.y;
 }
 
-int64_t joy_math_mat22f_invert_col1_x(int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
+joy_fp_t joy_math_mat22f_invert_col1_x(joy_fp_t m_col1_x, joy_fp_t m_col1_y, joy_fp_t m_col2_x, joy_fp_t m_col2_y)
 {
         joy_mat22f_t m;
         m.col1.x = m_col1_x;
@@ -918,10 +918,10 @@ int64_t joy_math_mat22f_invert_col1_x(int64_t m_col1_x, int64_t m_col1_y, int64_
         m.col2.y = m_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_invert(m);
-        return (int64_t)_r.col1.x;
+        return (joy_fp_t)_r.col1.x;
 }
 
-int64_t joy_math_mat22f_invert_col1_y(int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
+joy_fp_t joy_math_mat22f_invert_col1_y(joy_fp_t m_col1_x, joy_fp_t m_col1_y, joy_fp_t m_col2_x, joy_fp_t m_col2_y)
 {
         joy_mat22f_t m;
         m.col1.x = m_col1_x;
@@ -930,10 +930,10 @@ int64_t joy_math_mat22f_invert_col1_y(int64_t m_col1_x, int64_t m_col1_y, int64_
         m.col2.y = m_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_invert(m);
-        return (int64_t)_r.col1.y;
+        return (joy_fp_t)_r.col1.y;
 }
 
-int64_t joy_math_mat22f_invert_col2_x(int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
+joy_fp_t joy_math_mat22f_invert_col2_x(joy_fp_t m_col1_x, joy_fp_t m_col1_y, joy_fp_t m_col2_x, joy_fp_t m_col2_y)
 {
         joy_mat22f_t m;
         m.col1.x = m_col1_x;
@@ -942,10 +942,10 @@ int64_t joy_math_mat22f_invert_col2_x(int64_t m_col1_x, int64_t m_col1_y, int64_
         m.col2.y = m_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_invert(m);
-        return (int64_t)_r.col2.x;
+        return (joy_fp_t)_r.col2.x;
 }
 
-int64_t joy_math_mat22f_invert_col2_y(int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
+joy_fp_t joy_math_mat22f_invert_col2_y(joy_fp_t m_col1_x, joy_fp_t m_col1_y, joy_fp_t m_col2_x, joy_fp_t m_col2_y)
 {
         joy_mat22f_t m;
         m.col1.x = m_col1_x;
@@ -954,10 +954,10 @@ int64_t joy_math_mat22f_invert_col2_y(int64_t m_col1_x, int64_t m_col1_y, int64_
         m.col2.y = m_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_invert(m);
-        return (int64_t)_r.col2.y;
+        return (joy_fp_t)_r.col2.y;
 }
 
-int64_t joy_math_mat22f_add_col1_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
+joy_fp_t joy_math_mat22f_add_col1_x(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_col1_x, joy_fp_t b_col1_y, joy_fp_t b_col2_x, joy_fp_t b_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -971,10 +971,10 @@ int64_t joy_math_mat22f_add_col1_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         b.col2.y = b_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_add(a, b);
-        return (int64_t)_r.col1.x;
+        return (joy_fp_t)_r.col1.x;
 }
 
-int64_t joy_math_mat22f_add_col1_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
+joy_fp_t joy_math_mat22f_add_col1_y(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_col1_x, joy_fp_t b_col1_y, joy_fp_t b_col2_x, joy_fp_t b_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -988,10 +988,10 @@ int64_t joy_math_mat22f_add_col1_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         b.col2.y = b_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_add(a, b);
-        return (int64_t)_r.col1.y;
+        return (joy_fp_t)_r.col1.y;
 }
 
-int64_t joy_math_mat22f_add_col2_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
+joy_fp_t joy_math_mat22f_add_col2_x(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_col1_x, joy_fp_t b_col1_y, joy_fp_t b_col2_x, joy_fp_t b_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1005,10 +1005,10 @@ int64_t joy_math_mat22f_add_col2_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         b.col2.y = b_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_add(a, b);
-        return (int64_t)_r.col2.x;
+        return (joy_fp_t)_r.col2.x;
 }
 
-int64_t joy_math_mat22f_add_col2_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
+joy_fp_t joy_math_mat22f_add_col2_y(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_col1_x, joy_fp_t b_col1_y, joy_fp_t b_col2_x, joy_fp_t b_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1022,10 +1022,10 @@ int64_t joy_math_mat22f_add_col2_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         b.col2.y = b_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_add(a, b);
-        return (int64_t)_r.col2.y;
+        return (joy_fp_t)_r.col2.y;
 }
 
-int64_t joy_math_mat22f_mul_col1_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
+joy_fp_t joy_math_mat22f_mul_col1_x(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_col1_x, joy_fp_t b_col1_y, joy_fp_t b_col2_x, joy_fp_t b_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1039,10 +1039,10 @@ int64_t joy_math_mat22f_mul_col1_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         b.col2.y = b_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_mul(a, b);
-        return (int64_t)_r.col1.x;
+        return (joy_fp_t)_r.col1.x;
 }
 
-int64_t joy_math_mat22f_mul_col1_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
+joy_fp_t joy_math_mat22f_mul_col1_y(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_col1_x, joy_fp_t b_col1_y, joy_fp_t b_col2_x, joy_fp_t b_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1056,10 +1056,10 @@ int64_t joy_math_mat22f_mul_col1_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         b.col2.y = b_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_mul(a, b);
-        return (int64_t)_r.col1.y;
+        return (joy_fp_t)_r.col1.y;
 }
 
-int64_t joy_math_mat22f_mul_col2_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
+joy_fp_t joy_math_mat22f_mul_col2_x(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_col1_x, joy_fp_t b_col1_y, joy_fp_t b_col2_x, joy_fp_t b_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1073,10 +1073,10 @@ int64_t joy_math_mat22f_mul_col2_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         b.col2.y = b_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_mul(a, b);
-        return (int64_t)_r.col2.x;
+        return (joy_fp_t)_r.col2.x;
 }
 
-int64_t joy_math_mat22f_mul_col2_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
+joy_fp_t joy_math_mat22f_mul_col2_y(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y, joy_fp_t b_col1_x, joy_fp_t b_col1_y, joy_fp_t b_col2_x, joy_fp_t b_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1090,10 +1090,10 @@ int64_t joy_math_mat22f_mul_col2_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         b.col2.y = b_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_mul(a, b);
-        return (int64_t)_r.col2.y;
+        return (joy_fp_t)_r.col2.y;
 }
 
-int64_t joy_math_mat22f_abs_col1_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y)
+joy_fp_t joy_math_mat22f_abs_col1_x(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1102,10 +1102,10 @@ int64_t joy_math_mat22f_abs_col1_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         a.col2.y = a_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_abs(a);
-        return (int64_t)_r.col1.x;
+        return (joy_fp_t)_r.col1.x;
 }
 
-int64_t joy_math_mat22f_abs_col1_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y)
+joy_fp_t joy_math_mat22f_abs_col1_y(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1114,10 +1114,10 @@ int64_t joy_math_mat22f_abs_col1_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         a.col2.y = a_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_abs(a);
-        return (int64_t)_r.col1.y;
+        return (joy_fp_t)_r.col1.y;
 }
 
-int64_t joy_math_mat22f_abs_col2_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y)
+joy_fp_t joy_math_mat22f_abs_col2_x(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1126,10 +1126,10 @@ int64_t joy_math_mat22f_abs_col2_x(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         a.col2.y = a_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_abs(a);
-        return (int64_t)_r.col2.x;
+        return (joy_fp_t)_r.col2.x;
 }
 
-int64_t joy_math_mat22f_abs_col2_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y)
+joy_fp_t joy_math_mat22f_abs_col2_y(joy_fp_t a_col1_x, joy_fp_t a_col1_y, joy_fp_t a_col2_x, joy_fp_t a_col2_y)
 {
         joy_mat22f_t a;
         a.col1.x = a_col1_x;
@@ -1138,7 +1138,7 @@ int64_t joy_math_mat22f_abs_col2_y(int64_t a_col1_x, int64_t a_col1_y, int64_t a
         a.col2.y = a_col2_y;
         joy_mat22f_t _r;
         _r = mat22f_abs(a);
-        return (int64_t)_r.col2.y;
+        return (joy_fp_t)_r.col2.y;
 }
 
 float joy_math_ft_from_float(float x)
@@ -2481,7 +2481,7 @@ float joy_math_ft_radians(float degrees)
         return (float)ft_radians(degrees);
 }
 
-int32_t joy_math_fp_floor_to_int(int64_t value)
+int32_t joy_math_fp_floor_to_int(joy_fp_t value)
 {
         return (int32_t)fp_floor_to_int(value);
 }

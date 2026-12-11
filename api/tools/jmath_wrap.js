@@ -34,9 +34,11 @@ const PATHS = {
   outH: OUTH, outC: OUTC, includeLine: INCLUDE_LINE,
 };
 
-/* 只映射到 emit_thunks.js / emit_cs.js 都认识的 C 类型。 */
+/* 只映射到 emit_thunks.js / emit_cs.js 都认识的 C 类型。
+ * joy_fp_t 保留原拼写：C# 生成物据此把定点数显示成 Fp 别名，而不是普通 long。
+ * 它只是 jmath.h 的宏（= int64_t），ABI 完全一致。 */
 const SCALARS = {
-  'joy_fp_t': 'int64_t',
+  'joy_fp_t': 'joy_fp_t',
   'joy_ft_t': 'float',
   'float': 'float',
   'double': 'double',
