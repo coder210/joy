@@ -10903,3184 +10903,1322 @@ static void shim_joy_core_gamepad_close_all(void* _jv_ctx)
 
 static int64_t shim_joy_math_fp_from_float(void* _jv_ctx, float a)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_r = joy_api_call("joy_math_fp_from_float", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_from_float(a);
 }
 
 static float shim_joy_math_fp_to_float(void* _jv_ctx, int64_t a)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_r = joy_api_call("joy_math_fp_to_float", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_fp_to_float(a);
 }
 
 static int64_t shim_joy_math_fp_from_uint(void* _jv_ctx, uint32_t a)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_u32(a);
-        _jv_r = joy_api_call("joy_math_fp_from_uint", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_from_uint(a);
 }
 
 static int64_t shim_joy_math_fp_from_int(void* _jv_ctx, int32_t a)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i32(a);
-        _jv_r = joy_api_call("joy_math_fp_from_int", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_from_int(a);
 }
 
 static int64_t shim_joy_math_fp_from_fraction(void* _jv_ctx, uint32_t a)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_u32(a);
-        _jv_r = joy_api_call("joy_math_fp_from_fraction", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_from_fraction(a);
 }
 
 static int64_t shim_joy_math_fp_min_value(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_fp_min_value", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_min_value();
 }
 
 static int64_t shim_joy_math_fp_max_value(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_fp_max_value", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_max_value();
 }
 
 static int64_t shim_joy_math_fp_add(void* _jv_ctx, int64_t a, int64_t b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_args[1] = joy_v_i64(b);
-        _jv_r = joy_api_call("joy_math_fp_add", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_add(a, b);
 }
 
 static int64_t shim_joy_math_fp_sub(void* _jv_ctx, int64_t a, int64_t b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_args[1] = joy_v_i64(b);
-        _jv_r = joy_api_call("joy_math_fp_sub", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_sub(a, b);
 }
 
 static int64_t shim_joy_math_fp_zero(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_fp_zero", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_zero();
 }
 
 static int64_t shim_joy_math_fp_half(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_fp_half", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_half();
 }
 
 static int64_t shim_joy_math_fp_one(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_fp_one", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_one();
 }
 
 static int64_t shim_joy_math_fp_pi(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_fp_pi", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_pi();
 }
 
 static int64_t shim_joy_math_fp_max(void* _jv_ctx, int64_t a, int64_t b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_args[1] = joy_v_i64(b);
-        _jv_r = joy_api_call("joy_math_fp_max", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_max(a, b);
 }
 
 static int64_t shim_joy_math_fp_min(void* _jv_ctx, int64_t a, int64_t b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_args[1] = joy_v_i64(b);
-        _jv_r = joy_api_call("joy_math_fp_min", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_min(a, b);
 }
 
 static int64_t shim_joy_math_fp_pow2(void* _jv_ctx, int64_t x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_pow2", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_pow2(x);
 }
 
 static int32_t shim_joy_math_fp_sign(void* _jv_ctx, int64_t x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_sign", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int32_t)0;
-        return (int32_t) _jv_r.as.i32;
+        return (int32_t)joy_math_fp_sign(x);
 }
 
 static int64_t shim_joy_math_fp_clamp(void* _jv_ctx, int64_t a, int64_t low, int64_t high)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_args[1] = joy_v_i64(low);
-        _jv_args[2] = joy_v_i64(high);
-        _jv_r = joy_api_call("joy_math_fp_clamp", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_clamp(a, low, high);
 }
 
 static int64_t shim_joy_math_fp_lerp(void* _jv_ctx, int64_t a, int64_t b, int64_t t)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_args[1] = joy_v_i64(b);
-        _jv_args[2] = joy_v_i64(t);
-        _jv_r = joy_api_call("joy_math_fp_lerp", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_lerp(a, b, t);
 }
 
 static int64_t shim_joy_math_vec2f_negate_x(void* _jv_ctx, int64_t a_x, int64_t a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2f_negate_x", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_negate_x(a_x, a_y);
 }
 
 static int64_t shim_joy_math_vec2f_negate_y(void* _jv_ctx, int64_t a_x, int64_t a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2f_negate_y", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_negate_y(a_x, a_y);
 }
 
 static int64_t shim_joy_math_vec2f_dot(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2f_dot", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_dot(a_x, a_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_vec2f_cross(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2f_cross", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_cross(a_x, a_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_vec2f_cross2_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec2f_cross2_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_cross2_x(a_x, a_y, s);
 }
 
 static int64_t shim_joy_math_vec2f_cross2_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec2f_cross2_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_cross2_y(a_x, a_y, s);
 }
 
 static int64_t shim_joy_math_vec2f_cross3_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec2f_cross3_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_cross3_x(a_x, a_y, s);
 }
 
 static int64_t shim_joy_math_vec2f_cross3_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec2f_cross3_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_cross3_y(a_x, a_y, s);
 }
 
 static int64_t shim_joy_math_vec2f_add_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2f_add_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_add_x(a_x, a_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_vec2f_add_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2f_add_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_add_y(a_x, a_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_vec2f_sub_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2f_sub_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_sub_x(a_x, a_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_vec2f_sub_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2f_sub_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_sub_y(a_x, a_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_vec2f_scale_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec2f_scale_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_scale_x(a_x, a_y, s);
 }
 
 static int64_t shim_joy_math_vec2f_scale_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec2f_scale_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_scale_y(a_x, a_y, s);
 }
 
 static int64_t shim_joy_math_vec2f_abs_x(void* _jv_ctx, int64_t a_x, int64_t a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2f_abs_x", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_abs_x(a_x, a_y);
 }
 
 static int64_t shim_joy_math_vec2f_abs_y(void* _jv_ctx, int64_t a_x, int64_t a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2f_abs_y", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_abs_y(a_x, a_y);
 }
 
 static int64_t shim_joy_math_vec2f_length_squared(void* _jv_ctx, int64_t a_x, int64_t a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2f_length_squared", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_length_squared(a_x, a_y);
 }
 
 static int64_t shim_joy_math_vec2f_length(void* _jv_ctx, int64_t a_x, int64_t a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2f_length", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_length(a_x, a_y);
 }
 
 static int64_t shim_joy_math_vec2f_normalize_x(void* _jv_ctx, int64_t a_x, int64_t a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2f_normalize_x", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_normalize_x(a_x, a_y);
 }
 
 static int64_t shim_joy_math_vec2f_normalize_y(void* _jv_ctx, int64_t a_x, int64_t a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2f_normalize_y", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_normalize_y(a_x, a_y);
 }
 
 static int64_t shim_joy_math_vec2f_normal_x(void* _jv_ctx, int64_t v_x, int64_t v_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(v_x);
-        _jv_args[1] = joy_v_i64(v_y);
-        _jv_r = joy_api_call("joy_math_vec2f_normal_x", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_normal_x(v_x, v_y);
 }
 
 static int64_t shim_joy_math_vec2f_normal_y(void* _jv_ctx, int64_t v_x, int64_t v_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(v_x);
-        _jv_args[1] = joy_v_i64(v_y);
-        _jv_r = joy_api_call("joy_math_vec2f_normal_y", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_normal_y(v_x, v_y);
 }
 
 static int64_t shim_joy_math_vec2f_rotate_x(void* _jv_ctx, int64_t v_x, int64_t v_y, int64_t angle)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(v_x);
-        _jv_args[1] = joy_v_i64(v_y);
-        _jv_args[2] = joy_v_i64(angle);
-        _jv_r = joy_api_call("joy_math_vec2f_rotate_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_rotate_x(v_x, v_y, angle);
 }
 
 static int64_t shim_joy_math_vec2f_rotate_y(void* _jv_ctx, int64_t v_x, int64_t v_y, int64_t angle)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(v_x);
-        _jv_args[1] = joy_v_i64(v_y);
-        _jv_args[2] = joy_v_i64(angle);
-        _jv_r = joy_api_call("joy_math_vec2f_rotate_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_rotate_y(v_x, v_y, angle);
 }
 
 static int64_t shim_joy_math_vec2f_lerp_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y, int64_t t)
 {
-        joy_value_t _jv_args[5];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_args[4] = joy_v_i64(t);
-        _jv_r = joy_api_call("joy_math_vec2f_lerp_x", _jv_args, 5, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_lerp_x(a_x, a_y, b_x, b_y, t);
 }
 
 static int64_t shim_joy_math_vec2f_lerp_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y, int64_t t)
 {
-        joy_value_t _jv_args[5];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_args[4] = joy_v_i64(t);
-        _jv_r = joy_api_call("joy_math_vec2f_lerp_y", _jv_args, 5, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_lerp_y(a_x, a_y, b_x, b_y, t);
 }
 
 static int64_t shim_joy_math_vec2f_distance(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(b_x);
-        _jv_args[3] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2f_distance", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec2f_distance(a_x, a_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_vec3f_negate_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_negate_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_negate_x(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_negate_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_negate_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_negate_y(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_negate_z(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_negate_z", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_negate_z(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_add_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_add_x", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_add_x(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_add_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_add_y", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_add_y(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_add_z(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_add_z", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_add_z(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_sub_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_sub_x", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_sub_x(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_sub_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_sub_y", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_sub_y(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_sub_z(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_sub_z", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_sub_z(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_scale_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec3f_scale_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_scale_x(a_x, a_y, a_z, s);
 }
 
 static int64_t shim_joy_math_vec3f_scale_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec3f_scale_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_scale_y(a_x, a_y, a_z, s);
 }
 
 static int64_t shim_joy_math_vec3f_scale_z(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(s);
-        _jv_r = joy_api_call("joy_math_vec3f_scale_z", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_scale_z(a_x, a_y, a_z, s);
 }
 
 static int64_t shim_joy_math_vec3f_abs_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_abs_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_abs_x(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_abs_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_abs_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_abs_y(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_abs_z(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_abs_z", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_abs_z(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_dot(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_dot", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_dot(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_cross_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_cross_x", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_cross_x(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_cross_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_cross_y", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_cross_y(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_cross_z(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_cross_z", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_cross_z(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_vec3f_square_length(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_square_length", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_square_length(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_length(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_length", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_length(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_normalize_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_normalize_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_normalize_x(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_normalize_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_normalize_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_normalize_y(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_normalize_z(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3f_normalize_z", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_normalize_z(a_x, a_y, a_z);
 }
 
 static int64_t shim_joy_math_vec3f_lerp_x(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z, int64_t t)
 {
-        joy_value_t _jv_args[7];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_args[6] = joy_v_i64(t);
-        _jv_r = joy_api_call("joy_math_vec3f_lerp_x", _jv_args, 7, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_lerp_x(a_x, a_y, a_z, b_x, b_y, b_z, t);
 }
 
 static int64_t shim_joy_math_vec3f_lerp_y(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z, int64_t t)
 {
-        joy_value_t _jv_args[7];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_args[6] = joy_v_i64(t);
-        _jv_r = joy_api_call("joy_math_vec3f_lerp_y", _jv_args, 7, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_lerp_y(a_x, a_y, a_z, b_x, b_y, b_z, t);
 }
 
 static int64_t shim_joy_math_vec3f_lerp_z(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z, int64_t t)
 {
-        joy_value_t _jv_args[7];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_args[6] = joy_v_i64(t);
-        _jv_r = joy_api_call("joy_math_vec3f_lerp_z", _jv_args, 7, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_lerp_z(a_x, a_y, a_z, b_x, b_y, b_z, t);
 }
 
 static int64_t shim_joy_math_vec3f_distance(void* _jv_ctx, int64_t a_x, int64_t a_y, int64_t a_z, int64_t b_x, int64_t b_y, int64_t b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_x);
-        _jv_args[1] = joy_v_i64(a_y);
-        _jv_args[2] = joy_v_i64(a_z);
-        _jv_args[3] = joy_v_i64(b_x);
-        _jv_args[4] = joy_v_i64(b_y);
-        _jv_args[5] = joy_v_i64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3f_distance", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_vec3f_distance(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static int64_t shim_joy_math_mat22f_mul_vec2f_x(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_x);
-        _jv_args[5] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_mat22f_mul_vec2f_x", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_vec2f_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_mat22f_mul_vec2f_y(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_x, int64_t b_y)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_x);
-        _jv_args[5] = joy_v_i64(b_y);
-        _jv_r = joy_api_call("joy_math_mat22f_mul_vec2f_y", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_vec2f_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
 }
 
 static int64_t shim_joy_math_mat22f_rotate_col1_x(void* _jv_ctx, int64_t angle)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(angle);
-        _jv_r = joy_api_call("joy_math_mat22f_rotate_col1_x", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_rotate_col1_x(angle);
 }
 
 static int64_t shim_joy_math_mat22f_rotate_col1_y(void* _jv_ctx, int64_t angle)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(angle);
-        _jv_r = joy_api_call("joy_math_mat22f_rotate_col1_y", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_rotate_col1_y(angle);
 }
 
 static int64_t shim_joy_math_mat22f_rotate_col2_x(void* _jv_ctx, int64_t angle)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(angle);
-        _jv_r = joy_api_call("joy_math_mat22f_rotate_col2_x", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_rotate_col2_x(angle);
 }
 
 static int64_t shim_joy_math_mat22f_rotate_col2_y(void* _jv_ctx, int64_t angle)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(angle);
-        _jv_r = joy_api_call("joy_math_mat22f_rotate_col2_y", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_rotate_col2_y(angle);
 }
 
 static int64_t shim_joy_math_mat22f_transpose_col1_x(void* _jv_ctx, int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(m_col1_x);
-        _jv_args[1] = joy_v_i64(m_col1_y);
-        _jv_args[2] = joy_v_i64(m_col2_x);
-        _jv_args[3] = joy_v_i64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_transpose_col1_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_transpose_col1_x(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_transpose_col1_y(void* _jv_ctx, int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(m_col1_x);
-        _jv_args[1] = joy_v_i64(m_col1_y);
-        _jv_args[2] = joy_v_i64(m_col2_x);
-        _jv_args[3] = joy_v_i64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_transpose_col1_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_transpose_col1_y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_transpose_col2_x(void* _jv_ctx, int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(m_col1_x);
-        _jv_args[1] = joy_v_i64(m_col1_y);
-        _jv_args[2] = joy_v_i64(m_col2_x);
-        _jv_args[3] = joy_v_i64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_transpose_col2_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_transpose_col2_x(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_transpose_col2_y(void* _jv_ctx, int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(m_col1_x);
-        _jv_args[1] = joy_v_i64(m_col1_y);
-        _jv_args[2] = joy_v_i64(m_col2_x);
-        _jv_args[3] = joy_v_i64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_transpose_col2_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_transpose_col2_y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_invert_col1_x(void* _jv_ctx, int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(m_col1_x);
-        _jv_args[1] = joy_v_i64(m_col1_y);
-        _jv_args[2] = joy_v_i64(m_col2_x);
-        _jv_args[3] = joy_v_i64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_invert_col1_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_invert_col1_x(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_invert_col1_y(void* _jv_ctx, int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(m_col1_x);
-        _jv_args[1] = joy_v_i64(m_col1_y);
-        _jv_args[2] = joy_v_i64(m_col2_x);
-        _jv_args[3] = joy_v_i64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_invert_col1_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_invert_col1_y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_invert_col2_x(void* _jv_ctx, int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(m_col1_x);
-        _jv_args[1] = joy_v_i64(m_col1_y);
-        _jv_args[2] = joy_v_i64(m_col2_x);
-        _jv_args[3] = joy_v_i64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_invert_col2_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_invert_col2_x(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_invert_col2_y(void* _jv_ctx, int64_t m_col1_x, int64_t m_col1_y, int64_t m_col2_x, int64_t m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(m_col1_x);
-        _jv_args[1] = joy_v_i64(m_col1_y);
-        _jv_args[2] = joy_v_i64(m_col2_x);
-        _jv_args[3] = joy_v_i64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_invert_col2_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_invert_col2_y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_add_col1_x(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_col1_x);
-        _jv_args[5] = joy_v_i64(b_col1_y);
-        _jv_args[6] = joy_v_i64(b_col2_x);
-        _jv_args[7] = joy_v_i64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_add_col1_x", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_add_col1_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_add_col1_y(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_col1_x);
-        _jv_args[5] = joy_v_i64(b_col1_y);
-        _jv_args[6] = joy_v_i64(b_col2_x);
-        _jv_args[7] = joy_v_i64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_add_col1_y", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_add_col1_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_add_col2_x(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_col1_x);
-        _jv_args[5] = joy_v_i64(b_col1_y);
-        _jv_args[6] = joy_v_i64(b_col2_x);
-        _jv_args[7] = joy_v_i64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_add_col2_x", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_add_col2_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_add_col2_y(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_col1_x);
-        _jv_args[5] = joy_v_i64(b_col1_y);
-        _jv_args[6] = joy_v_i64(b_col2_x);
-        _jv_args[7] = joy_v_i64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_add_col2_y", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_add_col2_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_mul_col1_x(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_col1_x);
-        _jv_args[5] = joy_v_i64(b_col1_y);
-        _jv_args[6] = joy_v_i64(b_col2_x);
-        _jv_args[7] = joy_v_i64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_mul_col1_x", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_col1_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_mul_col1_y(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_col1_x);
-        _jv_args[5] = joy_v_i64(b_col1_y);
-        _jv_args[6] = joy_v_i64(b_col2_x);
-        _jv_args[7] = joy_v_i64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_mul_col1_y", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_col1_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_mul_col2_x(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_col1_x);
-        _jv_args[5] = joy_v_i64(b_col1_y);
-        _jv_args[6] = joy_v_i64(b_col2_x);
-        _jv_args[7] = joy_v_i64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_mul_col2_x", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_col2_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_mul_col2_y(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y, int64_t b_col1_x, int64_t b_col1_y, int64_t b_col2_x, int64_t b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_args[4] = joy_v_i64(b_col1_x);
-        _jv_args[5] = joy_v_i64(b_col1_y);
-        _jv_args[6] = joy_v_i64(b_col2_x);
-        _jv_args[7] = joy_v_i64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_mul_col2_y", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_col2_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_abs_col1_x(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_abs_col1_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_abs_col1_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_abs_col1_y(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_abs_col1_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_abs_col1_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_abs_col2_x(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_abs_col2_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_abs_col2_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
 }
 
 static int64_t shim_joy_math_mat22f_abs_col2_y(void* _jv_ctx, int64_t a_col1_x, int64_t a_col1_y, int64_t a_col2_x, int64_t a_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a_col1_x);
-        _jv_args[1] = joy_v_i64(a_col1_y);
-        _jv_args[2] = joy_v_i64(a_col2_x);
-        _jv_args[3] = joy_v_i64(a_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22f_abs_col2_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_mat22f_abs_col2_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
 }
 
 static float shim_joy_math_ft_from_float(void* _jv_ctx, float x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_from_float", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_from_float(x);
 }
 
 static float shim_joy_math_ft_to_float(void* _jv_ctx, float x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_to_float", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_to_float(x);
 }
 
 static float shim_joy_math_ft_min_value(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_ft_min_value", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_min_value();
 }
 
 static float shim_joy_math_ft_max_value(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_ft_max_value", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_max_value();
 }
 
 static float shim_joy_math_ft_add(void* _jv_ctx, float a, float b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_args[1] = joy_v_f64(b);
-        _jv_r = joy_api_call("joy_math_ft_add", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_add(a, b);
 }
 
 static float shim_joy_math_ft_sub(void* _jv_ctx, float a, float b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_args[1] = joy_v_f64(b);
-        _jv_r = joy_api_call("joy_math_ft_sub", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_sub(a, b);
 }
 
 static float shim_joy_math_ft_mul(void* _jv_ctx, float a, float b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_args[1] = joy_v_f64(b);
-        _jv_r = joy_api_call("joy_math_ft_mul", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_mul(a, b);
 }
 
 static float shim_joy_math_ft_div(void* _jv_ctx, float a, float b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_args[1] = joy_v_f64(b);
-        _jv_r = joy_api_call("joy_math_ft_div", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_div(a, b);
 }
 
 static float shim_joy_math_ft_abs(void* _jv_ctx, float x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_abs", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_abs(x);
 }
 
 static float shim_joy_math_ft_sqrt(void* _jv_ctx, float x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_sqrt", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_sqrt(x);
 }
 
 static float shim_joy_math_ft_sin(void* _jv_ctx, float x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_sin", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_sin(x);
 }
 
 static float shim_joy_math_ft_cos(void* _jv_ctx, float x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_cos", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_cos(x);
 }
 
 static float shim_joy_math_ft_atan2(void* _jv_ctx, float y, float x)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(y);
-        _jv_args[1] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_atan2", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_atan2(y, x);
 }
 
 static float shim_joy_math_ft_zero(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_ft_zero", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_zero();
 }
 
 static float shim_joy_math_ft_half(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_ft_half", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_half();
 }
 
 static float shim_joy_math_ft_one(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_ft_one", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_one();
 }
 
 static float shim_joy_math_ft_pi(void* _jv_ctx)
 {
-        joy_value_t* _jv_args = NULL;
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_r = joy_api_call("joy_math_ft_pi", _jv_args, 0, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_pi();
 }
 
 static float shim_joy_math_ft_max(void* _jv_ctx, float a, float b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_args[1] = joy_v_f64(b);
-        _jv_r = joy_api_call("joy_math_ft_max", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_max(a, b);
 }
 
 static float shim_joy_math_ft_min(void* _jv_ctx, float a, float b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_args[1] = joy_v_f64(b);
-        _jv_r = joy_api_call("joy_math_ft_min", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_min(a, b);
 }
 
 static float shim_joy_math_ft_pow2(void* _jv_ctx, float x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_pow2", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_pow2(x);
 }
 
 static int32_t shim_joy_math_ft_sign(void* _jv_ctx, float x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(x);
-        _jv_r = joy_api_call("joy_math_ft_sign", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int32_t)0;
-        return (int32_t) _jv_r.as.i32;
+        return (int32_t)joy_math_ft_sign(x);
 }
 
 static float shim_joy_math_ft_clamp(void* _jv_ctx, float a, float low, float high)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_args[1] = joy_v_f64(low);
-        _jv_args[2] = joy_v_f64(high);
-        _jv_r = joy_api_call("joy_math_ft_clamp", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_clamp(a, low, high);
 }
 
 static float shim_joy_math_ft_lerp(void* _jv_ctx, float a, float b, float t)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a);
-        _jv_args[1] = joy_v_f64(b);
-        _jv_args[2] = joy_v_f64(t);
-        _jv_r = joy_api_call("joy_math_ft_lerp", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_lerp(a, b, t);
 }
 
 static float shim_joy_math_vec2_negate_x(void* _jv_ctx, float v_x, float v_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(v_x);
-        _jv_args[1] = joy_v_f64(v_y);
-        _jv_r = joy_api_call("joy_math_vec2_negate_x", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_negate_x(v_x, v_y);
 }
 
 static float shim_joy_math_vec2_negate_y(void* _jv_ctx, float v_x, float v_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(v_x);
-        _jv_args[1] = joy_v_f64(v_y);
-        _jv_r = joy_api_call("joy_math_vec2_negate_y", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_negate_y(v_x, v_y);
 }
 
 static float shim_joy_math_vec2_dot(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2_dot", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_dot(a_x, a_y, b_x, b_y);
 }
 
 static float shim_joy_math_vec2_cross(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2_cross", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_cross(a_x, a_y, b_x, b_y);
 }
 
 static float shim_joy_math_vec2_cross2_x(void* _jv_ctx, float a_x, float a_y, float s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec2_cross2_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_cross2_x(a_x, a_y, s);
 }
 
 static float shim_joy_math_vec2_cross2_y(void* _jv_ctx, float a_x, float a_y, float s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec2_cross2_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_cross2_y(a_x, a_y, s);
 }
 
 static float shim_joy_math_vec2_cross3_x(void* _jv_ctx, float s, float a_x, float a_y)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(s);
-        _jv_args[1] = joy_v_f64(a_x);
-        _jv_args[2] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_cross3_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_cross3_x(s, a_x, a_y);
 }
 
 static float shim_joy_math_vec2_cross3_y(void* _jv_ctx, float s, float a_x, float a_y)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(s);
-        _jv_args[1] = joy_v_f64(a_x);
-        _jv_args[2] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_cross3_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_cross3_y(s, a_x, a_y);
 }
 
 static float shim_joy_math_vec2_add_x(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2_add_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_add_x(a_x, a_y, b_x, b_y);
 }
 
 static float shim_joy_math_vec2_add_y(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2_add_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_add_y(a_x, a_y, b_x, b_y);
 }
 
 static float shim_joy_math_vec2_sub_x(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2_sub_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_sub_x(a_x, a_y, b_x, b_y);
 }
 
 static float shim_joy_math_vec2_sub_y(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2_sub_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_sub_y(a_x, a_y, b_x, b_y);
 }
 
 static float shim_joy_math_vec2_scale_x(void* _jv_ctx, float a_x, float a_y, float s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec2_scale_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_scale_x(a_x, a_y, s);
 }
 
 static float shim_joy_math_vec2_scale_y(void* _jv_ctx, float a_x, float a_y, float s)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec2_scale_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_scale_y(a_x, a_y, s);
 }
 
 static float shim_joy_math_vec2_abs_x(void* _jv_ctx, float a_x, float a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_abs_x", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_abs_x(a_x, a_y);
 }
 
 static float shim_joy_math_vec2_abs_y(void* _jv_ctx, float a_x, float a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_abs_y", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_abs_y(a_x, a_y);
 }
 
 static float shim_joy_math_vec2_length_squared(void* _jv_ctx, float a_x, float a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_length_squared", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_length_squared(a_x, a_y);
 }
 
 static float shim_joy_math_vec2_length(void* _jv_ctx, float a_x, float a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_length", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_length(a_x, a_y);
 }
 
 static float shim_joy_math_vec2_normalize_x(void* _jv_ctx, float a_x, float a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_normalize_x", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_normalize_x(a_x, a_y);
 }
 
 static float shim_joy_math_vec2_normalize_y(void* _jv_ctx, float a_x, float a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_normalize_y", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_normalize_y(a_x, a_y);
 }
 
 static float shim_joy_math_vec2_normal_x(void* _jv_ctx, float a_x, float a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_normal_x", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_normal_x(a_x, a_y);
 }
 
 static float shim_joy_math_vec2_normal_y(void* _jv_ctx, float a_x, float a_y)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_r = joy_api_call("joy_math_vec2_normal_y", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_normal_y(a_x, a_y);
 }
 
 static float shim_joy_math_vec2_rotate_x(void* _jv_ctx, float a_x, float a_y, float angle)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(angle);
-        _jv_r = joy_api_call("joy_math_vec2_rotate_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_rotate_x(a_x, a_y, angle);
 }
 
 static float shim_joy_math_vec2_rotate_y(void* _jv_ctx, float a_x, float a_y, float angle)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(angle);
-        _jv_r = joy_api_call("joy_math_vec2_rotate_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_rotate_y(a_x, a_y, angle);
 }
 
 static float shim_joy_math_vec2_lerp_x(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y, float t)
 {
-        joy_value_t _jv_args[5];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_args[4] = joy_v_f64(t);
-        _jv_r = joy_api_call("joy_math_vec2_lerp_x", _jv_args, 5, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_lerp_x(a_x, a_y, b_x, b_y, t);
 }
 
 static float shim_joy_math_vec2_lerp_y(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y, float t)
 {
-        joy_value_t _jv_args[5];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_args[4] = joy_v_f64(t);
-        _jv_r = joy_api_call("joy_math_vec2_lerp_y", _jv_args, 5, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_lerp_y(a_x, a_y, b_x, b_y, t);
 }
 
 static float shim_joy_math_vec2_distance(void* _jv_ctx, float a_x, float a_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(b_x);
-        _jv_args[3] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_vec2_distance", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec2_distance(a_x, a_y, b_x, b_y);
 }
 
 static float shim_joy_math_vec3_negate_x(void* _jv_ctx, float v_x, float v_y, float v_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(v_x);
-        _jv_args[1] = joy_v_f64(v_y);
-        _jv_args[2] = joy_v_f64(v_z);
-        _jv_r = joy_api_call("joy_math_vec3_negate_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_negate_x(v_x, v_y, v_z);
 }
 
 static float shim_joy_math_vec3_negate_y(void* _jv_ctx, float v_x, float v_y, float v_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(v_x);
-        _jv_args[1] = joy_v_f64(v_y);
-        _jv_args[2] = joy_v_f64(v_z);
-        _jv_r = joy_api_call("joy_math_vec3_negate_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_negate_y(v_x, v_y, v_z);
 }
 
 static float shim_joy_math_vec3_negate_z(void* _jv_ctx, float v_x, float v_y, float v_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(v_x);
-        _jv_args[1] = joy_v_f64(v_y);
-        _jv_args[2] = joy_v_f64(v_z);
-        _jv_r = joy_api_call("joy_math_vec3_negate_z", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_negate_z(v_x, v_y, v_z);
 }
 
 static float shim_joy_math_vec3_add_x(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_add_x", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_add_x(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_add_y(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_add_y", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_add_y(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_add_z(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_add_z", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_add_z(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_sub_x(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_sub_x", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_sub_x(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_sub_y(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_sub_y", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_sub_y(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_sub_z(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_sub_z", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_sub_z(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_scale_x(void* _jv_ctx, float a_x, float a_y, float a_z, float s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec3_scale_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_scale_x(a_x, a_y, a_z, s);
 }
 
 static float shim_joy_math_vec3_scale_y(void* _jv_ctx, float a_x, float a_y, float a_z, float s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec3_scale_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_scale_y(a_x, a_y, a_z, s);
 }
 
 static float shim_joy_math_vec3_scale_z(void* _jv_ctx, float a_x, float a_y, float a_z, float s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec3_scale_z", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_scale_z(a_x, a_y, a_z, s);
 }
 
 static float shim_joy_math_vec3_abs_x(void* _jv_ctx, float a_x, float a_y, float a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3_abs_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_abs_x(a_x, a_y, a_z);
 }
 
 static float shim_joy_math_vec3_abs_y(void* _jv_ctx, float a_x, float a_y, float a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3_abs_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_abs_y(a_x, a_y, a_z);
 }
 
 static float shim_joy_math_vec3_abs_z(void* _jv_ctx, float a_x, float a_y, float a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3_abs_z", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_abs_z(a_x, a_y, a_z);
 }
 
 static float shim_joy_math_vec3_dot(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_dot", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_dot(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_cross_x(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_cross_x", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_cross_x(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_cross_y(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_cross_y", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_cross_y(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_cross_z(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_cross_z", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_cross_z(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_vec3_square_length(void* _jv_ctx, float a_x, float a_y, float a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3_square_length", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_square_length(a_x, a_y, a_z);
 }
 
 static float shim_joy_math_vec3_length(void* _jv_ctx, float a_x, float a_y, float a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3_length", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_length(a_x, a_y, a_z);
 }
 
 static float shim_joy_math_vec3_normalize_x(void* _jv_ctx, float a_x, float a_y, float a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3_normalize_x", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_normalize_x(a_x, a_y, a_z);
 }
 
 static float shim_joy_math_vec3_normalize_y(void* _jv_ctx, float a_x, float a_y, float a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3_normalize_y", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_normalize_y(a_x, a_y, a_z);
 }
 
 static float shim_joy_math_vec3_normalize_z(void* _jv_ctx, float a_x, float a_y, float a_z)
 {
-        joy_value_t _jv_args[3];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_r = joy_api_call("joy_math_vec3_normalize_z", _jv_args, 3, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_normalize_z(a_x, a_y, a_z);
 }
 
 static float shim_joy_math_vec3_lerp_x(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
 {
-        joy_value_t _jv_args[7];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_args[6] = joy_v_f64(t);
-        _jv_r = joy_api_call("joy_math_vec3_lerp_x", _jv_args, 7, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_lerp_x(a_x, a_y, a_z, b_x, b_y, b_z, t);
 }
 
 static float shim_joy_math_vec3_lerp_y(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
 {
-        joy_value_t _jv_args[7];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_args[6] = joy_v_f64(t);
-        _jv_r = joy_api_call("joy_math_vec3_lerp_y", _jv_args, 7, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_lerp_y(a_x, a_y, a_z, b_x, b_y, b_z, t);
 }
 
 static float shim_joy_math_vec3_lerp_z(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z, float t)
 {
-        joy_value_t _jv_args[7];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_args[6] = joy_v_f64(t);
-        _jv_r = joy_api_call("joy_math_vec3_lerp_z", _jv_args, 7, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_lerp_z(a_x, a_y, a_z, b_x, b_y, b_z, t);
 }
 
 static float shim_joy_math_vec3_distance(void* _jv_ctx, float a_x, float a_y, float a_z, float b_x, float b_y, float b_z)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(b_x);
-        _jv_args[4] = joy_v_f64(b_y);
-        _jv_args[5] = joy_v_f64(b_z);
-        _jv_r = joy_api_call("joy_math_vec3_distance", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_distance(a_x, a_y, a_z, b_x, b_y, b_z);
 }
 
 static float shim_joy_math_mat22_mul_vec2_x(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_x);
-        _jv_args[5] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_mat22_mul_vec2_x", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_mul_vec2_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
 }
 
 static float shim_joy_math_mat22_mul_vec2_y(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_x, float b_y)
 {
-        joy_value_t _jv_args[6];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_x);
-        _jv_args[5] = joy_v_f64(b_y);
-        _jv_r = joy_api_call("joy_math_mat22_mul_vec2_y", _jv_args, 6, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_mul_vec2_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_x, b_y);
 }
 
 static float shim_joy_math_mat22_rotate_col1_x(void* _jv_ctx, float angle)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(angle);
-        _jv_r = joy_api_call("joy_math_mat22_rotate_col1_x", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_rotate_col1_x(angle);
 }
 
 static float shim_joy_math_mat22_rotate_col1_y(void* _jv_ctx, float angle)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(angle);
-        _jv_r = joy_api_call("joy_math_mat22_rotate_col1_y", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_rotate_col1_y(angle);
 }
 
 static float shim_joy_math_mat22_rotate_col2_x(void* _jv_ctx, float angle)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(angle);
-        _jv_r = joy_api_call("joy_math_mat22_rotate_col2_x", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_rotate_col2_x(angle);
 }
 
 static float shim_joy_math_mat22_rotate_col2_y(void* _jv_ctx, float angle)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(angle);
-        _jv_r = joy_api_call("joy_math_mat22_rotate_col2_y", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_rotate_col2_y(angle);
 }
 
 static float shim_joy_math_mat22_transpose_col1_x(void* _jv_ctx, float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(m_col1_x);
-        _jv_args[1] = joy_v_f64(m_col1_y);
-        _jv_args[2] = joy_v_f64(m_col2_x);
-        _jv_args[3] = joy_v_f64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_transpose_col1_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_transpose_col1_x(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static float shim_joy_math_mat22_transpose_col1_y(void* _jv_ctx, float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(m_col1_x);
-        _jv_args[1] = joy_v_f64(m_col1_y);
-        _jv_args[2] = joy_v_f64(m_col2_x);
-        _jv_args[3] = joy_v_f64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_transpose_col1_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_transpose_col1_y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static float shim_joy_math_mat22_transpose_col2_x(void* _jv_ctx, float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(m_col1_x);
-        _jv_args[1] = joy_v_f64(m_col1_y);
-        _jv_args[2] = joy_v_f64(m_col2_x);
-        _jv_args[3] = joy_v_f64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_transpose_col2_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_transpose_col2_x(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static float shim_joy_math_mat22_transpose_col2_y(void* _jv_ctx, float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(m_col1_x);
-        _jv_args[1] = joy_v_f64(m_col1_y);
-        _jv_args[2] = joy_v_f64(m_col2_x);
-        _jv_args[3] = joy_v_f64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_transpose_col2_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_transpose_col2_y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static float shim_joy_math_mat22_invert_col1_x(void* _jv_ctx, float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(m_col1_x);
-        _jv_args[1] = joy_v_f64(m_col1_y);
-        _jv_args[2] = joy_v_f64(m_col2_x);
-        _jv_args[3] = joy_v_f64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_invert_col1_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_invert_col1_x(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static float shim_joy_math_mat22_invert_col1_y(void* _jv_ctx, float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(m_col1_x);
-        _jv_args[1] = joy_v_f64(m_col1_y);
-        _jv_args[2] = joy_v_f64(m_col2_x);
-        _jv_args[3] = joy_v_f64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_invert_col1_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_invert_col1_y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static float shim_joy_math_mat22_invert_col2_x(void* _jv_ctx, float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(m_col1_x);
-        _jv_args[1] = joy_v_f64(m_col1_y);
-        _jv_args[2] = joy_v_f64(m_col2_x);
-        _jv_args[3] = joy_v_f64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_invert_col2_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_invert_col2_x(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static float shim_joy_math_mat22_invert_col2_y(void* _jv_ctx, float m_col1_x, float m_col1_y, float m_col2_x, float m_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(m_col1_x);
-        _jv_args[1] = joy_v_f64(m_col1_y);
-        _jv_args[2] = joy_v_f64(m_col2_x);
-        _jv_args[3] = joy_v_f64(m_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_invert_col2_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_invert_col2_y(m_col1_x, m_col1_y, m_col2_x, m_col2_y);
 }
 
 static float shim_joy_math_mat22_add_col1_x(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_col1_x);
-        _jv_args[5] = joy_v_f64(b_col1_y);
-        _jv_args[6] = joy_v_f64(b_col2_x);
-        _jv_args[7] = joy_v_f64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_add_col1_x", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_add_col1_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static float shim_joy_math_mat22_add_col1_y(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_col1_x);
-        _jv_args[5] = joy_v_f64(b_col1_y);
-        _jv_args[6] = joy_v_f64(b_col2_x);
-        _jv_args[7] = joy_v_f64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_add_col1_y", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_add_col1_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static float shim_joy_math_mat22_add_col2_x(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_col1_x);
-        _jv_args[5] = joy_v_f64(b_col1_y);
-        _jv_args[6] = joy_v_f64(b_col2_x);
-        _jv_args[7] = joy_v_f64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_add_col2_x", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_add_col2_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static float shim_joy_math_mat22_add_col2_y(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_col1_x);
-        _jv_args[5] = joy_v_f64(b_col1_y);
-        _jv_args[6] = joy_v_f64(b_col2_x);
-        _jv_args[7] = joy_v_f64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_add_col2_y", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_add_col2_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static float shim_joy_math_mat22_mul_col1_x(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_col1_x);
-        _jv_args[5] = joy_v_f64(b_col1_y);
-        _jv_args[6] = joy_v_f64(b_col2_x);
-        _jv_args[7] = joy_v_f64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_mul_col1_x", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_mul_col1_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static float shim_joy_math_mat22_mul_col1_y(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_col1_x);
-        _jv_args[5] = joy_v_f64(b_col1_y);
-        _jv_args[6] = joy_v_f64(b_col2_x);
-        _jv_args[7] = joy_v_f64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_mul_col1_y", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_mul_col1_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static float shim_joy_math_mat22_mul_col2_x(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_col1_x);
-        _jv_args[5] = joy_v_f64(b_col1_y);
-        _jv_args[6] = joy_v_f64(b_col2_x);
-        _jv_args[7] = joy_v_f64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_mul_col2_x", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_mul_col2_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static float shim_joy_math_mat22_mul_col2_y(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y, float b_col1_x, float b_col1_y, float b_col2_x, float b_col2_y)
 {
-        joy_value_t _jv_args[8];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_args[4] = joy_v_f64(b_col1_x);
-        _jv_args[5] = joy_v_f64(b_col1_y);
-        _jv_args[6] = joy_v_f64(b_col2_x);
-        _jv_args[7] = joy_v_f64(b_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_mul_col2_y", _jv_args, 8, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_mul_col2_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y, b_col1_x, b_col1_y, b_col2_x, b_col2_y);
 }
 
 static float shim_joy_math_mat22_abs_col1_x(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_abs_col1_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_abs_col1_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
 }
 
 static float shim_joy_math_mat22_abs_col1_y(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_abs_col1_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_abs_col1_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
 }
 
 static float shim_joy_math_mat22_abs_col2_x(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_abs_col2_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_abs_col2_x(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
 }
 
 static float shim_joy_math_mat22_abs_col2_y(void* _jv_ctx, float a_col1_x, float a_col1_y, float a_col2_x, float a_col2_y)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_col1_x);
-        _jv_args[1] = joy_v_f64(a_col1_y);
-        _jv_args[2] = joy_v_f64(a_col2_x);
-        _jv_args[3] = joy_v_f64(a_col2_y);
-        _jv_r = joy_api_call("joy_math_mat22_abs_col2_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_mat22_abs_col2_y(a_col1_x, a_col1_y, a_col2_x, a_col2_y);
 }
 
 static float shim_joy_math_vec3_div_x(void* _jv_ctx, float a_x, float a_y, float a_z, float s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec3_div_x", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_div_x(a_x, a_y, a_z, s);
 }
 
 static float shim_joy_math_vec3_div_y(void* _jv_ctx, float a_x, float a_y, float a_z, float s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec3_div_y", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_div_y(a_x, a_y, a_z, s);
 }
 
 static float shim_joy_math_vec3_div_z(void* _jv_ctx, float a_x, float a_y, float a_z, float s)
 {
-        joy_value_t _jv_args[4];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(a_x);
-        _jv_args[1] = joy_v_f64(a_y);
-        _jv_args[2] = joy_v_f64(a_z);
-        _jv_args[3] = joy_v_f64(s);
-        _jv_r = joy_api_call("joy_math_vec3_div_z", _jv_args, 4, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_vec3_div_z(a_x, a_y, a_z, s);
 }
 
 static float shim_joy_math_ft_radians(void* _jv_ctx, float degrees)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_f64(degrees);
-        _jv_r = joy_api_call("joy_math_ft_radians", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_F64) return (float)0;
-        return (float) _jv_r.as.f64;
+        return (float)joy_math_ft_radians(degrees);
 }
 
 static int64_t shim_joy_math_fp_mul(void* _jv_ctx, int64_t a, int64_t b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_args[1] = joy_v_i64(b);
-        _jv_r = joy_api_call("joy_math_fp_mul", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_mul(a, b);
 }
 
 static int64_t shim_joy_math_fp_div(void* _jv_ctx, int64_t a, int64_t b)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(a);
-        _jv_args[1] = joy_v_i64(b);
-        _jv_r = joy_api_call("joy_math_fp_div", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_div(a, b);
 }
 
 static int64_t shim_joy_math_fp_abs(void* _jv_ctx, int64_t x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_abs", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_abs(x);
 }
 
 static int64_t shim_joy_math_fp_sqrt(void* _jv_ctx, int64_t x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_sqrt", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_sqrt(x);
 }
 
 static int64_t shim_joy_math_fp_sin(void* _jv_ctx, int64_t x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_sin", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_sin(x);
 }
 
 static int64_t shim_joy_math_fp_cos(void* _jv_ctx, int64_t x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_cos", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_cos(x);
 }
 
 static int64_t shim_joy_math_fp_round(void* _jv_ctx, int64_t value)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(value);
-        _jv_r = joy_api_call("joy_math_fp_round", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_round(value);
 }
 
 static int64_t shim_joy_math_fp_atan(void* _jv_ctx, int64_t z)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(z);
-        _jv_r = joy_api_call("joy_math_fp_atan", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_atan(z);
 }
 
 static int64_t shim_joy_math_fp_atan2(void* _jv_ctx, int64_t y, int64_t x)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(y);
-        _jv_args[1] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_atan2", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_atan2(y, x);
 }
 
 static int64_t shim_joy_math_fp_exp(void* _jv_ctx, int64_t x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_exp", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_exp(x);
 }
 
 static int64_t shim_joy_math_fp_ln(void* _jv_ctx, int64_t x)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(x);
-        _jv_r = joy_api_call("joy_math_fp_ln", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_ln(x);
 }
 
 static int64_t shim_joy_math_fp_pow(void* _jv_ctx, int64_t b, int64_t exp)
 {
-        joy_value_t _jv_args[2];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(b);
-        _jv_args[1] = joy_v_i64(exp);
-        _jv_r = joy_api_call("joy_math_fp_pow", _jv_args, 2, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I64) return (int64_t)0;
-        return (joy_fp_t) _jv_r.as.i64;
+        return (int64_t)joy_math_fp_pow(b, exp);
 }
 
 static JoyLib shim_joy_core_lib_load(void* _jv_ctx, const char* path)
@@ -15027,14 +13165,8 @@ static void shim_joy_r2d_combobox_input_backspace(void* _jv_ctx, ComboboxInput c
 
 static int32_t shim_joy_math_fp_floor_to_int(void* _jv_ctx, int64_t value)
 {
-        joy_value_t _jv_args[1];
-        joy_value_t _jv_r;
-        joy_status_t _jv_st = JOY_OK;
         (void)_jv_ctx;
-        _jv_args[0] = joy_v_i64(value);
-        _jv_r = joy_api_call("joy_math_fp_floor_to_int", _jv_args, 1, &_jv_st);
-        if (_jv_st != JOY_OK || _jv_r.kind != JOY_V_I32) return (int32_t)0;
-        return (int32_t) _jv_r.as.i32;
+        return (int32_t)joy_math_fp_floor_to_int(value);
 }
 
 int joy_api_vtable_init(JoyApi* api, void* ctx)

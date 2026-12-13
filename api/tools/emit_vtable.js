@@ -177,7 +177,32 @@ function buildVtableHeader(entries) {
   return L.join('\n');
 }
 
+/* math 域纯标量接口：shim 直接调真实 C 函数，不再经 joy_api_call 的按名线性查表 +
+ * joy_value 装箱。与 emit_cs.js 的 isDirectMath 保持同一规则；符号都在 joy 核心库里，
+ * 链接期即可解析，因此 vtable 使用者（C++ 游戏层等）调用 jmath 不再有派发开销。 */
+function isDirectMath(e) {
+  if (!e.name || e.name.indexOf('joy_math_') !== 0) return false;
+  if (e.ret !== 'void' && !SCALAR[e.ret]) return false;
+  for (const p of paramsOf(e)) {
+    if (p.ctype === 'char*' || !SCALAR[p.ctype]) return false;
+  }
+  return true;
+}
+
+function emitDirectMathShim(e) {
+  const ret = cType(e.ret);
+  const args = paramsOf(e).map(p => p.name).join(', ');
+  const L = [];
+  L.push('static ' + ret + ' ' + shimName(e) + '(' + paramDecl(e) + ')');
+  L.push('{');
+  L.push('        (void)' + P + 'ctx;');
+  L.push('        ' + (e.ret === 'void' ? '' : 'return (' + ret + ')') + e.name + '(' + args + ');');
+  L.push('}');
+  return L.join('\n');
+}
+
 function emitShim(e) {
+  if (isDirectMath(e)) return emitDirectMathShim(e);
   const ret = cType(e.ret);
   const params = paramsOf(e);
   const n = params.length;

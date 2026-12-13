@@ -383,7 +383,45 @@ function emitOutAccessors(e) {
   return L.join('\n');
 }
 
+/* ---------- math 域直连 ----------
+ * math 域（jmath.h 的全标量包装）函数体本身只是一次算术，但走 thunk 时每次调用都要：
+ * 打包 joy_value[] → joy_api_call 线性扫约 1200 条 thunk 表（strcmp）→ 解包。
+ * 定点运算在游戏逻辑里每帧数千次，这条链路是主要开销。
+ * 这些符号都在 joy 核心库内（api/generated/jmath_wrappers.c），链接期直接可解析，
+ * 因此 icall 直接调用真实 C 函数：脚本层仍只调 C 层唯一实现，只是不再按名查表。 */
+function isDirectMath(e) {
+  if (!e.name || e.name.indexOf('joy_math_') !== 0) return false;
+  if (hasOutBundle(e)) return false;
+  for (const p of paramsOf(e)) {
+    if (p.rawArray) return false;
+    const ti = infoOf(p.ctype);
+    if (ti.str || ti.handle) return false;
+  }
+  if (e.ret !== 'void') {
+    const ri = infoOf(e.ret);
+    if (ri.str || ri.handle) return false;
+  }
+  return true;
+}
+
+function emitDirectMathIcall(e) {
+  const flat = paramsOf(e);
+  const ret = e.ret === 'void' ? null : infoOf(e.ret);
+  const mn = methodName(e.name);
+  /* 形参/返回类型与 thunk 路径保持完全一致（infoOf().c），ABI 不变。 */
+  const decl = flat.map((p, i) => infoOf(p.ctype).c + ' p' + i).join(', ');
+  const args = flat.map((p, i) => 'p' + i).join(', ');
+  const L = [];
+  L.push('static ' + (ret ? ret.c : 'void') + ' icall_' + mn + '(' + (decl || 'void') + ')');
+  L.push('{');
+  L.push('        ' + (ret ? 'return (' + ret.c + ')' : '') + e.name + '(' + args + ');');
+  L.push('}');
+  L.push('');
+  return L.join('\n');
+}
+
 function emitIcall(e) {
+  if (isDirectMath(e)) return emitDirectMathIcall(e);
   const L = [];
   const flat = paramsOf(e);
   const n = flat.length;

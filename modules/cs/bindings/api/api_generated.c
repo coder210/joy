@@ -13960,3612 +13960,1102 @@ static void icall_JoyGamepadCloseAll(void)
 
 static int64_t icall_JMathFpFromFloat(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_fp_from_float", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_from_float", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_from_float(p0);
 }
 
 static float icall_JMathFpToFloat(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_to_float", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_to_float", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_fp_to_float(p0);
 }
 
 static int64_t icall_JMathFpFromUint(uint32_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_u32((uint32_t)p0);
-        r = joy_api_call("joy_math_fp_from_uint", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_from_uint", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_from_uint(p0);
 }
 
 static int64_t icall_JMathFpFromInt(int32_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i32((int32_t)p0);
-        r = joy_api_call("joy_math_fp_from_int", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_from_int", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_from_int(p0);
 }
 
 static int64_t icall_JMathFpFromFraction(uint32_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_u32((uint32_t)p0);
-        r = joy_api_call("joy_math_fp_from_fraction", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_from_fraction", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_from_fraction(p0);
 }
 
 static int64_t icall_JMathFpMinValue(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_fp_min_value", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_min_value", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_min_value();
 }
 
 static int64_t icall_JMathFpMaxValue(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_fp_max_value", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_max_value", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_max_value();
 }
 
 static int64_t icall_JMathFpAdd(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_fp_add", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_add", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_add(p0, p1);
 }
 
 static int64_t icall_JMathFpSub(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_fp_sub", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_sub", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_sub(p0, p1);
 }
 
 static int64_t icall_JMathFpZero(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_fp_zero", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_zero", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_zero();
 }
 
 static int64_t icall_JMathFpHalf(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_fp_half", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_half", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_half();
 }
 
 static int64_t icall_JMathFpOne(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_fp_one", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_one", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_one();
 }
 
 static int64_t icall_JMathFpPi(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_fp_pi", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_pi", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_pi();
 }
 
 static int64_t icall_JMathFpMax(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_fp_max", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_max", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_max(p0, p1);
 }
 
 static int64_t icall_JMathFpMin(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_fp_min", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_min", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_min(p0, p1);
 }
 
 static int64_t icall_JMathFpPow2(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_pow2", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_pow2", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_pow2(p0);
 }
 
 static int32_t icall_JMathFpSign(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_sign", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_sign", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int32_t)r.as.i32;
+        return (int32_t)joy_math_fp_sign(p0);
 }
 
 static int64_t icall_JMathFpClamp(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_fp_clamp", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_clamp", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_clamp(p0, p1, p2);
 }
 
 static int64_t icall_JMathFpLerp(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_fp_lerp", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_lerp", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_lerp(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fNegateX(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_negate_x", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_negate_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_negate_x(p0, p1);
 }
 
 static int64_t icall_JMathVec2fNegateY(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_negate_y", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_negate_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_negate_y(p0, p1);
 }
 
 static int64_t icall_JMathVec2fDot(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec2f_dot", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_dot", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_dot(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec2fCross(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec2f_cross", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_cross", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_cross(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec2fCross2X(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec2f_cross2_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_cross2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_cross2_x(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fCross2Y(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec2f_cross2_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_cross2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_cross2_y(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fCross3X(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec2f_cross3_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_cross3_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_cross3_x(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fCross3Y(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec2f_cross3_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_cross3_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_cross3_y(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fAddX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec2f_add_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_add_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_add_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec2fAddY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec2f_add_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_add_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_add_y(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec2fSubX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec2f_sub_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_sub_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_sub_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec2fSubY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec2f_sub_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_sub_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_sub_y(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec2fScaleX(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec2f_scale_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_scale_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_scale_x(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fScaleY(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec2f_scale_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_scale_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_scale_y(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fAbsX(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_abs_x", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_abs_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_abs_x(p0, p1);
 }
 
 static int64_t icall_JMathVec2fAbsY(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_abs_y", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_abs_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_abs_y(p0, p1);
 }
 
 static int64_t icall_JMathVec2fLengthSquared(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_length_squared", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_length_squared", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_length_squared(p0, p1);
 }
 
 static int64_t icall_JMathVec2fLength(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_length", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_length", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_length(p0, p1);
 }
 
 static int64_t icall_JMathVec2fNormalizeX(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_normalize_x", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_normalize_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_normalize_x(p0, p1);
 }
 
 static int64_t icall_JMathVec2fNormalizeY(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_normalize_y", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_normalize_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_normalize_y(p0, p1);
 }
 
 static int64_t icall_JMathVec2fNormalX(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_normal_x", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_normal_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_normal_x(p0, p1);
 }
 
 static int64_t icall_JMathVec2fNormalY(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_vec2f_normal_y", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_normal_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_normal_y(p0, p1);
 }
 
 static int64_t icall_JMathVec2fRotateX(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec2f_rotate_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_rotate_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_rotate_x(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fRotateY(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec2f_rotate_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_rotate_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_rotate_y(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec2fLerpX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[5];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        r = joy_api_call("joy_math_vec2f_lerp_x", args, 5, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_lerp_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_lerp_x(p0, p1, p2, p3, p4);
 }
 
 static int64_t icall_JMathVec2fLerpY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[5];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        r = joy_api_call("joy_math_vec2f_lerp_y", args, 5, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_lerp_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_lerp_y(p0, p1, p2, p3, p4);
 }
 
 static int64_t icall_JMathVec2fDistance(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec2f_distance", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2f_distance", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec2f_distance(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec3fNegateX(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_negate_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_negate_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_negate_x(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fNegateY(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_negate_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_negate_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_negate_y(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fNegateZ(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_negate_z", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_negate_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_negate_z(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fAddX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_add_x", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_add_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_add_x(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fAddY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_add_y", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_add_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_add_y(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fAddZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_add_z", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_add_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_add_z(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fSubX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_sub_x", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_sub_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_sub_x(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fSubY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_sub_y", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_sub_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_sub_y(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fSubZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_sub_z", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_sub_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_sub_z(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fScaleX(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec3f_scale_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_scale_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_scale_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec3fScaleY(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec3f_scale_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_scale_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_scale_y(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec3fScaleZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_vec3f_scale_z", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_scale_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_scale_z(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathVec3fAbsX(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_abs_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_abs_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_abs_x(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fAbsY(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_abs_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_abs_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_abs_y(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fAbsZ(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_abs_z", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_abs_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_abs_z(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fDot(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_dot", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_dot", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_dot(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fCrossX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_cross_x", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_cross_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_cross_x(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fCrossY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_cross_y", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_cross_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_cross_y(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fCrossZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_cross_z", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_cross_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_cross_z(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathVec3fSquareLength(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_square_length", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_square_length", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_square_length(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fLength(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_length", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_length", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_length(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fNormalizeX(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_normalize_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_normalize_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_normalize_x(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fNormalizeY(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_normalize_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_normalize_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_normalize_y(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fNormalizeZ(int64_t p0, int64_t p1, int64_t p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        r = joy_api_call("joy_math_vec3f_normalize_z", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_normalize_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_normalize_z(p0, p1, p2);
 }
 
 static int64_t icall_JMathVec3fLerpX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[7];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        r = joy_api_call("joy_math_vec3f_lerp_x", args, 7, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_lerp_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_lerp_x(p0, p1, p2, p3, p4, p5, p6);
 }
 
 static int64_t icall_JMathVec3fLerpY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[7];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        r = joy_api_call("joy_math_vec3f_lerp_y", args, 7, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_lerp_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_lerp_y(p0, p1, p2, p3, p4, p5, p6);
 }
 
 static int64_t icall_JMathVec3fLerpZ(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[7];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        r = joy_api_call("joy_math_vec3f_lerp_z", args, 7, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_lerp_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_lerp_z(p0, p1, p2, p3, p4, p5, p6);
 }
 
 static int64_t icall_JMathVec3fDistance(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_vec3f_distance", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3f_distance", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_vec3f_distance(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathMat22fMulVec2fX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_mat22f_mul_vec2f_x", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_mul_vec2f_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_vec2f_x(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathMat22fMulVec2fY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        r = joy_api_call("joy_math_mat22f_mul_vec2f_y", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_mul_vec2f_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_vec2f_y(p0, p1, p2, p3, p4, p5);
 }
 
 static int64_t icall_JMathMat22fRotateCol1X(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_mat22f_rotate_col1_x", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_rotate_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_rotate_col1_x(p0);
 }
 
 static int64_t icall_JMathMat22fRotateCol1Y(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_mat22f_rotate_col1_y", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_rotate_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_rotate_col1_y(p0);
 }
 
 static int64_t icall_JMathMat22fRotateCol2X(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_mat22f_rotate_col2_x", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_rotate_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_rotate_col2_x(p0);
 }
 
 static int64_t icall_JMathMat22fRotateCol2Y(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_mat22f_rotate_col2_y", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_rotate_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_rotate_col2_y(p0);
 }
 
 static int64_t icall_JMathMat22fTransposeCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_transpose_col1_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_transpose_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_transpose_col1_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fTransposeCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_transpose_col1_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_transpose_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_transpose_col1_y(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fTransposeCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_transpose_col2_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_transpose_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_transpose_col2_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fTransposeCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_transpose_col2_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_transpose_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_transpose_col2_y(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fInvertCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_invert_col1_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_invert_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_invert_col1_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fInvertCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_invert_col1_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_invert_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_invert_col1_y(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fInvertCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_invert_col2_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_invert_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_invert_col2_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fInvertCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_invert_col2_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_invert_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_invert_col2_y(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fAddCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        args[7] = joy_v_i64((int64_t)p7);
-        r = joy_api_call("joy_math_mat22f_add_col1_x", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_add_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_add_col1_x(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static int64_t icall_JMathMat22fAddCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        args[7] = joy_v_i64((int64_t)p7);
-        r = joy_api_call("joy_math_mat22f_add_col1_y", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_add_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_add_col1_y(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static int64_t icall_JMathMat22fAddCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        args[7] = joy_v_i64((int64_t)p7);
-        r = joy_api_call("joy_math_mat22f_add_col2_x", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_add_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_add_col2_x(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static int64_t icall_JMathMat22fAddCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        args[7] = joy_v_i64((int64_t)p7);
-        r = joy_api_call("joy_math_mat22f_add_col2_y", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_add_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_add_col2_y(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static int64_t icall_JMathMat22fMulCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        args[7] = joy_v_i64((int64_t)p7);
-        r = joy_api_call("joy_math_mat22f_mul_col1_x", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_mul_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_col1_x(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static int64_t icall_JMathMat22fMulCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        args[7] = joy_v_i64((int64_t)p7);
-        r = joy_api_call("joy_math_mat22f_mul_col1_y", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_mul_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_col1_y(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static int64_t icall_JMathMat22fMulCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        args[7] = joy_v_i64((int64_t)p7);
-        r = joy_api_call("joy_math_mat22f_mul_col2_x", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_mul_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_col2_x(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static int64_t icall_JMathMat22fMulCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        args[4] = joy_v_i64((int64_t)p4);
-        args[5] = joy_v_i64((int64_t)p5);
-        args[6] = joy_v_i64((int64_t)p6);
-        args[7] = joy_v_i64((int64_t)p7);
-        r = joy_api_call("joy_math_mat22f_mul_col2_y", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_mul_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_mul_col2_y(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static int64_t icall_JMathMat22fAbsCol1X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_abs_col1_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_abs_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_abs_col1_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fAbsCol1Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_abs_col1_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_abs_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_abs_col1_y(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fAbsCol2X(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_abs_col2_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_abs_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_abs_col2_x(p0, p1, p2, p3);
 }
 
 static int64_t icall_JMathMat22fAbsCol2Y(int64_t p0, int64_t p1, int64_t p2, int64_t p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        args[2] = joy_v_i64((int64_t)p2);
-        args[3] = joy_v_i64((int64_t)p3);
-        r = joy_api_call("joy_math_mat22f_abs_col2_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22f_abs_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_mat22f_abs_col2_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathFtFromFloat(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_from_float", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_from_float", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_from_float(p0);
 }
 
 static float icall_JMathFtToFloat(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_to_float", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_to_float", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_to_float(p0);
 }
 
 static float icall_JMathFtMinValue(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_ft_min_value", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_min_value", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_min_value();
 }
 
 static float icall_JMathFtMaxValue(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_ft_max_value", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_max_value", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_max_value();
 }
 
 static float icall_JMathFtAdd(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_ft_add", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_add", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_add(p0, p1);
 }
 
 static float icall_JMathFtSub(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_ft_sub", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_sub", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_sub(p0, p1);
 }
 
 static float icall_JMathFtMul(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_ft_mul", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_mul", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_mul(p0, p1);
 }
 
 static float icall_JMathFtDiv(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_ft_div", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_div", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_div(p0, p1);
 }
 
 static float icall_JMathFtAbs(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_abs", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_abs", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_abs(p0);
 }
 
 static float icall_JMathFtSqrt(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_sqrt", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_sqrt", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_sqrt(p0);
 }
 
 static float icall_JMathFtSin(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_sin", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_sin", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_sin(p0);
 }
 
 static float icall_JMathFtCos(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_cos", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_cos", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_cos(p0);
 }
 
 static float icall_JMathFtAtan2(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_ft_atan2", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_atan2", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_atan2(p0, p1);
 }
 
 static float icall_JMathFtZero(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_ft_zero", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_zero", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_zero();
 }
 
 static float icall_JMathFtHalf(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_ft_half", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_half", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_half();
 }
 
 static float icall_JMathFtOne(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_ft_one", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_one", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_one();
 }
 
 static float icall_JMathFtPi(void)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        r = joy_api_call("joy_math_ft_pi", NULL, 0, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_pi", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_pi();
 }
 
 static float icall_JMathFtMax(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_ft_max", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_max", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_max(p0, p1);
 }
 
 static float icall_JMathFtMin(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_ft_min", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_min", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_min(p0, p1);
 }
 
 static float icall_JMathFtPow2(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_pow2", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_pow2", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_pow2(p0);
 }
 
 static int32_t icall_JMathFtSign(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_sign", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_sign", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int32_t)r.as.i32;
+        return (int32_t)joy_math_ft_sign(p0);
 }
 
 static float icall_JMathFtClamp(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_ft_clamp", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_clamp", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_clamp(p0, p1, p2);
 }
 
 static float icall_JMathFtLerp(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_ft_lerp", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_lerp", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_lerp(p0, p1, p2);
 }
 
 static float icall_JMathVec2NegateX(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_negate_x", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_negate_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_negate_x(p0, p1);
 }
 
 static float icall_JMathVec2NegateY(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_negate_y", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_negate_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_negate_y(p0, p1);
 }
 
 static float icall_JMathVec2Dot(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_dot", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_dot", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_dot(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec2Cross(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_cross", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_cross", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_cross(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec2Cross2X(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_cross2_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_cross2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_cross2_x(p0, p1, p2);
 }
 
 static float icall_JMathVec2Cross2Y(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_cross2_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_cross2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_cross2_y(p0, p1, p2);
 }
 
 static float icall_JMathVec2Cross3X(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_cross3_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_cross3_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_cross3_x(p0, p1, p2);
 }
 
 static float icall_JMathVec2Cross3Y(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_cross3_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_cross3_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_cross3_y(p0, p1, p2);
 }
 
 static float icall_JMathVec2AddX(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_add_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_add_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_add_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec2AddY(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_add_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_add_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_add_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec2SubX(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_sub_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_sub_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_sub_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec2SubY(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_sub_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_sub_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_sub_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec2ScaleX(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_scale_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_scale_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_scale_x(p0, p1, p2);
 }
 
 static float icall_JMathVec2ScaleY(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_scale_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_scale_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_scale_y(p0, p1, p2);
 }
 
 static float icall_JMathVec2AbsX(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_abs_x", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_abs_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_abs_x(p0, p1);
 }
 
 static float icall_JMathVec2AbsY(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_abs_y", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_abs_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_abs_y(p0, p1);
 }
 
 static float icall_JMathVec2LengthSquared(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_length_squared", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_length_squared", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_length_squared(p0, p1);
 }
 
 static float icall_JMathVec2Length(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_length", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_length", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_length(p0, p1);
 }
 
 static float icall_JMathVec2NormalizeX(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_normalize_x", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_normalize_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_normalize_x(p0, p1);
 }
 
 static float icall_JMathVec2NormalizeY(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_normalize_y", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_normalize_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_normalize_y(p0, p1);
 }
 
 static float icall_JMathVec2NormalX(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_normal_x", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_normal_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_normal_x(p0, p1);
 }
 
 static float icall_JMathVec2NormalY(float p0, float p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        r = joy_api_call("joy_math_vec2_normal_y", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_normal_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_normal_y(p0, p1);
 }
 
 static float icall_JMathVec2RotateX(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_rotate_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_rotate_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_rotate_x(p0, p1, p2);
 }
 
 static float icall_JMathVec2RotateY(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec2_rotate_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_rotate_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_rotate_y(p0, p1, p2);
 }
 
 static float icall_JMathVec2LerpX(float p0, float p1, float p2, float p3, float p4)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[5];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        r = joy_api_call("joy_math_vec2_lerp_x", args, 5, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_lerp_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_lerp_x(p0, p1, p2, p3, p4);
 }
 
 static float icall_JMathVec2LerpY(float p0, float p1, float p2, float p3, float p4)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[5];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        r = joy_api_call("joy_math_vec2_lerp_y", args, 5, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_lerp_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_lerp_y(p0, p1, p2, p3, p4);
 }
 
 static float icall_JMathVec2Distance(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec2_distance", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec2_distance", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec2_distance(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec3NegateX(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_negate_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_negate_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_negate_x(p0, p1, p2);
 }
 
 static float icall_JMathVec3NegateY(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_negate_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_negate_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_negate_y(p0, p1, p2);
 }
 
 static float icall_JMathVec3NegateZ(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_negate_z", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_negate_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_negate_z(p0, p1, p2);
 }
 
 static float icall_JMathVec3AddX(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_add_x", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_add_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_add_x(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3AddY(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_add_y", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_add_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_add_y(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3AddZ(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_add_z", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_add_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_add_z(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3SubX(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_sub_x", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_sub_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_sub_x(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3SubY(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_sub_y", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_sub_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_sub_y(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3SubZ(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_sub_z", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_sub_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_sub_z(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3ScaleX(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec3_scale_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_scale_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_scale_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec3ScaleY(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec3_scale_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_scale_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_scale_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec3ScaleZ(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec3_scale_z", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_scale_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_scale_z(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec3AbsX(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_abs_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_abs_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_abs_x(p0, p1, p2);
 }
 
 static float icall_JMathVec3AbsY(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_abs_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_abs_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_abs_y(p0, p1, p2);
 }
 
 static float icall_JMathVec3AbsZ(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_abs_z", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_abs_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_abs_z(p0, p1, p2);
 }
 
 static float icall_JMathVec3Dot(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_dot", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_dot", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_dot(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3CrossX(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_cross_x", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_cross_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_cross_x(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3CrossY(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_cross_y", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_cross_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_cross_y(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3CrossZ(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_cross_z", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_cross_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_cross_z(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathVec3SquareLength(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_square_length", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_square_length", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_square_length(p0, p1, p2);
 }
 
 static float icall_JMathVec3Length(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_length", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_length", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_length(p0, p1, p2);
 }
 
 static float icall_JMathVec3NormalizeX(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_normalize_x", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_normalize_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_normalize_x(p0, p1, p2);
 }
 
 static float icall_JMathVec3NormalizeY(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_normalize_y", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_normalize_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_normalize_y(p0, p1, p2);
 }
 
 static float icall_JMathVec3NormalizeZ(float p0, float p1, float p2)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[3];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        r = joy_api_call("joy_math_vec3_normalize_z", args, 3, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_normalize_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_normalize_z(p0, p1, p2);
 }
 
 static float icall_JMathVec3LerpX(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[7];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        r = joy_api_call("joy_math_vec3_lerp_x", args, 7, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_lerp_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_lerp_x(p0, p1, p2, p3, p4, p5, p6);
 }
 
 static float icall_JMathVec3LerpY(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[7];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        r = joy_api_call("joy_math_vec3_lerp_y", args, 7, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_lerp_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_lerp_y(p0, p1, p2, p3, p4, p5, p6);
 }
 
 static float icall_JMathVec3LerpZ(float p0, float p1, float p2, float p3, float p4, float p5, float p6)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[7];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        r = joy_api_call("joy_math_vec3_lerp_z", args, 7, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_lerp_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_lerp_z(p0, p1, p2, p3, p4, p5, p6);
 }
 
 static float icall_JMathVec3Distance(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_vec3_distance", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_distance", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_distance(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathMat22MulVec2X(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_mat22_mul_vec2_x", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_mul_vec2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_mul_vec2_x(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathMat22MulVec2Y(float p0, float p1, float p2, float p3, float p4, float p5)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[6];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        r = joy_api_call("joy_math_mat22_mul_vec2_y", args, 6, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_mul_vec2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_mul_vec2_y(p0, p1, p2, p3, p4, p5);
 }
 
 static float icall_JMathMat22RotateCol1X(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_mat22_rotate_col1_x", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_rotate_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_rotate_col1_x(p0);
 }
 
 static float icall_JMathMat22RotateCol1Y(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_mat22_rotate_col1_y", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_rotate_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_rotate_col1_y(p0);
 }
 
 static float icall_JMathMat22RotateCol2X(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_mat22_rotate_col2_x", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_rotate_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_rotate_col2_x(p0);
 }
 
 static float icall_JMathMat22RotateCol2Y(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_mat22_rotate_col2_y", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_rotate_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_rotate_col2_y(p0);
 }
 
 static float icall_JMathMat22TransposeCol1X(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_transpose_col1_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_transpose_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_transpose_col1_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22TransposeCol1Y(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_transpose_col1_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_transpose_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_transpose_col1_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22TransposeCol2X(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_transpose_col2_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_transpose_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_transpose_col2_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22TransposeCol2Y(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_transpose_col2_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_transpose_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_transpose_col2_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22InvertCol1X(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_invert_col1_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_invert_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_invert_col1_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22InvertCol1Y(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_invert_col1_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_invert_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_invert_col1_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22InvertCol2X(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_invert_col2_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_invert_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_invert_col2_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22InvertCol2Y(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_invert_col2_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_invert_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_invert_col2_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22AddCol1X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        args[7] = joy_v_f64((double)p7);
-        r = joy_api_call("joy_math_mat22_add_col1_x", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_add_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_add_col1_x(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static float icall_JMathMat22AddCol1Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        args[7] = joy_v_f64((double)p7);
-        r = joy_api_call("joy_math_mat22_add_col1_y", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_add_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_add_col1_y(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static float icall_JMathMat22AddCol2X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        args[7] = joy_v_f64((double)p7);
-        r = joy_api_call("joy_math_mat22_add_col2_x", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_add_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_add_col2_x(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static float icall_JMathMat22AddCol2Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        args[7] = joy_v_f64((double)p7);
-        r = joy_api_call("joy_math_mat22_add_col2_y", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_add_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_add_col2_y(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static float icall_JMathMat22MulCol1X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        args[7] = joy_v_f64((double)p7);
-        r = joy_api_call("joy_math_mat22_mul_col1_x", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_mul_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_mul_col1_x(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static float icall_JMathMat22MulCol1Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        args[7] = joy_v_f64((double)p7);
-        r = joy_api_call("joy_math_mat22_mul_col1_y", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_mul_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_mul_col1_y(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static float icall_JMathMat22MulCol2X(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        args[7] = joy_v_f64((double)p7);
-        r = joy_api_call("joy_math_mat22_mul_col2_x", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_mul_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_mul_col2_x(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static float icall_JMathMat22MulCol2Y(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[8];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        args[4] = joy_v_f64((double)p4);
-        args[5] = joy_v_f64((double)p5);
-        args[6] = joy_v_f64((double)p6);
-        args[7] = joy_v_f64((double)p7);
-        r = joy_api_call("joy_math_mat22_mul_col2_y", args, 8, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_mul_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_mul_col2_y(p0, p1, p2, p3, p4, p5, p6, p7);
 }
 
 static float icall_JMathMat22AbsCol1X(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_abs_col1_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_abs_col1_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_abs_col1_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22AbsCol1Y(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_abs_col1_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_abs_col1_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_abs_col1_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22AbsCol2X(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_abs_col2_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_abs_col2_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_abs_col2_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathMat22AbsCol2Y(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_mat22_abs_col2_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_mat22_abs_col2_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_mat22_abs_col2_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec3DivX(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec3_div_x", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_div_x", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_div_x(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec3DivY(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec3_div_y", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_div_y", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_div_y(p0, p1, p2, p3);
 }
 
 static float icall_JMathVec3DivZ(float p0, float p1, float p2, float p3)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[4];
-        args[0] = joy_v_f64((double)p0);
-        args[1] = joy_v_f64((double)p1);
-        args[2] = joy_v_f64((double)p2);
-        args[3] = joy_v_f64((double)p3);
-        r = joy_api_call("joy_math_vec3_div_z", args, 4, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_vec3_div_z", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_vec3_div_z(p0, p1, p2, p3);
 }
 
 static float icall_JMathFtRadians(float p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_f64((double)p0);
-        r = joy_api_call("joy_math_ft_radians", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_ft_radians", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (float)r.as.f64;
+        return (float)joy_math_ft_radians(p0);
 }
 
 static int64_t icall_JoyMathFpMul(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_fp_mul", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_mul", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_mul(p0, p1);
 }
 
 static int64_t icall_JoyMathFpDiv(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_fp_div", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_div", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_div(p0, p1);
 }
 
 static int64_t icall_JoyMathFpAbs(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_abs", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_abs", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_abs(p0);
 }
 
 static int64_t icall_JoyMathFpSqrt(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_sqrt", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_sqrt", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_sqrt(p0);
 }
 
 static int64_t icall_JoyMathFpSin(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_sin", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_sin", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_sin(p0);
 }
 
 static int64_t icall_JoyMathFpCos(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_cos", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_cos", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_cos(p0);
 }
 
 static int64_t icall_JoyMathFpRound(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_round", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_round", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_round(p0);
 }
 
 static int64_t icall_JoyMathFpAtan(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_atan", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_atan", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_atan(p0);
 }
 
 static int64_t icall_JoyMathFpAtan2(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_fp_atan2", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_atan2", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_atan2(p0, p1);
 }
 
 static int64_t icall_JoyMathFpExp(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_exp", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_exp", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_exp(p0);
 }
 
 static int64_t icall_JoyMathFpLn(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_ln", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_ln", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_ln(p0);
 }
 
 static int64_t icall_JoyMathFpPow(int64_t p0, int64_t p1)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[2];
-        args[0] = joy_v_i64((int64_t)p0);
-        args[1] = joy_v_i64((int64_t)p1);
-        r = joy_api_call("joy_math_fp_pow", args, 2, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_pow", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int64_t)r.as.i64;
+        return (int64_t)joy_math_fp_pow(p0, p1);
 }
 
 static uint64_t icall_JoyCoreLibLoad(const char* p0)
@@ -18756,16 +16246,7 @@ static void icall_ComboboxInputBackspace(uint64_t p0)
 
 static int32_t icall_JoyMathFpFloorToInt(int64_t p0)
 {
-        joy_status_t st = JOY_OK;
-        joy_value_t r;
-        joy_value_t args[1];
-        args[0] = joy_v_i64((int64_t)p0);
-        r = joy_api_call("joy_math_fp_floor_to_int", args, 1, &st);
-        if (st != JOY_OK) {
-                fprintf(stderr, "[joy.api] %s failed: %s at %s\n", "joy_math_fp_floor_to_int", joy_status_name(st), joy_last_error_where());
-                return 0;
-        }
-        return (int32_t)r.as.i32;
+        return (int32_t)joy_math_fp_floor_to_int(p0);
 }
 
 static int32_t icall_out_JoyCoreUtilsRandomGetState_ret(uint64_t h)
